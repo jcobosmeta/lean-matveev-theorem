@@ -1,0 +1,37 @@
+# Matveev's theorem in Lean 4
+
+A formalization, in Lean 4 with Mathlib, of **Matveev's explicit lower bound for linear forms
+in logarithms of algebraic numbers** (E. M. Matveev, *Izv. Math.* 64 (2000)):
+
+> If `α₁, …, αₙ` are nonzero algebraic numbers in a number field of degree `D`,
+> `b₁, …, bₙ ∈ ℤ` with `|bᵢ| ≤ B`, and `Λ = α₁^b₁ ⋯ αₙ^bₙ − 1 ≠ 0`, then
+> `log |Λ| > −C(n) · D² · (1 + log D) · (1 + log nB) · A₁ ⋯ Aₙ`,
+> where `Aᵢ ≥ max {D h(αᵢ), |log αᵢ|, 0.16}` and `C(n) = 3 · 30ⁿ⁺⁴ · (n+1)^5.5`.
+
+This is the workhorse of effective Diophantine analysis (Baker's method), used to solve
+equations like perfect powers in the Fibonacci sequence.
+
+## Status
+
+| | |
+|---|---|
+| Main statements (`Matveev/Statement.lean`) | stated, `sorry` |
+| Liouville inequality, trivial lower bound (`Matveev/Liouville.lean`) | ✅ proved |
+
+See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the proof strategy, milestones, and what Mathlib
+already provides.
+
+## Building
+
+Requires [elan](https://github.com/leanprover/elan).
+
+```sh
+lake exe cache get   # download prebuilt Mathlib
+lake build
+```
+
+Count remaining sorries:
+
+```sh
+grep -rn "sorry" Matveev/
+```
