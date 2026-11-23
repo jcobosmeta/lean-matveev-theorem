@@ -21,7 +21,21 @@ E. M. Matveev, *Izv. Math.* 64 (2000), Corollary 2.3.
 * `|log αᵢ|` uses the principal branch. Since `αᵢ^bᵢ` does not depend on the branch and the
   principal branch minimizes `|log αᵢ|`, this is the strongest form of the hypothesis.
 
-TODO(M0): check the constants against Matveev's paper and BMS Theorem 9.4 directly.
+## Verification of the statements (2026-11-23)
+
+Checked against the text of BMS, arXiv `math/0403046`, §9.1, Theorem 9.4:
+`log |Λ| > −3·30^(n+4)(n+1)^5.5 D²(1 + log D)(1 + log nB) A₁⋯Aₙ`, and, "if L is real",
+`log |Λ| > −1.4·30^(n+3) n^4.5 D²(1 + log D)(1 + log B) A₁⋯Aₙ`, where `h` is the absolute
+logarithmic height, `Aⱼ ≥ max {D h(αⱼ), |log αⱼ|, 0.16}`, `B = max |bⱼ|` and `log` is the
+principal branch. Differences from BMS, all making our statements consequences of theirs:
+* We allow any `B ≥ max |bⱼ|`. The bound only gets weaker as `B` grows, and `max |bⱼ| ≥ 1`
+  because `Λ ≠ 0`.
+* In the real case we also assume `σ αⱼ > 0`. BMS's proof uses `b₀ = 0` (no `log(−1)` term)
+  "if L is real", which is clean exactly for positive `αⱼ`. Generalizing to negative `αⱼ`
+  is possible later, but is not part of the contract.
+
+BMS deduce both forms from Matveev's Corollary 2.3 (the additive form). That statement has
+not yet been checked against Matveev's paper (`mathnet.ru/eng/im314`).
 -/
 
 open NumberField Height Real

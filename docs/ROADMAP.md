@@ -29,10 +29,15 @@ log |Λ| > −1.4 · 30^(n+3) · n^4.5 · D² · (1 + log D) · (1 + log B) · A
 Matveev's own Corollary 2.3 is the additive (homogeneous) version for
 `Λ = b₁ log α₁ + ⋯ + bₙ log αₙ` with arbitrary branches of the logarithms.
 
-> ⚠️ **Constants must be checked against the original papers before any proof work on
-> the final assembly step.** The statements in `Matveev/Statement.lean` are transcribed
-> from the secondary literature and are the "contract" of this project; a wrong constant
-> means we are formalizing a different (possibly false) theorem.
+> ✅ **Statements verified (2026-11-23)** against the text of BMS Theorem 9.4
+> (arXiv `math/0403046`, §9.1). The differences, which all make our statements consequences
+> of BMS, are listed in the docstring of `Matveev/Statement.lean`.
+>
+> ⏳ **Still to do before milestone M7:** obtain the exact statement of Matveev's
+> Corollary 2.3 (Izv. Math. 64 (2000), `mathnet.ru/eng/im314`), from which BMS derive
+> Theorem 9.4 via the reduction `|Λ| < 1/3 ⇒ |b₀ log(−1) + Σ bⱼ log αⱼ| ≤ 2|Λ|` with
+> `|b₀| ≤ nB`. Later papers quote a simplified form of it with constant `2^(6n+20)`;
+> do not rely on that without checking.
 
 In Lean, `D·h(α)` is exactly Mathlib's `Height.logHeight₁ α` (the *relative* logarithmic
 Weil height on `K`, a sum over places with multiplicities, not divided by `D`).
