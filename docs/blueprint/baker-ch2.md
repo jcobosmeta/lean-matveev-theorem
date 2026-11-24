@@ -77,13 +77,15 @@ polynomial and `e^{β₀}` factor; check the index ranges against the book befor
 | B4 ✅ | L4 | Extrapolation: for `J ≤ (8n)²`, `f_m(l) = 0` for `1 ≤ l ≤ h^{1+J/(8n)}`, `|m| ≤ h²/2^J` | induction on `J`; diagonal chain rule; **Schwarz lemma with multiplicities** (M2, from Jensen); B3 | M2/M5 |
 | B5 ✅ | L5 | `φ = f_0` satisfies `|φ^{(j)}(0)| < exp(−h^{8n})` for `0 ≤ j ≤ h^{8n}` | B4 at `J = (8n)²`; Schwarz lemma; Cauchy estimates | M2/M5 |
 | B6 ✅ | L6 | For integers `t ≠ 0` with `|tⱼ| ≤ T`: `|Σ tⱼ log αⱼ| ≥ c^{−T}` | ℚ-independence of the logs; Liouville for `∏ αⱼ^{tⱼ} − 1` (`trivial_lower_bound`, M0); `|e^z − 1| ≤ |z|e^{|z|}` | M1 |
-| B7 | L7 | Hermite interpolation: distinct `σ₀, …, σ_{R−1}`, `S ≥ 1` ⇒ polynomial `W` of degree `< RS` with `W^{(j)}(σᵢ) = δ_{(i,j),(r,s)}` and coefficients `≤ (8σ/ρ)^{RS}` | contour integral + residues (Baker), or linear algebra (confluent Vandermonde) | M2 |
+| B7 ✅ | L7 | **Replaced** by extraction (`Baker/Extraction.lean`): for `F = Σ p_i z^{k_i} e^{c_i z}` and any polynomial `W`, `Σ_n W_n F^{(n)}(0) = Σ_i p_i W^{(k_i)}(c_i)`; with `W = (X−c₀)^{k₀} ∏_{ψ≠c₀}(X−ψ)^{k₀+1}` this is `p₀ k₀! ∏(c₀−ψ)^{k₀+1}`, and `|W_n| ≤ (1+A)^{deg W}` | Leibniz, root multiplicities, `iterate_derivative_X_pow_eq_natCast_mul` | M2 |
 | B8 | §5 | Contradiction: write `φ(z) = Σ_{i<RS} pᵢ z^{λ₀(i)} e^{ψᵢ z}`; then `p_t = Σⱼ wⱼ φ^{(j)}(0)`, so `1 ≤ |p_t| ≤ RS · c^{h^{2n+4}} · exp(−h^{8n})`, false for large `h` | B5, B6 (separation `ρ ≥ c^{−L}` of the `ψᵢ`), B7 | M5 |
 
 Dependency order: B1 → B2; B3 → B4 → B5; B6 + B7 + B5 → B8; B0 + B8 → Theorem 2.1.
 
 ## Risks and open choices
 
+* **B7 — resolved.** Baker's Hermite interpolation (contour integral + residues) is replaced by
+  a differential-operator extraction with the same effect (see below). The original note follows.
 * **B7 (Hermite interpolation with coefficient bounds)** is the least standard lemma.
   Baker's proof uses a contour-integral formula and the residue theorem. Mathlib has
   circle integrals and the Cauchy integral formula, but the residue computation for a
@@ -153,7 +155,14 @@ Dependency order: B1 → B2; B3 → B4 → B5; B6 + B7 + B5 → B8; B0 + B8 → 
   `0 ≤ j ≤ t^{k²}`, where `φ = f_{0,0}`. Schwarz with `ρ = t^{k+k²}`, `R = t^{k+k²+1}`, then
   Cauchy on the unit circle; `j! ≤ (t^{k²})^{t^{k²}}`. `lemma2_to_lemma5` chains Lemmas 2, 4, 5
   (standard axioms only): this is the analytic input of B8.
-  **Next:** B7 (Hermite interpolation, decide the route) and B8 (the contradiction). B8 needs
+* ✅ B7, by extraction instead of interpolation (`Baker/Extraction.lean`, standard axioms):
+  `sum_coeff_iteratedDeriv`, `extraction`, `norm_coeff_extractPoly_le`, and
+  `Data.f_zero_zero` (`φ = Σ_j p(j) z^{j₀} e^{z W_j}`). For B8: take `k₀ = max{j₀ : p(j) ≠ 0}`,
+  `i₀` a nonzero term with `j₀ = k₀`; injectivity `W_j = W_{j'}`, `j₀ = j'₀` ⇒ `j = j'` comes from
+  the ℚ-independence of the logarithms. Then `1 ≤ |p_{i₀}| k₀! ∏|c₀−ψ|^{k₀+1}` (B6 separation:
+  `|c₀−ψ| ≥ ½ exp(−(D log 2 + L Σ h(α)))`) and the left side is `≤ (deg W + 1)(1+A)^{deg W}
+  exp(−t^{k²})`, with `deg W ≤ (L+1)^{N+2}`, `A ≤ (N+1) L B`.
+  **Next:** B8 (the contradiction). B8 needs
   `|p_t| ≥ 1` for a nonzero coefficient, the separation of the frequencies `ψ_i` (B6), and
   interpolation weights of size `≤ exp(C · RS · L)`, with `RS ≤ (L+1)^{N+2} = t^{(2k−2)(N+2)} ≤ t^{k²}`.
 * ✅ Schwarz lemma (`Matveev/Schwarz.lean`), Cauchy estimates (`Matveev/ExpPoly.lean`), order of
@@ -166,4 +175,4 @@ Dependency order: B1 → B2; B3 → B4 → B5; B6 + B7 + B5 → B8; B0 + B8 → 
 3. The `f_m` definitions, the diagonal chain rule, and B3b.
 4. ✅ B1 wrapper and B2.
 5. ✅ B4, B5.
-6. B7 (after deciding the proof route), B8, B0, Theorem 2.1.
+6. ✅ B7 (extraction); B8, B0, Theorem 2.1.
