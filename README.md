@@ -34,6 +34,7 @@ equations like perfect powers in the Fibonacci sequence.
 | Baker's final contradiction (§5) under explicit hypotheses (`Matveev/Baker/Lemma8.lean`) | ✅ proved |
 | **Baker's theorem** (*Transcendental Number Theory*, Thm 2.1): `1, log α₁, …, log αₙ` are linearly independent over `ℚ̄` when the logs are over `ℚ` (`Matveev/Baker/Theorem21.lean`, `Matveev.Baker.baker`) | ✅ **proved** (standard axioms only) |
 | Baker Ch. 3 (M5b), C1: binomial polynomials `Δ(x;k,l,m)`, integrality with a small denominator (`Matveev/BinomialPoly.lean`, `BinomialLcm.lean`) | ✅ proved |
+| Baker Ch. 3 (M5b), C7: Schwarz lemma with approximate zeros, via a Hermite interpolant (`Matveev/ApproxSchwarz.lean`) | ✅ proved |
 
 See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the proof strategy, milestones, and what Mathlib
 already provides.

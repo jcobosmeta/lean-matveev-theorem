@@ -58,7 +58,7 @@ Matveev sharpens.
 | C4 | — | Generalize `AuxFunction.lean` from `z^{j₀}` to arbitrary polynomial factors `P_j(z)` (`Q c P m`: `Q₀ = P`, `Q_{m+1} = Q_m' + cQ_m`); index gets the extra coordinate `λ₋₁` | refactor of B3; diagonal chain rule unchanged | §9 auxiliary functions |
 | C5 | L3.4 | Siegel: `p`, not all 0, `|p| ≤ c^{hk}`, proxies vanish for `1 ≤ l ≤ h`, `|m| ≤ k`; hence `|Φ_m(l)| < B^{−C/2}` | `exists_p_vanishes` (B2) with `Δ` coefficients and denominators `v(0;3h)^{m₀}`; new: proxy-vs-true error `|e^{z}−1| ≤ |z|e^{|z|}` | §13, §15 |
 | C6 | L3.5 | size `|f(z)| ≤ c^{hk+L|z|}`; Liouville: `|f(l)| < B^{−C/4}` or `|f(l)| > c^{−hk(1+log(l/h))−Ll}` | `SizeBox`, `LiouvilleBox` (B3), plus the `v(l;2h)` denominators and the proxy error | §6 Liouville |
-| C7 | — | **Approximate interpolation formula** (Baker's (8)): small `f^{(m)}(r)` for `r ≤ R₀`, `m ≤ s` ⇒ small `f` on `|w| ≤ ρ` | **Main new risk** (see below) | **§16 interpolation formula, §17** |
+| C7 ✅ | — | **Approximate interpolation formula** (Baker's (8)): small `f^{(m)}(r)` for `r ≤ R₀`, `m ≤ s` ⇒ small `f` on `|w| ≤ ρ` | **Main new risk** (see below) | **§16 interpolation formula, §17** |
 | C8 | L3.6 | extrapolation: (3) for `l ≤ h k^{εJ}`, `|m| ≤ k/2^J`, `J < 8n/ε` | `vanishes_step` / `lemma4_step` pattern with C7 instead of the exact Schwarz lemma | §17 extrapolation |
 | C9 | L3.7 | proxies vanish at `l/k`, `0 ≤ l ≤ hk^{4n}` | C7 at the points `l/k`; field `K(α^{1/k})` (`IntermediateField.adjoin`, as in B0), `h(α^{1/k}) = h(α)/k` | **§18 division of the argument** |
 | C10 | §4 | C2 + C3 ⇒ `α^{λ/k} = α^{λ'/k}` for distinct `λ, λ'` ⇒ `Σ b'ᵢ log αᵢ = 2πij/k`, `|b'| ≤ 2L` ⇒ `j = 0` | B6-style; `Complex.exp_eq_one_iff` | §7 |
@@ -111,5 +111,12 @@ little is wasted.
    `factorization_choose'`), `log V(x;k) ≤ k(log((x+k)/k) + 8)` (`log_binomCommonMultiple_le`,
    via Mathlib's Chebyshev bound on `ψ = log lcmUpto`), and the combination
    `exists_binomCommonMultiple_pow_mul_binomDelta_eq`.
-3. C7: prototype option (a) on a toy case (one point, `s` arbitrary) to see whether removable
-   singularities or Taylor remainders are the cleaner route.
+3. ✅ C7 (standard axioms): `Matveev/ApproxSchwarz.lean`, `norm_le_of_approx_zeros`. Route (b)
+   in its "principal parts" form, with no residue theorem and no removable singularities: the
+   Hermite interpolant `T = Σ_a Π_a · t_a(X − a)` (`t_a` = Taylor polynomial of `f/Π_a` at `a`)
+   matches the derivatives of `f` of order `< s` at every point (Leibniz' rule + germ equality),
+   so the exact Schwarz lemma applies to `f − T`; Cauchy's estimate for `1/Π_a` on `|z − a| = ½`
+   gives `|T| ≤ E = ε s |Z| (8R)^{s|Z|}` on `|z| ≤ R`. Result: for `1`-separated points in
+   `|z| ≤ ρ`, `3ρ < R`, `R ≥ 1`:
+   `|f(w)| ≤ (M + E)(2ρ/(R − ρ))^{|Z| s} + E` on `|w| ≤ ρ`.
+   **Next:** C4 (generalize the auxiliary function to polynomial factors `Δ(z+λ₋₁; h)^{λ₀+1}`).
