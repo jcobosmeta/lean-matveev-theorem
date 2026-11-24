@@ -1,3 +1,4 @@
+import Matveev.ExpPoly
 import Matveev.IndependentLogs
 import Matveev.Liouville
 import Matveev.PolynomialHeight

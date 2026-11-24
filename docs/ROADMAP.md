@@ -136,8 +136,8 @@ Each milestone ends with sorry-free Lean code merged on `main`.
      `f` analytic on `closedBall c R`, `|f| ≤ M` on the sphere, at least `N` zeros (with
      multiplicity) in `closedBall c r` ⇒ `|f z| ≤ M (2r/(R − r))^N` for `|z − c| ≤ r`
      (recenter at `z`).
-  2. Exponential polynomials `F(z) = Σ_λ p(λ) z^{λ₀} exp(z Σⱼ λⱼ log αⱼ)`: analyticity,
-     trivial upper bounds on discs, formula for the derivatives `F^{(t)}(s)` at integers.
+  2. 🔶 Exponential polynomials `F(z) = Σ_λ p(λ) z^{λ₀} exp(z Σⱼ λⱼ log αⱼ)` (`Matveev/ExpPoly.lean`): analyticity ✅,
+     trivial upper bounds on discs ✅, Cauchy estimates ✅; formula for the derivatives `F^{(t)}(s)` at integers still to do.
   3. Port the `analyticOrderAt` / iterated-derivative lemmas from `AnalyticPart.lean`.
 - **M3 — Arithmetic toolkit.** Siegel's lemma in our language: a wrapper around
   `NumberField.exists_ne_zero_int_vec_house_le` with heights instead of houses, plus
