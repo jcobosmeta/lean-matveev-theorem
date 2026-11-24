@@ -1,12 +1,8 @@
 name: Create Release
 
 on:
-  push:
-    branches:
-      - 'main'
-      - 'master'
-    paths:
-      - 'lean-toolchain'
+  # Manual only (was: on push to main touching lean-toolchain).
+  workflow_dispatch:
 
 jobs:
   lean-release-tag:
