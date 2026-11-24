@@ -52,7 +52,7 @@ Matveev sharpens.
 | # | Baker | Statement (informal) | Plan / reuse | Shared with M6 (Matveev) |
 |---|---|---|---|---|
 | C0 | §2 | Heights of `β/βₙ`, `b'ₙβⱼ − b'ⱼβₙ` | `logHeight₁_mul_le`, `_add_le`, `_inv` (have) | §5 heights |
-| C1 | L3.1 | `Δ(x;k,l,m)`: `v(x;k)^m Δ(x;k,l,m) ∈ ℤ`, `Δ ≤ 4^{l(x+k)}`, `v(x;k) ≤ (c(x+k)/k)^{2k}` | New file `BinomialPoly.lean`. LCM bound from Mathlib's `Chebyshev.theta_le_log4_mul_x` and the `ψ − θ` bounds (`ψ(k) = log lcm(1..k)`) | **§8 generalized binomial polynomials** |
+| C1 ✅ | L3.1 | `Δ(x;k,l,m)`: `v(x;k)^m Δ(x;k,l,m) ∈ ℤ`, `Δ ≤ 4^{l(x+k)}`, `v(x;k) ≤ (c(x+k)/k)^{2k}` | New file `BinomialPoly.lean`. LCM bound from Mathlib's `Chebyshev.theta_le_log4_mul_x` and the `ψ − θ` bounds (`ψ(k) = log lcm(1..k)`) | **§8 generalized binomial polynomials** |
 | C2 | L3.2 | `P(x), …, P(x+m), 1, …, x^{n−m−1}` linearly independent | elementary induction on `n` | — |
 | C3 | L3.3 | generalized Vandermonde `det(i^r w_s^i) ≠ 0` | **Replace** by a shift-operator version of `Extraction.lean`: if `u_i = Σ_s P_s(i) w_s^i` (deg `P_s < k`) vanishes for `0 ≤ i < kl` then all `P_s = 0`; apply `∏_{s≠s₀}(E − w_s)^k (E − w_{s₀})^{k−1}` (shift `E`) | §16 interpolation (similar algebra) |
 | C4 | — | Generalize `AuxFunction.lean` from `z^{j₀}` to arbitrary polynomial factors `P_j(z)` (`Q c P m`: `Q₀ = P`, `Q_{m+1} = Q_m' + cQ_m`); index gets the extra coordinate `λ₋₁` | refactor of B3; diagonal chain rule unchanged | §9 auxiliary functions |
@@ -103,12 +103,13 @@ little is wasted.
 ## Suggested first steps
 
 1. ✅ This blueprint.
-2. 🔶 C1: `Matveev/BinomialPoly.lean`. Done: `binomPoly`, `binomDelta` (Hasse derivative =
-   Taylor coefficient), `exists_pow_mul_binomDelta_eq` (`V^m Δ(x;k,l,m) ∈ ℕ` for any common
-   multiple `V` of `x+1, …, x+k`), `norm_binomDelta_le` (`|Δ(z;k,l,m)| ≤ 2^{(⌈|z|⌉+k+1)l}`).
-   Remaining: a common multiple `V ≤ (c(x+k)/k)^{O(k)}`. Planned: `lcm(x+1..x+k) ∣
-   C(x+k,k)·lcm(1..k)` (Kummer: `ν_p C(x+k,k) ≥ ν_p(x+i) − ⌊log_p k⌋`) and `lcm(1..k) ≤ c^k`
-   (`lcm(1..k) ∣ ∏_{p≤k} p^{⌊log_p k⌋}`, `primorial_le_4_pow`). A cruder `V` costs a
-   `log log B` factor in the final exponent, so the sharp form is needed.
+2. ✅ C1 (standard axioms): `Matveev/BinomialPoly.lean`: `binomPoly`, `binomDelta` (Hasse
+   derivative = Taylor coefficient), `exists_pow_mul_binomDelta_eq` (`V^m Δ(x;k,l,m) ∈ ℕ` for
+   any common multiple `V` of `x+1, …, x+k`), `norm_binomDelta_le`
+   (`|Δ(z;k,l,m)| ≤ 2^{(⌈|z|⌉+k+1)l}`). `Matveev/BinomialLcm.lean`: the common multiple
+   `V(x;k) = C(x+k,k)·lcm(1..k)` (`add_dvd_binomCommonMultiple`, via Kummer's theorem
+   `factorization_choose'`), `log V(x;k) ≤ k(log((x+k)/k) + 8)` (`log_binomCommonMultiple_le`,
+   via Mathlib's Chebyshev bound on `ψ = log lcmUpto`), and the combination
+   `exists_binomCommonMultiple_pow_mul_binomDelta_eq`.
 3. C7: prototype option (a) on a toy case (one point, `s` arbitrary) to see whether removable
    singularities or Taylor remainders are the cleaner route.
