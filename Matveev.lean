@@ -9,6 +9,7 @@ import Matveev.Baker.Lemma8
 import Matveev.Baker.LiouvilleBox
 import Matveev.Baker.QFormula
 import Matveev.Baker.SizeBox
+import Matveev.Baker.Theorem21
 import Matveev.Baker.UpperBound
 import Matveev.Baker.Values
 import Matveev.Baker.ValuesHeight

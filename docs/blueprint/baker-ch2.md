@@ -69,7 +69,7 @@ polynomial and `e^{β₀}` factor; check the index ranges against the book befor
 
 | # | Baker | Statement (informal) | Tools | Milestone |
 |---|---|---|---|---|
-| B0 | §3 | Reduction: WLOG `βₙ = −1`; put all `αᵢ, βᵢ` in one number field `K ⊂ ℂ` | `IntermediateField.adjoin`, `NumberField` instance | M5 |
+| B0 ✅ | §3 | Reduction: WLOG `βₙ = −1`; put all `αᵢ, βᵢ` in one number field `K ⊂ ℂ` | `IntermediateField.adjoin`, `NumberField` instance | M5 |
 | B1 ✅ | L1 | Siegel: `M` equations, `N > M` integer unknowns, coefficients `≤ U` ⇒ nonzero solution `≤ (NU)^{M/(N−M)}` | Mathlib `Int.Matrix.exists_ne_zero_int_vec_norm_le`; `𝓞 K` wrapper | M3 |
 | B2 ✅ | L2 | ∃ `p : [0,L]^{n+1} → ℤ`, not all 0, `|p| ≤ e^{h³}`, with `f_m(l) = 0` for `1 ≤ l ≤ h`, `|m| ≤ h²` | B1, heights of the equation coefficients (M1) | M5 |
 | B3a ✅ | L3 | Size: `|f_m(z)| ≤ c^{h³ + L|z|}` | triangle inequality, `|exp| ≤ exp|·|` | M2 |
@@ -167,7 +167,12 @@ Dependency order: B1 → B2; B3 → B4 → B5; B6 + B7 + B5 → B8; B0 + B8 → 
   denominator `δ` with house bound `G`, a size/height bound `B` and `k ≥ 2N + 8`: `False`.
   Ingredients: `W_sub_W`, `eq_of_W_eq` (injectivity), `sep_le_norm_W_sub` (Lemma 6 separation),
   `norm_W_le`, `lemma8_numerics` (`t^{k²}` against `C t^{(2k−2)(N+4)}`), `lemma8_exponent`.
-  **Next: B0 and Theorem 2.1.** Reduce Baker's statement (`β₀ + Σ β_i log α_i = 0` with algebraic
+* ✅ **B0 and Theorem 2.1** (`Baker/Theorem21.lean`, standard axioms): `false_of_numberField`
+  produces `δ` (`exists_integral_multiples ℤ ℚ`), `G`, `B` and `k = 2N + 8` and applies `lemma8`;
+  `baker` normalizes a nonzero `β_{i₁}` to `−1`, moves `i₁` last (`Fin.succAbove`, independence
+  via an injective reindexing), and works in `K = ℚ(α, β)` (`IntermediateField.adjoin`,
+  `finiteDimensional_adjoin`) with `σ` the inclusion. **Chapter 2 is complete.**
+  *(Former plan for B0, kept for reference:)* Reduce Baker's statement (`β₀ + Σ β_i log α_i = 0` with algebraic
   numbers in `ℂ`, not all `β` zero) to `lemma8`: normalize one `β` to `−1`, put everything in one
   number field `K` with an embedding `σ`, pick `k = 2N + 8`, and produce `δ` (common
   denominator, `exists_integral_multiple`), `G` (houses) and `B` (sizes, heights, `|log|ℓ_r||`;
@@ -184,4 +189,4 @@ Dependency order: B1 → B2; B3 → B4 → B5; B6 + B7 + B5 → B8; B0 + B8 → 
 3. The `f_m` definitions, the diagonal chain rule, and B3b.
 4. ✅ B1 wrapper and B2.
 5. ✅ B4, B5.
-6. ✅ B7 (extraction), ✅ B8; B0 and Theorem 2.1 next.
+6. ✅ B7 (extraction), ✅ B8, ✅ B0, ✅ Theorem 2.1.

@@ -158,6 +158,14 @@ Each milestone ends with sorry-free Lean code merged on `main`.
   (`C = C'Ω log Ω`) need "lemmas appertaining to Kummer theory" in place of that determinant.
   So M5 postpones all algebraic geometry to M6. Chapter 2 (Theorem 2.1, the qualitative
   theorem) has the same architecture and is a natural first target inside M5.
+  ✅ **M5a done (2026-11-25):** Baker's Theorem 2.1 (qualitative) is proved,
+  `Matveev.Baker.baker` in `Matveev/Baker/Theorem21.lean`, standard axioms only. Deviations from
+  the book: `h = t^k` (integer powers only), a place-by-place height bound for the values of the
+  auxiliary function, and coefficient extraction by a differential operator instead of Hermite
+  interpolation (Lemma 7). Details in `docs/blueprint/baker-ch2.md`.
+  **Next inside M5 (M5b):** the effective Chapter 3 bound, reusing the Chapter 2 machinery with
+  explicit constants (most Chapter 2 lemmas are already explicit; the `∀ᶠ t` statements need
+  their thresholds made explicit).
 - **M6 — Matveev's refinements.** Close `matveev` and `matveev_real` in `Matveev/Statement.lean`
   by following Matveev 2000. Proof map of that paper:
   §4 lattices (geometry of numbers), §5 heights, §6 Liouville inequalities (and the cases
