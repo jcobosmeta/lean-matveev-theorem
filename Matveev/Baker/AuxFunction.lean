@@ -60,7 +60,7 @@ noncomputable def P (j : Idx N) (m : Fin N → ℕ) : ℂ := ∏ r, (D.γ j r * 
 end Data
 
 /-- The polynomial `Q_{c,k,m}` with `(d/dz)^m (z^k e^{cz}) = Q_{c,k,m}(z) e^{cz}`. -/
-noncomputable def Q (c : ℂ) (k : ℕ) : ℕ → ℂ[X]
+noncomputable def Q {R : Type*} [CommRing R] (c : R) (k : ℕ) : ℕ → R[X]
   | 0 => X ^ k
   | m + 1 => derivative (Q c k m) + C c * Q c k m
 

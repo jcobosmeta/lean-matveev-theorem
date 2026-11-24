@@ -1,4 +1,5 @@
 import Matveev.Baker.AuxFunction
+import Matveev.Baker.Values
 import Matveev.ExpPoly
 import Matveev.IndependentLogs
 import Matveev.Liouville
