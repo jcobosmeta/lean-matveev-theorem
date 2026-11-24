@@ -125,10 +125,10 @@ Each milestone ends with sorry-free Lean code merged on `main`.
 
 - **M0 — Contract & scaffolding.** ✅ Main statements compile (with `sorry`). Liouville
   inequality and the trivial lower bound `log|Λ| ≥ −D log 2 − Σ |bᵢ| D h(αᵢ)` proved.
-- **M1 — Height & size toolkit.** *(in progress)*
-  1. ⏳ `D h(P(x)) ≤ D log L(P) + Σ deg_{Xᵢ}(P) · D h(xᵢ)` (`Matveev/PolynomialHeight.lean`).
-  2. ⏳ Liouville for polynomial values (same file).
-  3. ⏳ `|σ x| ≤ H(x)`, `house x ≤ H(x)` (`Matveev/Size.lean`).
+- **M1 — Height & size toolkit.** ✅ (items 1–3; item 4 postponed)
+  1. ✅ `D h(P(x)) ≤ D log L(P) + Σ deg_{Xᵢ}(P) · D h(xᵢ)` (`Matveev/PolynomialHeight.lean`).
+  2. ✅ Liouville for polynomial values (same file).
+  3. ✅ `|σ x| ≤ H(x)`, `house x ≤ H(x)` (`Matveev/Size.lean`).
   4. Conversions to Matveev's parameters `Aᵢ`, `B`. Postponed until the shape of the
      auxiliary function (M4) fixes which forms are needed.
 - **M2 — Analytic toolkit.**

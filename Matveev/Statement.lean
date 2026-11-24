@@ -34,8 +34,9 @@ principal branch. Differences from BMS, all making our statements consequences o
   "if L is real", which is clean exactly for positive `αⱼ`. Generalizing to negative `αⱼ`
   is possible later, but is not part of the contract.
 
-BMS deduce both forms from Matveev's Corollary 2.3 (the additive form). That statement has
-not yet been checked against Matveev's paper (`mathnet.ru/eng/im314`).
+BMS deduce both forms from Matveev's Corollary 2.3 (the additive form), which was checked
+against the English text of Matveev's paper (Izv. Math. 64:6 (2000)) on 2026-11-24; see
+`docs/ROADMAP.md`.
 -/
 
 open NumberField Height Real

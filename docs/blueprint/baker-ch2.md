@@ -76,7 +76,7 @@ polynomial and `e^{β₀}` factor; check the index ranges against the book befor
 | B3b | L3 | Liouville: for an integer `l ≥ 1`, `f_m(l) = 0` or `|f_m(l)| > c^{−(h³ + L l)}` | `f_m(l) = P · (element of K)` with `P = ∏ (log α_r)^{m_r}`; `logHeight₁_aeval_le`, Liouville (M1) | M1/M5 |
 | B4 | L4 | Extrapolation: for `J ≤ (8n)²`, `f_m(l) = 0` for `1 ≤ l ≤ h^{1+J/(8n)}`, `|m| ≤ h²/2^J` | induction on `J`; diagonal chain rule; **Schwarz lemma with multiplicities** (M2, from Jensen); B3 | M2/M5 |
 | B5 | L5 | `φ = f_0` satisfies `|φ^{(j)}(0)| < exp(−h^{8n})` for `0 ≤ j ≤ h^{8n}` | B4 at `J = (8n)²`; Schwarz lemma; Cauchy estimates | M2/M5 |
-| B6 | L6 | For integers `t ≠ 0` with `|tⱼ| ≤ T`: `|Σ tⱼ log αⱼ| ≥ c^{−T}` | ℚ-independence of the logs; Liouville for `∏ αⱼ^{tⱼ} − 1` (`trivial_lower_bound`, M0); `|e^z − 1| ≤ |z|e^{|z|}` | M1 |
+| B6 ✅ | L6 | For integers `t ≠ 0` with `|tⱼ| ≤ T`: `|Σ tⱼ log αⱼ| ≥ c^{−T}` | ℚ-independence of the logs; Liouville for `∏ αⱼ^{tⱼ} − 1` (`trivial_lower_bound`, M0); `|e^z − 1| ≤ |z|e^{|z|}` | M1 |
 | B7 | L7 | Hermite interpolation: distinct `σ₀, …, σ_{R−1}`, `S ≥ 1` ⇒ polynomial `W` of degree `< RS` with `W^{(j)}(σᵢ) = δ_{(i,j),(r,s)}` and coefficients `≤ (8σ/ρ)^{RS}` | contour integral + residues (Baker), or linear algebra (confluent Vandermonde) | M2 |
 | B8 | §5 | Contradiction: write `φ(z) = Σ_{i<RS} pᵢ z^{λ₀(i)} e^{ψᵢ z}`; then `p_t = Σⱼ wⱼ φ^{(j)}(0)`, so `1 ≤ |p_t| ≤ RS · c^{h^{2n+4}} · exp(−h^{8n})`, false for large `h` | B5, B6 (separation `ρ ≥ c^{−L}` of the `ψᵢ`), B7 | M5 |
 
@@ -104,7 +104,7 @@ Dependency order: B1 → B2; B3 → B4 → B5; B6 + B7 + B5 → B8; B0 + B8 → 
 
 ## Suggested order of work
 
-1. B6 (small, uses only M0 + M1; first real use of the toolkit).
+1. ✅ B6: `Matveev/IndependentLogs.lean`, with the explicit constant `½·exp(−(D log 2 + T Σ D h(αᵢ)))`.
 2. M2 analytic toolkit: Schwarz lemma with multiplicities and Cauchy estimates; then B3a.
 3. The `f_m` definitions, the diagonal chain rule, and B3b.
 4. B1 wrapper and B2.

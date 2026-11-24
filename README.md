@@ -17,6 +17,9 @@ equations like perfect powers in the Fibonacci sequence.
 |---|---|
 | Main statements (`Matveev/Statement.lean`) | stated, `sorry` |
 | Liouville inequality, trivial lower bound (`Matveev/Liouville.lean`) | ✅ proved |
+| Height of polynomial values, Liouville for them (`Matveev/PolynomialHeight.lean`) | ✅ proved |
+| Size bounds `\|σ x\| ≤ H(x)`, `house x ≤ H(x)` (`Matveev/Size.lean`) | ✅ proved |
+| Baker's Lemma 6 with explicit constant (`Matveev/IndependentLogs.lean`) | ✅ proved |
 
 See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the proof strategy, milestones, and what Mathlib
 already provides.
