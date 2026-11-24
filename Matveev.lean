@@ -1,6 +1,8 @@
 import Matveev.Baker.AuxFunction
 import Matveev.Baker.Values
+import Matveev.Baker.ValuesHeight
 import Matveev.ExpPoly
+import Matveev.HeightArith
 import Matveev.IndependentLogs
 import Matveev.Liouville
 import Matveev.OrderOfVanishing
