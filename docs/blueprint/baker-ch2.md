@@ -70,7 +70,7 @@ polynomial and `e^{β₀}` factor; check the index ranges against the book befor
 | # | Baker | Statement (informal) | Tools | Milestone |
 |---|---|---|---|---|
 | B0 | §3 | Reduction: WLOG `βₙ = −1`; put all `αᵢ, βᵢ` in one number field `K ⊂ ℂ` | `IntermediateField.adjoin`, `NumberField` instance | M5 |
-| B1 | L1 | Siegel: `M` equations, `N > M` integer unknowns, coefficients `≤ U` ⇒ nonzero solution `≤ (NU)^{M/(N−M)}` | Mathlib `Int.Matrix.exists_ne_zero_int_vec_norm_le`; `𝓞 K` wrapper | M3 |
+| B1 ✅ | L1 | Siegel: `M` equations, `N > M` integer unknowns, coefficients `≤ U` ⇒ nonzero solution `≤ (NU)^{M/(N−M)}` | Mathlib `Int.Matrix.exists_ne_zero_int_vec_norm_le`; `𝓞 K` wrapper | M3 |
 | B2 | L2 | ∃ `p : [0,L]^{n+1} → ℤ`, not all 0, `|p| ≤ e^{h³}`, with `f_m(l) = 0` for `1 ≤ l ≤ h`, `|m| ≤ h²` | B1, heights of the equation coefficients (M1) | M5 |
 | B3a | L3 | Size: `|f_m(z)| ≤ c^{h³ + L|z|}` | triangle inequality, `|exp| ≤ exp|·|` | M2 |
 | B3b | L3 | Liouville: for an integer `l ≥ 1`, `f_m(l) = 0` or `|f_m(l)| > c^{−(h³ + L l)}` | `f_m(l) = P · (element of K)` with `P = ∏ (log α_r)^{m_r}`; `logHeight₁_aeval_le`, Liouville (M1) | M1/M5 |
@@ -101,6 +101,14 @@ Dependency order: B1 → B2; B3 → B4 → B5; B6 + B7 + B5 → B8; B0 + B8 → 
   pure inequality lemma.
 * **Branches of log**: keep `ℓ i` as arbitrary chosen logarithms (`exp (ℓ i) = α i`), never
   `Complex.log`. Baker's argument only uses `exp(z ℓᵢ)`.
+
+## Progress
+
+* ✅ B1: `Matveev/Siegel.lean` (`exists_ne_zero_int_vec_sum_eq_zero`).
+* ✅ `f_m` definitions, diagonal chain rule, iterated vanishing form
+  (`Matveev/Baker/AuxFunction.lean`: `hasDerivAt_f`, `iteratedDeriv_f_eq_zero`).
+* ✅ Schwarz lemma (`Matveev/Schwarz.lean`), Cauchy estimates (`Matveev/ExpPoly.lean`), order of
+  vanishing (`Matveev/OrderOfVanishing.lean`): the analytic inputs of B4 and B5.
 
 ## Suggested order of work
 

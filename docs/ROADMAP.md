@@ -138,8 +138,10 @@ Each milestone ends with sorry-free Lean code merged on `main`.
      (recenter at `z`).
   2. 🔶 Exponential polynomials `F(z) = Σ_λ p(λ) z^{λ₀} exp(z Σⱼ λⱼ log αⱼ)` (`Matveev/ExpPoly.lean`): analyticity ✅,
      trivial upper bounds on discs ✅, Cauchy estimates ✅; formula for the derivatives `F^{(t)}(s)` at integers still to do.
-  3. Port the `analyticOrderAt` / iterated-derivative lemmas from `AnalyticPart.lean`.
-- **M3 — Arithmetic toolkit.** Siegel's lemma in our language: a wrapper around
+  3. ✅ Order of vanishing via iterated derivatives (`Matveev/OrderOfVanishing.lean`; Mathlib
+     already had it, so these are thin wrappers).
+- **M3 — Arithmetic toolkit.** 🔶 Siegel's lemma with `ℤ` unknowns and `𝓞 K` coefficients ✅
+  (`Matveev/Siegel.lean`, constant `C_K` non-explicit). Originally planned: Siegel's lemma in our language: a wrapper around
   `NumberField.exists_ne_zero_int_vec_house_le` with heights instead of houses, plus
   denominators (`natDenominator_le_mulHeight₁`) and Liouville for the values `F^{(t)}(s)`.
 - **M4 — Pilot: two logarithms, effective.** Gelfond's method gives

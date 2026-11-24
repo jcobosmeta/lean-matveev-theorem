@@ -5,5 +5,6 @@ import Matveev.Liouville
 import Matveev.OrderOfVanishing
 import Matveev.PolynomialHeight
 import Matveev.Schwarz
+import Matveev.Siegel
 import Matveev.Size
 import Matveev.Statement
