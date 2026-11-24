@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
+import Mathlib.Analysis.Complex.CauchyIntegral
 
 /-!
 # Baker's auxiliary function, on the diagonal
@@ -120,6 +121,39 @@ theorem deriv_f (S : Finset (Idx N)) (p : Idx N → ℂ) (m₀ : ℕ) (m : Fin N
     deriv (D.f S p m₀ m) =
       fun z ↦ D.f S p (m₀ + 1) m z + ∑ r, D.f S p m₀ (m + Pi.single r 1) z :=
   funext fun z ↦ (D.hasDerivAt_f S p m₀ m z).deriv
+
+lemma sum_add_single (m : Fin N → ℕ) (r : Fin N) :
+    ∑ s, (m + Pi.single r 1 : Fin N → ℕ) s = ∑ s, m s + 1 := by
+  simp [Finset.sum_add_distrib, Finset.sum_pi_single']
+
+/-- **Iterated chain rule, vanishing form.** If every `f_{m₀', m'}` with total order
+`m₀' + Σ m'_r ≤ T` vanishes at `z`, then the `k`-th derivative of `f_{m₀, m}` vanishes at `z`
+whenever `k + m₀ + Σ m_r ≤ T`. This is how Baker's Lemma 4 turns vanishing of the partial
+derivatives into zeros of high multiplicity of the one-variable functions. -/
+theorem iteratedDeriv_f_eq_zero (S : Finset (Idx N)) (p : Idx N → ℂ) {z : ℂ} {T : ℕ}
+    (h : ∀ m₀ (m : Fin N → ℕ), m₀ + ∑ r, m r ≤ T → D.f S p m₀ m z = 0) :
+    ∀ k m₀ (m : Fin N → ℕ), k + (m₀ + ∑ r, m r) ≤ T →
+      iteratedDeriv k (D.f S p m₀ m) z = 0 := by
+  intro k
+  induction k with
+  | zero =>
+    intro m₀ m hk
+    rw [iteratedDeriv_zero]
+    exact h m₀ m (by omega)
+  | succ k ih =>
+    intro m₀ m hk
+    have hcd : ∀ m₀' (m' : Fin N → ℕ), ContDiffAt ℂ k (D.f S p m₀' m') z := fun _ _ ↦
+      (Differentiable.contDiff (D.differentiable_f S p _ _)).contDiffAt
+    have hsumd : ContDiffAt ℂ k (fun z ↦ ∑ r, D.f S p m₀ (m + Pi.single r 1) z) z :=
+      (Differentiable.contDiff (Differentiable.fun_sum fun r _ ↦ D.differentiable_f S p _ _)).contDiffAt
+    rw [iteratedDeriv_succ', D.deriv_f]
+    change iteratedDeriv k
+      (D.f S p (m₀ + 1) m + fun z ↦ ∑ r, D.f S p m₀ (m + Pi.single r 1) z) z = 0
+    rw [iteratedDeriv_add (hcd _ _) hsumd, iteratedDeriv_fun_sum fun r _ ↦ hcd _ _,
+      ih (m₀ + 1) m (by omega), zero_add]
+    refine Finset.sum_eq_zero fun r _ ↦ ih m₀ _ ?_
+    rw [sum_add_single]
+    omega
 
 end Data
 
