@@ -113,7 +113,7 @@ theorem exists_ne_zero_int_vec_sum_eq_zero {α β : Type*} [Fintype α] [Fintype
         rw [Matrix.norm_le_iff hCA]
         intro p j
         rw [Int.norm_eq_abs]
-        show |((b.repr (a p.1 j) p.2 : ℤ) : ℝ)| ≤ _
+        change |((b.repr (a p.1 j) p.2 : ℤ) : ℝ)| ≤ _
         exact (abs_basis_repr_le K (a p.1 j) p.2).trans
           (mul_le_mul_of_nonneg_left (hA p.1 j) (siegelConst_pos K).le)
       have he : 0 ≤ (((Fintype.card α * finrank ℚ K : ℕ) : ℝ) /

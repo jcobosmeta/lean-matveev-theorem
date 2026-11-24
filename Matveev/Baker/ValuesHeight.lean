@@ -1,3 +1,4 @@
+import Matveev.Baker.QFormula
 import Matveev.Baker.Values
 import Matveev.HeightArith
 import Matveev.Liouville
@@ -15,7 +16,7 @@ Blueprint B3b, second half (Baker, Ch. 2, Lemma 3). With `f_{m₀, m}(l) = (∏_
 and deduce the Liouville lower bound `log |f_{m₀, m}(l)| ≥ Σ_r m_r log |ℓ_r| − h(ξ)` whenever
 `f_{m₀, m}(l) ≠ 0`. (Here `h` denotes `Height.logHeight₁`, which is `D` times the absolute
 height.) The height of the polynomial value `Q_j(l)` is bounded separately, from the explicit
-formula for `Q`.
+formula for `Q` (`logHeight₁_eval_Q_le`).
 -/
 
 open Height Real Polynomial NumberField
@@ -50,6 +51,39 @@ theorem logHeight₁_τ_le (j : Idx N) (m₀ : ℕ) (m : Fin N → ℕ) (l : ℕ
     (logHeight₁_prod_le _ _).trans_eq (Finset.sum_congr rfl fun r _ ↦ logHeight₁_pow _ _)
   have h6 := logHeight₁_pow A.αn (l * j.2.2)
   linarith
+
+omit A in
+/-- Height of the explicit form of `Q_{c,k,m}(x)`:
+`h(Σ_{μ ≤ m} C(m,μ) k^{(μ)} c^{m−μ} x^{k−μ}) ≤ D log (m+1) + Σ_μ (D log(C(m,μ) k^{(μ)}) +
+(m − μ) h(c) + (k − μ) h(x))`, where `k^{(μ)} = k(k−1)⋯(k−μ+1)`. -/
+theorem logHeight₁_Qsum_le (c x : K) (k m : ℕ) :
+    logHeight₁ (∑ μ ∈ Finset.range (m + 1),
+        ((m.choose μ * k.descFactorial μ : ℕ) : K) * c ^ (m - μ) * x ^ (k - μ)) ≤
+      totalWeight K * log (m + 1) + ∑ μ ∈ Finset.range (m + 1),
+        (totalWeight K * log (m.choose μ * k.descFactorial μ : ℕ) +
+          ((m - μ : ℕ) : ℝ) * logHeight₁ c + ((k - μ : ℕ) : ℝ) * logHeight₁ x) := by
+  refine (logHeight₁_sum_le _ _).trans ?_
+  rw [Finset.card_range, Nat.cast_add, Nat.cast_one]
+  gcongr with μ hμ
+  calc logHeight₁ (((m.choose μ * k.descFactorial μ : ℕ) : K) * c ^ (m - μ) * x ^ (k - μ))
+      ≤ logHeight₁ (((m.choose μ * k.descFactorial μ : ℕ) : K) * c ^ (m - μ)) +
+          logHeight₁ (x ^ (k - μ)) := logHeight₁_mul_le _ _
+    _ ≤ logHeight₁ ((m.choose μ * k.descFactorial μ : ℕ) : K) + logHeight₁ (c ^ (m - μ)) +
+          logHeight₁ (x ^ (k - μ)) := by gcongr; exact logHeight₁_mul_le _ _
+    _ ≤ _ := by
+        rw [logHeight₁_pow, logHeight₁_pow]
+        gcongr
+        exact logHeight₁_natCast_le _
+
+omit A in
+/-- Height of the polynomial value `Q_{c,k,m}(x)`, via the explicit formula `eval_Q`. -/
+theorem logHeight₁_eval_Q_le (c x : K) (k m : ℕ) :
+    logHeight₁ ((Q c k m).eval x) ≤
+      totalWeight K * log (m + 1) + ∑ μ ∈ Finset.range (m + 1),
+        (totalWeight K * log (m.choose μ * k.descFactorial μ : ℕ) +
+          ((m - μ : ℕ) : ℝ) * logHeight₁ c + ((k - μ : ℕ) : ℝ) * logHeight₁ x) := by
+  rw [eval_Q]
+  exact logHeight₁_Qsum_le c x k m
 
 theorem logHeight₁_ξ_le (S : Finset (Idx N)) (p : Idx N → ℤ) (m₀ : ℕ) (m : Fin N → ℕ) (l : ℕ) :
     logHeight₁ (A.ξ S p m₀ m l) ≤ totalWeight K * log S.card +

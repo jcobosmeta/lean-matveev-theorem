@@ -25,6 +25,7 @@ equations like perfect powers in the Fibonacci sequence.
 | Order of vanishing via derivatives (`Matveev/OrderOfVanishing.lean`) | ✅ proved |
 | Siegel's lemma, `ℤ` unknowns, `𝓞 K` coefficients (`Matveev/Siegel.lean`) | ✅ proved |
 | Baker's auxiliary function, diagonal chain rule (`Matveev/Baker/AuxFunction.lean`) | ✅ proved |
+| Baker's Lemma 3: values at integers, height bounds, Liouville (`Matveev/Baker/Values*.lean`) | ✅ proved (explicit form) |
 
 See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the proof strategy, milestones, and what Mathlib
 already provides.

@@ -145,7 +145,8 @@ theorem iteratedDeriv_f_eq_zero (S : Finset (Idx N)) (p : Idx N → ℂ) {z : �
     have hcd : ∀ m₀' (m' : Fin N → ℕ), ContDiffAt ℂ k (D.f S p m₀' m') z := fun _ _ ↦
       (Differentiable.contDiff (D.differentiable_f S p _ _)).contDiffAt
     have hsumd : ContDiffAt ℂ k (fun z ↦ ∑ r, D.f S p m₀ (m + Pi.single r 1) z) z :=
-      (Differentiable.contDiff (Differentiable.fun_sum fun r _ ↦ D.differentiable_f S p _ _)).contDiffAt
+      (Differentiable.contDiff
+        (Differentiable.fun_sum fun r _ ↦ D.differentiable_f S p _ _)).contDiffAt
     rw [iteratedDeriv_succ', D.deriv_f]
     change iteratedDeriv k
       (D.f S p (m₀ + 1) m + fun z ↦ ∑ r, D.f S p m₀ (m + Pi.single r 1) z) z = 0

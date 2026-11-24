@@ -73,7 +73,7 @@ polynomial and `e^{β₀}` factor; check the index ranges against the book befor
 | B1 ✅ | L1 | Siegel: `M` equations, `N > M` integer unknowns, coefficients `≤ U` ⇒ nonzero solution `≤ (NU)^{M/(N−M)}` | Mathlib `Int.Matrix.exists_ne_zero_int_vec_norm_le`; `𝓞 K` wrapper | M3 |
 | B2 | L2 | ∃ `p : [0,L]^{n+1} → ℤ`, not all 0, `|p| ≤ e^{h³}`, with `f_m(l) = 0` for `1 ≤ l ≤ h`, `|m| ≤ h²` | B1, heights of the equation coefficients (M1) | M5 |
 | B3a | L3 | Size: `|f_m(z)| ≤ c^{h³ + L|z|}` | triangle inequality, `|exp| ≤ exp|·|` | M2 |
-| B3b | L3 | Liouville: for an integer `l ≥ 1`, `f_m(l) = 0` or `|f_m(l)| > c^{−(h³ + L l)}` | `f_m(l) = P · (element of K)` with `P = ∏ (log α_r)^{m_r}`; `logHeight₁_aeval_le`, Liouville (M1) | M1/M5 |
+| B3b 🔶 | L3 | Liouville: for an integer `l ≥ 1`, `f_m(l) = 0` or `|f_m(l)| > c^{−(h³ + L l)}` | `f_m(l) = P · (element of K)` with `P = ∏ (log α_r)^{m_r}`; `logHeight₁_aeval_le`, Liouville (M1) | M1/M5 |
 | B4 | L4 | Extrapolation: for `J ≤ (8n)²`, `f_m(l) = 0` for `1 ≤ l ≤ h^{1+J/(8n)}`, `|m| ≤ h²/2^J` | induction on `J`; diagonal chain rule; **Schwarz lemma with multiplicities** (M2, from Jensen); B3 | M2/M5 |
 | B5 | L5 | `φ = f_0` satisfies `|φ^{(j)}(0)| < exp(−h^{8n})` for `0 ≤ j ≤ h^{8n}` | B4 at `J = (8n)²`; Schwarz lemma; Cauchy estimates | M2/M5 |
 | B6 ✅ | L6 | For integers `t ≠ 0` with `|tⱼ| ≤ T`: `|Σ tⱼ log αⱼ| ≥ c^{−T}` | ℚ-independence of the logs; Liouville for `∏ αⱼ^{tⱼ} − 1` (`trivial_lower_bound`, M0); `|e^z − 1| ≤ |z|e^{|z|}` | M1 |
@@ -107,12 +107,12 @@ Dependency order: B1 → B2; B3 → B4 → B5; B6 + B7 + B5 → B8; B0 + B8 → 
 * ✅ B1: `Matveev/Siegel.lean` (`exists_ne_zero_int_vec_sum_eq_zero`).
 * ✅ `f_m` definitions, diagonal chain rule, iterated vanishing form
   (`Matveev/Baker/AuxFunction.lean`: `hasDerivAt_f`, `iteratedDeriv_f_eq_zero`).
-* 🔶 B3b, first half: `f_m(l) = (∏ ℓ_r^{m_r}) · σ(ξ)` with `ξ ∈ K`, and `f_m(l) = 0 ⟺ ξ = 0`
-  (`Matveev/Baker/Values.lean`). **Next:** the height bound `h(ξ) ≤ c(h³ + L l)`. The plan is
-  first to prove the explicit formula
-  `Q_{c,k,m} = Σ_{μ ≤ m} C(m, μ) · k(k−1)⋯(k−μ+1) · c^{m−μ} · X^{k−μ}` (by induction from the
-  recursion), then to bound heights term by term with `logHeight₁_sum_le` and
-  `logHeight₁_mul_le`.
+* ✅ B3b (Lemma 3, Liouville part): `f_m(l) = (∏ ℓ_r^{m_r}) · σ(ξ)` (`Baker/Values.lean`); height
+  bounds for `γ`, `τ`, `ξ` and `Q_j(l)` (`Baker/ValuesHeight.lean`, using the explicit formula
+  `Baker/QFormula.lean`); `log|f_m(l)| ≥ Σ m_r log|ℓ_r| − h(ξ)` when `f_m(l) ≠ 0`
+  (`log_norm_f_natCast_ge`). **Remaining for Lemma 3:** collapse the explicit bounds into
+  Baker's asymptotic form `|f_m(l)| > c^{−(h³ + L l)}` under his parameter choices (do this
+  together with B4, where the exact form needed becomes clear).
 * ✅ Schwarz lemma (`Matveev/Schwarz.lean`), Cauchy estimates (`Matveev/ExpPoly.lean`), order of
   vanishing (`Matveev/OrderOfVanishing.lean`): the analytic inputs of B4 and B5.
 

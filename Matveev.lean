@@ -1,4 +1,5 @@
 import Matveev.Baker.AuxFunction
+import Matveev.Baker.QFormula
 import Matveev.Baker.Values
 import Matveev.Baker.ValuesHeight
 import Matveev.ExpPoly
