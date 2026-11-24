@@ -78,7 +78,7 @@ polynomial and `e^{β₀}` factor; check the index ranges against the book befor
 | B5 ✅ | L5 | `φ = f_0` satisfies `|φ^{(j)}(0)| < exp(−h^{8n})` for `0 ≤ j ≤ h^{8n}` | B4 at `J = (8n)²`; Schwarz lemma; Cauchy estimates | M2/M5 |
 | B6 ✅ | L6 | For integers `t ≠ 0` with `|tⱼ| ≤ T`: `|Σ tⱼ log αⱼ| ≥ c^{−T}` | ℚ-independence of the logs; Liouville for `∏ αⱼ^{tⱼ} − 1` (`trivial_lower_bound`, M0); `|e^z − 1| ≤ |z|e^{|z|}` | M1 |
 | B7 ✅ | L7 | **Replaced** by extraction (`Baker/Extraction.lean`): for `F = Σ p_i z^{k_i} e^{c_i z}` and any polynomial `W`, `Σ_n W_n F^{(n)}(0) = Σ_i p_i W^{(k_i)}(c_i)`; with `W = (X−c₀)^{k₀} ∏_{ψ≠c₀}(X−ψ)^{k₀+1}` this is `p₀ k₀! ∏(c₀−ψ)^{k₀+1}`, and `|W_n| ≤ (1+A)^{deg W}` | Leibniz, root multiplicities, `iterate_derivative_X_pow_eq_natCast_mul` | M2 |
-| B8 | §5 | Contradiction: write `φ(z) = Σ_{i<RS} pᵢ z^{λ₀(i)} e^{ψᵢ z}`; then `p_t = Σⱼ wⱼ φ^{(j)}(0)`, so `1 ≤ |p_t| ≤ RS · c^{h^{2n+4}} · exp(−h^{8n})`, false for large `h` | B5, B6 (separation `ρ ≥ c^{−L}` of the `ψᵢ`), B7 | M5 |
+| B8 ✅ | §5 | Contradiction: write `φ(z) = Σ_{i<RS} pᵢ z^{λ₀(i)} e^{ψᵢ z}`; then `p_t = Σⱼ wⱼ φ^{(j)}(0)`, so `1 ≤ |p_t| ≤ RS · c^{h^{2n+4}} · exp(−h^{8n})`, false for large `h` | B5, B6 (separation `ρ ≥ c^{−L}` of the `ψᵢ`), B7 | M5 |
 
 Dependency order: B1 → B2; B3 → B4 → B5; B6 + B7 + B5 → B8; B0 + B8 → Theorem 2.1.
 
@@ -162,7 +162,16 @@ Dependency order: B1 → B2; B3 → B4 → B5; B6 + B7 + B5 → B8; B0 + B8 → 
   the ℚ-independence of the logarithms. Then `1 ≤ |p_{i₀}| k₀! ∏|c₀−ψ|^{k₀+1}` (B6 separation:
   `|c₀−ψ| ≥ ½ exp(−(D log 2 + L Σ h(α)))`) and the left side is `≤ (deg W + 1)(1+A)^{deg W}
   exp(−t^{k²})`, with `deg W ≤ (L+1)^{N+2}`, `A ≤ (N+1) L B`.
-  **Next:** B8 (the contradiction). B8 needs
+* ✅ B8: `Matveev.Baker.AlgData.lemma8` (`Baker/Lemma8.lean`, standard axioms): under the
+  relation `ℓₙ = β₀ + Σ β_r ℓ_r`, ℚ-independence of `(ℓ_r)_r, ℓₙ` (as `Fin.snoc ℓ ℓₙ`), a common
+  denominator `δ` with house bound `G`, a size/height bound `B` and `k ≥ 2N + 8`: `False`.
+  Ingredients: `W_sub_W`, `eq_of_W_eq` (injectivity), `sep_le_norm_W_sub` (Lemma 6 separation),
+  `norm_W_le`, `lemma8_numerics` (`t^{k²}` against `C t^{(2k−2)(N+4)}`), `lemma8_exponent`.
+  **Next: B0 and Theorem 2.1.** Reduce Baker's statement (`β₀ + Σ β_i log α_i = 0` with algebraic
+  numbers in `ℂ`, not all `β` zero) to `lemma8`: normalize one `β` to `−1`, put everything in one
+  number field `K` with an embedding `σ`, pick `k = 2N + 8`, and produce `δ` (common
+  denominator, `exists_integral_multiple`), `G` (houses) and `B` (sizes, heights, `|log|ℓ_r||`;
+  note `ℓ_r ≠ 0` by independence). B8 needs
   `|p_t| ≥ 1` for a nonzero coefficient, the separation of the frequencies `ψ_i` (B6), and
   interpolation weights of size `≤ exp(C · RS · L)`, with `RS ≤ (L+1)^{N+2} = t^{(2k−2)(N+2)} ≤ t^{k²}`.
 * ✅ Schwarz lemma (`Matveev/Schwarz.lean`), Cauchy estimates (`Matveev/ExpPoly.lean`), order of
@@ -175,4 +184,4 @@ Dependency order: B1 → B2; B3 → B4 → B5; B6 + B7 + B5 → B8; B0 + B8 → 
 3. The `f_m` definitions, the diagonal chain rule, and B3b.
 4. ✅ B1 wrapper and B2.
 5. ✅ B4, B5.
-6. ✅ B7 (extraction); B8, B0, Theorem 2.1.
+6. ✅ B7 (extraction), ✅ B8; B0 and Theorem 2.1 next.

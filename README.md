@@ -31,6 +31,7 @@ equations like perfect powers in the Fibonacci sequence.
 | Baker's Lemma 2: the auxiliary function via Siegel (`Matveev/Baker/IntegralTerms.lean`, `Lemma2`), chained with Lemma 4 (`lemma2_lemma4`) | ✅ proved |
 | Baker's Lemma 5: tiny derivatives of `φ` at 0 (`Matveev/Baker/Lemma5.lean`), chained with Lemmas 2 and 4 (`lemma2_to_lemma5`) | ✅ proved |
 | Baker's Lemma 7, replaced by coefficient extraction (`Matveev/Baker/Extraction.lean`) | ✅ proved |
+| Baker's final contradiction (§5) under explicit hypotheses (`Matveev/Baker/Lemma8.lean`) | ✅ proved; remaining: reduction B0 to Baker's Theorem 2.1 |
 
 See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the proof strategy, milestones, and what Mathlib
 already provides.
