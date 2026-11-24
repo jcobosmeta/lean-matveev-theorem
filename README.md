@@ -27,7 +27,7 @@ equations like perfect powers in the Fibonacci sequence.
 | Baker's auxiliary function, diagonal chain rule (`Matveev/Baker/AuxFunction.lean`) | ✅ proved |
 | Baker's Lemma 3: values at integers, height bounds, Liouville (`Matveev/Baker/Values*.lean`) | ✅ proved (explicit form) |
 | Baker's Lemma 3: size of `f` on discs (`Matveev/Baker/UpperBound.lean`); sharp place-wise height of the values (`Matveev/Baker/ValuesPlaces.lean`) | ✅ proved (explicit form) |
-| Baker's Lemma 4: extrapolation step and induction (`Matveev/Baker/Extrapolation.lean`) | 🔶 explicit form proved; numerics for Baker's parameters remaining |
+| Baker's Lemma 4: extrapolation with Baker's parameters (`Matveev/Baker/Extrapolation.lean`, `SizeBox`, `LiouvilleBox`, `Lemma4`) | ✅ proved |
 
 See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the proof strategy, milestones, and what Mathlib
 already provides.

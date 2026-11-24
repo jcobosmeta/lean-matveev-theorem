@@ -74,7 +74,7 @@ polynomial and `e^{β₀}` factor; check the index ranges against the book befor
 | B2 | L2 | ∃ `p : [0,L]^{n+1} → ℤ`, not all 0, `|p| ≤ e^{h³}`, with `f_m(l) = 0` for `1 ≤ l ≤ h`, `|m| ≤ h²` | B1, heights of the equation coefficients (M1) | M5 |
 | B3a ✅ | L3 | Size: `|f_m(z)| ≤ c^{h³ + L|z|}` | triangle inequality, `|exp| ≤ exp|·|` | M2 |
 | B3b 🔶 | L3 | Liouville: for an integer `l ≥ 1`, `f_m(l) = 0` or `|f_m(l)| > c^{−(h³ + L l)}` | `f_m(l) = P · (element of K)` with `P = ∏ (log α_r)^{m_r}`; `logHeight₁_aeval_le`, Liouville (M1) | M1/M5 |
-| B4 🔶 | L4 | Extrapolation: for `J ≤ (8n)²`, `f_m(l) = 0` for `1 ≤ l ≤ h^{1+J/(8n)}`, `|m| ≤ h²/2^J` | induction on `J`; diagonal chain rule; **Schwarz lemma with multiplicities** (M2, from Jensen); B3 | M2/M5 |
+| B4 ✅ | L4 | Extrapolation: for `J ≤ (8n)²`, `f_m(l) = 0` for `1 ≤ l ≤ h^{1+J/(8n)}`, `|m| ≤ h²/2^J` | induction on `J`; diagonal chain rule; **Schwarz lemma with multiplicities** (M2, from Jensen); B3 | M2/M5 |
 | B5 | L5 | `φ = f_0` satisfies `|φ^{(j)}(0)| < exp(−h^{8n})` for `0 ≤ j ≤ h^{8n}` | B4 at `J = (8n)²`; Schwarz lemma; Cauchy estimates | M2/M5 |
 | B6 ✅ | L6 | For integers `t ≠ 0` with `|tⱼ| ≤ T`: `|Σ tⱼ log αⱼ| ≥ c^{−T}` | ℚ-independence of the logs; Liouville for `∏ αⱼ^{tⱼ} − 1` (`trivial_lower_bound`, M0); `|e^z − 1| ≤ |z|e^{|z|}` | M1 |
 | B7 | L7 | Hermite interpolation: distinct `σ₀, …, σ_{R−1}`, `S ≥ 1` ⇒ polynomial `W` of degree `< RS` with `W^{(j)}(σᵢ) = δ_{(i,j),(r,s)}` and coefficients `≤ (8σ/ρ)^{RS}` | contour integral + residues (Baker), or linear algebra (confluent Vandermonde) | M2 |
@@ -119,15 +119,22 @@ Dependency order: B1 → B2; B3 → B4 → B5; B6 + B7 + B5 → B8; B0 + B8 → 
   each place, constant 1 at the finite places).
 * ✅ B3a (Lemma 3, size part), explicit: `norm_f_le` (`Baker/UpperBound.lean`):
   `|f_m(z)| ≤ Σ_j |p(j)| Q̄_j(R) |P_j| e^{R|W_j|}` for `|z| ≤ R`.
-* 🔶 B4 (Lemma 4), explicit form done (`Baker/Extrapolation.lean`): predicate `Vanishes R T`;
+* ✅ B4 (Lemma 4) with Baker's parameters: `Matveev.Baker.AlgData.lemma4` (`Baker/Lemma4.lean`),
+  standard axioms only. **Parametrization:** `h = t^k` (`k = 8n`), so that every real power of `h`
+  is an integer power of `t`: `L = t^{2k−2}`, `R_J = t^{k+J}`, `S_J = ⌊t^{2k}/2^J⌋`, `|p| ≤ exp(t^{3k})`.
+  This is enough because the final contradiction needs only one large `h`. (Lemma 2's count still
+  works: `(L+1)^{n+1} ≈ t^{16n²+14n−2}` unknowns versus `≈ t^{16n²+8n}` equations.) Ingredients:
+  `norm_f_box_le_exp` (`Baker/SizeBox.lean`), `log_norm_f_box_ge` (`Baker/LiouvilleBox.lean`),
+  `lemma4_numerics` (both bounds are `≤ C t^{3k+J}`), `lemma4_step`, `lemma4`.
+* Lemma 4, explicit form (`Baker/Extrapolation.lean`): predicate `Vanishes R T`;
   `norm_f_le_of_vanishes` (Schwarz lemma with multiplicities at `1, …, R₀`);
   `vanishes_step` (one induction step, given an upper bound `M` on the disc and a Liouville lower
   bound for nonzero values that beats `M (2ρ/(R−ρ))^{R₀ s}`); `vanishes_of_steps` (the induction).
-  **Remaining:** the numerics: with `R_J = ⌊h^{1+J/(8n)}⌋`, `S_J = ⌊h²/2^J⌋`, `ρ = R_{K+1}`,
-  `R = ρ h^{1/(8n)}`, `s = T' = S_{K+1}`, show that for large `h` the bounds `norm_f_le` and
-  `log_norm_f_natCast_ge` + `logHeight₁_ξ_le_places` satisfy `vanishes_step`'s hypotheses.
-  Both sides are `≍ h³ + L R` versus `R_K S_{K+1} log h^{1/(8n)} ≍ h^{3+K/(8n)} log h`.
-  Note: `Σ_r m_r log|ℓ_r|` needs `ℓ_r ≠ 0` and is `≥ −h² · max_r |log|ℓ_r||`.
+  The step uses `ρ = t^{k+J+1}`, `R = t^{k+J+2}` (so `2ρ/(R−ρ) = 2/(t−1)`) and multiplicity
+  `s = ⌊t^{2k}/2^{J+1}⌋`; the Schwarz gain `t^{k+J} s log((t−1)/2) ≥ t^{3k+J} log((t−1)/2)/2^{J+2}`
+  beats `C t^{3k+J}` once `t > 2 exp(2^{J+2} C) + 1`.
+  **For Lemma 2 (B2):** produce `p` supported on `box N (t^{2k−2})` with `|p| ≤ exp(t^{3k})` and
+  `Vanishes (t^k) (t^{2k})`, in exactly `lemma4`'s form.
 * ✅ Schwarz lemma (`Matveev/Schwarz.lean`), Cauchy estimates (`Matveev/ExpPoly.lean`), order of
   vanishing (`Matveev/OrderOfVanishing.lean`): the analytic inputs of B4 and B5.
 
