@@ -33,11 +33,12 @@ Matveev's own Corollary 2.3 is the additive (homogeneous) version for
 > (arXiv `math/0403046`, §9.1). The differences, which all make our statements consequences
 > of BMS, are listed in the docstring of `Matveev/Statement.lean`.
 >
-> ⏳ **Still to do before milestone M7:** obtain the exact statement of Matveev's
-> Corollary 2.3 (Izv. Math. 64 (2000), `mathnet.ru/eng/im314`), from which BMS derive
-> Theorem 9.4 via the reduction `|Λ| < 1/3 ⇒ |b₀ log(−1) + Σ bⱼ log αⱼ| ≤ 2|Λ|` with
-> `|b₀| ≤ nB`. Later papers quote a simplified form of it with constant `2^(6n+20)`;
-> do not rely on that without checking.
+> ✅ **Matveev's Corollary 2.3 checked (2026-11-24)** against the English text (Izv. Math.
+> 64:6, 1217–1269): `ln|Λ| > −C₁(n) D² ln(eD) ln(eB) A₁⋯Aₙ` for `Λ = Σ bⱼ ln αⱼ ≠ 0`, with
+> `C₁(n) = min{κ⁻¹(en/2)^κ 30^(n+3) n^3.5, 2^(6n+20)}`, `κ = 1` if `K ⊂ ℝ` else `2`,
+> `Aⱼ ≥ max{D h(αⱼ), |ln αⱼ|, 0.16}` (for any fixed nonzero logarithms), and `B = max|bⱼ|`.
+> BMS's constants follow: `κ = 2` with `n + 1` terms (adding `b₀ ln(−1)`, `A₀ = π`) gives
+> `(e²/8)·π ≈ 2.9 < 3`, and `κ = 1` gives `e/2 ≈ 1.36 < 1.4`.
 
 In Lean, `D·h(α)` is exactly Mathlib's `Height.logHeight₁ α` (the *relative* logarithmic
 Weil height on `K`, a sum over places with multiplicities, not divided by `D`).
@@ -146,20 +147,37 @@ Each milestone ends with sorry-free Lean code merged on `main`.
   Gelfond–Schneider architecture, exercises M1–M3 end to end, and is the first genuine
   linear-forms-in-logs theorem.
 - **M5 — Baker's theorem, effective, all `n`.** Follow Baker, *Transcendental Number Theory*
-  (CUP 1975), Ch. 2–3, giving `log|Λ| > −C(n, D, A) log B`, the same shape as Matveev with a
-  worse constant. As far as we remember, Baker's original argument replaces a multiplicity
-  estimate by an elementary non-vanishing lemma at the end. **This must be confirmed by
-  reading the source**; if so, it postpones the hardest algebraic geometry (zero estimates) to
-  M6.
-- **M6 — Matveev's refinements.** Requires Matveev's papers (1998, 2000). Expected: Kummer
-  descent / Kummer condition, a multiplicity (zero) estimate on `𝔾ₐ × 𝔾ₘⁿ`, Matveev's choice of
-  parameters. Close `matveev` and `matveev_real` in `Matveev/Statement.lean`.
+  (CUP 1975), Ch. 3, Theorem 3.1: `|Λ| > B^(−C)` with `C = C'(n, d)·(log A)^κ(n)` effective
+  (inhomogeneous form with algebraic coefficients; we may specialize to `β₀ = 0`, `βᵢ ∈ ℤ`).
+  ✅ *Checked against the book (2026-11-24):* the proof uses an auxiliary function built with
+  Siegel's lemma (§3.4 Lemma 4), extrapolation (Lemmas 5–7), and ends with an **elementary
+  determinant lemma** (§3.2 Lemma 3: non-vanishing of a generalized Vandermonde determinant).
+  There is no Kummer theory and no zero estimate. Baker remarks that the sharper bounds
+  (`C = C'Ω log Ω`) need "lemmas appertaining to Kummer theory" in place of that determinant.
+  So M5 postpones all algebraic geometry to M6. Chapter 2 (Theorem 2.1, the qualitative
+  theorem) has the same architecture and is a natural first target inside M5.
+- **M6 — Matveev's refinements.** Close `matveev` and `matveev_real` in `Matveev/Statement.lean`
+  by following Matveev 2000. Proof map of that paper:
+  §4 lattices (geometry of numbers), §5 heights, §6 Liouville inequalities (and the cases
+  `n = 1` and `|Λ| ≥ 0.001`), §7 the inductive assumption (reduction to linearly independent
+  logarithms), §8 generalized binomial polynomials, §9 general form of auxiliary functions,
+  §10 the set of multipowers (volume via Brunn–Minkowski), §11 scheme of arithmetic-analytic
+  continuation, §12 choice of parameters, §13 Siegel's lemma (Bombieri–Vaaler form, with
+  Vaaler's cube-slicing inequality), §14 discriminant, §15 initial auxiliary function,
+  §16 interpolation formula, §17 extrapolation of zeros, §18 division of the argument,
+  **§19 zero estimate** (Proposition 19.1 = Wüstholz, *A new approach to Baker's theorem III*,
+  Theorem 1.1: multiplicity estimate on `𝔾ₐ × 𝔾ₘⁿ`), §20 proof of the main theorem,
+  §21 proof of the corollaries (Corollary 2.3 from Theorems 2.1–2.2), §22 appendix
+  (Brunn–Minkowski).
+  Not in Mathlib and needed: the Wüstholz multiplicity estimate (largest risk), Bombieri–Vaaler
+  Siegel lemma, Vaaler's inequality, Brunn–Minkowski, successive minima of the extended
+  logarithmic height.
 - **M7 — Applications.** For example, effective bounds for perfect powers in linear
   recurrences, as a check that the statement is usable.
 
-**Reading needed** (texts the project should get hold of): Baker 1975 Ch. 2–3 (for M5);
-Matveev 1998 and 2000 (for M6, at mathnet.ru: `im` 314 and its part I); Waldschmidt 2000,
-Ch. 7–10 (an alternative route for M5 and M6).
+**Sources in hand:** Baker 1975 (Ch. 2–3 for M5) and Matveev 2000 (English, Izv. Math. 64:6,
+for M6). Copies are kept outside the repository. **Still wanted:** Wüstholz, *A new approach to
+Baker's theorem III* (the zero estimate); Matveev 1998 (part I); Waldschmidt 2000, Ch. 7–10.
 
 ## 6. Working method
 
