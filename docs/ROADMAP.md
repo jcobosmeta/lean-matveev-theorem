@@ -169,6 +169,11 @@ Each milestone ends with sorry-free Lean code merged on `main`.
   Theorem 1.1: multiplicity estimate on `𝔾ₐ × 𝔾ₘⁿ`), §20 proof of the main theorem,
   §21 proof of the corollaries (Corollary 2.3 from Theorems 2.1–2.2), §22 appendix
   (Brunn–Minkowski).
+  **Decision (2026-11-24):** the Wüstholz multiplicity estimate will at first be *cited*: stated
+  as a clearly labelled `sorry`-ed theorem `wuestholz_multiplicity_estimate`, transcribed from
+  Matveev's Proposition 19.1 and checked against a second source if possible. Lean tracks every
+  result that depends on it. Whether to prove it (Waldschmidt 2000, or Baker–Wüstholz 2007)
+  will be decided after M5.
   Not in Mathlib and needed: the Wüstholz multiplicity estimate (largest risk), Bombieri–Vaaler
   Siegel lemma, Vaaler's inequality, Brunn–Minkowski, successive minima of the extended
   logarithmic height.
