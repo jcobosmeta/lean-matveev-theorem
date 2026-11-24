@@ -103,6 +103,12 @@ little is wasted.
 ## Suggested first steps
 
 1. ✅ This blueprint.
-2. C1: `BinomialPoly.lean`: `Δ(x;k)`, integrality, size, and the LCM bound via Chebyshev.
+2. 🔶 C1: `Matveev/BinomialPoly.lean`. Done: `binomPoly`, `binomDelta` (Hasse derivative =
+   Taylor coefficient), `exists_pow_mul_binomDelta_eq` (`V^m Δ(x;k,l,m) ∈ ℕ` for any common
+   multiple `V` of `x+1, …, x+k`), `norm_binomDelta_le` (`|Δ(z;k,l,m)| ≤ 2^{(⌈|z|⌉+k+1)l}`).
+   Remaining: a common multiple `V ≤ (c(x+k)/k)^{O(k)}`. Planned: `lcm(x+1..x+k) ∣
+   C(x+k,k)·lcm(1..k)` (Kummer: `ν_p C(x+k,k) ≥ ν_p(x+i) − ⌊log_p k⌋`) and `lcm(1..k) ≤ c^k`
+   (`lcm(1..k) ∣ ∏_{p≤k} p^{⌊log_p k⌋}`, `primorial_le_4_pow`). A cruder `V` costs a
+   `log log B` factor in the final exponent, so the sharp form is needed.
 3. C7: prototype option (a) on a toy case (one point, `s` arbitrary) to see whether removable
    singularities or Taylor remainders are the cleaner route.
