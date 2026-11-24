@@ -28,6 +28,7 @@ equations like perfect powers in the Fibonacci sequence.
 | Baker's Lemma 3: values at integers, height bounds, Liouville (`Matveev/Baker/Values*.lean`) | ✅ proved (explicit form) |
 | Baker's Lemma 3: size of `f` on discs (`Matveev/Baker/UpperBound.lean`); sharp place-wise height of the values (`Matveev/Baker/ValuesPlaces.lean`) | ✅ proved (explicit form) |
 | Baker's Lemma 4: extrapolation with Baker's parameters (`Matveev/Baker/Extrapolation.lean`, `SizeBox`, `LiouvilleBox`, `Lemma4`) | ✅ proved |
+| Baker's Lemma 2: the auxiliary function via Siegel (`Matveev/Baker/IntegralTerms.lean`, `Lemma2`), chained with Lemma 4 (`lemma2_lemma4`) | ✅ proved |
 
 See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the proof strategy, milestones, and what Mathlib
 already provides.

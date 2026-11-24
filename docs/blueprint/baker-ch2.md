@@ -71,7 +71,7 @@ polynomial and `e^{β₀}` factor; check the index ranges against the book befor
 |---|---|---|---|---|
 | B0 | §3 | Reduction: WLOG `βₙ = −1`; put all `αᵢ, βᵢ` in one number field `K ⊂ ℂ` | `IntermediateField.adjoin`, `NumberField` instance | M5 |
 | B1 ✅ | L1 | Siegel: `M` equations, `N > M` integer unknowns, coefficients `≤ U` ⇒ nonzero solution `≤ (NU)^{M/(N−M)}` | Mathlib `Int.Matrix.exists_ne_zero_int_vec_norm_le`; `𝓞 K` wrapper | M3 |
-| B2 | L2 | ∃ `p : [0,L]^{n+1} → ℤ`, not all 0, `|p| ≤ e^{h³}`, with `f_m(l) = 0` for `1 ≤ l ≤ h`, `|m| ≤ h²` | B1, heights of the equation coefficients (M1) | M5 |
+| B2 ✅ | L2 | ∃ `p : [0,L]^{n+1} → ℤ`, not all 0, `|p| ≤ e^{h³}`, with `f_m(l) = 0` for `1 ≤ l ≤ h`, `|m| ≤ h²` | B1, heights of the equation coefficients (M1) | M5 |
 | B3a ✅ | L3 | Size: `|f_m(z)| ≤ c^{h³ + L|z|}` | triangle inequality, `|exp| ≤ exp|·|` | M2 |
 | B3b 🔶 | L3 | Liouville: for an integer `l ≥ 1`, `f_m(l) = 0` or `|f_m(l)| > c^{−(h³ + L l)}` | `f_m(l) = P · (element of K)` with `P = ∏ (log α_r)^{m_r}`; `logHeight₁_aeval_le`, Liouville (M1) | M1/M5 |
 | B4 ✅ | L4 | Extrapolation: for `J ≤ (8n)²`, `f_m(l) = 0` for `1 ≤ l ≤ h^{1+J/(8n)}`, `|m| ≤ h²/2^J` | induction on `J`; diagonal chain rule; **Schwarz lemma with multiplicities** (M2, from Jensen); B3 | M2/M5 |
@@ -133,8 +133,21 @@ Dependency order: B1 → B2; B3 → B4 → B5; B6 + B7 + B5 → B8; B0 + B8 → 
   The step uses `ρ = t^{k+J+1}`, `R = t^{k+J+2}` (so `2ρ/(R−ρ) = 2/(t−1)`) and multiplicity
   `s = ⌊t^{2k}/2^{J+1}⌋`; the Schwarz gain `t^{k+J} s log((t−1)/2) ≥ t^{3k+J} log((t−1)/2)/2^{J+2}`
   beats `C t^{3k+J}` once `t > 2 exp(2^{J+2} C) + 1`.
-  **For Lemma 2 (B2):** produce `p` supported on `box N (t^{2k−2})` with `|p| ≤ exp(t^{3k})` and
-  `Vanishes (t^k) (t^{2k})`, in exactly `lemma4`'s form.
+* ✅ B2 (Lemma 2) with Baker's parameters: `Matveev.Baker.AlgData.lemma2` (`Baker/Lemma2.lean`),
+  for `k ≥ 2N + 5` (Baker's `k = 8n = 8(N+1)` qualifies). Its output is exactly `lemma4`'s
+  hypothesis; `lemma2_lemma4` chains them (standard axioms only). Ingredients:
+  - `Baker/IntegralTerms.lean`: with a common denominator `δ` (hypotheses: `δα_r, δαₙ, δβ_r, δβ₀`
+    integral, houses of these and `δ` at most `G`), row `(l, m₀, m)` times
+    `δ^{m₀+Σm+(N+1)lL}` turns each `τ_j` into an explicit ℕ-polynomial in `δα, δβ`
+    (`scale_mul_τ`); integrality and `house ≤ (m₀+1)(2(L+1)G)^{m₀}(l+1)^L (2(L+1)G)^{Σm}
+    G^{(N+1)lL}`.
+  - `exists_p_vanishes`: Siegel (`exists_ne_zero_int_vec_sum_eq_zero`) on the rows
+    `[1, R] × {m₀ + Σ m ≤ T}`, assuming `2 D R (T+1)^{N+1} ≤ (L+1)^{N+2}` (so the Siegel exponent
+    is `≤ 1`).
+  - `lemma2_count` (`k ≥ 2N+5`, `t ≥ 2^{N+2} D`) and `lemma2_numerics`
+    (`log |p| ≤ C t^{3k−1} + log max(1, C_K)`).
+  **For B0:** the hypotheses `δ`, `G` (common denominator and house bounds) and `B` (sizes and
+  heights) must be produced from the data.
 * ✅ Schwarz lemma (`Matveev/Schwarz.lean`), Cauchy estimates (`Matveev/ExpPoly.lean`), order of
   vanishing (`Matveev/OrderOfVanishing.lean`): the analytic inputs of B4 and B5.
 
@@ -143,6 +156,6 @@ Dependency order: B1 → B2; B3 → B4 → B5; B6 + B7 + B5 → B8; B0 + B8 → 
 1. ✅ B6: `Matveev/IndependentLogs.lean`, with the explicit constant `½·exp(−(D log 2 + T Σ D h(αᵢ)))`.
 2. M2 analytic toolkit: Schwarz lemma with multiplicities and Cauchy estimates; then B3a.
 3. The `f_m` definitions, the diagonal chain rule, and B3b.
-4. B1 wrapper and B2.
-5. B4, B5.
+4. ✅ B1 wrapper and B2.
+5. ✅ B4; B5 next.
 6. B7 (after deciding the proof route), B8, B0, Theorem 2.1.
