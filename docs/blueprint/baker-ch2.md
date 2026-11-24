@@ -1,0 +1,112 @@
+# Blueprint: Baker's theorem (qualitative), *Transcendental Number Theory* Ch. 2
+
+First target inside milestone M5. Source: A. Baker, *Transcendental Number Theory*
+(CUP 1975), Chapter 2, §§3–5, pp. 12–21. Lemma numbers below are Baker's.
+Lean statements are **sketches**: names and hypotheses still need to be checked by the
+compiler.
+
+## Target
+
+> **Theorem 2.1.** If `α₁, …, αₙ` are nonzero algebraic numbers such that `log α₁, …, log αₙ`
+> are linearly independent over `ℚ`, then `1, log α₁, …, log αₙ` are linearly independent over
+> `ℚ̄`. (The logarithms may be any fixed determinations.)
+
+```lean
+theorem baker {n : ℕ} (α ℓ : Fin n → ℂ) (hα : ∀ i, IsAlgebraic ℚ (α i))
+    (hℓ : ∀ i, Complex.exp (ℓ i) = α i) (hind : LinearIndependent ℚ ℓ)
+    (β₀ : ℂ) (β : Fin n → ℂ) (hβ₀ : IsAlgebraic ℚ β₀) (hβ : ∀ i, IsAlgebraic ℚ (β i))
+    (h : β₀ + ∑ i, β i * ℓ i = 0) : β₀ = 0 ∧ β = 0
+```
+
+(`α i ≠ 0` follows from `hℓ`.) Corollaries (Baker Thms 2.2–2.4) include Gelfond–Schneider,
+which gives a cross-check against the Karatarakis–Wiedijk formalization.
+
+## Design decisions for the formalization
+
+1. **No multivariable calculus.** Baker's `Φ(z₀, …, zₙ₋₁)` is only evaluated, and only
+   differentiated, on the diagonal. Define instead, for each multi-index
+   `m = (m₀, …, mₙ₋₁)`, the one-variable entire function `f_m(z) = Φ_m(z, …, z)` by an
+   **explicit formula** (below). The only calculus fact needed is the diagonal chain rule
+   `(f_m)' = Σ_{r<n} f_{m + e_r}`, which can be proved from the explicit formula.
+2. **Qualitative = asymptotic.** In Chapter 2 all constants `c, c₁, …` depend only on the data,
+   and the argument works "for `h` sufficiently large". State every estimate as
+   `∀ᶠ h in Filter.atTop, …` and never compute a constant. (Explicit constants are Chapter 3's
+   business, milestone M5b.)
+3. **Arithmetic via heights, not norms.** Where Baker multiplies by leading coefficients and
+   takes norms, use `Matveev/PolynomialHeight.lean` (height of polynomial values) and Liouville
+   (`neg_logHeight₁_le_log_norm`). All algebraic data live in one number field `K` with a fixed
+   embedding `σ : K →+* ℂ`.
+4. **Integer coefficients.** The coefficients `p(λ)` must be rational integers (used in the
+   last step: `|p_t| ≥ 1`). Use Siegel's lemma with `ℤ` unknowns and `𝓞 K` coefficients
+   (expand each equation in an integral basis; Mathlib has the house-to-coordinates bound
+   `NumberField.basis_repr_norm_le_const_mul_house`).
+
+## Notation (Baker §3)
+
+Suppose the theorem is false. WLOG `βₙ = −1`, so
+
+  (1)  `log αₙ = β₀ + β₁ log α₁ + ⋯ + βₙ₋₁ log αₙ₋₁`.
+
+Parameters: `h` large, `L = ⌊h^(2 − 1/(4n))⌋`, `λ = (λ₀, …, λₙ) ∈ [0, L]^{n+1}`,
+`γ_r = λ_r + λₙ β_r` for `r < n`.
+
+Auxiliary function (Baker Lemma 2):
+
+  `Φ(z₀, …, zₙ₋₁) = Σ_λ p(λ) z₀^{λ₀} e^{λₙ β₀ z₀} α₁^{γ₁ z₁} ⋯ αₙ₋₁^{γₙ₋₁ zₙ₋₁}`.
+
+On the diagonal, by (1): `Φ(z, …, z) = Σ_λ p(λ) z^{λ₀} exp(z Σ_{r=1}^{n} λ_r log α_r)`.
+
+**Explicit derivative functions** (this is our definition, design decision 1):
+
+  `f_m(z) = Σ_λ p(λ) · q_{m₀}(λ₀, λₙ; z) · ∏_{1≤r<n} (γ_r log α_r)^{m_r} · exp(z Σ_{r=1}^{n} λ_r log α_r)`
+
+  `q_{m₀}(λ₀, λₙ; z) = Σ_{μ ≤ min(m₀,λ₀)} C(m₀, μ) · λ₀(λ₀−1)⋯(λ₀−μ+1) · z^{λ₀−μ} · (λₙ β₀)^{m₀−μ}`.
+
+(Indexing note: Baker writes the derivative variables as `z₀, …, zₙ₋₁` with `z₀` carrying the
+polynomial and `e^{β₀}` factor; check the index ranges against the book before coding.)
+
+## Lemmas
+
+| # | Baker | Statement (informal) | Tools | Milestone |
+|---|---|---|---|---|
+| B0 | §3 | Reduction: WLOG `βₙ = −1`; put all `αᵢ, βᵢ` in one number field `K ⊂ ℂ` | `IntermediateField.adjoin`, `NumberField` instance | M5 |
+| B1 | L1 | Siegel: `M` equations, `N > M` integer unknowns, coefficients `≤ U` ⇒ nonzero solution `≤ (NU)^{M/(N−M)}` | Mathlib `Int.Matrix.exists_ne_zero_int_vec_norm_le`; `𝓞 K` wrapper | M3 |
+| B2 | L2 | ∃ `p : [0,L]^{n+1} → ℤ`, not all 0, `|p| ≤ e^{h³}`, with `f_m(l) = 0` for `1 ≤ l ≤ h`, `|m| ≤ h²` | B1, heights of the equation coefficients (M1) | M5 |
+| B3a | L3 | Size: `|f_m(z)| ≤ c^{h³ + L|z|}` | triangle inequality, `|exp| ≤ exp|·|` | M2 |
+| B3b | L3 | Liouville: for an integer `l ≥ 1`, `f_m(l) = 0` or `|f_m(l)| > c^{−(h³ + L l)}` | `f_m(l) = P · (element of K)` with `P = ∏ (log α_r)^{m_r}`; `logHeight₁_aeval_le`, Liouville (M1) | M1/M5 |
+| B4 | L4 | Extrapolation: for `J ≤ (8n)²`, `f_m(l) = 0` for `1 ≤ l ≤ h^{1+J/(8n)}`, `|m| ≤ h²/2^J` | induction on `J`; diagonal chain rule; **Schwarz lemma with multiplicities** (M2, from Jensen); B3 | M2/M5 |
+| B5 | L5 | `φ = f_0` satisfies `|φ^{(j)}(0)| < exp(−h^{8n})` for `0 ≤ j ≤ h^{8n}` | B4 at `J = (8n)²`; Schwarz lemma; Cauchy estimates | M2/M5 |
+| B6 | L6 | For integers `t ≠ 0` with `|tⱼ| ≤ T`: `|Σ tⱼ log αⱼ| ≥ c^{−T}` | ℚ-independence of the logs; Liouville for `∏ αⱼ^{tⱼ} − 1` (`trivial_lower_bound`, M0); `|e^z − 1| ≤ |z|e^{|z|}` | M1 |
+| B7 | L7 | Hermite interpolation: distinct `σ₀, …, σ_{R−1}`, `S ≥ 1` ⇒ polynomial `W` of degree `< RS` with `W^{(j)}(σᵢ) = δ_{(i,j),(r,s)}` and coefficients `≤ (8σ/ρ)^{RS}` | contour integral + residues (Baker), or linear algebra (confluent Vandermonde) | M2 |
+| B8 | §5 | Contradiction: write `φ(z) = Σ_{i<RS} pᵢ z^{λ₀(i)} e^{ψᵢ z}`; then `p_t = Σⱼ wⱼ φ^{(j)}(0)`, so `1 ≤ |p_t| ≤ RS · c^{h^{2n+4}} · exp(−h^{8n})`, false for large `h` | B5, B6 (separation `ρ ≥ c^{−L}` of the `ψᵢ`), B7 | M5 |
+
+Dependency order: B1 → B2; B3 → B4 → B5; B6 + B7 + B5 → B8; B0 + B8 → Theorem 2.1.
+
+## Risks and open choices
+
+* **B7 (Hermite interpolation with coefficient bounds)** is the least standard lemma.
+  Baker's proof uses a contour-integral formula and the residue theorem. Mathlib has
+  circle integrals and the Cauchy integral formula, but the residue computation for a
+  rational function with a high-order pole may be painful. Alternative: a purely algebraic
+  proof (explicit Hermite basis polynomials) with crude bounds. Since only the shape
+  `(c σ/ρ)^{RS}` matters in Chapter 2, crude bounds suffice. **Decide before starting B7.**
+* **B4/B5 analytic step**: Baker uses maximum modulus on `f/F` with
+  `F(z) = ∏ₖ (z − k)^S`. This is exactly the Schwarz lemma with multiplicities planned in M2
+  (from `AnalyticOnNhd.sum_divisor_le`). Confirm that its form fits B4's inequality (8):
+  `|F(l)|·Θ ≤ Θ̄·|f(l)|`, where `Θ` is a lower bound for `|F|` and `Θ̄` an upper bound for `|f|`
+  on the circle.
+* **B2 bookkeeping**: the equations are indexed by `(l, m)` with `|m| ≤ h²`, and the count
+  `M ≤ d^{2n} h (h² + 1)^n` versus `N = (L + 1)^{n+1}` gives `N ≫ M` only because
+  `L = h^{2 − 1/(4n)}`. That needs `n ≥ 1` and real-exponent asymptotics; isolate it in a
+  pure inequality lemma.
+* **Branches of log**: keep `ℓ i` as arbitrary chosen logarithms (`exp (ℓ i) = α i`), never
+  `Complex.log`. Baker's argument only uses `exp(z ℓᵢ)`.
+
+## Suggested order of work
+
+1. B6 (small, uses only M0 + M1; first real use of the toolkit).
+2. M2 analytic toolkit: Schwarz lemma with multiplicities and Cauchy estimates; then B3a.
+3. The `f_m` definitions, the diagonal chain rule, and B3b.
+4. B1 wrapper and B2.
+5. B4, B5.
+6. B7 (after deciding the proof route), B8, B0, Theorem 2.1.

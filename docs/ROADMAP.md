@@ -146,7 +146,7 @@ Each milestone ends with sorry-free Lean code merged on `main`.
   `log|b₁ log α₁ + b₂ log α₂| ≥ −C(D, A₁, A₂) · (log B)^κ`. It is close to the
   Gelfond–Schneider architecture, exercises M1–M3 end to end, and is the first genuine
   linear-forms-in-logs theorem.
-- **M5 — Baker's theorem, effective, all `n`.** Follow Baker, *Transcendental Number Theory*
+- **M5 — Baker's theorem, effective, all `n`.** Blueprint for the qualitative Chapter 2 step: `docs/blueprint/baker-ch2.md`. Follow Baker, *Transcendental Number Theory*
   (CUP 1975), Ch. 3, Theorem 3.1: `|Λ| > B^(−C)` with `C = C'(n, d)·(log A)^κ(n)` effective
   (inhomogeneous form with algebraic coefficients; we may specialize to `β₀ = 0`, `βᵢ ∈ ℤ`).
   ✅ *Checked against the book (2026-11-24):* the proof uses an auxiliary function built with
