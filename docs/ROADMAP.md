@@ -163,9 +163,12 @@ Each milestone ends with sorry-free Lean code merged on `main`.
   the book: `h = t^k` (integer powers only), a place-by-place height bound for the values of the
   auxiliary function, and coefficient extraction by a differential operator instead of Hermite
   interpolation (Lemma 7). Details in `docs/blueprint/baker-ch2.md`.
-  **Next inside M5 (M5b):** the effective Chapter 3 bound, reusing the Chapter 2 machinery with
-  explicit constants (most Chapter 2 lemmas are already explicit; the `∀ᶠ t` statements need
-  their thresholds made explicit).
+  **Next inside M5 (M5b):** Baker's Theorem 3.1 (`|Λ| > B^{−C}`); blueprint
+  `docs/blueprint/baker-ch3.md`. New ingredients compared with Chapter 2: approximate vanishing
+  and an interpolation formula with error terms (no residue theorem in Mathlib: main risk),
+  binomial polynomials with an LCM bound (Chebyshev), the points `l/k` (field `K(α^{1/k})`),
+  and induction on `n`. Most of these have direct counterparts in Matveev §7–§18; the
+  blueprint orders the work so that the shared pieces come first.
 - **M6 — Matveev's refinements.** Close `matveev` and `matveev_real` in `Matveev/Statement.lean`
   by following Matveev 2000. Proof map of that paper:
   §4 lattices (geometry of numbers), §5 heights, §6 Liouville inequalities (and the cases

@@ -1,0 +1,108 @@
+# Blueprint: Baker's effective theorem, *Transcendental Number Theory* Ch. 3 (milestone M5b)
+
+Source: A. Baker, *Transcendental Number Theory* (CUP 1975), Chapter 3, pp. 22–35. Lemma
+numbers below are Baker's Chapter 3 numbers ("L3.n"); "B-n" refers to the Chapter 2 blueprint
+(`baker-ch2.md`), which is complete (`Matveev.Baker.baker`).
+
+## Target
+
+> **Theorem 3.1.** Let `α₁, …, αₙ` be nonzero algebraic numbers with degrees at most `d` and
+> heights at most `A`, and `β₀, …, βₙ` algebraic with degrees at most `d` and heights at most
+> `B ≥ 2`. Then either `Λ = β₀ + β₁ log α₁ + ⋯ + βₙ log αₙ = 0` or `|Λ| > B^{−C}`, where `C > 0`
+> is effectively computable from `n, d, A` and the determinations of the logarithms.
+
+Proposed Lean form (in the style of `Statement.lean`: one number field `K`, relative heights):
+
+```lean
+theorem baker_effective {K : Type*} [Field K] [NumberField K] (σ : K →+* ℂ) {n : ℕ}
+    (α : Fin n → K) (ℓ : Fin n → ℂ) (hℓ : ∀ i, Complex.exp (ℓ i) = σ (α i)) :
+    ∃ C > 0, ∀ (β₀ : K) (β : Fin n → K) (B : ℝ), 2 ≤ B →
+      logHeight₁ β₀ ≤ Module.finrank ℚ K * log B → (∀ i, logHeight₁ (β i) ≤ … log B) →
+      let Λ := σ β₀ + ∑ i, σ (β i) * ℓ i
+      Λ = 0 ∨ B ^ (-C) < ‖Λ‖
+```
+
+`∃ C` (uniform in `β` and `B`) instead of an explicit formula: the proof is constructive and
+every threshold is an explicit expression, as in Chapter 2, but Baker's constants are far worse
+than Matveev's and have no value of their own. Matveev's theorem (M6) is where the constant
+matters. The dependence on `d` and `A` is through `K` and `α`. This is the first **quantitative**
+lower bound for linear forms in logarithms; the shape `B^{−C}` (linear in `log B`) is the one
+Matveev sharpens.
+
+## How Chapter 3 differs from Chapter 2
+
+1. **Approximate instead of exact vanishing.** One assumes `|Λ| < B^{−C}` instead of `Λ = 0`. The
+   auxiliary function's values at integers are then not algebraic. The construction (L3.4)
+   makes algebraic *proxies* (with `αₙ` in place of `e^{β₀} α^{β}`) vanish exactly, so the true
+   values and derivatives are only *small*: `|Φ_m(l)| < B^{−C/2}`.
+2. **Extrapolation of small values** (L3.6) needs an interpolation formula with error terms
+   (Baker's (8), via the residue theorem) in place of our exact-zeros Schwarz lemma.
+3. **Binomial polynomials** `Δ(x; k) = (x+1)⋯(x+k)/k!` replace `z^{λ₀}`. With `h = ⌊log(kB)⌋`
+   this keeps every estimate polynomial in `B`. Their arithmetic needs `v(x; k) =
+   lcm(x+1, …, x+k) ≤ (c(x+k)/k)^{2k}` (L3.1), a Chebyshev-type estimate.
+4. **Fractional points.** The last extrapolation (L3.7) is to the points `l/k`, which brings in
+   the `k`-th roots `αᵢ^{1/k}`, so a bigger number field.
+5. **End of proof.** A nonvanishing generalized Vandermonde determinant (L3.3) gives a
+   multiplicative relation, hence an integer relation `Σ b'ᵢ log αᵢ = 0` with `|b'| ≤ C₁`.
+   **Induction on `n`** then eliminates one logarithm. Chapter 2 had neither the determinant nor
+   the induction (independence was a hypothesis).
+
+## Lemmas
+
+| # | Baker | Statement (informal) | Plan / reuse | Shared with M6 (Matveev) |
+|---|---|---|---|---|
+| C0 | §2 | Heights of `β/βₙ`, `b'ₙβⱼ − b'ⱼβₙ` | `logHeight₁_mul_le`, `_add_le`, `_inv` (have) | §5 heights |
+| C1 | L3.1 | `Δ(x;k,l,m)`: `v(x;k)^m Δ(x;k,l,m) ∈ ℤ`, `Δ ≤ 4^{l(x+k)}`, `v(x;k) ≤ (c(x+k)/k)^{2k}` | New file `BinomialPoly.lean`. LCM bound from Mathlib's `Chebyshev.theta_le_log4_mul_x` and the `ψ − θ` bounds (`ψ(k) = log lcm(1..k)`) | **§8 generalized binomial polynomials** |
+| C2 | L3.2 | `P(x), …, P(x+m), 1, …, x^{n−m−1}` linearly independent | elementary induction on `n` | — |
+| C3 | L3.3 | generalized Vandermonde `det(i^r w_s^i) ≠ 0` | **Replace** by a shift-operator version of `Extraction.lean`: if `u_i = Σ_s P_s(i) w_s^i` (deg `P_s < k`) vanishes for `0 ≤ i < kl` then all `P_s = 0`; apply `∏_{s≠s₀}(E − w_s)^k (E − w_{s₀})^{k−1}` (shift `E`) | §16 interpolation (similar algebra) |
+| C4 | — | Generalize `AuxFunction.lean` from `z^{j₀}` to arbitrary polynomial factors `P_j(z)` (`Q c P m`: `Q₀ = P`, `Q_{m+1} = Q_m' + cQ_m`); index gets the extra coordinate `λ₋₁` | refactor of B3; diagonal chain rule unchanged | §9 auxiliary functions |
+| C5 | L3.4 | Siegel: `p`, not all 0, `|p| ≤ c^{hk}`, proxies vanish for `1 ≤ l ≤ h`, `|m| ≤ k`; hence `|Φ_m(l)| < B^{−C/2}` | `exists_p_vanishes` (B2) with `Δ` coefficients and denominators `v(0;3h)^{m₀}`; new: proxy-vs-true error `|e^{z}−1| ≤ |z|e^{|z|}` | §13, §15 |
+| C6 | L3.5 | size `|f(z)| ≤ c^{hk+L|z|}`; Liouville: `|f(l)| < B^{−C/4}` or `|f(l)| > c^{−hk(1+log(l/h))−Ll}` | `SizeBox`, `LiouvilleBox` (B3), plus the `v(l;2h)` denominators and the proxy error | §6 Liouville |
+| C7 | — | **Approximate interpolation formula** (Baker's (8)): small `f^{(m)}(r)` for `r ≤ R₀`, `m ≤ s` ⇒ small `f` on `|w| ≤ ρ` | **Main new risk** (see below) | **§16 interpolation formula, §17** |
+| C8 | L3.6 | extrapolation: (3) for `l ≤ h k^{εJ}`, `|m| ≤ k/2^J`, `J < 8n/ε` | `vanishes_step` / `lemma4_step` pattern with C7 instead of the exact Schwarz lemma | §17 extrapolation |
+| C9 | L3.7 | proxies vanish at `l/k`, `0 ≤ l ≤ hk^{4n}` | C7 at the points `l/k`; field `K(α^{1/k})` (`IntermediateField.adjoin`, as in B0), `h(α^{1/k}) = h(α)/k` | **§18 division of the argument** |
+| C10 | §4 | C2 + C3 ⇒ `α^{λ/k} = α^{λ'/k}` for distinct `λ, λ'` ⇒ `Σ b'ᵢ log αᵢ = 2πij/k`, `|b'| ≤ 2L` ⇒ `j = 0` | B6-style; `Complex.exp_eq_one_iff` | §7 |
+| C11 | §4 | Induction on `n` ⇒ Theorem 3.1 | C0, C10; `n = 0` trivial | **§7 inductive assumption** |
+
+## Main risk: the approximate interpolation formula (C7)
+
+Mathlib has the Cauchy integral formula on circles
+(`Complex.two_pi_I_inv_smul_circleIntegral_sub_inv_smul_of_differentiable_on_off_countable`),
+maximum modulus, and removable singularities, but **no residue theorem** and no Cauchy theorem
+for multiply connected domains. Baker's (8) integrates over a big circle minus small circles
+around `1, …, R₀`. Options:
+
+* **(a) Principal parts (recommended to try first).** With `F(z) = ∏_r (z − r)^{s}`, the function
+  `g = f/F − Σ_r PP_r` is entire. Here `PP_r` is the principal part at `r`, whose coefficients
+  are linear in the `f^{(m)}(r)` with weights the Taylor coefficients of `∏_{r'≠r}(z − r')^{−s}`
+  at `r`, bounded by our Cauchy estimates (`ExpPoly.lean`). Maximum modulus for `g` on
+  `|z| = R` then gives `|f(l)| ≤ |F(l)|(max_Γ |f/F| + max_Γ |Σ PP|) + |F(l) Σ PP(l)|`. Needs
+  removable singularities (`Complex.differentiableOn_update_limUnder_of_bddAbove`) or an
+  explicit Taylor-remainder argument.
+* **(b) Hermite interpolation with explicit basis**: `f = T + F·g` with `T` the Hermite
+  interpolant; exact-zero Schwarz (`Schwarz.lean`) on `F·g = f − T`, and `|T|` small via bounds
+  on the basis. This is the same bookkeeping as (a), organized differently.
+* **(c) Prove a residue theorem for circles** with finitely many poles inside. This is reusable
+  (Mathlib-worthy) but the most work.
+
+This lemma is also Matveev's §16 "interpolation formula", so the work is not M5b-specific.
+
+## Effort and recommendation
+
+M5b is larger than M5a. New: C1 (number theory), C3 (algebra), C4 (refactor), C7 (analysis),
+C9 (field extension), C11 (induction). Reused: Siegel, heights, Liouville, the size bounds,
+the Schwarz-step and numerics patterns, Lemma 6, extraction.
+
+**Should we do M5b at all, or go straight to M6?** Matveev's proof does not use Baker's
+determinant (C3) or his constants. But C1, C4, C7, C8, C9 and C11 have direct counterparts in
+Matveev §7–§18, and M5b assembles them into a complete, checkable theorem with a weaker
+constant. **Recommendation: do M5b, in the order C1 → C7 → C4 → C5/C6 → C8 → C9 → C2/C3/C10 →
+C11.** The pieces Matveev also needs come first (C1, C7, then C4); if we pivot to M6 midway,
+little is wasted.
+
+## Suggested first steps
+
+1. ✅ This blueprint.
+2. C1: `BinomialPoly.lean`: `Δ(x;k)`, integrality, size, and the LCM bound via Chebyshev.
+3. C7: prototype option (a) on a toy case (one point, `s` arbitrary) to see whether removable
+   singularities or Taylor remainders are the cleaner route.
