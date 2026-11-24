@@ -4,6 +4,7 @@ import Matveev.Baker.QFormula
 import Matveev.Baker.UpperBound
 import Matveev.Baker.Values
 import Matveev.Baker.ValuesHeight
+import Matveev.Baker.ValuesPlaces
 import Matveev.ExpPoly
 import Matveev.HeightArith
 import Matveev.IndependentLogs

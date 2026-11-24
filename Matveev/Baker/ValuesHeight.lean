@@ -17,6 +17,10 @@ and deduce the Liouville lower bound `log |f_{m₀, m}(l)| ≥ Σ_r m_r log |ℓ
 `f_{m₀, m}(l) ≠ 0`. (Here `h` denotes `Height.logHeight₁`, which is `D` times the absolute
 height.) The height of the polynomial value `Q_j(l)` is bounded separately, from the explicit
 formula for `Q` (`logHeight₁_eval_Q_le`).
+
+These bounds add the heights of all the terms of `ξ`, which is too weak for Baker's parameters
+(it loses a factor `#S`). The sharp bound, proved place by place, is
+`Matveev.Baker.AlgData.logHeight₁_ξ_le_places` in `Matveev/Baker/ValuesPlaces.lean`.
 -/
 
 open Height Real Polynomial NumberField

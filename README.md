@@ -26,6 +26,8 @@ equations like perfect powers in the Fibonacci sequence.
 | Siegel's lemma, `ℤ` unknowns, `𝓞 K` coefficients (`Matveev/Siegel.lean`) | ✅ proved |
 | Baker's auxiliary function, diagonal chain rule (`Matveev/Baker/AuxFunction.lean`) | ✅ proved |
 | Baker's Lemma 3: values at integers, height bounds, Liouville (`Matveev/Baker/Values*.lean`) | ✅ proved (explicit form) |
+| Baker's Lemma 3: size of `f` on discs (`Matveev/Baker/UpperBound.lean`); sharp place-wise height of the values (`Matveev/Baker/ValuesPlaces.lean`) | ✅ proved (explicit form) |
+| Baker's Lemma 4: extrapolation step and induction (`Matveev/Baker/Extrapolation.lean`) | 🔶 explicit form proved; numerics for Baker's parameters remaining |
 
 See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the proof strategy, milestones, and what Mathlib
 already provides.
