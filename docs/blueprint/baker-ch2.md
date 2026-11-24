@@ -107,6 +107,12 @@ Dependency order: B1 → B2; B3 → B4 → B5; B6 + B7 + B5 → B8; B0 + B8 → 
 * ✅ B1: `Matveev/Siegel.lean` (`exists_ne_zero_int_vec_sum_eq_zero`).
 * ✅ `f_m` definitions, diagonal chain rule, iterated vanishing form
   (`Matveev/Baker/AuxFunction.lean`: `hasDerivAt_f`, `iteratedDeriv_f_eq_zero`).
+* 🔶 B3b, first half: `f_m(l) = (∏ ℓ_r^{m_r}) · σ(ξ)` with `ξ ∈ K`, and `f_m(l) = 0 ⟺ ξ = 0`
+  (`Matveev/Baker/Values.lean`). **Next:** the height bound `h(ξ) ≤ c(h³ + L l)`. The plan is
+  first to prove the explicit formula
+  `Q_{c,k,m} = Σ_{μ ≤ m} C(m, μ) · k(k−1)⋯(k−μ+1) · c^{m−μ} · X^{k−μ}` (by induction from the
+  recursion), then to bound heights term by term with `logHeight₁_sum_le` and
+  `logHeight₁_mul_le`.
 * ✅ Schwarz lemma (`Matveev/Schwarz.lean`), Cauchy estimates (`Matveev/ExpPoly.lean`), order of
   vanishing (`Matveev/OrderOfVanishing.lean`): the analytic inputs of B4 and B5.
 
