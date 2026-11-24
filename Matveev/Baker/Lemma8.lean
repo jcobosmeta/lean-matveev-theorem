@@ -172,9 +172,8 @@ lemma norm_W_le {B : ℝ} (hrel : ℓn = σ A.β₀ + ∑ r, σ (A.β r) * ℓ r
     exact mul_le_mul (by exact_mod_cast h2) hℓnc (norm_nonneg _) (Nat.cast_nonneg _)
   nlinarith
 
--- The proof assembles Lemmas 2–6 and the extraction in one long argument; the final
--- elaboration needs more than the default heartbeat budget.
 set_option maxHeartbeats 1000000 in
+-- The proof assembles Lemmas 2–6 and the extraction in one long argument.
 /-- **Baker's theorem, the contradiction** (Ch. 2, §5). Suppose `log αₙ = β₀ + Σ_r β_r log α_r`
 (`hrel`) with all the numbers in a number field `K`, the logarithms `ℓ_0, …, ℓ_{N−1}, ℓₙ` linearly
 independent over `ℚ`, `δ` a common denominator with house bound `G`, and `B` a bound for the
