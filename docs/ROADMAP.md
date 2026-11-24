@@ -132,7 +132,7 @@ Each milestone ends with sorry-free Lean code merged on `main`.
   4. Conversions to Matveev's parameters `Aᵢ`, `B`. Postponed until the shape of the
      auxiliary function (M4) fixes which forms are needed.
 - **M2 — Analytic toolkit.**
-  1. Schwarz lemma with multiplicities, derived from `AnalyticOnNhd.sum_divisor_le`:
+  1. ✅ Schwarz lemma with multiplicities (`Matveev/Schwarz.lean`), derived from `AnalyticOnNhd.sum_divisor_le`:
      `f` analytic on `closedBall c R`, `|f| ≤ M` on the sphere, at least `N` zeros (with
      multiplicity) in `closedBall c r` ⇒ `|f z| ≤ M (2r/(R − r))^N` for `|z − c| ≤ r`
      (recenter at `z`).

@@ -20,6 +20,7 @@ equations like perfect powers in the Fibonacci sequence.
 | Height of polynomial values, Liouville for them (`Matveev/PolynomialHeight.lean`) | ✅ proved |
 | Size bounds `\|σ x\| ≤ H(x)`, `house x ≤ H(x)` (`Matveev/Size.lean`) | ✅ proved |
 | Baker's Lemma 6 with explicit constant (`Matveev/IndependentLogs.lean`) | ✅ proved |
+| Schwarz lemma with multiplicities (`Matveev/Schwarz.lean`) | ✅ proved |
 
 See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the proof strategy, milestones, and what Mathlib
 already provides.
