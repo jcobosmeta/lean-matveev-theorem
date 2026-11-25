@@ -1,6 +1,7 @@
 import Matveev.ApproxSchwarz
 import Matveev.Baker.AuxFunction
 import Matveev.Baker.AuxGen
+import Matveev.Baker.ExtrapCh3
 import Matveev.Baker.Extraction
 import Matveev.Baker.Extrapolation
 import Matveev.Baker.IntegralTerms

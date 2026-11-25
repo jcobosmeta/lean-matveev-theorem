@@ -59,7 +59,7 @@ Matveev sharpens.
 | C5 ✅ | L3.4 | Siegel: `p`, not all 0, `|p| ≤ c^{hk}`, proxies vanish for `1 ≤ l ≤ h`, `|m| ≤ k`; hence `|Φ_m(l)| < B^{−C/2}` | `exists_p_vanishes` (B2) with `Δ` coefficients and denominators `v(0;3h)^{m₀}`; new: proxy-vs-true error `|e^{z}−1| ≤ |z|e^{|z|}` | §13, §15 |
 | C6 ✅ | L3.5 | size `|f(z)| ≤ c^{hk+L|z|}`; Liouville: `|f(l)| < B^{−C/4}` or `|f(l)| > c^{−hk(1+log(l/h))−Ll}` | `SizeBox`, `LiouvilleBox` (B3), plus the `v(l;2h)` denominators and the proxy error | §6 Liouville |
 | C7 ✅ | — | **Approximate interpolation formula** (Baker's (8)): small `f^{(m)}(r)` for `r ≤ R₀`, `m ≤ s` ⇒ small `f` on `|w| ≤ ρ` | **Main new risk** (see below) | **§16 interpolation formula, §17** |
-| C8 | L3.6 | extrapolation: (3) for `l ≤ h k^{εJ}`, `|m| ≤ k/2^J`, `J < 8n/ε` | `vanishes_step` / `lemma4_step` pattern with C7 instead of the exact Schwarz lemma | §17 extrapolation |
+| C8 🔶 | L3.6 | extrapolation: (3) for `l ≤ h k^{εJ}`, `|m| ≤ k/2^J`, `J < 8n/ε` | `vanishes_step` / `lemma4_step` pattern with C7 instead of the exact Schwarz lemma | §17 extrapolation |
 | C9 | L3.7 | proxies vanish at `l/k`, `0 ≤ l ≤ hk^{4n}` | C7 at the points `l/k`; field `K(α^{1/k})` (`IntermediateField.adjoin`, as in B0), `h(α^{1/k}) = h(α)/k` | **§18 division of the argument** |
 | C10 | §4 | C2 + C3 ⇒ `α^{λ/k} = α^{λ'/k}` for distinct `λ, λ'` ⇒ `Σ b'ᵢ log αᵢ = 2πij/k`, `|b'| ≤ 2L` ⇒ `j = 0` | B6-style; `Complex.exp_eq_one_iff` | §7 |
 | C11 | §4 | Induction on `n` ⇒ Theorem 3.1 | C0, C10; `n = 0` trivial | **§7 inductive assumption** |
@@ -142,10 +142,20 @@ little is wasted.
      0 on `box3`, `|p| ≤ #box · max(1, C_K · houseBound3)`, with every proxy `ξ_{m₀,m}(l) = 0`
      (`1 ≤ l ≤ R`, `m₀ + |m| ≤ T`). Together with `fG_natCast_eq`, `f_{m₀,m}(l)` is then the small
      proxy error.
-   **C5 complete.** Next: C8 (extrapolation of small values, combining C4's
-   `norm_iteratedDeriv_fG_le`, C7's `norm_le_of_approx_zeros`, C6 and the Liouville bound), with
-   Baker's parameters (`h = ⌊log(kB)⌋`, `L₋₁ = h − 1`, `L = k^{1−1/(4n)}`; choose `k = t^{4n}`
-   so that `L` is an integer power, as in Chapter 2).
+   **C5 complete.**
+7. 🔶 C8 (standard axioms so far), `Baker/ExtrapCh3.lean`:
+   - ✅ C8a `proxVanish_step`: the invariant is **exact** vanishing of the proxies
+     (`ProxVanish R T`), so the smallness `ε` of `f` at old points is just the proxy error and
+     does not degrade from step to step. One step: small values → small derivatives
+     (`norm_iteratedDeriv_fG_le`) → approximate Schwarz (`norm_le_of_approx_zeros`) at the new
+     points → a nonzero new proxy would contradict the Liouville-type hypothesis `hlower`.
+   - ✅ C8b `norm_fG_box3_sub_proxy_le`: proxy error `≤ #box · P · S_l · 2e · lLδ'` when
+     `|ℓ̃ₙ − ℓₙ| ≤ δ'` and `lLδ' ≤ 1` (uses the new `termG_natCast_eq`, `norm_termG_box3_le`,
+     `F3_map`).
+   - Remaining: **C8c numerics** with Baker's parameters (`h = ⌊log(kB)⌋`, `L₋₁ = h − 1`,
+     `L = k^{1−1/(4n)}`, `R_J = h k^{εJ}`, `S_J = k/2^J`; take `k = t^{4n}` and `ε = 1/(4n)` so all
+     powers are integer powers of `t`), feeding `hbound` (C6), `herr` (C8b) and `hlower`
+     (C5's `log_norm_ξ3_ge` + `logHeight₁_ξ3_le_places`).
 6. ✅ C6 (standard axioms): `Baker/SizeBox3.lean`. `norm_eval_QP_bakerF_le`
    (`|Q_{c,F,m}(z)| ≤ (m+1) m! C^m 2^{(⌈R⌉+a+h+1)l}`), `norm_fG_box3_le`
    (`|f(z)| ≤ #box · P (m₀+1) m₀! max(LB,1)^{m₀} 2^{(⌈R⌉+L₋₁+h+1)(L+1)} (2(L+1)B²)^T

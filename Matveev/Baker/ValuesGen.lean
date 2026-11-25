@@ -78,6 +78,19 @@ lemma QP_eval_natCast (lam' : (Fin N → ℕ) × ℕ) (Fi : Polynomial K) (m₀ 
   have hc : (A.toData σ ℓ).c (0, lam') = σ (lam'.2 * A.β₀) := by simp [Data.c, toData]
   rw [hc, ← QP_map, ← map_natCast σ l, eval_map_apply]
 
+omit S p in
+/-- **One term at an integer**: `term_i(l) = (∏_r ℓ_r^{m_r}) σ(τ_i) e^{l λₙ (ℓ̃ₙ − ℓₙ)}`. -/
+theorem termG_natCast_eq (i : ι) (m₀ : ℕ) (m : Fin N → ℕ) (l : ℕ) :
+    (A.toData σ ℓ).termG (fun i ↦ (F i).map σ) lam i m₀ m l =
+      (∏ r, ℓ r ^ m r) * σ (A.τG F lam i m₀ m l) *
+        Complex.exp ((l : ℂ) * (lam i).2 * ((σ A.β₀ + ∑ r, σ (A.β r) * ℓ r) - ℓn)) := by
+  have hP : (A.toData σ ℓ).P (0, lam i) m = σ (∏ r, A.γ (0, lam i) r ^ m r) * ∏ r, ℓ r ^ m r := by
+    simp only [Data.P, γ_toData, mul_pow, Finset.prod_mul_distrib, map_prod, map_pow]
+    rfl
+  rw [Data.termG, QP_eval_natCast, hP, exp_natCast_mul_W_gen hℓ hℓn, τG]
+  simp only [map_mul]
+  ring
+
 /-- **Values at integers: proxy plus error.**
 `f_{m₀, m}(l) = (∏_r ℓ_r^{m_r}) σ(ξ)`
 `  + Σ_i p(i) (∏_r ℓ_r^{m_r}) σ(τ_i) (e^{l λₙ (ℓ̃ₙ − ℓₙ)} − 1)`. -/
@@ -86,16 +99,7 @@ theorem fG_natCast_eq (m₀ : ℕ) (m : Fin N → ℕ) (l : ℕ) :
       (∏ r, ℓ r ^ m r) * σ (A.ξG S p F lam m₀ m l) +
         ∑ i ∈ S, (p i : ℂ) * ((∏ r, ℓ r ^ m r) * σ (A.τG F lam i m₀ m l)) *
           (Complex.exp ((l : ℂ) * (lam i).2 * ((σ A.β₀ + ∑ r, σ (A.β r) * ℓ r) - ℓn)) - 1) := by
-  have hterm : ∀ i ∈ S, (A.toData σ ℓ).termG (fun i ↦ (F i).map σ) lam i m₀ m l =
-      (∏ r, ℓ r ^ m r) * σ (A.τG F lam i m₀ m l) *
-        Complex.exp ((l : ℂ) * (lam i).2 * ((σ A.β₀ + ∑ r, σ (A.β r) * ℓ r) - ℓn)) := by
-    intro i _
-    have hP : (A.toData σ ℓ).P (0, lam i) m = σ (∏ r, A.γ (0, lam i) r ^ m r) * ∏ r, ℓ r ^ m r := by
-      simp only [Data.P, γ_toData, mul_pow, Finset.prod_mul_distrib, map_prod, map_pow]
-      rfl
-    rw [Data.termG, QP_eval_natCast, hP, exp_natCast_mul_W_gen hℓ hℓn, τG]
-    simp only [map_mul]
-    ring
+  have hterm := fun i (_ : i ∈ S) ↦ termG_natCast_eq F lam hℓ hℓn i m₀ m l
   rw [Data.fG, Finset.sum_congr rfl fun i hi ↦ by rw [hterm i hi], ξG, map_sum, Finset.mul_sum,
     ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun i _ ↦ ?_
