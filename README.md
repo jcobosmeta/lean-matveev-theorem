@@ -43,6 +43,7 @@ equations like perfect powers in the Fibonacci sequence.
 | Baker Ch. 3 (M5b), C9b: cleared binomial values at `l/k` without `h log h` (odd part of `h!`) (`Matveev/BinomialDenom.lean`) | ✅ proved |
 | Baker Ch. 3 (M5b), C9c: proxies at the points `l/k` and their error (`Matveev/Baker/ValuesFrac.lean`) | ✅ proved |
 | Baker Ch. 3 (M5b), C9d: smallness of the auxiliary function off the integers, e.g. at `l/k` (`Matveev/Baker/SmallFrac.lean`) | ✅ proved |
+| Baker Ch. 3 (M5b), C9e: **Lemma 7**, the proxies vanish at the points `l/k` (Liouville in the field of `k`-th roots, numerics; `LiouvilleFrac`, `Lemma7`, `Lemma7Numerics`, `Lemma7Main`; `Matveev.Baker.AlgData.lemma7`) | ✅ proved (standard axioms only) |
 
 See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the proof strategy, milestones, and what Mathlib
 already provides.

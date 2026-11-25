@@ -60,7 +60,7 @@ Matveev sharpens.
 | C6 ✅ | L3.5 | size `|f(z)| ≤ c^{hk+L|z|}`; Liouville: `|f(l)| < B^{−C/4}` or `|f(l)| > c^{−hk(1+log(l/h))−Ll}` | `SizeBox`, `LiouvilleBox` (B3), plus the `v(l;2h)` denominators and the proxy error | §6 Liouville |
 | C7 ✅ | — | **Approximate interpolation formula** (Baker's (8)): small `f^{(m)}(r)` for `r ≤ R₀`, `m ≤ s` ⇒ small `f` on `|w| ≤ ρ` | **Main new risk** (see below) | **§16 interpolation formula, §17** |
 | C8 ✅ | L3.6 | extrapolation: (3) for `l ≤ h k^{εJ}`, `|m| ≤ k/2^J`, `J < 8n/ε` | `vanishes_step` / `lemma4_step` pattern with C7 instead of the exact Schwarz lemma | §17 extrapolation |
-| C9 | L3.7 | proxies vanish at `l/k`, `0 ≤ l ≤ hk^{4n}` | C7 at the points `l/k`; field `K(α^{1/k})` (`IntermediateField.adjoin`, as in B0), `h(α^{1/k}) = h(α)/k` | **§18 division of the argument** |
+| C9 ✅ | L3.7 | proxies vanish at `l/k`, `0 ≤ l ≤ hk^{4n}` | C7 at the points `l/k`; field `K(α^{1/k})` (`IntermediateField.adjoin`, as in B0), `h(α^{1/k}) = h(α)/k` | **§18 division of the argument** |
 | C10 | §4 | C2 + C3 ⇒ `α^{λ/k} = α^{λ'/k}` for distinct `λ, λ'` ⇒ `Σ b'ᵢ log αᵢ = 2πij/k`, `|b'| ≤ 2L` ⇒ `j = 0` | B6-style; `Complex.exp_eq_one_iff` | §7 |
 | C11 | §4 | Induction on `n` ⇒ Theorem 3.1 | C0, C10; `n = 0` trivial | **§7 inductive assumption** |
 
@@ -215,7 +215,7 @@ little is wasted.
    (`|f(z)| ≤ #box · P (m₀+1) m₀! max(LB,1)^{m₀} 2^{(⌈R⌉+L₋₁+h+1)(L+1)} (2(L+1)B²)^T
    e^{2(N+1)(L+1)B²R}` on `|z| ≤ R`), and `map_bakerF` (the `K`-factors map to the `ℂ`-factors, so
    C5's values are values of this function).
-8. 🔶 C9 (Baker's Lemma 7, "division of the argument"). Why `k`-th roots: at the end (C10)
+8. ✅ C9 (Baker's Lemma 7, "division of the argument"). Why `k`-th roots: at the end (C10)
    a coincidence `w_λ = w_{λ'}` of frequencies must give an integer relation `Σ b_r ℓ_r = 0`
    *without* a `2πi j` term (the induction cannot absorb `2πi`). At the points `l/k` the
    frequencies are `ω_λ = exp(Σ λ_r ℓ_r / k)`, and `ω_λ = ω_{λ'}` gives
@@ -247,5 +247,22 @@ little is wasted.
      `|f(w)| ≤ supB (4/t^m)^{R₀ s} + 2 (N+1)^s · epsB · s R₀ (R₀ (8 e t^{m+1})^{R₀})^s`.
      Taking `s = T` uses all the multiplicity: the gain is `≈ R₀ T m log t = h k (t/2)^{J_max}
      m log t`, which must beat the Liouville loss in `K'` (`≈ [K':ℚ] · h k^{N+2}`) in C9e.
-   - **C9e**: house Liouville in `K'` + numerics ⇒ `ξ'(l/k) = 0` for `0 ≤ l ≤ Y`,
-     `Y ≈ h (L+1)^{n+1}` (enough for the shift-operator argument C3/C10).
+   - ✅ **C9e** (standard axioms): house Liouville in `K'` + numerics ⇒ `ξ'(l/k) = 0` for
+     `0 ≤ l ≤ h Y_c`.
+     * Part A (`Baker/LiouvilleFrac.lean`): `C ξ'` is an algebraic integer of `K'` with
+       `C = fracScale = (k^h 2^{v₂(h!)})^{L+1} δ_α^{(N+1)lL}` (`cleared_F3`, `fracProd_eq`),
+       `house(C ξ') ≤ fracHouse = #box · P · A · G_α^{(N+1)lL}`, and
+       `ξ'_ℂ ≠ 0 ⟹ 1 ≤ C |ξ'_ℂ| H^{D(kD)^{N+1}}` (`one_le_liouville_frac`).
+     * Part B (`Baker/Lemma7.lean`): `ξFrac_eq_zero`: the proxy vanishes if
+       `C (smallFracBound + fracErrBound) H^{D(kD)^{N+1}} < 1`.
+     * Part C (`Baker/Lemma7Numerics.lean`): `lemma7_numerics`, every factor `≤ exp(h · c)`:
+       `C H^{D'} ≤ exp(h Z9)`, Schwarz term `≤ exp(h(…) − U((ma − 6) log 2 − (N+1)B_ℓ))`
+       (`U = h 2^{aJ} T`), the two `δ'` terms `≤ δ' exp(h CE9)`, `δ' exp(h CF9)`. Conditions:
+       `HN9 : Z9 + (N+3)g + gk cP6 + 2 < 2^{aJ} T ((ma − 6) log 2 − (N+1) B_ℓ)` (parameters
+       only; true for `J` large since `2^{aJ}T = k 2^{(a−1)J}` while `Z9 ≈ D' (N+1) Y_c L log G_α`
+       with `D' = D(kD)^{N+1}`), `Hδ9 : log δ' + h(Z9 + CE9 + CF9 + 4) ≤ 0`, and
+       `Y_c ≤ k 2^{a(J+1)}`.
+     * `lemma7` (`Baker/Lemma7Main.lean`): from `lemma6` at `J_max`: `p ≠ 0`, `|p| ≤ P`,
+       `log P ≤ ghk cP6`, the `ProxVanish` chain, and `ξ'(l) = 0` for all `l ≤ h Y_c`.
+       Inputs left to C11: choosing `Y_c` (C10 needs about `2 (L+1)^{N+2}`), `J_max`, `a`, `m`
+       with `HN1`, `HN9`, and `δ' = B^{−C}` with `C` large for `Hδ`, `Hδ9`.
