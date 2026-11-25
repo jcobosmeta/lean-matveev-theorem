@@ -40,6 +40,7 @@ equations like perfect powers in the Fibonacci sequence.
 | Baker Ch. 3 (M5b), C6: size of the Chapter 3 auxiliary function on discs (`Matveev/Baker/SizeBox3.lean`) | ✅ proved |
 | Baker Ch. 3 (M5b), C8: Lemma 6, extrapolation with Baker's parameters (`Matveev/Baker/ExtrapCh3.lean`, `Lemma6Ch3`, `Lemma6Step`, `Lemma6Logs`, `Lemma6Numerics`, `Lemma6`; `Matveev.Baker.AlgData.lemma6`) | ✅ proved (standard axioms only) |
 | Baker Ch. 3 (M5b), C9a: number field of `k`-th roots, degree bound, houses, house Liouville (`Matveev/KummerField.lean`) | ✅ proved |
+| Baker Ch. 3 (M5b), C9b: cleared binomial values at `l/k` without `h log h` (odd part of `h!`) (`Matveev/BinomialDenom.lean`) | ✅ proved |
 
 See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the proof strategy, milestones, and what Mathlib
 already provides.

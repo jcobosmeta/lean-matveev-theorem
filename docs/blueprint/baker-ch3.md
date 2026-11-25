@@ -229,7 +229,8 @@ little is wasted.
      integer `x` (from Mathlib's `norm_norm_le_norm_mul_house_pow`). Crude, but every loss
      stays linear in `h` and the extrapolation gain (`J_max` up to `a(m−1)`) beats any fixed
      power of `k`.
-   - **C9b**: denominators at `l/k`. `Δ(l/k + a; h) = ∏_{i ≤ h}(l + (a+i)k)/(k^h h!)`; with
+   - ✅ **C9b** (`Matveev/BinomialDenom.lean`, standard axioms; `cleared_binomPoly`,
+     `binomNum_le`, `oddFact_dvd_prod`): denominators at `l/k`. `Δ(l/k + a; h) = ∏_{i ≤ h}(l + (a+i)k)/(k^h h!)`; with
      `k` a power of 2 the odd part of `h!` divides `∏(l + (a+i)k)` (pick `y` with
      `k y ≡ l` mod the odd part; then `∏(l + (a+i)k) ≡ k^h ∏(y + a + i) ≡ 0`), so
      `k^h 2^h Δ(l/k + a; h) ∈ ℤ` and no `h log h` appears.
