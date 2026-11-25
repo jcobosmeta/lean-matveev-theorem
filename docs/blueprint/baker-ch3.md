@@ -158,10 +158,23 @@ little is wasted.
    - ✅ C8b `norm_fG_box3_sub_proxy_le`: proxy error `≤ #box · P · S_l · 2e · lLδ'` when
      `|ℓ̃ₙ − ℓₙ| ≤ δ'` and `lLδ' ≤ 1` (uses the new `termG_natCast_eq`, `norm_termG_box3_le`,
      `F3_map`).
-   - Remaining: **C8c numerics** with Baker's parameters (`h = ⌊log(kB)⌋`, `L₋₁ = h − 1`,
-     `L = k^{1−1/(4n)}`, `R_J = h k^{εJ}`, `S_J = k/2^J`; take `k = t^{4n}` and `ε = 1/(4n)` so all
-     powers are integer powers of `t`), feeding `hbound` (C6), `herr` (C8b) and `hlower`
-     (C5's `log_norm_ξ3_ge` + `logHeight₁_ξ3_le_places`).
+   - ✅ C8c prerequisites (`f4eeea8`): `norm_W_le_of_logs` (`|W| ≤ (N+1)L·max(|ℓ_r|, |ℓ̃ₙ|)`,
+     independent of the size `≈ B^D` of the `β`'s; the earlier `norm_W_le` would put `B²` into
+     `exp(R|W|)`), `norm_termG_box3_le_of`, and **separate denominators** in `SiegelCh3`
+     (`δ_α`, `G_α` fixed, to the power `(N+1)lL`; `δ_β`, `G_β` depending on `B`, to the power
+     `m₀+|m| ≤ k`). With a single `δ`, `log |p|` would be `≈ h²L` instead of `≈ hk`.
+   - Remaining: **C8c numerics**. Parameter design, checked by hand against Baker's (10)–(11):
+     * `n = N+1`, `D = [K:ℚ]`; choose an integer `m ≥ m₀(n, D, data)` and `M = 8nm`;
+       `k = t^M`, `ε = 1/M` (so `k^{εJ} = t^J`), `L = k^{1−1/(4n)} = t^{M−2m}`,
+       `h = ⌊log(kB)⌋`, `L₋₁ = h − 1`, `R_J = h t^J`, `S_J = ⌊k/2^J⌋`, `J ≤ 8nM`.
+     * **Schwarz radius `R = R_{K+1} k^{1/(8n)} = R_{K+1} t^m`** (Baker's choice, independent of
+       `ε`), `ρ = R_{K+1}`: gain `R_K S_{K+1} log((t^m − 1)/2) ≈ h k t^K · m log t / 2^{K+1}`.
+     * Losses: `L R ≈ h k t^{K+1−m}` (needs `m ≥ 2`, then `t` large), and the Liouville term
+       `≈ c(D) h k (1 + log(R_{K+1}/h)) = c(D) h k (1 + (K+1) log t)`. At `K = 0` the ratio
+       loss/gain is `≈ 2c(D)/m`, so **`m` must be large in terms of `D`** (Baker: `ε < c^{−1}`).
+     * Counting (C5c): `(L+1)^{n+1}` vs `2D(k+1)^n`: exponent gap `m(6n−2) ≥ 1`.
+     * Uniformity in `B ≥ 2`: every loss is `≤ c(t, m) log B` (as `h ≤ log k + log B + 1`), so
+       `|ℓ̃ₙ − ℓₙ| < B^{−C}` with `C ≥ C₀(t, m)` makes the proxy error and `E` negligible.
 6. ✅ C6 (standard axioms): `Baker/SizeBox3.lean`. `norm_eval_QP_bakerF_le`
    (`|Q_{c,F,m}(z)| ≤ (m+1) m! C^m 2^{(⌈R⌉+a+h+1)l}`), `norm_fG_box3_le`
    (`|f(z)| ≤ #box · P (m₀+1) m₀! max(LB,1)^{m₀} 2^{(⌈R⌉+L₋₁+h+1)(L+1)} (2(L+1)B²)^T
