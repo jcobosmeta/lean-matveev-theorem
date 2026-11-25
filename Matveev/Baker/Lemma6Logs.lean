@@ -25,7 +25,8 @@ lemma log_natCast_add_one_le (T : ℕ) : log ((T : ℝ) + 1) ≤ T := by
 /-- `log T! ≤ T log T`. -/
 lemma log_factorial_le (T : ℕ) : log (T.factorial : ℝ) ≤ T * log T := by
   rw [← log_pow]
-  exact log_le_log (by exact_mod_cast Nat.factorial_pos T) (by exact_mod_cast Nat.factorial_le_pow T)
+  exact log_le_log (by exact_mod_cast Nat.factorial_pos T)
+    (by exact_mod_cast Nat.factorial_le_pow T)
 
 /-- `log (#box) ≤ (N+3) Λ`. -/
 lemma log_card_box3_le {N La L : ℕ} {Λ : ℝ} (hLa : log ((La : ℝ) + 1) ≤ Λ)
@@ -38,7 +39,8 @@ lemma log_card_box3_le {N La L : ℕ} {Λ : ℝ} (hLa : log ((La : ℝ) + 1) ≤
     log_nonneg (by linarith [(Nat.cast_nonneg L : (0 : ℝ) ≤ L)])
   nlinarith
 
-/-- **Size of one term, logarithmically**: `log stBound ≤ 8 T Λ + (R + L₋₁ + h + 2)(L+1) log 2 + R W_b`. -/
+/-- **Size of one term, logarithmically**:
+`log stBound ≤ 8 T Λ + (R + L₋₁ + h + 2)(L+1) log 2 + R W_b`. -/
 lemma log_stBound_le {La L h T : ℕ} {Bc R Wb Λ : ℝ} (hL : 1 ≤ L) (hB : 1 ≤ Bc) (hR : 0 ≤ R)
     (hΛ : 1 ≤ Λ) (hT : log T ≤ Λ) (hL' : log ((L : ℝ) + 1) ≤ Λ) (hBc : log Bc ≤ Λ) :
     log (stBound La L h T Bc R Wb) ≤ 8 * T * Λ + (R + La + h + 2) * (L + 1) * log 2 + R * Wb := by
@@ -46,7 +48,8 @@ lemma log_stBound_le {La L h T : ℕ} {Bc R Wb Λ : ℝ} (hL : 1 ≤ L) (hB : 1 
   have hB0 : 0 < Bc := by linarith
   have hLB : 1 ≤ (L : ℝ) * Bc := by nlinarith
   unfold stBound
-  rw [max_eq_left hLB, log_mul (by positivity) (by positivity), log_mul (by positivity) (by positivity),
+  rw [max_eq_left hLB, log_mul (by positivity) (by positivity),
+    log_mul (by positivity) (by positivity),
     log_mul (by positivity) (by positivity), log_mul (by positivity) (by positivity),
     log_mul (by positivity) (by positivity), log_pow, log_pow, log_pow, log_exp,
     log_mul (by positivity) (by positivity), log_mul (by positivity) (by positivity),
@@ -194,7 +197,6 @@ lemma liouV_le {D N La L h R₁ T P : ℕ} {Bd Hα Hβ Λ : ℝ} (hL : 1 ≤ L) 
     have e3 : (T : ℝ) * (log 2 + log L) ≤ T * (1 + Λ) :=
       mul_le_mul_of_nonneg_left (by linarith) hT0
     have e4 : (T : ℝ) * 1 ≤ T * Λ := mul_le_mul_of_nonneg_left hΛ hT0
-    push_cast at e1
     nlinarith
   unfold liouV
   rw [max_eq_left hnatr]

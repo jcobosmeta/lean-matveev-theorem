@@ -64,8 +64,10 @@ lemma log_V3_step_le {h a K : ℕ} (hh : 1 ≤ h) :
   -- the ratio
   have hratio : ((h : ℝ) * y * z + (2 * h - 1)) / (2 * h - 1) ≤ 2 * y * z := by
     rw [div_le_iff₀ hc0]
-    have h1 : (h : ℝ) * y * z ≤ (2 * h - 1) * (y * z) := by nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ y) (by linarith : (0:ℝ) ≤ z)]
-    have h2 : (2 * (h : ℝ) - 1) ≤ (2 * h - 1) * (y * z) := by nlinarith [one_le_mul_of_one_le_of_one_le hy1 hz1]
+    have hyz : (0 : ℝ) ≤ y * z := mul_nonneg (by linarith) (by linarith)
+    have h1 : (h : ℝ) * y * z ≤ (2 * h - 1) * (y * z) := by nlinarith
+    have h2 : (2 * (h : ℝ) - 1) ≤ (2 * h - 1) * (y * z) := by
+      nlinarith [one_le_mul_of_one_le_of_one_le hy1 hz1]
     nlinarith
   have hlog : log (((h : ℝ) * y * z + (2 * h - 1)) / (2 * h - 1)) ≤
       log 2 + a * K * log 2 + a * log 2 := by
@@ -74,7 +76,10 @@ lemma log_V3_step_le {h a K : ℕ} (hh : 1 ≤ h) :
       log_pow, log_pow]
     push_cast; ring
   have hlog0 : 0 ≤ log (((h : ℝ) * y * z + (2 * h - 1)) / (2 * h - 1)) :=
-    log_nonneg (by rw [le_div_iff₀ hc0]; nlinarith [mul_nonneg (mul_nonneg (by linarith : (0:ℝ) ≤ h) (by linarith : (0:ℝ) ≤ y)) (by linarith : (0:ℝ) ≤ z)])
+    log_nonneg (by
+      rw [le_div_iff₀ hc0]
+      have : (0 : ℝ) ≤ h * y * z := by positivity
+      linarith)
   have hstep : log 2 + a * K * log 2 + a * log 2 + 8 ≤ y * ((a + 1) * log 2 + 8) := by
     have ha0 : (0 : ℝ) ≤ a := Nat.cast_nonneg a
     have hK0 : (0 : ℝ) ≤ K := Nat.cast_nonneg K

@@ -59,7 +59,7 @@ Matveev sharpens.
 | C5 ✅ | L3.4 | Siegel: `p`, not all 0, `|p| ≤ c^{hk}`, proxies vanish for `1 ≤ l ≤ h`, `|m| ≤ k`; hence `|Φ_m(l)| < B^{−C/2}` | `exists_p_vanishes` (B2) with `Δ` coefficients and denominators `v(0;3h)^{m₀}`; new: proxy-vs-true error `|e^{z}−1| ≤ |z|e^{|z|}` | §13, §15 |
 | C6 ✅ | L3.5 | size `|f(z)| ≤ c^{hk+L|z|}`; Liouville: `|f(l)| < B^{−C/4}` or `|f(l)| > c^{−hk(1+log(l/h))−Ll}` | `SizeBox`, `LiouvilleBox` (B3), plus the `v(l;2h)` denominators and the proxy error | §6 Liouville |
 | C7 ✅ | — | **Approximate interpolation formula** (Baker's (8)): small `f^{(m)}(r)` for `r ≤ R₀`, `m ≤ s` ⇒ small `f` on `|w| ≤ ρ` | **Main new risk** (see below) | **§16 interpolation formula, §17** |
-| C8 🔶 | L3.6 | extrapolation: (3) for `l ≤ h k^{εJ}`, `|m| ≤ k/2^J`, `J < 8n/ε` | `vanishes_step` / `lemma4_step` pattern with C7 instead of the exact Schwarz lemma | §17 extrapolation |
+| C8 ✅ | L3.6 | extrapolation: (3) for `l ≤ h k^{εJ}`, `|m| ≤ k/2^J`, `J < 8n/ε` | `vanishes_step` / `lemma4_step` pattern with C7 instead of the exact Schwarz lemma | §17 extrapolation |
 | C9 | L3.7 | proxies vanish at `l/k`, `0 ≤ l ≤ hk^{4n}` | C7 at the points `l/k`; field `K(α^{1/k})` (`IntermediateField.adjoin`, as in B0), `h(α^{1/k}) = h(α)/k` | **§18 division of the argument** |
 | C10 | §4 | C2 + C3 ⇒ `α^{λ/k} = α^{λ'/k}` for distinct `λ, λ'` ⇒ `Σ b'ᵢ log αᵢ = 2πij/k`, `|b'| ≤ 2L` ⇒ `j = 0` | B6-style; `Complex.exp_eq_one_iff` | §7 |
 | C11 | §4 | Induction on `n` ⇒ Theorem 3.1 | C0, C10; `n = 0` trivial | **§7 inductive assumption** |
@@ -143,7 +143,7 @@ little is wasted.
      (`1 ≤ l ≤ R`, `m₀ + |m| ≤ T`). Together with `fG_natCast_eq`, `f_{m₀,m}(l)` is then the small
      proxy error.
    **C5 complete.**
-7. 🔶 C8 (standard axioms so far), `Baker/ExtrapCh3.lean`:
+7. ✅ C8 (standard axioms only), `Baker/ExtrapCh3.lean` … `Baker/Lemma6.lean`:
    - ✅ C7 sharpened (`ApproxSchwarzSharp.lean`, `ApproxSchwarzNat.lean`): the original C7 bound
      `E = ε s |Z| (8R)^{s|Z|}` loses `log log B` with Baker's parameters (it ignores the distances
      between the points). Keeping `|1/Π_a| ≤ ∏_{b≠a}(2/|a−b|)^s` (`norm_hermiteG_le_sharp`) and, for
@@ -163,7 +163,8 @@ little is wasted.
      `exp(R|W|)`), `norm_termG_box3_le_of`, and **separate denominators** in `SiegelCh3`
      (`δ_α`, `G_α` fixed, to the power `(N+1)lL`; `δ_β`, `G_β` depending on `B`, to the power
      `m₀+|m| ≤ k`). With a single `δ`, `log |p|` would be `≈ h²L` instead of `≈ hk`.
-   - Remaining: **C8c numerics**. Parameter design, checked by hand against Baker's (10)–(11):
+   - ✅ **C8c numerics** (`Lemma6Step`, `Lemma6Logs`, `Lemma6Numerics`, `Lemma6`). Parameter
+     design, checked by hand against Baker's (10)–(11):
      * `n = N+1`, `D = [K:ℚ]`; choose an integer `m ≥ m₀(n, D, data)` and `M = 8nm`;
        `k = t^M`, `ε = 1/M` (so `k^{εJ} = t^J`), `L = k^{1−1/(4n)} = t^{M−2m}`,
        `h = ⌊log(kB)⌋`, `L₋₁ = h − 1`, `R_J = h t^J`, `S_J = ⌊k/2^J⌋`, `J ≤ 8nM`.
@@ -188,6 +189,27 @@ little is wasted.
        `T B`, `k·h(β)`) are `o(gain)` as `x → ∞`, uniformly in `K < 8nM` for `x ≥ 2^{c n² m}`.
        (ii)–(iii) `log E`, `log ε` contain `−C log B`; every positive term is `≤ c(x, m) h ≤
        c'(x, m) log B` (`B ≥ 2`), so `C ≥ C₀(x, m)` suffices.
+     * ✅ Stage 3, as formalized. `t = 2^a` (so `S_J = 2^{aM−J}` exactly), `M = mexp N m =
+       8(N+1)m`, steps `J ≤ J_max ≤ a(m−1)` (so `t^{m+1} L ≤ S_{J+1}`).
+       - `proxVanish_step_explicit` (`Lemma6Step`): one step with `M = supB`, `ε = epsB`,
+         `V = liouV`, reduced to (N1) `log M + V + log 4 < R₀ s (m log t − log 4)` and (N3)
+         (the interpolation error, using `R₀! ≥ R₀^{R₀}e^{−R₀}`, which removes Baker's
+         `log h`).
+       - `Lemma6Logs`: `log stBound`, `log supB`, `log epsB`, `log houseBound3`, `liouV` bounded
+         in terms of one scale `Λ = g h` (`log T, log(L+1), log(L₋₁+1), log B_c ≤ Λ`).
+       - `lemma6_numerics`: with the unit `U = R₀ s`, every loss is `≤ c U`. The main one is
+         `(D+1) s log V_{R₁} ≤ 2(D+1)((a+1) log 2 + 8) U` (`log_V3_step_le`). Siegel's
+         `log P ≤ g h k cP6` (`siegelP_bound`) costs `≤ 2 g cP6 U` since `h k ≤ 2U`. The
+         conditions are `HN1 : 2(D+1)((a+1) log 2 + 8) + Q6 < m a log 2` (on `m`, `a`:
+         take `m ≥ 4(D+1)+1` and then `a` large) and `log δ' + h t^{J_max} k · Cδ6 ≤ 0`
+         (on the approximation `|ℓ̃ₙ − ℓₙ| ≤ δ'`).
+       - `lemma6` (`Lemma6`): Siegel (`count_ok` derives the counting condition from `HN1`),
+         then induction on `J`. Output: `p ≠ 0` on the box, `|p| ≤ P`,
+         `log P ≤ g h k cP6`, and `ProxVanish (h−1) L h p (h t^J) (k/2^J)` for all
+         `J ≤ J_max`.
+       - Inputs left to C11: `h ≥ M a log 2`; `log B_c, log G_β, H_β ≤ g h` (from the heights
+         of the `β`'s, `g` a constant times `D`); `ℓ_r ≠ 0`; and choosing `m, a` with `HN1` and
+         `J_max` (`8nM` in Baker; here `≤ a(m−1)`, so `a ≥ 64 n²` roughly).
 6. ✅ C6 (standard axioms): `Baker/SizeBox3.lean`. `norm_eval_QP_bakerF_le`
    (`|Q_{c,F,m}(z)| ≤ (m+1) m! C^m 2^{(⌈R⌉+a+h+1)l}`), `norm_fG_box3_le`
    (`|f(z)| ≤ #box · P (m₀+1) m₀! max(LB,1)^{m₀} 2^{(⌈R⌉+L₋₁+h+1)(L+1)} (2(L+1)B²)^T
