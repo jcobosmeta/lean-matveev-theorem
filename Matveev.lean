@@ -18,6 +18,7 @@ import Matveev.Baker.Lemma6
 import Matveev.KummerField
 import Matveev.BinomialDenom
 import Matveev.Baker.ValuesFrac
+import Matveev.Baker.SmallFrac
 import Matveev.Baker.Lemma8
 import Matveev.Baker.LiouvilleBox
 import Matveev.Baker.QFormula

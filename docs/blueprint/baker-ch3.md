@@ -240,7 +240,12 @@ little is wasted.
      (`f(l/k) = ξ'_ℂ + Σ_i p(i) F_i(l/k) ω^{lλ_i}(e^{(l/k)λₙ(ℓ̃ₙ−ℓₙ)} − 1)` with `ω = e^{ℓ/k}`),
      `norm_fG_frac_sub_le` (error `≤ #box · P · 2^{(⌈l/k⌉+L₋₁+h+1)(L+1)} e^{(l/k)(N+1)LB_ℓ}
      · 2(l/k)Lδ'`).
-   - **C9d**: smallness of `f(l/k)` from `lemma6` at `J = J_max` (approximate Schwarz at
-     `w = l/k`, exact proxy zeros at `1, …, h t^{J_max}` with multiplicity `k/2^{J_max}`).
+   - ✅ **C9d** (`Baker/SmallFrac.lean`, standard axioms): smallness of `f = f_{0,0}` anywhere on
+     `|w| ≤ R₀ t` from `ProxVanish R₀ T` (the output of `lemma6` at `J = J_max`, with
+     `R₀ = h t^{J_max}`, `T = k/2^{J_max}`): `norm_fG_zero_le_of_proxVanish` (approximate
+     Schwarz with all `s ≤ T` derivatives) and `norm_fG_zero_le_explicit`:
+     `|f(w)| ≤ supB (4/t^m)^{R₀ s} + 2 (N+1)^s · epsB · s R₀ (R₀ (8 e t^{m+1})^{R₀})^s`.
+     Taking `s = T` uses all the multiplicity: the gain is `≈ R₀ T m log t = h k (t/2)^{J_max}
+     m log t`, which must beat the Liouville loss in `K'` (`≈ [K':ℚ] · h k^{N+2}`) in C9e.
    - **C9e**: house Liouville in `K'` + numerics ⇒ `ξ'(l/k) = 0` for `0 ≤ l ≤ Y`,
      `Y ≈ h (L+1)^{n+1}` (enough for the shift-operator argument C3/C10).
