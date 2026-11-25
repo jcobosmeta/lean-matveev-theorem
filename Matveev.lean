@@ -15,6 +15,7 @@ import Matveev.Baker.Theorem21
 import Matveev.Baker.UpperBound
 import Matveev.Baker.Values
 import Matveev.Baker.ValuesBaker
+import Matveev.Baker.ValuesBakerPlaces
 import Matveev.Baker.ValuesGen
 import Matveev.Baker.ValuesHeight
 import Matveev.Baker.ValuesPlaces

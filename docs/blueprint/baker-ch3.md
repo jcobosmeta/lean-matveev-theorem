@@ -125,6 +125,18 @@ little is wasted.
    polynomial factors `F i` and frequencies `lam i`, the diagonal chain rule `hasDerivAt_fG`,
    `iteratedDeriv_fG_eq_zero` and the small-values form `norm_iteratedDeriv_fG_le`
    (`|f_m^{(k)}(z)| ≤ (N+1)^k ε`, Baker's (7)). Chapter 2 files are untouched.
-   **Next:** C5/C6 for Baker's choice `F_i = Δ(X + λ₋₁; h)^{λ₀+1}`: values at integers (proxies
-   in `K`, with the `V(x;k)` denominators of C1), size bounds, and the proxy error from
-   `|Λ| < B^{−C}`.
+5. 🔶 C5 (standard axioms so far):
+   - ✅ `Baker/ValuesGen.lean`: proxies `τG`, `ξG ∈ K`; `fG_natCast_eq` (`f(l) = (∏ℓ^m)σ(ξ) +
+     Σ_i p(i)(∏ℓ^m)σ(τ_i)(e^{lλₙ(ℓ̃ₙ−ℓₙ)} − 1)`, `ℓ̃ₙ = σβ₀ + Σσβ_rℓ_r`), and
+     `norm_fG_natCast_sub_le` (error `≤ Σ |p| |∏ℓ^m σ(τ_i)| · 2|lλₙ(ℓ̃ₙ−ℓₙ)|`).
+   - ✅ `Baker/ValuesBaker.lean`: `bakerF h a l = Δ(X+a;h)^l`, `F^{(μ)}(x) = μ! Δ(x+a;h,l,μ)`,
+     `V^m Q_{c,F,m}(x) = Σ_μ n_μ c^{m−μ}` with natural `n_μ ≤ m! V^m 2^{(x+a+h+1)l}`
+     (`BinomialPoly.binomNat`, field-independent).
+   - ✅ `Baker/ValuesBakerPlaces.lean`: Chapter 3 indices `Idx3`, `box3`, `F3`, `lam3`; place-wise
+     bound for `V^{m₀}ξ` (`abv_ξ3_le`) with `bakerQB = m₀! V^{m₀} 2^{(l+L₋₁+h+1)(L+1)} (L+1)^{m₀}`;
+     `logHeight₁_ξ3_le_places`; Liouville `log|σξ| ≥ −h(V^{m₀}ξ) − m₀ log V` (`log_norm_ξ3_ge`).
+   - Remaining: **C5c** Siegel for the Chapter 3 system (rescale `V^{m₀}ξ` by the denominator `δ`
+     of the data to get algebraic integers with house bounds, as in `IntegralTerms.lean`, then
+     `exists_ne_zero_int_vec_sum_eq_zero` on the rows `l ≤ h`, `m₀ + |m| ≤ k`).
+6. **C6** size bound on discs for `fG` with `F3` (analogue of `SizeBox.lean`, using
+   `norm_binomDelta_le` and `QP_eq_sum`).
