@@ -10,6 +10,7 @@ import Matveev.Baker.IntegralTerms
 import Matveev.Baker.Lemma2
 import Matveev.Baker.Lemma4
 import Matveev.Baker.Lemma5
+import Matveev.Baker.Lemma6Ch3
 import Matveev.Baker.Lemma8
 import Matveev.Baker.LiouvilleBox
 import Matveev.Baker.QFormula
