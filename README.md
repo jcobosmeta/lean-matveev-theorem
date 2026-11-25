@@ -45,7 +45,7 @@ equations like perfect powers in the Fibonacci sequence.
 | Baker Ch. 3 (M5b), C9d: smallness of the auxiliary function off the integers, e.g. at `l/k` (`Matveev/Baker/SmallFrac.lean`) | ✅ proved |
 | Baker Ch. 3 (M5b), C9e: **Lemma 7**, the proxies vanish at the points `l/k` (Liouville in the field of `k`-th roots, numerics; `LiouvilleFrac`, `Lemma7`, `Lemma7Numerics`, `Lemma7Main`; `Matveev.Baker.AlgData.lemma7`) | ✅ proved (standard axioms only) |
 | Baker Ch. 3 (M5b), C10a/b: discrete exponential polynomials (replacing the generalized Vandermonde), independence of `Δ(X+a;h)^{b+1}` (Baker's Lemma 2) (`Matveev/ShiftVandermonde.lean`, `Matveev/BinomialIndep.lean`) | ✅ proved |
-| Baker Ch. 3 (M5b), C10c: the integer relation `Σ b_r ℓ_r + bₙ ℓₙ = 0`, `|b| ≤ L`, from the vanishing at `l/k` (`Matveev/Baker/Relation.lean`, `exists_int_relation`) | ✅ proved |
+| Baker Ch. 3 (M5b), C10c: the integer relation `Σ b_r ℓ_r + bₙ ℓₙ = 0`, `\|b\| ≤ L`, from the vanishing at `l/k` (`Matveev/Baker/Relation.lean`, `exists_int_relation`) | ✅ proved |
 | Baker Ch. 3 (M5b), C11a: sized algebraic numbers (common denominator + house bound): conjugate and height bounds, closure under `+`, `·`, inverses (`Matveev/Sized.lean`) | ✅ proved |
 | Baker Ch. 3 (M5b), C11b: the parameters `m = 4D+5`, `J = a(m−1)`, `Y_c = (L+1)^{N+1}(L+2)` satisfy the numerical conditions of Lemma 7 and of the integer relation for all large `a` (`Matveev/Baker/Params.lean`, `params_ok`) | ✅ proved |
 
