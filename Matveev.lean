@@ -10,6 +10,7 @@ import Matveev.Baker.Lemma5
 import Matveev.Baker.Lemma8
 import Matveev.Baker.LiouvilleBox
 import Matveev.Baker.QFormula
+import Matveev.Baker.SiegelCh3
 import Matveev.Baker.SizeBox
 import Matveev.Baker.SizeBox3
 import Matveev.Baker.Theorem21

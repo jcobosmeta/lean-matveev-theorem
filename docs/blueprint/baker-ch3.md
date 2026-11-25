@@ -56,7 +56,7 @@ Matveev sharpens.
 | C2 | L3.2 | `P(x), …, P(x+m), 1, …, x^{n−m−1}` linearly independent | elementary induction on `n` | — |
 | C3 | L3.3 | generalized Vandermonde `det(i^r w_s^i) ≠ 0` | **Replace** by a shift-operator version of `Extraction.lean`: if `u_i = Σ_s P_s(i) w_s^i` (deg `P_s < k`) vanishes for `0 ≤ i < kl` then all `P_s = 0`; apply `∏_{s≠s₀}(E − w_s)^k (E − w_{s₀})^{k−1}` (shift `E`) | §16 interpolation (similar algebra) |
 | C4 ✅ | — | Generalize `AuxFunction.lean` from `z^{j₀}` to arbitrary polynomial factors `P_j(z)` (`Q c P m`: `Q₀ = P`, `Q_{m+1} = Q_m' + cQ_m`); index gets the extra coordinate `λ₋₁` | refactor of B3; diagonal chain rule unchanged | §9 auxiliary functions |
-| C5 | L3.4 | Siegel: `p`, not all 0, `|p| ≤ c^{hk}`, proxies vanish for `1 ≤ l ≤ h`, `|m| ≤ k`; hence `|Φ_m(l)| < B^{−C/2}` | `exists_p_vanishes` (B2) with `Δ` coefficients and denominators `v(0;3h)^{m₀}`; new: proxy-vs-true error `|e^{z}−1| ≤ |z|e^{|z|}` | §13, §15 |
+| C5 ✅ | L3.4 | Siegel: `p`, not all 0, `|p| ≤ c^{hk}`, proxies vanish for `1 ≤ l ≤ h`, `|m| ≤ k`; hence `|Φ_m(l)| < B^{−C/2}` | `exists_p_vanishes` (B2) with `Δ` coefficients and denominators `v(0;3h)^{m₀}`; new: proxy-vs-true error `|e^{z}−1| ≤ |z|e^{|z|}` | §13, §15 |
 | C6 ✅ | L3.5 | size `|f(z)| ≤ c^{hk+L|z|}`; Liouville: `|f(l)| < B^{−C/4}` or `|f(l)| > c^{−hk(1+log(l/h))−Ll}` | `SizeBox`, `LiouvilleBox` (B3), plus the `v(l;2h)` denominators and the proxy error | §6 Liouville |
 | C7 ✅ | — | **Approximate interpolation formula** (Baker's (8)): small `f^{(m)}(r)` for `r ≤ R₀`, `m ≤ s` ⇒ small `f` on `|w| ≤ ρ` | **Main new risk** (see below) | **§16 interpolation formula, §17** |
 | C8 | L3.6 | extrapolation: (3) for `l ≤ h k^{εJ}`, `|m| ≤ k/2^J`, `J < 8n/ε` | `vanishes_step` / `lemma4_step` pattern with C7 instead of the exact Schwarz lemma | §17 extrapolation |
@@ -135,9 +135,17 @@ little is wasted.
    - ✅ `Baker/ValuesBakerPlaces.lean`: Chapter 3 indices `Idx3`, `box3`, `F3`, `lam3`; place-wise
      bound for `V^{m₀}ξ` (`abv_ξ3_le`) with `bakerQB = m₀! V^{m₀} 2^{(l+L₋₁+h+1)(L+1)} (L+1)^{m₀}`;
      `logHeight₁_ξ3_le_places`; Liouville `log|σξ| ≥ −h(V^{m₀}ξ) − m₀ log V` (`log_norm_ξ3_ge`).
-   - Remaining: **C5c** Siegel for the Chapter 3 system (rescale `V^{m₀}ξ` by the denominator `δ`
-     of the data to get algebraic integers with house bounds, as in `IntegralTerms.lean`, then
-     `exists_ne_zero_int_vec_sum_eq_zero` on the rows `l ≤ h`, `m₀ + |m| ≤ k`).
+   - ✅ C5c `Baker/SiegelCh3.lean`: `V3 l La h = V(l; L₋₁+h)`, row scaling
+     `δ^{m₀+|m|+(N+1)lL} V_l^{m₀}`, `scale3_mul_τG` (coefficient `= Qd3 · Γd · Ad`, reusing
+     `IntegralTerms`), integrality, house bound `houseBound3`, and
+     `exists_p_proxies_vanish`: if `2 D R (T+1)^{N+1} ≤ (L₋₁+1)(L+1)^{N+2}`, integers `p`, not all
+     0 on `box3`, `|p| ≤ #box · max(1, C_K · houseBound3)`, with every proxy `ξ_{m₀,m}(l) = 0`
+     (`1 ≤ l ≤ R`, `m₀ + |m| ≤ T`). Together with `fG_natCast_eq`, `f_{m₀,m}(l)` is then the small
+     proxy error.
+   **C5 complete.** Next: C8 (extrapolation of small values, combining C4's
+   `norm_iteratedDeriv_fG_le`, C7's `norm_le_of_approx_zeros`, C6 and the Liouville bound), with
+   Baker's parameters (`h = ⌊log(kB)⌋`, `L₋₁ = h − 1`, `L = k^{1−1/(4n)}`; choose `k = t^{4n}`
+   so that `L` is an integer power, as in Chapter 2).
 6. ✅ C6 (standard axioms): `Baker/SizeBox3.lean`. `norm_eval_QP_bakerF_le`
    (`|Q_{c,F,m}(z)| ≤ (m+1) m! C^m 2^{(⌈R⌉+a+h+1)l}`), `norm_fG_box3_le`
    (`|f(z)| ≤ #box · P (m₀+1) m₀! max(LB,1)^{m₀} 2^{(⌈R⌉+L₋₁+h+1)(L+1)} (2(L+1)B²)^T
