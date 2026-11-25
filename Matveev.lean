@@ -20,6 +20,7 @@ import Matveev.BinomialDenom
 import Matveev.Baker.ValuesFrac
 import Matveev.Baker.SmallFrac
 import Matveev.Baker.LiouvilleFrac
+import Matveev.Baker.Lemma7
 import Matveev.Baker.Lemma8
 import Matveev.Baker.LiouvilleBox
 import Matveev.Baker.QFormula
