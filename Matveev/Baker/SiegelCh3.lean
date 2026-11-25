@@ -89,32 +89,33 @@ lemma pow_mul_QP3 (δ V h l m₀ : ℕ) (i : Idx3 N) (hV : ∀ j < h, l + i.1 + 
   ring
 
 /-- **The rescaled Chapter 3 term.** -/
-theorem scale3_mul_τG (δ V h : ℕ) {La L : ℕ} (l m₀ : ℕ) (m : Fin N → ℕ) {i : Idx3 N}
+theorem scale3_mul_τG (δa δb V h : ℕ) {La L : ℕ} (l m₀ : ℕ) (m : Fin N → ℕ) {i : Idx3 N}
     (hi : i ∈ box3 N La L) (hV : ∀ j < h, l + i.1 + j + 1 ∣ V) :
-    ((δ ^ (m₀ + ∑ r, m r + (N + 1) * (l * L)) * V ^ m₀ : ℕ) : K) *
+    ((δb ^ (m₀ + ∑ r, m r) * δa ^ ((N + 1) * (l * L)) * V ^ m₀ : ℕ) : K) *
         A.τG (F3 K h) lam3 i m₀ m l =
-      A.Qd3 δ V h l m₀ i * A.Γd δ m (0, lam3 i) * A.Ad δ L l (0, lam3 i) := by
+      A.Qd3 δb V h l m₀ i * A.Γd δb m (0, lam3 i) * A.Ad δa L l (0, lam3 i) := by
   have hj : ((0 : ℕ), lam3 i) ∈ box N L := by
     obtain ⟨-, hi2⟩ := mem_box3.mp hi
     obtain ⟨-, h1, h2⟩ := mem_box.mp hi2
     exact mem_box.mpr ⟨Nat.zero_le _, h1, h2⟩
-  rw [← A.pow_mul_QP3 δ V h l m₀ i hV, ← A.pow_mul_prod_γ δ m (0, lam3 i),
-    ← A.pow_mul_prod_α (δ := δ) l hj, τG]
+  rw [← A.pow_mul_QP3 δb V h l m₀ i hV, ← A.pow_mul_prod_γ δb m (0, lam3 i),
+    ← A.pow_mul_prod_α (δ := δa) l hj, τG]
   push_cast
-  rw [pow_add, pow_add]
+  rw [pow_add]
   ring
 
 section Integral
 
-variable {δ : ℕ} (hα : ∀ r, IsIntegral ℤ ((δ : K) * A.α r)) (hαn : IsIntegral ℤ ((δ : K) * A.αn))
-  (hβ : ∀ r, IsIntegral ℤ ((δ : K) * A.β r)) (hβ₀ : IsIntegral ℤ ((δ : K) * A.β₀))
+variable {δa δb : ℕ} (hα : ∀ r, IsIntegral ℤ ((δa : K) * A.α r))
+  (hαn : IsIntegral ℤ ((δa : K) * A.αn))
+  (hβ : ∀ r, IsIntegral ℤ ((δb : K) * A.β r)) (hβ₀ : IsIntegral ℤ ((δb : K) * A.β₀))
 include hα hαn hβ hβ₀
 
 theorem isIntegral_scale3_mul_τG (V h : ℕ) {La L : ℕ} (l m₀ : ℕ) (m : Fin N → ℕ) {i : Idx3 N}
     (hi : i ∈ box3 N La L) (hV : ∀ j < h, l + i.1 + j + 1 ∣ V) :
-    IsIntegral ℤ (((δ ^ (m₀ + ∑ r, m r + (N + 1) * (l * L)) * V ^ m₀ : ℕ) : K) *
+    IsIntegral ℤ (((δb ^ (m₀ + ∑ r, m r) * δa ^ ((N + 1) * (l * L)) * V ^ m₀ : ℕ) : K) *
       A.τG (F3 K h) lam3 i m₀ m l) := by
-  rw [A.scale3_mul_τG δ V h l m₀ m hi hV]
+  rw [A.scale3_mul_τG δa δb V h l m₀ m hi hV]
   refine ((IsIntegral.sum _ fun μ _ ↦ (isIntegral_natCast _).mul (hβ₀.pow _)).mul
     (IsIntegral.prod _ fun r _ ↦ ((isIntegral_natCast _).add
       ((isIntegral_natCast _).mul (hβ r))).pow _)).mul ?_
@@ -127,54 +128,57 @@ end CharZero
 
 section House
 
-variable [NumberField K] {δ : ℕ} {G : ℝ} (hG : 1 ≤ G) (hδG : (δ : ℝ) ≤ G)
-  (hα : ∀ r, house ((δ : K) * A.α r) ≤ G) (hαn : house ((δ : K) * A.αn) ≤ G)
-  (hβ : ∀ r, house ((δ : K) * A.β r) ≤ G) (hβ₀ : house ((δ : K) * A.β₀) ≤ G)
+variable [NumberField K] {δa δb : ℕ} {Ga Gb : ℝ} (hGa : 1 ≤ Ga) (hδGa : (δa : ℝ) ≤ Ga)
+  (hα : ∀ r, house ((δa : K) * A.α r) ≤ Ga) (hαn : house ((δa : K) * A.αn) ≤ Ga)
+  (hGb : 1 ≤ Gb) (hδGb : (δb : ℝ) ≤ Gb)
+  (hβ : ∀ r, house ((δb : K) * A.β r) ≤ Gb) (hβ₀ : house ((δb : K) * A.β₀) ≤ Gb)
 
-include hG hδG hβ₀ in
+include hGb hδGb hβ₀ in
 lemma house_Qd3_le {La L V h l m₀ : ℕ} {i : Idx3 N} (hi : i ∈ box3 N La L)
     (hV : ∀ j < h, l + i.1 + j + 1 ∣ V) :
-    house (A.Qd3 δ V h l m₀ i) ≤ (m₀ + 1) * (bakerQB La L h l m₀ V * G ^ m₀) := by
-  have hG0 : 0 ≤ G := by linarith
+    house (A.Qd3 δb V h l m₀ i) ≤ (m₀ + 1) * (bakerQB La L h l m₀ V * Gb ^ m₀) := by
+  have hGb0 : 0 ≤ Gb := by linarith
   refine (house_sum_le_sum_house _ _).trans ?_
   have hterm : ∀ μ ∈ range (m₀ + 1),
-      house (((bakerCoeff h i.1 (i.2.1 + 1) m₀ l V μ * (lam3 i).2 ^ (m₀ - μ) * δ ^ μ : ℕ) : K) *
-        ((δ : K) * A.β₀) ^ (m₀ - μ)) ≤ bakerQB La L h l m₀ V * G ^ m₀ := by
+      house (((bakerCoeff h i.1 (i.2.1 + 1) m₀ l V μ * (lam3 i).2 ^ (m₀ - μ) * δb ^ μ : ℕ) : K) *
+        ((δb : K) * A.β₀) ^ (m₀ - μ)) ≤ bakerQB La L h l m₀ V * Gb ^ m₀ := by
     intro μ hμ
     have hμ' : μ ≤ m₀ := Nat.lt_succ_iff.mp (mem_range.mp hμ)
     have hN := bakerCoeff_mul_le_bakerQB hi hμ' hV
     have hN' : ((bakerCoeff h i.1 (i.2.1 + 1) m₀ l V μ * (lam3 i).2 ^ (m₀ - μ) : ℕ) : ℝ) ≤
         bakerQB La L h l m₀ V := by exact_mod_cast hN
-    have hh := house_nonneg ((δ : K) * A.β₀)
+    have hh := house_nonneg ((δb : K) * A.β₀)
     have hh' := pow_nonneg hh (m₀ - μ)
     rw [house_natCast_mul, house_pow]
     push_cast at hN' ⊢
-    have e : G ^ μ * G ^ (m₀ - μ) = G ^ m₀ := by rw [← pow_add, Nat.add_sub_cancel' hμ']
+    have e : Gb ^ μ * Gb ^ (m₀ - μ) = Gb ^ m₀ := by rw [← pow_add, Nat.add_sub_cancel' hμ']
     calc (bakerCoeff h i.1 (i.2.1 + 1) m₀ l V μ : ℝ) * ((lam3 i).2 : ℝ) ^ (m₀ - μ) *
-          (δ : ℝ) ^ μ * house ((δ : K) * A.β₀) ^ (m₀ - μ)
-        ≤ (bakerQB La L h l m₀ V : ℝ) * G ^ μ * G ^ (m₀ - μ) := by gcongr
-      _ = bakerQB La L h l m₀ V * G ^ m₀ := by rw [mul_assoc, e]
-  calc ∑ μ ∈ range (m₀ + 1), _ ≤ ∑ _μ ∈ range (m₀ + 1), bakerQB La L h l m₀ V * G ^ m₀ :=
+          (δb : ℝ) ^ μ * house ((δb : K) * A.β₀) ^ (m₀ - μ)
+        ≤ (bakerQB La L h l m₀ V : ℝ) * Gb ^ μ * Gb ^ (m₀ - μ) := by gcongr
+      _ = bakerQB La L h l m₀ V * Gb ^ m₀ := by rw [mul_assoc, e]
+  calc ∑ μ ∈ range (m₀ + 1), _ ≤ ∑ _μ ∈ range (m₀ + 1), bakerQB La L h l m₀ V * Gb ^ m₀ :=
         sum_le_sum hterm
     _ = _ := by simp
 
-include hG hδG hα hαn hβ hβ₀ in
+include hGa hδGa hα hαn hGb hδGb hβ hβ₀ in
 /-- House of a rescaled Chapter 3 coefficient. -/
 theorem house_scale3_mul_τG_le {La L V h l m₀ : ℕ} (m : Fin N → ℕ) {i : Idx3 N}
     (hi : i ∈ box3 N La L) (hV : ∀ j < h, l + i.1 + j + 1 ∣ V) :
-    house (((δ ^ (m₀ + ∑ r, m r + (N + 1) * (l * L)) * V ^ m₀ : ℕ) : K) *
+    house (((δb ^ (m₀ + ∑ r, m r) * δa ^ ((N + 1) * (l * L)) * V ^ m₀ : ℕ) : K) *
         A.τG (F3 K h) lam3 i m₀ m l) ≤
-      (m₀ + 1) * (bakerQB La L h l m₀ V * G ^ m₀) * (2 * (L + 1) * G) ^ (∑ r, m r) *
-        G ^ ((N + 1) * (l * L)) := by
+      (m₀ + 1) * (bakerQB La L h l m₀ V * Gb ^ m₀) * (2 * (L + 1) * Gb) ^ (∑ r, m r) *
+        Ga ^ ((N + 1) * (l * L)) := by
   have hj : ((0 : ℕ), lam3 i) ∈ box N L := by
     obtain ⟨-, hi2⟩ := mem_box3.mp hi
     obtain ⟨-, h1, h2⟩ := mem_box.mp hi2
     exact mem_box.mpr ⟨Nat.zero_le _, h1, h2⟩
-  rw [A.scale3_mul_τG δ V h l m₀ m hi hV]
+  have hGa0 : 0 ≤ Ga := by linarith
+  have hGb0 : 0 ≤ Gb := by linarith
+  rw [A.scale3_mul_τG δa δb V h l m₀ m hi hV]
   refine (house_mul_le _ _).trans ?_
-  refine mul_le_mul ((house_mul_le _ _).trans ?_) (A.house_Ad_le hG hδG hα hαn hj l)
+  refine mul_le_mul ((house_mul_le _ _).trans ?_) (A.house_Ad_le hGa hδGa hα hαn hj l)
     (house_nonneg _) (by positivity)
-  exact mul_le_mul (A.house_Qd3_le hG hδG hβ₀ hi hV) (A.house_Γd_le hG hδG hβ hj m)
+  exact mul_le_mul (A.house_Qd3_le hGb hδGb hβ₀ hi hV) (A.house_Γd_le hGb hδGb hβ hj m)
     (house_nonneg _) (by positivity)
 
 end House
@@ -182,14 +186,14 @@ end House
 end AlgData
 
 /-- A uniform house bound for the Chapter 3 system with rows `l ≤ R`, `m₀ + Σ m ≤ T`. -/
-noncomputable def houseBound3 (N : ℕ) (G : ℝ) (La L h R T : ℕ) : ℝ :=
-  (T + 1) * (bakerQB La L h R T (V3 R La h) * G ^ T) * (2 * (L + 1) * G) ^ T *
-    G ^ ((N + 1) * (R * L))
+noncomputable def houseBound3 (N : ℕ) (Ga Gb : ℝ) (La L h R T : ℕ) : ℝ :=
+  (T + 1) * (bakerQB La L h R T (V3 R La h) * Gb ^ T) * (2 * (L + 1) * Gb) ^ T *
+    Ga ^ ((N + 1) * (R * L))
 
-lemma one_le_houseBound3 {N : ℕ} {G : ℝ} (hG : 1 ≤ G) (La L h R T : ℕ) :
-    1 ≤ houseBound3 N G La L h R T := by
+lemma one_le_houseBound3 {N : ℕ} {Ga Gb : ℝ} (hGa : 1 ≤ Ga) (hGb : 1 ≤ Gb) (La L h R T : ℕ) :
+    1 ≤ houseBound3 N Ga Gb La L h R T := by
   have hL : (0 : ℝ) ≤ L := Nat.cast_nonneg L
-  have h2 : 1 ≤ 2 * ((L : ℝ) + 1) * G := by nlinarith
+  have h2 : 1 ≤ 2 * ((L : ℝ) + 1) * Gb := by nlinarith
   have hT : (1 : ℝ) ≤ T + 1 := by linarith [(Nat.cast_nonneg T : (0 : ℝ) ≤ T)]
   have hQB : (1 : ℝ) ≤ bakerQB La L h R T (V3 R La h) := by
     have : 0 < bakerQB La L h R T (V3 R La h) := by
@@ -199,8 +203,8 @@ lemma one_le_houseBound3 {N : ℕ} {G : ℝ} (hG : 1 ≤ G) (La L h R T : ℕ) :
     exact_mod_cast this
   unfold houseBound3
   refine one_le_mul_of_one_le_of_one_le (one_le_mul_of_one_le_of_one_le
-    (one_le_mul_of_one_le_of_one_le hT (one_le_mul_of_one_le_of_one_le hQB (one_le_pow₀ hG)))
-      (one_le_pow₀ h2)) (one_le_pow₀ hG)
+    (one_le_mul_of_one_le_of_one_le hT (one_le_mul_of_one_le_of_one_le hQB (one_le_pow₀ hGb)))
+      (one_le_pow₀ h2)) (one_le_pow₀ hGa)
 
 namespace AlgData
 
@@ -210,17 +214,17 @@ variable {K : Type*} [Field K] [NumberField K] {N : ℕ} {A : AlgData K N}
 `2 D R (T+1)^{N+1} ≤ (L₋₁+1)(L+1)^{N+2}`, there are integers `p(i)`, not all zero on the box, with
 `|p(i)| ≤ (L₋₁+1)(L+1)^{N+2} max(1, C_K · houseBound3)`, such that all the proxies vanish:
 `ξ_{m₀, m}(l) = 0` for `1 ≤ l ≤ R`, `m₀ + Σ m ≤ T`. -/
-theorem exists_p_proxies_vanish {δ : ℕ} (hδ : 0 < δ) {G : ℝ} (hG : 1 ≤ G)
-    (hδG : (δ : ℝ) ≤ G)
-    (iα : ∀ r, IsIntegral ℤ ((δ : K) * A.α r)) (iαn : IsIntegral ℤ ((δ : K) * A.αn))
-    (iβ : ∀ r, IsIntegral ℤ ((δ : K) * A.β r)) (iβ₀ : IsIntegral ℤ ((δ : K) * A.β₀))
-    (gα : ∀ r, house ((δ : K) * A.α r) ≤ G) (gαn : house ((δ : K) * A.αn) ≤ G)
-    (gβ : ∀ r, house ((δ : K) * A.β r) ≤ G) (gβ₀ : house ((δ : K) * A.β₀) ≤ G)
+theorem exists_p_proxies_vanish {δa δb : ℕ} (hδa : 0 < δa) (hδb : 0 < δb) {Ga Gb : ℝ}
+    (hGa : 1 ≤ Ga) (hδGa : (δa : ℝ) ≤ Ga) (hGb : 1 ≤ Gb) (hδGb : (δb : ℝ) ≤ Gb)
+    (iα : ∀ r, IsIntegral ℤ ((δa : K) * A.α r)) (iαn : IsIntegral ℤ ((δa : K) * A.αn))
+    (iβ : ∀ r, IsIntegral ℤ ((δb : K) * A.β r)) (iβ₀ : IsIntegral ℤ ((δb : K) * A.β₀))
+    (gα : ∀ r, house ((δa : K) * A.α r) ≤ Ga) (gαn : house ((δa : K) * A.αn) ≤ Ga)
+    (gβ : ∀ r, house ((δb : K) * A.β r) ≤ Gb) (gβ₀ : house ((δb : K) * A.β₀) ≤ Gb)
     (La L h R T : ℕ)
     (hcount : 2 * (R * (T + 1) ^ (N + 1) * Module.finrank ℚ K) ≤ (La + 1) * (L + 1) ^ (N + 2)) :
     ∃ p : Idx3 N → ℤ, (∃ i ∈ box3 N La L, p i ≠ 0) ∧
       (∀ i, (|p i| : ℝ) ≤ ((La : ℝ) + 1) * ((L : ℝ) + 1) ^ (N + 2) *
-        max 1 (siegelConst K * houseBound3 N G La L h R T)) ∧
+        max 1 (siegelConst K * houseBound3 N Ga Gb La L h R T)) ∧
       ∀ l m₀ (m : Fin N → ℕ), 1 ≤ l → l ≤ R → m₀ + ∑ r, m r ≤ T →
         A.ξG (box3 N La L) p (F3 K h) lam3 m₀ m l = 0 := by
   classical
@@ -228,28 +232,28 @@ theorem exists_p_proxies_vanish {δ : ℕ} (hδ : 0 < δ) {G : ℝ} (hG : 1 ≤ 
     fun l i hi j hj ↦ dvd_V3 (mem_box3.mp hi).1 hj
   -- the linear system
   let a : rows N R T → box3 N La L → 𝓞 K := fun row i ↦
-    ⟨((δ ^ (row.1.2.1 + ∑ r, row.1.2.2 r + (N + 1) * (row.1.1 * L)) *
+    ⟨((δb ^ (row.1.2.1 + ∑ r, row.1.2.2 r) * δa ^ ((N + 1) * (row.1.1 * L)) *
         V3 row.1.1 La h ^ row.1.2.1 : ℕ) : K) * A.τG (F3 K h) lam3 i.1 row.1.2.1 row.1.2.2 row.1.1,
       A.isIntegral_scale3_mul_τG iα iαn iβ iβ₀ _ h _ _ _ i.2 (hVi _ _ i.2)⟩
-  have hA : ∀ row i, house (a row i : K) ≤ houseBound3 N G La L h R T := by
+  have hA : ∀ row i, house (a row i : K) ≤ houseBound3 N Ga Gb La L h R T := by
     rintro ⟨⟨l, m₀, m⟩, hrow⟩ ⟨i, hi⟩
     obtain ⟨hl, hm⟩ := Finset.mem_product.mp hrow
     rw [Finset.mem_Icc] at hl
     have hm' := mem_orders.mp hm
     simp only at hm'
-    have hG0 : 0 ≤ G := by linarith
+    have hGb0 : 0 ≤ Gb := by linarith
     have hL0 : (0 : ℝ) ≤ L := Nat.cast_nonneg L
-    have h2 : 1 ≤ 2 * ((L : ℝ) + 1) * G := by nlinarith
-    refine (A.house_scale3_mul_τG_le hG hδG gα gαn gβ gβ₀ m hi (hVi l i hi)).trans ?_
+    have h2 : 1 ≤ 2 * ((L : ℝ) + 1) * Gb := by nlinarith
+    refine (A.house_scale3_mul_τG_le hGa hδGa gα gαn hGb hδGb gβ gβ₀ m hi (hVi l i hi)).trans ?_
     unfold houseBound3
     have e1 : ((m₀ : ℝ) + 1) ≤ T + 1 := by exact_mod_cast (by omega : m₀ + 1 ≤ T + 1)
     have e2 : (bakerQB La L h l m₀ (V3 l La h) : ℝ) ≤ bakerQB La L h R T (V3 R La h) := by
       exact_mod_cast bakerQB_le_bakerQB hl.2 (by omega)
-    have e3 : G ^ m₀ ≤ G ^ T := pow_le_pow_right₀ hG (by omega)
-    have e4 : (2 * ((L : ℝ) + 1) * G) ^ (∑ r, m r) ≤ (2 * ((L : ℝ) + 1) * G) ^ T :=
+    have e3 : Gb ^ m₀ ≤ Gb ^ T := pow_le_pow_right₀ hGb (by omega)
+    have e4 : (2 * ((L : ℝ) + 1) * Gb) ^ (∑ r, m r) ≤ (2 * ((L : ℝ) + 1) * Gb) ^ T :=
       pow_le_pow_right₀ h2 (by omega)
-    have e5 : G ^ ((N + 1) * (l * L)) ≤ G ^ ((N + 1) * (R * L)) :=
-      pow_le_pow_right₀ hG (Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ hl.2))
+    have e5 : Ga ^ ((N + 1) * (l * L)) ≤ Ga ^ ((N + 1) * (R * L)) :=
+      pow_le_pow_right₀ hGa (Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ hl.2))
     gcongr
   -- counting
   set D := Module.finrank ℚ K
@@ -274,7 +278,7 @@ theorem exists_p_proxies_vanish {δ : ℕ} (hδ : 0 < δ) {G : ℝ} (hG : 1 ≤ 
     exact hx0 (funext fun i ↦ by rw [← hpx i]; exact hcon i i.2)
   · intro i
     have hbase : 1 ≤ (Fintype.card (box3 N La L) : ℝ) *
-        max 1 (siegelConst K * houseBound3 N G La L h R T) :=
+        max 1 (siegelConst K * houseBound3 N Ga Gb La L h R T) :=
       one_le_mul_of_one_le_of_one_le (by exact_mod_cast hNu) (le_max_left _ _)
     have hexp : ((Fintype.card (rows N R T) * D : ℕ) : ℝ) /
         ((Fintype.card (box3 N La L) : ℝ) - (Fintype.card (rows N R T) * D : ℕ)) ≤ 1 := by
@@ -286,10 +290,11 @@ theorem exists_p_proxies_vanish {δ : ℕ} (hδ : 0 < δ) {G : ℝ} (hG : 1 ≤ 
       push_cast at h1 ⊢
       linarith
     have hbd : ((Fintype.card (box3 N La L) : ℝ) *
-        max 1 (siegelConst K * houseBound3 N G La L h R T)) ^
+        max 1 (siegelConst K * houseBound3 N Ga Gb La L h R T)) ^
         (((Fintype.card (rows N R T) * D : ℕ) : ℝ) /
           ((Fintype.card (box3 N La L) : ℝ) - (Fintype.card (rows N R T) * D : ℕ))) ≤
-        (Fintype.card (box3 N La L) : ℝ) * max 1 (siegelConst K * houseBound3 N G La L h R T) := by
+        (Fintype.card (box3 N La L) : ℝ) *
+          max 1 (siegelConst K * houseBound3 N Ga Gb La L h R T) := by
       simpa using Real.rpow_le_rpow_of_exponent_le hbase hexp
     rw [hcardβ] at hbd
     push_cast at hbd
@@ -304,16 +309,18 @@ theorem exists_p_proxies_vanish {δ : ℕ} (hδ : 0 < δ) {G : ℝ} (hG : 1 ≤ 
     have hrow : (l, m₀, m) ∈ rows N R T :=
       Finset.mem_product.mpr ⟨Finset.mem_Icc.mpr ⟨hl1, hlR⟩, mem_orders.mpr hm⟩
     have hsol := hxsol ⟨(l, m₀, m), hrow⟩
-    have hscale : (((δ ^ (m₀ + ∑ r, m r + (N + 1) * (l * L)) * V3 l La h ^ m₀ : ℕ)) : K) ≠ 0 := by
-      have : δ ^ (m₀ + ∑ r, m r + (N + 1) * (l * L)) * V3 l La h ^ m₀ ≠ 0 :=
-        mul_ne_zero (pow_ne_zero _ hδ.ne') (pow_ne_zero _ (V3_pos l La h).ne')
+    have hscale :
+        (((δb ^ (m₀ + ∑ r, m r) * δa ^ ((N + 1) * (l * L)) * V3 l La h ^ m₀ : ℕ)) : K) ≠ 0 := by
+      have : δb ^ (m₀ + ∑ r, m r) * δa ^ ((N + 1) * (l * L)) * V3 l La h ^ m₀ ≠ 0 :=
+        mul_ne_zero (mul_ne_zero (pow_ne_zero _ hδb.ne') (pow_ne_zero _ hδa.ne'))
+          (pow_ne_zero _ (V3_pos l La h).ne')
       exact_mod_cast this
-    have : (((δ ^ (m₀ + ∑ r, m r + (N + 1) * (l * L)) * V3 l La h ^ m₀ : ℕ)) : K) *
+    have : (((δb ^ (m₀ + ∑ r, m r) * δa ^ ((N + 1) * (l * L)) * V3 l La h ^ m₀ : ℕ)) : K) *
         A.ξG (box3 N La L) p (F3 K h) lam3 m₀ m l = 0 := by
       rw [← hsol, ξG, mul_sum, ← sum_coe_sort (box3 N La L)]
       refine sum_congr rfl fun i _ ↦ ?_
       simp only [a, hpx i]
-      change _ = (((δ ^ (m₀ + ∑ r, m r + (N + 1) * (l * L)) * V3 l La h ^ m₀ : ℕ) : K) *
+      change _ = (((δb ^ (m₀ + ∑ r, m r) * δa ^ ((N + 1) * (l * L)) * V3 l La h ^ m₀ : ℕ) : K) *
         A.τG (F3 K h) lam3 i m₀ m l) * (x i : K)
       ring
     exact (mul_eq_zero.mp this).resolve_left hscale

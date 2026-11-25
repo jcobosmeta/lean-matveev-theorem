@@ -48,6 +48,28 @@ lemma W_eq_gen (lam' : (Fin N → ℕ) × ℕ) :
   simp only [this]
   ring
 
+/-- **The frequencies are bounded by the logarithms alone**: for `lam'` in the box,
+`|W| ≤ (N+1) L Bℓ` if `|ℓ_r| ≤ Bℓ` and `|ℓ̃ₙ| ≤ Bℓ`, where `ℓ̃ₙ = σ β₀ + Σ_r σ(β_r) ℓ_r`. -/
+lemma norm_W_le_of_logs {L : ℕ} {Bℓ : ℝ} (hℓc : ∀ r, ‖ℓ r‖ ≤ Bℓ)
+    (hlt : ‖σ A.β₀ + ∑ r, σ (A.β r) * ℓ r‖ ≤ Bℓ) {lam' : (Fin N → ℕ) × ℕ}
+    (hlam : (∀ r, lam'.1 r ≤ L) ∧ lam'.2 ≤ L) :
+    ‖(A.toData σ ℓ).W (0, lam')‖ ≤ (N + 1) * L * Bℓ := by
+  have hB0 : 0 ≤ Bℓ := (norm_nonneg _).trans hlt
+  rw [W_eq_gen]
+  refine (norm_add_le _ _).trans ?_
+  have hs : ‖∑ r, (lam'.1 r : ℂ) * ℓ r‖ ≤ N * (L * Bℓ) := by
+    refine (norm_sum_le _ _).trans ?_
+    calc ∑ r, ‖(lam'.1 r : ℂ) * ℓ r‖ ≤ ∑ _r : Fin N, (L : ℝ) * Bℓ := by
+          refine Finset.sum_le_sum fun r _ ↦ ?_
+          rw [norm_mul, Complex.norm_natCast]
+          exact mul_le_mul (by exact_mod_cast hlam.1 r) (hℓc r) (norm_nonneg _)
+            (Nat.cast_nonneg _)
+      _ = N * (L * Bℓ) := by simp
+  have hn : ‖(lam'.2 : ℂ) * (σ A.β₀ + ∑ r, σ (A.β r) * ℓ r)‖ ≤ L * Bℓ := by
+    rw [norm_mul, Complex.norm_natCast]
+    exact mul_le_mul (by exact_mod_cast hlam.2) hlt (norm_nonneg _) (Nat.cast_nonneg _)
+  nlinarith
+
 variable (hℓ : ∀ r, Complex.exp (ℓ r) = σ (A.α r)) (hℓn : Complex.exp ℓn = σ A.αn)
 include hℓ hℓn
 

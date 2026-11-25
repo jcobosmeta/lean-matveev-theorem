@@ -173,6 +173,42 @@ theorem norm_termG_box3_le {La L h : ℕ} {B R : ℝ} (hB : 1 ≤ B) (hβ : ∀ 
   rw [termG, norm_mul, norm_mul]
   gcongr
 
+/-- **Size of one term, with a given frequency bound** `|W_i| ≤ Wb` (for instance from
+`AlgData.norm_W_le_of_logs`, independent of the size of the `β`'s). -/
+theorem norm_termG_box3_le_of {La L h : ℕ} {B R Wb : ℝ} (hB : 1 ≤ B) (hβ : ∀ r, ‖D.β r‖ ≤ B)
+    (hβ₀ : ‖D.β₀‖ ≤ B) (hℓ : ∀ r, ‖D.ℓ r‖ ≤ B) {T m₀ : ℕ} {m : Fin N → ℕ}
+    (hm : m₀ + ∑ r, m r ≤ T) (hR : 0 ≤ R) {z : ℂ} (hz : ‖z‖ ≤ R) {i : Idx3 N}
+    (hi : i ∈ box3 N La L) (hW : ‖D.W (0, lam3 i)‖ ≤ Wb) :
+    ‖D.termG (F3 ℂ h) lam3 i m₀ m z‖ ≤
+      (m₀ + 1) * m₀.factorial * max ((L : ℝ) * B) 1 ^ m₀ *
+        2 ^ ((⌈R⌉₊ + La + h + 1) * (L + 1)) * (2 * (L + 1) * B ^ 2) ^ T * exp (R * Wb) := by
+  have hB0 : 0 ≤ B := by linarith
+  obtain ⟨hi1, hi2⟩ := mem_box3.mp hi
+  have hj : ((0 : ℕ), lam3 i) ∈ box N L := by
+    obtain ⟨-, h1, h2⟩ := mem_box.mp hi2
+    exact mem_box.mpr ⟨Nat.zero_le _, h1, h2⟩
+  have hc : ‖D.c (0, lam3 i)‖ ≤ max ((L : ℝ) * B) 1 := by
+    obtain ⟨-, -, h2⟩ := mem_box.mp hi2
+    rw [c, norm_mul, Complex.norm_natCast]
+    refine le_trans ?_ (le_max_left _ _)
+    exact mul_le_mul (by exact_mod_cast h2) hβ₀ (norm_nonneg _) (Nat.cast_nonneg _)
+  have hQ := norm_eval_QP_bakerF_le (D.c (0, lam3 i)) z h i.1 (i.2.1 + 1) m₀ hc
+    (le_max_right _ _) hz
+  have hQ' : ‖(QP (D.c (0, lam3 i)) (F3 ℂ h i) m₀).eval z‖ ≤
+      (m₀ + 1) * m₀.factorial * max ((L : ℝ) * B) 1 ^ m₀ *
+        2 ^ ((⌈R⌉₊ + La + h + 1) * (L + 1)) := by
+    refine hQ.trans ?_
+    gcongr
+    · norm_num
+    · obtain ⟨h0, -, -⟩ := mem_box.mp hi2
+      omega
+  have hP := D.norm_P_le hB hβ hℓ hj m (T := T) (by omega)
+  have hexp : ‖Complex.exp (z * D.W (0, lam3 i))‖ ≤ exp (R * Wb) :=
+    (Complex.norm_exp_le_exp_norm _).trans (exp_le_exp.mpr (by
+      rw [norm_mul]; exact mul_le_mul hz hW (norm_nonneg _) hR))
+  rw [termG, norm_mul, norm_mul]
+  gcongr
+
 end Data
 
 end Matveev.Baker

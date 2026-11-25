@@ -124,16 +124,17 @@ theorem norm_fG_box3_sub_proxy_le [CharZero K] {ℓn : ℂ}
     (hβ₀c : ‖σ A.β₀‖ ≤ B) (hℓc : ∀ r, ‖ℓ r‖ ≤ B) (p : Idx3 N → ℤ)
     (hp : ∀ i ∈ box3 N La L, ((p i).natAbs : ℝ) ≤ P) {T m₀ : ℕ} {m : Fin N → ℕ}
     (hm : m₀ + ∑ r, m r ≤ T) (l : ℕ)
-    (hΛ : ‖(σ A.β₀ + ∑ r, σ (A.β r) * ℓ r) - ℓn‖ ≤ δ') (hsmall : (l : ℝ) * L * δ' ≤ 1) :
+    (hΛ : ‖(σ A.β₀ + ∑ r, σ (A.β r) * ℓ r) - ℓn‖ ≤ δ') (hsmall : (l : ℝ) * L * δ' ≤ 1) {Wb : ℝ}
+    (hW : ∀ i ∈ box3 N La L, ‖(A.toData σ ℓ).W (0, lam3 i)‖ ≤ Wb) :
     ‖(A.toData σ ℓ).fG (box3 N La L) (fun i ↦ (p i : ℂ)) (F3 ℂ h) lam3 m₀ m l -
         (∏ r, ℓ r ^ m r) * σ (A.ξG (box3 N La L) p (F3 K h) lam3 m₀ m l)‖ ≤
       (box3 N La L).card * (P * ((m₀ + 1) * m₀.factorial * max ((L : ℝ) * B) 1 ^ m₀ *
         2 ^ ((⌈(l : ℝ)⌉₊ + La + h + 1) * (L + 1)) * (2 * (L + 1) * B ^ 2) ^ T *
-        Real.exp (2 * (N + 1) * (L + 1) * B ^ 2 * l)) * (2 * Real.exp 1 * (l * L * δ'))) := by
+        Real.exp (l * Wb)) * (2 * Real.exp 1 * (l * L * δ'))) := by
   set Λ' := (σ A.β₀ + ∑ r, σ (A.β r) * ℓ r) - ℓn
   set St : ℝ := (m₀ + 1) * m₀.factorial * max ((L : ℝ) * B) 1 ^ m₀ *
     2 ^ ((⌈(l : ℝ)⌉₊ + La + h + 1) * (L + 1)) * (2 * (L + 1) * B ^ 2) ^ T *
-    Real.exp (2 * (N + 1) * (L + 1) * B ^ 2 * l) with hSt
+    Real.exp (l * Wb) with hSt
   have hδ0 : 0 ≤ δ' := (norm_nonneg _).trans hΛ
   have hz : ∀ i ∈ box3 N La L, ‖(l : ℂ) * (lam3 i).2 * Λ'‖ ≤ l * L * δ' := fun i hi ↦ by
     obtain ⟨-, hi2⟩ := mem_box3.mp hi
@@ -156,8 +157,8 @@ theorem norm_fG_box3_sub_proxy_le [CharZero K] {ℓn : ℂ}
         (A.toData σ ℓ).termG (F3 ℂ h) lam3 i m₀ m l *
           Complex.exp (-((l : ℂ) * (lam3 i).2 * Λ')) := by
       rw [hT, mul_assoc, ← Complex.exp_add, add_neg_cancel, Complex.exp_zero, mul_one]
-    have hsize := (A.toData σ ℓ).norm_termG_box3_le (h := h) hB hβc hβ₀c hℓc hm
-      (Nat.cast_nonneg l) (z := (l : ℂ)) (by rw [Complex.norm_natCast]) hi
+    have hsize := (A.toData σ ℓ).norm_termG_box3_le_of (h := h) hB hβc hβ₀c hℓc hm
+      (Nat.cast_nonneg l) (z := (l : ℂ)) (by rw [Complex.norm_natCast]) hi (hW i hi)
     have hexp : ‖Complex.exp (-((l : ℂ) * (lam3 i).2 * Λ'))‖ ≤ Real.exp 1 :=
       (Complex.norm_exp_le_exp_norm _).trans (Real.exp_le_exp.mpr (by
         rw [norm_neg]; exact (hz i hi).trans hsmall))
