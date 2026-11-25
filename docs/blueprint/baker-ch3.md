@@ -62,7 +62,7 @@ Matveev sharpens.
 | C8 ✅ | L3.6 | extrapolation: (3) for `l ≤ h k^{εJ}`, `|m| ≤ k/2^J`, `J < 8n/ε` | `vanishes_step` / `lemma4_step` pattern with C7 instead of the exact Schwarz lemma | §17 extrapolation |
 | C9 ✅ | L3.7 | proxies vanish at `l/k`, `0 ≤ l ≤ hk^{4n}` | C7 at the points `l/k`; field `K(α^{1/k})` (`IntermediateField.adjoin`, as in B0), `h(α^{1/k}) = h(α)/k` | **§18 division of the argument** |
 | C10 ✅ | §4 | C2 + C3 ⇒ `α^{λ/k} = α^{λ'/k}` for distinct `λ, λ'` ⇒ `Σ b'ᵢ log αᵢ = 2πij/k`, `|b'| ≤ 2L` ⇒ `j = 0` | B6-style; `Complex.exp_eq_one_iff` | §7 |
-| C11 | §4 | Induction on `n` ⇒ Theorem 3.1 | C0, C10; `n = 0` trivial | **§7 inductive assumption** |
+| C11 🔶 | §4 | Induction on `n` ⇒ Theorem 3.1 (plan in step 10 below) | C0, C10; `n = 0` trivial | **§7 inductive assumption** |
 
 ## Main risk: the approximate interpolation formula (C7)
 
@@ -287,3 +287,54 @@ little is wasted.
      (C10b), contradicting `lemma7`. So `ω_λ = ω_{λ'}` for some `λ ≠ λ'`:
      `Σ_r (λ−λ')_r ℓ_r + (λ−λ')ₙ ℓₙ = 2πi j k`, and `|·| ≤ 2(N+1) L B_ℓ < 2πk` gives `j = 0`:
      an integer relation with coefficients `≤ L`, the input of the induction (C11).
+10. 🔶 **C11 plan: parameters, elimination, induction ⇒ Theorem 3.1.**
+
+    **Form of the theorem.** Theorem 3.1 is not part of the contract (`Statement.lean` is
+    Matveev's multiplicative form), so we choose the form that the proof needs. We measure the
+    `β`'s by *integrality data* instead of heights:
+
+    ```lean
+    theorem baker_effective (σ : K →+* ℂ) (α : Fin n → K) (ℓ : Fin n → ℂ)
+        (hℓ : ∀ i, Complex.exp (ℓ i) = σ (α i)) :
+        ∃ C > 0, ∀ (B : ℝ), 2 ≤ B → ∀ (δ : ℕ) (β₀ : K) (β : Fin n → K),
+          0 < δ → (δ : ℝ) ≤ B → IsIntegral ℤ ((δ : K) * β₀) → house ((δ : K) * β₀) ≤ B →
+          (∀ i, IsIntegral ℤ ((δ : K) * β i) ∧ house ((δ : K) * β i) ≤ B) →
+          let Λ := σ β₀ + ∑ i, σ (β i) * ℓ i
+          Λ = 0 ∨ B ^ (-C) < ‖Λ‖
+    ```
+
+    (a common denominator `δ ≤ B`, houses `≤ B`). This avoids "denominator ≤ exp(height)",
+    which needs ideal norms over the finite places. It specializes to integer coefficients
+    (`δ = 1`, `house b = |b|`), the case used for multiplicative forms. A height version can be
+    derived later if wanted.
+
+    - **C11a — sized algebraic numbers** (new file, e.g. `Baker/Sized.lean`). For
+      `Sized δ G x := 0 < δ ∧ δ ≤ G ∧ IsIntegral ℤ (δ x) ∧ house (δ x) ≤ G`:
+      closure under `+`, `·`, integer multiples and inverses (via `N(y)/y` integral for
+      integral `y`, `|N(y)| ≤ house(y)^D`, so `1/x` is sized with `G' ≈ G^{2D}`);
+      `‖σ x‖ ≤ G`; `logHeight₁ x ≤ D log δ + D log max(1, house(δx)) ≤ 2D log G` (finite
+      places contribute nothing for integers; `logHeight₁ (1/δ) = D log δ`). Also the
+      existence of denominators and houses for the fixed data `α` (constants `δ_α`, `G_α`).
+    - **C11b — the parameters** (numerics). Given the data constants (`N`, `D`, `B_ℓ`, `B_d`,
+      `H_α`, `G_α`, `C_K`, `g`): `m = 4D + 5`, `a ≥ A₀(data)`, `J_max = a(m−1)`,
+      `Y_c = (L+1)^{N+1}(L+2)` (so `h Y_c ≥ (L+1)^{N+1}(h(L+1)+1)`). Prove `HN1`,
+      `HN9` (everything is `2^{a·poly}` times data constants; the gain `k 2^{(a−1)J_max}`
+      wins once `(a−1)(m−1) > 8(N+1)m(2N+5) + c`), `Y_c ≤ k 2^{a(J_max+1)}` and
+      `(N+1) L B_ℓ < 2πk` (`L = k 2^{−2am}`).
+    - **C11c — the main step.** For the normalized form `Λ' = σβ₀ + Σ_r σβ_r ℓ_r − ℓₙ` (all
+      `ℓ ≠ 0`, `β`'s sized by `B`): there is `C₁` (data only) such that
+      `0 < |Λ'| < B^{−C₁}` implies an integer relation `Σ b_r ℓ_r + bₙ ℓₙ = 0`, `|b| ≤ L₀`, not
+      all `0`. Take `h = ⌈log k + log B⌉` (then `h ≥ log k`, `log B_c, log G_β, H_β ≤ g h`
+      and `h ≤ c log B`), `δ' = |Λ'|`; `Hδ`, `Hδ9` hold since `log δ' < −C₁ log B` and the
+      required constants are `≤ c · h`. Then `lemma7` + `exists_int_relation`.
+    - **C11d — elimination.** From the relation, `Λ'` is a linear form in one fewer
+      logarithm: if `bₙ ≠ 0`, substitute `ℓₙ = −(1/bₙ) Σ b_r ℓ_r`; otherwise eliminate an
+      `ℓ_{r₀}` with `b_{r₀} ≠ 0`. The new coefficients are sized by `c(L₀) B^{c}` (C11a).
+    - **C11e — induction on `n`.** `n = 0`: Liouville for `β₀`. Step: drop any `ℓᵢ = 0`;
+      if all `βᵢ = 0` (`i ≥ 1`) use Liouville; otherwise reorder so that `βₙ ≠ 0` and divide
+      by `−βₙ` (C11a inverse; `|Λ| = |σβₙ| |Λ'|`, `|σβₙ| ≥ B^{−c}`). If `|Λ'| < B^{−C₁}`,
+      C11c–d give `Λ'` as a form in `n − 1` logarithms (a subfamily, one of finitely many),
+      and the induction hypothesis gives `Λ' = 0` or `|Λ'| > B'^{−C'}`; take `C` larger than
+      all of these. The constant is the maximum over the `n` subfamilies (`Finset.sup'`).
+    Order: C11a → C11b → C11c → C11d → C11e. The numerics (C11b) are the longest part, in the
+    style of `lemma6_numerics`.
