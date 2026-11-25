@@ -266,3 +266,22 @@ little is wasted.
        `log P ≤ ghk cP6`, the `ProxVanish` chain, and `ξ'(l) = 0` for all `l ≤ h Y_c`.
        Inputs left to C11: choosing `Y_c` (C10 needs about `2 (L+1)^{N+2}`), `J_max`, `a`, `m`
        with `HN1`, `HN9`, and `δ' = B^{−C}` with `C` large for `Hδ`, `Hδ9`.
+9. 🔶 C10 (with C2, C3): from the vanishing at `l/k` to a relation.
+   - ✅ **C10a** (replaces C3; `Matveev/ShiftVandermonde.lean`, standard axioms):
+     `eq_zero_of_sum_eval_mul_pow_eq_zero`: if `w_s` (`s ∈ S`) are distinct and nonzero,
+     `deg P_s < d`, and `Σ_s P_s(j) w_s^j = 0` for `j < |S| d`, then all `P_s = 0`. Proof: with
+     the Euler operator `θ = X d/dX`, `Σ_j R_j u(j) = Σ_s (P_s(θ)R)(w_s)` (`eval_twist`); take
+     `R = (X − w_{s₀})^e ∏_{s≠s₀}(X − w_s)^d`; `θ` lowers the order at `w` by one and multiplies
+     the cofactor's value by `e w` (`euler_iterate_root`), so only `s₀` survives, with value
+     `lead(P_{s₀}) e! w_{s₀}^e ∏(w_{s₀} − w_s)^d ≠ 0`. No determinant needed.
+   - **C10b** (C2, Baker's Lemma 2): the polynomials `Δ(X + a; h)^{b+1}` (`a < h`, `b ≤ L`) are
+     linearly independent. (i) If `deg P = n` and `Σ_{j≤m} c_j P(X+j)` has degree `< n − m`,
+     the top `m+1` coefficients give `Σ_j c_j j^s = 0` for `s ≤ m` (triangular, diagonal
+     `lead(P) C(n,s)`), so `c = 0` (Vandermonde at `0, …, m`). (ii) Downward induction on `b`
+     (degrees `h(b+1)` separated by `h`).
+   - **C10c**: group the proxies at `l/k` by `λ`: `Σ_λ P_λ(l) ω_λ^l`,
+     `P_λ(x) = Σ_{a,b} p(a,b,λ) Δ(x/k + a; h)^{b+1}` of degree `≤ h(L+1)`. With
+     `h Y_c ≥ (L+1)^{N+1}(h(L+1)+1)`, distinct `ω_λ` would force all `P_λ = 0`, hence `p = 0`
+     (C10b), contradicting `lemma7`. So `ω_λ = ω_{λ'}` for some `λ ≠ λ'`:
+     `Σ_r (λ−λ')_r ℓ_r + (λ−λ')ₙ ℓₙ = 2πi j k`, and `|·| ≤ 2(N+1) L B_ℓ < 2πk` gives `j = 0`:
+     an integer relation with coefficients `≤ L`, the input of the induction (C11).

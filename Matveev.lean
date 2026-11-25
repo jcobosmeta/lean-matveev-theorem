@@ -23,6 +23,7 @@ import Matveev.Baker.LiouvilleFrac
 import Matveev.Baker.Lemma7
 import Matveev.Baker.Lemma7Numerics
 import Matveev.Baker.Lemma7Main
+import Matveev.ShiftVandermonde
 import Matveev.Baker.Lemma8
 import Matveev.Baker.LiouvilleBox
 import Matveev.Baker.QFormula
