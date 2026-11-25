@@ -308,7 +308,8 @@ little is wasted.
     (`δ = 1`, `house b = |b|`), the case used for multiplicative forms. A height version can be
     derived later if wanted.
 
-    - **C11a — sized algebraic numbers** (new file, e.g. `Baker/Sized.lean`). For
+    - ✅ **C11a — sized algebraic numbers** (`Matveev/Sized.lean`: `Sized`, `Sized.norm_le`,
+      `Sized.logHeight₁_le`, `Sized.add`/`mul`/`inv`/…, `exists_sized_finset`). For
       `Sized δ G x := 0 < δ ∧ δ ≤ G ∧ IsIntegral ℤ (δ x) ∧ house (δ x) ≤ G`:
       closure under `+`, `·`, integer multiples and inverses (via `N(y)/y` integral for
       integral `y`, `|N(y)| ≤ house(y)^D`, so `1/x` is sized with `G' ≈ G^{2D}`);
