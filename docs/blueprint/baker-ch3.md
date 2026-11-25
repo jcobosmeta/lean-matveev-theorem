@@ -175,6 +175,19 @@ little is wasted.
      * Counting (C5c): `(L+1)^{n+1}` vs `2D(k+1)^n`: exponent gap `m(6n−2) ≥ 1`.
      * Uniformity in `B ≥ 2`: every loss is `≤ c(t, m) log B` (as `h ≤ log k + log B + 1`), so
        `|ℓ̃ₙ − ℓₙ| < B^{−C}` with `C ≥ C₀(t, m)` makes the proxy error and `E` negligible.
+     * ✅ Stages 1–2 (`Baker/Lemma6Ch3.lean`): `proxVanish_step_of_exp` reduces the step to a
+       Liouville bound `e^{−V} ≤ |∏ℓ^m||σξ|` for nonzero proxies plus three conditions
+       `M q^{R₀s}`, `E`, `ε < e^{−V}/4`; `exp_neg_le_norm_proxy` gives the Liouville bound with
+       `V = T·B + H + m₀ log V_l` (`H` any bound for `h(V_l^{m₀} ξ)`, e.g. from
+       `logHeight₁_ξ3_le_places`; needs `ℓ_r ≠ 0`).
+     * Stage 3 plan: treat `h` as a free natural with `M log t ≤ h` and `log B ≤ h + 1` (instead
+       of `h = ⌊log(kB)⌋`; that is all the numerics use). Then, with `x = t`:
+       (i) `log M + V + log 4 < R₀ s log((x^m − 1)/2) ≈ h k x^K m log x / 2^{K+1}`. The worst
+       loss is `(D+1)(k h/2^K)(K+1) log x` (from `T log V_l` and `m₀ log V_l`): ratio
+       `2(D+1)(K+1)/(m x^K)`, so `m ≥ 4(D+1)`. The other losses (`R·Wb`, `⌈R⌉L`, `log P ≈ c h k`,
+       `T B`, `k·h(β)`) are `o(gain)` as `x → ∞`, uniformly in `K < 8nM` for `x ≥ 2^{c n² m}`.
+       (ii)–(iii) `log E`, `log ε` contain `−C log B`; every positive term is `≤ c(x, m) h ≤
+       c'(x, m) log B` (`B ≥ 2`), so `C ≥ C₀(x, m)` suffices.
 6. ✅ C6 (standard axioms): `Baker/SizeBox3.lean`. `norm_eval_QP_bakerF_le`
    (`|Q_{c,F,m}(z)| ≤ (m+1) m! C^m 2^{(⌈R⌉+a+h+1)l}`), `norm_fG_box3_le`
    (`|f(z)| ≤ #box · P (m₀+1) m₀! max(LB,1)^{m₀} 2^{(⌈R⌉+L₋₁+h+1)(L+1)} (2(L+1)B²)^T
