@@ -37,6 +37,7 @@ equations like perfect powers in the Fibonacci sequence.
 | Baker Ch. 3 (M5b), C7: Schwarz lemma with approximate zeros, via a Hermite interpolant (`Matveev/ApproxSchwarz.lean`) | ✅ proved |
 | Baker Ch. 3 (M5b), C4: auxiliary function with polynomial factors, chain rule, small-values derivative bound (`Matveev/Baker/AuxGen.lean`) | ✅ proved |
 | Baker Ch. 3 (M5b), C5 (part): proxies and their error, Baker's factors `Δ(X+λ₋₁;h)^{λ₀+1}`, heights and Liouville (`ValuesGen`, `ValuesBaker`, `ValuesBakerPlaces`) | ✅ proved; Siegel step C5c remaining |
+| Baker Ch. 3 (M5b), C6: size of the Chapter 3 auxiliary function on discs (`Matveev/Baker/SizeBox3.lean`) | ✅ proved |
 
 See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the proof strategy, milestones, and what Mathlib
 already provides.

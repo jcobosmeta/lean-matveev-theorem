@@ -11,6 +11,7 @@ import Matveev.Baker.Lemma8
 import Matveev.Baker.LiouvilleBox
 import Matveev.Baker.QFormula
 import Matveev.Baker.SizeBox
+import Matveev.Baker.SizeBox3
 import Matveev.Baker.Theorem21
 import Matveev.Baker.UpperBound
 import Matveev.Baker.Values
