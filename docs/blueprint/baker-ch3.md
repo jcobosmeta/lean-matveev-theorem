@@ -316,7 +316,11 @@ little is wasted.
       `‖σ x‖ ≤ G`; `logHeight₁ x ≤ D log δ + D log max(1, house(δx)) ≤ 2D log G` (finite
       places contribute nothing for integers; `logHeight₁ (1/δ) = D log δ`). Also the
       existence of denominators and houses for the fixed data `α` (constants `δ_α`, `G_α`).
-    - **C11b — the parameters** (numerics). Given the data constants (`N`, `D`, `B_ℓ`, `B_d`,
+    - ✅ **C11b — the parameters** (`Matveev/Baker/Params.lean`: `params_ok`, `exists_a`,
+      `lrange_ok`). Done with `a ≥ M(2N+3) + 2`, `a > 2(18(D+1) + Q6)`,
+      `a ≥ 2(7 + (N+1)B_ℓ)`, `a > C9`: the left side of `HN9` is `≤ C9 · W^{2N+4}`
+      (`W = k = 2^{aM}`, `L + 2 ≤ W`, `Y_c ≤ W^{N+2}`, `a ≤ W`), the right side is
+      `≥ 2^a W^{2N+4}`. Original plan: given the data constants (`N`, `D`, `B_ℓ`, `B_d`,
       `H_α`, `G_α`, `C_K`, `g`): `m = 4D + 5`, `a ≥ A₀(data)`, `J_max = a(m−1)`,
       `Y_c = (L+1)^{N+1}(L+2)` (so `h Y_c ≥ (L+1)^{N+1}(h(L+1)+1)`). Prove `HN1`,
       `HN9` (everything is `2^{a·poly}` times data constants; the gain `k 2^{(a−1)J_max}`
