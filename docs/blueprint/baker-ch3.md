@@ -215,3 +215,26 @@ little is wasted.
    (`|f(z)| ≤ #box · P (m₀+1) m₀! max(LB,1)^{m₀} 2^{(⌈R⌉+L₋₁+h+1)(L+1)} (2(L+1)B²)^T
    e^{2(N+1)(L+1)B²R}` on `|z| ≤ R`), and `map_bakerF` (the `K`-factors map to the `ℂ`-factors, so
    C5's values are values of this function).
+8. 🔶 C9 (Baker's Lemma 7, "division of the argument"). Why `k`-th roots: at the end (C10)
+   a coincidence `w_λ = w_{λ'}` of frequencies must give an integer relation `Σ b_r ℓ_r = 0`
+   *without* a `2πi j` term (the induction cannot absorb `2πi`). At the points `l/k` the
+   frequencies are `ω_λ = exp(Σ λ_r ℓ_r / k)`, and `ω_λ = ω_{λ'}` gives
+   `Σ (λ_r − λ'_r) ℓ_r = 2πi j k`; since `|λ − λ'| ≤ L < k^{1−1/(4n)}`, `j = 0` for `k` large.
+   Steps:
+   - ✅ **C9a** (`Matveev/KummerField.lean`, standard axioms): `K' = σ(K) ⊔ ⨆_r ℚ(ω_r) ⊆ ℂ` with `ω_r^k = σ(α_r)`; it is a
+     number field of degree `≤ D (kD)^{n}` (each `ω_r` is a root of `P_r(X^k)`,
+     `P_r = minpoly α_r`; `finrank_sup_le`); houses: `house (σ β) ≤ house β`,
+     `house (δ ω_r) ≤ G` if `δ, house(δ α_r) ≤ G`; integrality of `δ ω_r`; and the
+     **house Liouville inequality** `1 ≤ |τ x| · house(x)^{[K':ℚ]−1}` for a nonzero algebraic
+     integer `x` (from Mathlib's `norm_norm_le_norm_mul_house_pow`). Crude, but every loss
+     stays linear in `h` and the extrapolation gain (`J_max` up to `a(m−1)`) beats any fixed
+     power of `k`.
+   - **C9b**: denominators at `l/k`. `Δ(l/k + a; h) = ∏_{i ≤ h}(l + (a+i)k)/(k^h h!)`; with
+     `k` a power of 2 the odd part of `h!` divides `∏(l + (a+i)k)` (pick `y` with
+     `k y ≡ l` mod the odd part; then `∏(l + (a+i)k) ≡ k^h ∏(y + a + i) ≡ 0`), so
+     `k^h 2^h Δ(l/k + a; h) ∈ ℤ` and no `h log h` appears.
+   - **C9c**: proxies at `l/k` in `K'` (order 0 only), `f(l/k) = σ'(ξ') + error`.
+   - **C9d**: smallness of `f(l/k)` from `lemma6` at `J = J_max` (approximate Schwarz at
+     `w = l/k`, exact proxy zeros at `1, …, h t^{J_max}` with multiplicity `k/2^{J_max}`).
+   - **C9e**: house Liouville in `K'` + numerics ⇒ `ξ'(l/k) = 0` for `0 ≤ l ≤ Y`,
+     `Y ≈ h (L+1)^{n+1}` (enough for the shift-operator argument C3/C10).

@@ -39,6 +39,7 @@ equations like perfect powers in the Fibonacci sequence.
 | Baker Ch. 3 (M5b), C5: proxies and their error, Baker's factors `Δ(X+λ₋₁;h)^{λ₀+1}`, heights and Liouville, Siegel (`ValuesGen`, `ValuesBaker`, `ValuesBakerPlaces`, `SiegelCh3`) | ✅ proved |
 | Baker Ch. 3 (M5b), C6: size of the Chapter 3 auxiliary function on discs (`Matveev/Baker/SizeBox3.lean`) | ✅ proved |
 | Baker Ch. 3 (M5b), C8: Lemma 6, extrapolation with Baker's parameters (`Matveev/Baker/ExtrapCh3.lean`, `Lemma6Ch3`, `Lemma6Step`, `Lemma6Logs`, `Lemma6Numerics`, `Lemma6`; `Matveev.Baker.AlgData.lemma6`) | ✅ proved (standard axioms only) |
+| Baker Ch. 3 (M5b), C9a: number field of `k`-th roots, degree bound, houses, house Liouville (`Matveev/KummerField.lean`) | ✅ proved |
 
 See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the proof strategy, milestones, and what Mathlib
 already provides.
