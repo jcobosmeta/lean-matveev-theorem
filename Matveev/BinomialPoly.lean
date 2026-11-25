@@ -99,10 +99,18 @@ lemma pow_mul_coeff_prod_one_add (a : R) (s : Multiset R) (m : ℕ) :
       rw [coeff_X_mul, coeff_X_mul, mul_add, ih, ← ih m, pow_succ]
       ring
 
+/-- The natural number `V^m Δ(x; k, l, m)` (for a common multiple `V` of `x+1, …, x+k`), given
+explicitly as `C(x+k, k)^l · [X^m] ∏_{i<k} (1 + (V/(x+i+1)) X)^l`. It does not depend on the
+field (`pow_mul_binomDelta_eq_binomNat`). -/
+noncomputable def binomNat (k l m x V : ℕ) : ℕ :=
+  (x + k).choose k ^ l *
+    ((∏ i ∈ range k, (1 + Polynomial.C (V / (x + i + 1)) * X : ℕ[X])) ^ l).coeff m
+
 /-- **Integrality** (Baker, Ch. 3, Lemma 1, first part). For `x ∈ ℕ` and any common multiple
-`V` of `x+1, …, x+k`, `V^m Δ(x; k, l, m)` is a natural number. -/
-theorem exists_pow_mul_binomDelta_eq (k l m x V : ℕ) (hV : ∀ i < k, x + i + 1 ∣ V) :
-    ∃ n : ℕ, (V : R) ^ m * binomDelta R k l m x = n := by
+`V` of `x+1, …, x+k`, `V^m Δ(x; k, l, m)` is the natural number `binomNat k l m x V`, in every
+field of characteristic zero. -/
+theorem pow_mul_binomDelta_eq_binomNat (k l m x V : ℕ) (hV : ∀ i < k, x + i + 1 ∣ V) :
+    (V : R) ^ m * binomDelta R k l m x = binomNat k l m x V := by
   classical
   set s : Multiset R := (range k).val.map fun i : ℕ ↦ ((x : R) + i + 1)⁻¹ with hs
   have hne : ∀ i : ℕ, ((x : R) + i + 1) ≠ 0 := fun i ↦ by
@@ -124,9 +132,7 @@ theorem exists_pow_mul_binomDelta_eq (k l m x V : ℕ) (hV : ∀ i < k, x + i + 
       rw [Nat.cast_div (hV i (mem_range.mp hi)) (Nat.cast_ne_zero.mpr (Nat.succ_ne_zero _))]
       push_cast
       ring
-  refine ⟨(x + k).choose k ^ l *
-    ((∏ i ∈ range k, (1 + Polynomial.C (V / (x + i + 1)) * X : ℕ[X])) ^ l).coeff m, ?_⟩
-  rw [binomDelta_eq_coeff, htaylor, mul_pow, ← C_pow, coeff_C_mul]
+  rw [binomNat, binomDelta_eq_coeff, htaylor, mul_pow, ← C_pow, coeff_C_mul]
   have hmul : (s.map fun c ↦ 1 + C c * X).prod ^ l =
       ((l • s).map fun c ↦ 1 + C c * X).prod := by
     rw [Multiset.map_nsmul, Multiset.prod_nsmul]
@@ -145,6 +151,11 @@ theorem exists_pow_mul_binomDelta_eq (k l m x V : ℕ) (hV : ∀ i < k, x + i + 
   rw [hprod, hmap, coeff_map]
   push_cast
   rfl
+
+/-- `V^m Δ(x; k, l, m)` is a natural number. -/
+theorem exists_pow_mul_binomDelta_eq (k l m x V : ℕ) (hV : ∀ i < k, x + i + 1 ∣ V) :
+    ∃ n : ℕ, (V : R) ^ m * binomDelta R k l m x = n :=
+  ⟨_, pow_mul_binomDelta_eq_binomNat k l m x V hV⟩
 
 /-- **Size** (Baker, Ch. 3, Lemma 1, second part, for complex arguments). For every `z ∈ ℂ`,
 `|Δ(z; k, l, m)| ≤ 2^{(⌈|z|⌉ + k + 1) l}`. -/
@@ -196,5 +207,16 @@ theorem norm_binomDelta_le (k l m : ℕ) (z : ℂ) :
         rw [← mul_pow, ← mul_assoc, inv_mul_cancel₀ hk.ne', one_mul, ← pow_mul]
         congr 2
         ring
+
+/-- `binomNat k l m x V ≤ V^m 2^{(x + k + 1) l}`. -/
+theorem binomNat_le (k l m x V : ℕ) (hV : ∀ i < k, x + i + 1 ∣ V) :
+    (binomNat k l m x V : ℝ) ≤ (V : ℝ) ^ m * 2 ^ ((x + k + 1) * l) := by
+  have h := pow_mul_binomDelta_eq_binomNat (R := ℂ) k l m x V hV
+  have h2 := norm_binomDelta_le k l m (x : ℂ)
+  rw [Complex.norm_natCast, Nat.ceil_natCast] at h2
+  have h3 : ‖((binomNat k l m x V : ℕ) : ℂ)‖ = binomNat k l m x V := Complex.norm_natCast _
+  rw [← h, norm_mul, norm_pow, Complex.norm_natCast] at h3
+  rw [← h3]
+  gcongr
 
 end Matveev
