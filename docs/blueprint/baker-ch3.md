@@ -234,7 +234,12 @@ little is wasted.
      `k` a power of 2 the odd part of `h!` divides `∏(l + (a+i)k)` (pick `y` with
      `k y ≡ l` mod the odd part; then `∏(l + (a+i)k) ≡ k^h ∏(y + a + i) ≡ 0`), so
      `k^h 2^h Δ(l/k + a; h) ∈ ℤ` and no `h log h` appears.
-   - **C9c**: proxies at `l/k` in `K'` (order 0 only), `f(l/k) = σ'(ξ') + error`.
+   - ✅ **C9c** (`Baker/ValuesFrac.lean`, standard axioms): the proxy
+     `ξ'(l) = Σ_i p(i) F_i(l/k) ∏_r ω_r^{lλ_r} ωₙ^{lλₙ}` (`ξFrac`, any field; no `β`'s at
+     order 0), `map_ξFrac` (embeddings map it to the proxy of the images), `fG_frac_eq`
+     (`f(l/k) = ξ'_ℂ + Σ_i p(i) F_i(l/k) ω^{lλ_i}(e^{(l/k)λₙ(ℓ̃ₙ−ℓₙ)} − 1)` with `ω = e^{ℓ/k}`),
+     `norm_fG_frac_sub_le` (error `≤ #box · P · 2^{(⌈l/k⌉+L₋₁+h+1)(L+1)} e^{(l/k)(N+1)LB_ℓ}
+     · 2(l/k)Lδ'`).
    - **C9d**: smallness of `f(l/k)` from `lemma6` at `J = J_max` (approximate Schwarz at
      `w = l/k`, exact proxy zeros at `1, …, h t^{J_max}` with multiplicity `k/2^{J_max}`).
    - **C9e**: house Liouville in `K'` + numerics ⇒ `ξ'(l/k) = 0` for `0 ≤ l ≤ Y`,
