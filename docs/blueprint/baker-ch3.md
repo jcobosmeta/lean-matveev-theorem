@@ -55,7 +55,7 @@ Matveev sharpens.
 | C1 ✅ | L3.1 | `Δ(x;k,l,m)`: `v(x;k)^m Δ(x;k,l,m) ∈ ℤ`, `Δ ≤ 4^{l(x+k)}`, `v(x;k) ≤ (c(x+k)/k)^{2k}` | New file `BinomialPoly.lean`. LCM bound from Mathlib's `Chebyshev.theta_le_log4_mul_x` and the `ψ − θ` bounds (`ψ(k) = log lcm(1..k)`) | **§8 generalized binomial polynomials** |
 | C2 | L3.2 | `P(x), …, P(x+m), 1, …, x^{n−m−1}` linearly independent | elementary induction on `n` | — |
 | C3 | L3.3 | generalized Vandermonde `det(i^r w_s^i) ≠ 0` | **Replace** by a shift-operator version of `Extraction.lean`: if `u_i = Σ_s P_s(i) w_s^i` (deg `P_s < k`) vanishes for `0 ≤ i < kl` then all `P_s = 0`; apply `∏_{s≠s₀}(E − w_s)^k (E − w_{s₀})^{k−1}` (shift `E`) | §16 interpolation (similar algebra) |
-| C4 | — | Generalize `AuxFunction.lean` from `z^{j₀}` to arbitrary polynomial factors `P_j(z)` (`Q c P m`: `Q₀ = P`, `Q_{m+1} = Q_m' + cQ_m`); index gets the extra coordinate `λ₋₁` | refactor of B3; diagonal chain rule unchanged | §9 auxiliary functions |
+| C4 ✅ | — | Generalize `AuxFunction.lean` from `z^{j₀}` to arbitrary polynomial factors `P_j(z)` (`Q c P m`: `Q₀ = P`, `Q_{m+1} = Q_m' + cQ_m`); index gets the extra coordinate `λ₋₁` | refactor of B3; diagonal chain rule unchanged | §9 auxiliary functions |
 | C5 | L3.4 | Siegel: `p`, not all 0, `|p| ≤ c^{hk}`, proxies vanish for `1 ≤ l ≤ h`, `|m| ≤ k`; hence `|Φ_m(l)| < B^{−C/2}` | `exists_p_vanishes` (B2) with `Δ` coefficients and denominators `v(0;3h)^{m₀}`; new: proxy-vs-true error `|e^{z}−1| ≤ |z|e^{|z|}` | §13, §15 |
 | C6 | L3.5 | size `|f(z)| ≤ c^{hk+L|z|}`; Liouville: `|f(l)| < B^{−C/4}` or `|f(l)| > c^{−hk(1+log(l/h))−Ll}` | `SizeBox`, `LiouvilleBox` (B3), plus the `v(l;2h)` denominators and the proxy error | §6 Liouville |
 | C7 ✅ | — | **Approximate interpolation formula** (Baker's (8)): small `f^{(m)}(r)` for `r ≤ R₀`, `m ≤ s` ⇒ small `f` on `|w| ≤ ρ` | **Main new risk** (see below) | **§16 interpolation formula, §17** |
@@ -119,4 +119,12 @@ little is wasted.
    gives `|T| ≤ E = ε s |Z| (8R)^{s|Z|}` on `|z| ≤ R`. Result: for `1`-separated points in
    `|z| ≤ ρ`, `3ρ < R`, `R ≥ 1`:
    `|f(w)| ≤ (M + E)(2ρ/(R − ρ))^{|Z| s} + E` on `|w| ≤ ρ`.
-   **Next:** C4 (generalize the auxiliary function to polynomial factors `Δ(z+λ₋₁; h)^{λ₀+1}`).
+4. ✅ C4 (standard axioms): `Matveev/Baker/AuxGen.lean`. `QP c F m` (`Q₀ = F`,
+   `Q_{m+1} = Q_m' + cQ_m`; `QP_X_pow` recovers Chapter 2's `Q`), explicit formula
+   `QP_eq_sum` (`Σ_μ C(m,μ) c^{m−μ} F^{(μ)}`), the general `fG` over an arbitrary index set with
+   polynomial factors `F i` and frequencies `lam i`, the diagonal chain rule `hasDerivAt_fG`,
+   `iteratedDeriv_fG_eq_zero` and the small-values form `norm_iteratedDeriv_fG_le`
+   (`|f_m^{(k)}(z)| ≤ (N+1)^k ε`, Baker's (7)). Chapter 2 files are untouched.
+   **Next:** C5/C6 for Baker's choice `F_i = Δ(X + λ₋₁; h)^{λ₀+1}`: values at integers (proxies
+   in `K`, with the `V(x;k)` denominators of C1), size bounds, and the proxy error from
+   `|Λ| < B^{−C}`.
