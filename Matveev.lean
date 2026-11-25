@@ -25,6 +25,7 @@ import Matveev.Baker.Lemma7Numerics
 import Matveev.Baker.Lemma7Main
 import Matveev.ShiftVandermonde
 import Matveev.BinomialIndep
+import Matveev.Baker.Relation
 import Matveev.Baker.Lemma8
 import Matveev.Baker.LiouvilleBox
 import Matveev.Baker.QFormula

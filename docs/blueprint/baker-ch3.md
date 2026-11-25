@@ -53,15 +53,15 @@ Matveev sharpens.
 |---|---|---|---|---|
 | C0 | §2 | Heights of `β/βₙ`, `b'ₙβⱼ − b'ⱼβₙ` | `logHeight₁_mul_le`, `_add_le`, `_inv` (have) | §5 heights |
 | C1 ✅ | L3.1 | `Δ(x;k,l,m)`: `v(x;k)^m Δ(x;k,l,m) ∈ ℤ`, `Δ ≤ 4^{l(x+k)}`, `v(x;k) ≤ (c(x+k)/k)^{2k}` | New file `BinomialPoly.lean`. LCM bound from Mathlib's `Chebyshev.theta_le_log4_mul_x` and the `ψ − θ` bounds (`ψ(k) = log lcm(1..k)`) | **§8 generalized binomial polynomials** |
-| C2 | L3.2 | `P(x), …, P(x+m), 1, …, x^{n−m−1}` linearly independent | elementary induction on `n` | — |
-| C3 | L3.3 | generalized Vandermonde `det(i^r w_s^i) ≠ 0` | **Replace** by a shift-operator version of `Extraction.lean`: if `u_i = Σ_s P_s(i) w_s^i` (deg `P_s < k`) vanishes for `0 ≤ i < kl` then all `P_s = 0`; apply `∏_{s≠s₀}(E − w_s)^k (E − w_{s₀})^{k−1}` (shift `E`) | §16 interpolation (similar algebra) |
+| C2 ✅ | L3.2 | `P(x), …, P(x+m), 1, …, x^{n−m−1}` linearly independent | elementary induction on `n` | — |
+| C3 ✅ | L3.3 | generalized Vandermonde `det(i^r w_s^i) ≠ 0` | **Replace** by a shift-operator version of `Extraction.lean`: if `u_i = Σ_s P_s(i) w_s^i` (deg `P_s < k`) vanishes for `0 ≤ i < kl` then all `P_s = 0`; apply `∏_{s≠s₀}(E − w_s)^k (E − w_{s₀})^{k−1}` (shift `E`) | §16 interpolation (similar algebra) |
 | C4 ✅ | — | Generalize `AuxFunction.lean` from `z^{j₀}` to arbitrary polynomial factors `P_j(z)` (`Q c P m`: `Q₀ = P`, `Q_{m+1} = Q_m' + cQ_m`); index gets the extra coordinate `λ₋₁` | refactor of B3; diagonal chain rule unchanged | §9 auxiliary functions |
 | C5 ✅ | L3.4 | Siegel: `p`, not all 0, `|p| ≤ c^{hk}`, proxies vanish for `1 ≤ l ≤ h`, `|m| ≤ k`; hence `|Φ_m(l)| < B^{−C/2}` | `exists_p_vanishes` (B2) with `Δ` coefficients and denominators `v(0;3h)^{m₀}`; new: proxy-vs-true error `|e^{z}−1| ≤ |z|e^{|z|}` | §13, §15 |
 | C6 ✅ | L3.5 | size `|f(z)| ≤ c^{hk+L|z|}`; Liouville: `|f(l)| < B^{−C/4}` or `|f(l)| > c^{−hk(1+log(l/h))−Ll}` | `SizeBox`, `LiouvilleBox` (B3), plus the `v(l;2h)` denominators and the proxy error | §6 Liouville |
 | C7 ✅ | — | **Approximate interpolation formula** (Baker's (8)): small `f^{(m)}(r)` for `r ≤ R₀`, `m ≤ s` ⇒ small `f` on `|w| ≤ ρ` | **Main new risk** (see below) | **§16 interpolation formula, §17** |
 | C8 ✅ | L3.6 | extrapolation: (3) for `l ≤ h k^{εJ}`, `|m| ≤ k/2^J`, `J < 8n/ε` | `vanishes_step` / `lemma4_step` pattern with C7 instead of the exact Schwarz lemma | §17 extrapolation |
 | C9 ✅ | L3.7 | proxies vanish at `l/k`, `0 ≤ l ≤ hk^{4n}` | C7 at the points `l/k`; field `K(α^{1/k})` (`IntermediateField.adjoin`, as in B0), `h(α^{1/k}) = h(α)/k` | **§18 division of the argument** |
-| C10 | §4 | C2 + C3 ⇒ `α^{λ/k} = α^{λ'/k}` for distinct `λ, λ'` ⇒ `Σ b'ᵢ log αᵢ = 2πij/k`, `|b'| ≤ 2L` ⇒ `j = 0` | B6-style; `Complex.exp_eq_one_iff` | §7 |
+| C10 ✅ | §4 | C2 + C3 ⇒ `α^{λ/k} = α^{λ'/k}` for distinct `λ, λ'` ⇒ `Σ b'ᵢ log αᵢ = 2πij/k`, `|b'| ≤ 2L` ⇒ `j = 0` | B6-style; `Complex.exp_eq_one_iff` | §7 |
 | C11 | §4 | Induction on `n` ⇒ Theorem 3.1 | C0, C10; `n = 0` trivial | **§7 inductive assumption** |
 
 ## Main risk: the approximate interpolation formula (C7)
@@ -266,7 +266,7 @@ little is wasted.
        `log P ≤ ghk cP6`, the `ProxVanish` chain, and `ξ'(l) = 0` for all `l ≤ h Y_c`.
        Inputs left to C11: choosing `Y_c` (C10 needs about `2 (L+1)^{N+2}`), `J_max`, `a`, `m`
        with `HN1`, `HN9`, and `δ' = B^{−C}` with `C` large for `Hδ`, `Hδ9`.
-9. 🔶 C10 (with C2, C3): from the vanishing at `l/k` to a relation.
+9. ✅ C10 (with C2, C3; standard axioms): from the vanishing at `l/k` to a relation.
    - ✅ **C10a** (replaces C3; `Matveev/ShiftVandermonde.lean`, standard axioms):
      `eq_zero_of_sum_eval_mul_pow_eq_zero`: if `w_s` (`s ∈ S`) are distinct and nonzero,
      `deg P_s < d`, and `Σ_s P_s(j) w_s^j = 0` for `j < |S| d`, then all `P_s = 0`. Proof: with
@@ -280,7 +280,8 @@ little is wasted.
      the top `m+1` coefficients give `Σ_j c_j j^s = 0` for `s ≤ m` (triangular, diagonal
      `lead(P) C(n,s)`), so `c = 0` (evaluate the Lagrange-type polynomial `∏_{j≠j₀}(X − j)`; no determinant). (ii) Downward induction on `b`
      (degrees `h(b+1)` separated by `h`).
-   - **C10c**: group the proxies at `l/k` by `λ`: `Σ_λ P_λ(l) ω_λ^l`,
+   - ✅ **C10c** (`Baker/Relation.lean`; `ξFrac_eq_sum_lam`, `frac_coincidence`,
+     `int_relation_of_eq`, `exists_int_relation`): group the proxies at `l/k` by `λ`: `Σ_λ P_λ(l) ω_λ^l`,
      `P_λ(x) = Σ_{a,b} p(a,b,λ) Δ(x/k + a; h)^{b+1}` of degree `≤ h(L+1)`. With
      `h Y_c ≥ (L+1)^{N+1}(h(L+1)+1)`, distinct `ω_λ` would force all `P_λ = 0`, hence `p = 0`
      (C10b), contradicting `lemma7`. So `ω_λ = ω_{λ'}` for some `λ ≠ λ'`:
