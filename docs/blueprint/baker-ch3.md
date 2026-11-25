@@ -144,7 +144,13 @@ little is wasted.
      proxy error.
    **C5 complete.**
 7. 🔶 C8 (standard axioms so far), `Baker/ExtrapCh3.lean`:
-   - ✅ C8a `proxVanish_step`: the invariant is **exact** vanishing of the proxies
+   - ✅ C7 sharpened (`ApproxSchwarzSharp.lean`, `ApproxSchwarzNat.lean`): the original C7 bound
+     `E = ε s |Z| (8R)^{s|Z|}` loses `log log B` with Baker's parameters (it ignores the distances
+     between the points). Keeping `|1/Π_a| ≤ ∏_{b≠a}(2/|a−b|)^s` (`norm_hermiteG_le_sharp`) and, for
+     `Z = {1..R₀}`, `∏_{r'≠r}|r−r'| = (r−1)!(R₀−r)! ≥ (R₀−1)!/2^{R₀−1}` (`prod_natGap_eq`) gives
+     `E = ε s R₀ (8R)^{sR₀}/((R₀−1)!)^s` (`norm_le_of_approx_zeros_nat`), i.e. about
+     `ε (8eR/R₀)^{sR₀}`: no `log h`.
+   - ✅ C8a `proxVanish_step` (now with the sharp `E`): the invariant is **exact** vanishing of the proxies
      (`ProxVanish R T`), so the smallness `ε` of `f` at old points is just the proxy error and
      does not degrade from step to step. One step: small values → small derivatives
      (`norm_iteratedDeriv_fG_le`) → approximate Schwarz (`norm_le_of_approx_zeros`) at the new

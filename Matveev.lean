@@ -1,4 +1,6 @@
 import Matveev.ApproxSchwarz
+import Matveev.ApproxSchwarzNat
+import Matveev.ApproxSchwarzSharp
 import Matveev.Baker.AuxFunction
 import Matveev.Baker.AuxGen
 import Matveev.Baker.ExtrapCh3

@@ -1,6 +1,6 @@
 import Matveev.Baker.SiegelCh3
 import Matveev.Baker.SizeBox3
-import Matveev.ApproxSchwarz
+import Matveev.ApproxSchwarzNat
 
 /-!
 # Extrapolation of small values (Baker, Ch. 3, Lemma 6), explicit step
@@ -56,11 +56,12 @@ lemma separated_natPoints (R₀ : ℕ) :
 
 variable {σ : K →+* ℂ} {ℓ : Fin N → ℂ}
 
-/-- **Baker's Chapter 3 Lemma 6, one step, explicit form.** -/
+/-- **Baker's Chapter 3 Lemma 6, one step, explicit form.** The error term of the approximate
+Schwarz lemma at `1, …, R₀` is `E = (N+1)^s ε · s R₀ (8R)^{s R₀}/((R₀−1)!)^s`. -/
 theorem proxVanish_step {La L h : ℕ} {p : Idx3 N → ℤ} {R₀ R₁ T T' s : ℕ}
-    (hvan : A.ProxVanish La L h p R₀ T) (hs : s + T' ≤ T) {ρ R M ε : ℝ} (hρ : 0 < ρ)
-    (hR₀ρ : (R₀ : ℝ) ≤ ρ) (hR₁ρ : (R₁ : ℝ) ≤ ρ) (hρR : 3 * ρ < R) (hR1 : 1 ≤ R) (hM : 1 ≤ M)
-    (hε : 0 ≤ ε)
+    (hvan : A.ProxVanish La L h p R₀ T) (hs : s + T' ≤ T) (hR₀ : 1 ≤ R₀) {ρ R M ε : ℝ}
+    (hρ : 0 < ρ) (hR₀ρ : (R₀ : ℝ) ≤ ρ) (hR₁ρ : (R₁ : ℝ) ≤ ρ) (hρR : 3 * ρ < R) (hR1 : 1 ≤ R)
+    (hM : 1 ≤ M) (hε : 0 ≤ ε)
     (hbound : ∀ m₀ (m : Fin N → ℕ), m₀ + ∑ r, m r ≤ T' → ∀ z ∈ closedBall (0 : ℂ) R,
       ‖(A.toData σ ℓ).fG (box3 N La L) (fun i ↦ (p i : ℂ)) (F3 ℂ h) lam3 m₀ m z‖ ≤ M)
     (herr : ∀ l : ℕ, l ≤ R₁ → ∀ m₀ (m : Fin N → ℕ), m₀ + ∑ r, m r ≤ T →
@@ -68,9 +69,10 @@ theorem proxVanish_step {La L h : ℕ} {p : Idx3 N → ℤ} {R₀ R₁ T T' s : 
         (∏ r, ℓ r ^ m r) * σ (A.ξG (box3 N La L) p (F3 K h) lam3 m₀ m l)‖ ≤ ε)
     (hlower : ∀ l : ℕ, R₀ < l → l ≤ R₁ → ∀ m₀ (m : Fin N → ℕ), m₀ + ∑ r, m r ≤ T' →
       A.ξG (box3 N La L) p (F3 K h) lam3 m₀ m l ≠ 0 →
-      (M + ((N : ℝ) + 1) ^ s * ε * (s * R₀) * (8 * R) ^ (s * R₀)) *
-          (2 * ρ / (R - ρ)) ^ (R₀ * s) + ((N : ℝ) + 1) ^ s * ε * (s * R₀) * (8 * R) ^ (s * R₀) +
-          ε < ‖∏ r, ℓ r ^ m r‖ * ‖σ (A.ξG (box3 N La L) p (F3 K h) lam3 m₀ m l)‖) :
+      (M + ((N : ℝ) + 1) ^ s * ε * s * R₀ * (8 * R) ^ (s * R₀) / ((R₀ - 1).factorial) ^ s) *
+          (2 * ρ / (R - ρ)) ^ (R₀ * s) +
+        ((N : ℝ) + 1) ^ s * ε * s * R₀ * (8 * R) ^ (s * R₀) / ((R₀ - 1).factorial) ^ s + ε <
+        ‖∏ r, ℓ r ^ m r‖ * ‖σ (A.ξG (box3 N La L) p (F3 K h) lam3 m₀ m l)‖) :
     A.ProxVanish La L h p R₁ T' := by
   classical
   intro l m₀ m hl1 hlR₁ hm
@@ -78,37 +80,23 @@ theorem proxVanish_step {La L h : ℕ} {p : Idx3 N → ℤ} {R₀ R₁ T T' s : 
   · exact hvan l m₀ m hl1 hlR₀ (by omega)
   by_contra hne
   set f := (A.toData σ ℓ).fG (box3 N La L) (fun i ↦ (p i : ℂ)) (F3 ℂ h) lam3
-  -- the points
-  set Z : Finset ℂ := (Icc 1 R₀).image fun r : ℕ ↦ (r : ℂ) with hZ
-  have hcard : Z.card = R₀ := by
-    rw [hZ, card_image_of_injective _ Nat.cast_injective, Nat.card_Icc, Nat.add_sub_cancel]
   -- small values and derivatives at the old points
   have hsmall0 : ∀ r : ℕ, 1 ≤ r → r ≤ R₀ → ∀ m₀' (m' : Fin N → ℕ), m₀' + ∑ i, m' i ≤ T →
       ‖f m₀' m' r‖ ≤ ε := by
     intro r hr1 hrR m₀' m' hm'
     have h := herr r (by omega) m₀' m' hm'
     rwa [hvan r m₀' m' hr1 hrR hm', map_zero, mul_zero, sub_zero] at h
-  have hsmall : ∀ a ∈ Z, ∀ k < s, ‖iteratedDeriv k (f m₀ m) a‖ ≤ ((N : ℝ) + 1) ^ s * ε := by
-    intro a ha k hk
-    obtain ⟨r, hr, rfl⟩ := mem_image.mp ha
-    rw [mem_Icc] at hr
+  have hsmall : ∀ r : ℕ, 1 ≤ r → r ≤ R₀ → ∀ k < s,
+      ‖iteratedDeriv k (f m₀ m) r‖ ≤ ((N : ℝ) + 1) ^ s * ε := by
+    intro r hr1 hrR k hk
     have h := (A.toData σ ℓ).norm_iteratedDeriv_fG_le (box3 N La L) (fun i ↦ (p i : ℂ))
-      (F3 ℂ h) lam3 (z := r) (T := T) (ε := ε) (hsmall0 r hr.1 hr.2) k m₀ m (by omega)
+      (F3 ℂ h) lam3 (z := r) (T := T) (ε := ε) (hsmall0 r hr1 hrR) k m₀ m (by omega)
     refine h.trans (mul_le_mul_of_nonneg_right ?_ hε)
     exact pow_le_pow_right₀ (by linarith [(Nat.cast_nonneg N : (0 : ℝ) ≤ N)]) hk.le
-  -- the approximate Schwarz lemma at the new point `l`
-  have hZρ : ∀ a ∈ Z, ‖a‖ ≤ ρ := fun a ha ↦ by
-    obtain ⟨r, hr, rfl⟩ := mem_image.mp ha
-    rw [mem_Icc] at hr
-    rw [Complex.norm_natCast]
-    exact (Nat.cast_le.mpr hr.2).trans hR₀ρ
   have hlρ : ‖(l : ℂ)‖ ≤ ρ := by
     rw [Complex.norm_natCast]; exact (Nat.cast_le.mpr hlR₁).trans hR₁ρ
-  have hfl := norm_le_of_approx_zeros ((A.toData σ ℓ).differentiable_fG _ _ _ _ m₀ m)
-    (separated_natPoints R₀) (s := s) (mul_nonneg (by positivity) hε) hρ hρR hR1 hM hZρ hsmall
-    (hbound m₀ m hm) hlρ
-  rw [hcard] at hfl
-  -- the proxy error at `l`
+  have hfl := norm_le_of_approx_zeros_nat ((A.toData σ ℓ).differentiable_fG _ _ _ _ m₀ m)
+    (s := s) hR₀ (mul_nonneg (by positivity) hε) hρ hR₀ρ hρR hR1 hM hsmall (hbound m₀ m hm) hlρ
   have herrl := herr l hlR₁ m₀ m (by omega)
   have hlow := hlower l hlR₀ hlR₁ m₀ m hm hne
   have htri : ‖∏ r, ℓ r ^ m r‖ * ‖σ (A.ξG (box3 N La L) p (F3 K h) lam3 m₀ m l)‖ ≤
