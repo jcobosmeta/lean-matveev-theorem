@@ -274,10 +274,11 @@ little is wasted.
      `R = (X − w_{s₀})^e ∏_{s≠s₀}(X − w_s)^d`; `θ` lowers the order at `w` by one and multiplies
      the cofactor's value by `e w` (`euler_iterate_root`), so only `s₀` survives, with value
      `lead(P_{s₀}) e! w_{s₀}^e ∏(w_{s₀} − w_s)^d ≠ 0`. No determinant needed.
-   - **C10b** (C2, Baker's Lemma 2): the polynomials `Δ(X + a; h)^{b+1}` (`a < h`, `b ≤ L`) are
+   - ✅ **C10b** (C2, Baker's Lemma 2; `Matveev/BinomialIndep.lean`, standard axioms;
+     `shift_indep`, `binomFamily_indep`): the polynomials `Δ(X + a; h)^{b+1}` (`a < h`, `b ≤ L`) are
      linearly independent. (i) If `deg P = n` and `Σ_{j≤m} c_j P(X+j)` has degree `< n − m`,
      the top `m+1` coefficients give `Σ_j c_j j^s = 0` for `s ≤ m` (triangular, diagonal
-     `lead(P) C(n,s)`), so `c = 0` (Vandermonde at `0, …, m`). (ii) Downward induction on `b`
+     `lead(P) C(n,s)`), so `c = 0` (evaluate the Lagrange-type polynomial `∏_{j≠j₀}(X − j)`; no determinant). (ii) Downward induction on `b`
      (degrees `h(b+1)` separated by `h`).
    - **C10c**: group the proxies at `l/k` by `λ`: `Σ_λ P_λ(l) ω_λ^l`,
      `P_λ(x) = Σ_{a,b} p(a,b,λ) Δ(x/k + a; h)^{b+1}` of degree `≤ h(L+1)`. With
