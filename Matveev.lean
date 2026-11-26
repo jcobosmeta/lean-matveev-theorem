@@ -57,6 +57,9 @@ import Matveev.Schwarz
 import Matveev.Siegel
 import Matveev.Size
 import Matveev.Statement
-import Matveev.Cited.MatveevCor23
+import Matveev.MatveevConstants
+import Matveev.Cited.MatveevThm22
+import Matveev.Cor23Numerics
+import Matveev.Cor23
 import Matveev.ContractNumerics
 import Matveev.ContractReduction

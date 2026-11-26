@@ -1,4 +1,5 @@
 import Matveev.ContractNumerics
+import Matveev.Cor23
 import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -21,11 +22,6 @@ open NumberField Height Real Finset
 namespace Matveev
 
 variable {K : Type*} [Field K] [NumberField K]
-
-lemma pow_card_le_prod_real {ι : Type*} (s : Finset ι) (f : ι → ℝ) {c : ℝ} (hc : 0 ≤ c)
-    (h : ∀ x ∈ s, c ≤ f x) : c ^ s.card ≤ ∏ x ∈ s, f x := by
-  rw [← prod_const]
-  exact prod_le_prod₀ (fun _ _ ↦ hc) h
 
 /-- Dropping the terms with `ℓ_j = 0` does not change `Σ c_j ℓ_j`. -/
 lemma sum_subtype_ne_zero {ι : Type*} [Fintype ι] (ℓ c : ι → ℂ)
@@ -56,11 +52,6 @@ lemma prod_subtype_le {ι : Type*} [Fintype ι] (p : ι → Prop) [DecidablePred
           6.25 ^ Fintype.card {j // ¬ p j}) :=
         mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right h1 (by positivity)) hQ
     _ = _ := by ring
-
-lemma log_exp_one_mul {x : ℝ} (hx : 0 < x) : log (exp 1 * x) = 1 + log x := by
-  rw [log_mul (exp_pos 1).ne' hx.ne', log_exp]
-
-lemma C1_nonneg (m χ : ℕ) : 0 ≤ C1 m χ := by unfold C1; positivity
 
 /-- `|log y| ≤ (3/2)|y − 1|` for `|y − 1| < 1/3`. -/
 lemma abs_log_le_of_near_one {y : ℝ} (hy : |y - 1| < 1 / 3) : |log y| ≤ 3 / 2 * |y - 1| := by

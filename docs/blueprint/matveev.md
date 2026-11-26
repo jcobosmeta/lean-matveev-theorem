@@ -39,7 +39,7 @@ the induction/elimination pattern (`Baker/Elimination`, `Baker/Theorem31`).
 ### Phase M6a — the contract from Corollary 2.3 ✅ (2026-11-26)
 
 Done: `matveev` and `matveev_real` are proved from the cited `matveev_cor23`
-(`Matveev/Cited/MatveevCor23.lean`, the only `sorry` in the repository) by
+(first cited in `Matveev/Cited/MatveevCor23.lean`; since M6b1 proved in `Matveev/Cor23.lean`) by
 `matveev_of_cor23` / `matveev_real_of_cor23` (`Matveev/ContractReduction.lean`) and the numerics
 `num_complex`, `num_real` (`Matveev/ContractNumerics.lean`). Deviations from the plan below:
 `|Λ'| ≤ (3/2)|Λ|` (Mathlib's `norm_log_one_add_half_le_self`), and `|b₀| ≤ Σ|b_j| ≤ nB`
@@ -79,7 +79,27 @@ Outcome: the two contract `sorry`s are replaced by one `sorry` (`matveev_cor23`)
 statement is a faithful transcription of [M]. This also tests the contract early: if the
 numerics in step 6 failed, the contract would need discussion before any further work.
 
-### Phase M6b — Corollary 2.3 from Theorem 2.1 ([M] §21, §4) ⬜
+### Phase M6b — Corollary 2.3 from Theorem 2.1 ([M] §21, §4) 🔶
+
+Sub-steps:
+
+* ✅ **M6b1 — Corollary 2.3 from Theorem 2.2** (2026-11-26). `matveev_cor23`
+  (`Matveev/Cor23.lean`) is proved from the cited `matveev_thm22`
+  (`Matveev/Cited/MatveevThm22.lean`, now the only `sorry`), stated in the case
+  `A_j ≥ max{D h(α_j), |ln α_j|, 0.16}` for all `j` (then [M]'s independence hypothesis holds
+  with `r = 1`). Cases: `n = 1` and `B < 1.5 D ln(eD)` by Liouville (`liouville_form`);
+  otherwise Theorem 2.2 with `j₀ = argmax A_j`, `W₀ ≤ 2 ln(eB)`, `C₀(n, D) ≤ C₀(n, 1) ln(eD)`
+  and **(21.7) proved for all `n ≥ 2`** (`two_Cn_le_C1`, `Matveev/Cor23Numerics.lean`): Stirling,
+  `(1 + 1/n)^n ≤ e` and Bernoulli for `(30/(4e²))^n` reduce it to one polynomial inequality, so
+  no case-by-case computation for small `n` is needed. (21.7) fails at `n = 1` (about
+  `1.29·10⁶` against `1.10·10⁶`), which is why `n = 1` goes through Liouville.
+  📌 The constants (2.2) are pinned like (2.6) (`Matveev/MatveevConstants.lean`).
+* ⬜ **M6b2 — Theorem 2.2 from Theorem 2.1** ([M] §21: `r = 1` by Liouville; `r = n`, `b_n = 0` by
+  induction; `1 < r < n` by small integer relations, Lemmas 4.3, 4.4, 21.1). Needs the §4–§5
+  inputs of section 2.
+* ⬜ **M6b3 — state Theorem 2.1** (cited until M6c).
+
+Original plan:
 
 * Theorem 2.1 stated in Lean (`sorry`-ed): independent logarithms, `b_n ≠ 0`, weighted
   `B = max{1, max |b_j| A_j / A_n}` (1.3), `ln |Λ| > −C(n) C₀ W₀ D² Ω`, with `C(n, χ)`, `C₀`,

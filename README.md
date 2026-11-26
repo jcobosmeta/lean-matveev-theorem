@@ -15,7 +15,7 @@ equations like perfect powers in the Fibonacci sequence.
 
 | | |
 |---|---|
-| Main statements (`Matveev/Statement.lean`) | ✅ proved from Matveev's Corollary 2.3, which is cited (📌 `sorry`, `Matveev/Cited/MatveevCor23.lean`); reduction in `Matveev/ContractReduction.lean` (M6a) |
+| Main statements (`Matveev/Statement.lean`) | ✅ proved from Matveev's Theorem 2.2, which is cited (📌 `sorry`, `Matveev/Cited/MatveevThm22.lean`); Corollary 2.3 in `Matveev/Cor23.lean` (M6b1), the contract in `Matveev/ContractReduction.lean` (M6a) |
 | Liouville inequality, trivial lower bound (`Matveev/Liouville.lean`) | ✅ proved |
 | Height of polynomial values, Liouville for them (`Matveev/PolynomialHeight.lean`) | ✅ proved |
 | Size bounds `\|σ x\| ≤ H(x)`, `house x ≤ H(x)` (`Matveev/Size.lean`) | ✅ proved |
