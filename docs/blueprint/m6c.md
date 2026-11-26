@@ -340,7 +340,7 @@ Sub-steps:
      `2x²/(t² − x²) ≥ 0`.
   3. `|ζ² − x²| ≥ t² − x²` (pairing again).
   (16.3) is not needed: `J₂ = 0`.
-* ⬜ **M6c4b — exact-zero interpolation.** If `G` is entire with analytic order `≥ T + 1` at
+* ✅ **M6c4b — exact-zero interpolation** (`Matveev/ExactInterp.lean`, `norm_le_of_exact_zeros`). If `G` is entire with analytic order `≥ T + 1` at
   each `x ∈ 𝒳`, then `G = Q·g` with `g` entire (factor one point at a time: `dslope`/analytic
   order, `analyticOrderAt_mul`). The maximum modulus principle for `g` on `closedBall 0 R`
   then gives the bound above.
