@@ -152,11 +152,20 @@ Split into three sub-steps:
     real `μ > 0`; [M] assumed `μ ≥ 1`.
   * (8.5) is `pow_div_factorial_le`. Its proof uses a tangent bound, Stirling for `M ≥ 3`, and
     numerics for `M ≤ 2`.
-* ⬜ **M6c2b — §10**:
-  * the fractional multipower lattice `𝓜ₙ` and the index `N` (concrete model below);
-  * the counting Blichfeldt theorem;
-  * [1] Lemma 5.1 (📌);
-  * the sets `L_s` of (10.4), (10.5).
+* ✅ **M6c2b — §10** (2026-11-26):
+  * `fracMult` (`Matveev/FracMult.lean`) is `𝓜ₙ`: the multipowers `l` such that some `γ ∈ K`
+    has `ln v(γ) = Σ l_j ln v(α_j)` for **every** absolute value `v`, and `Σ l_j ln α_j` is a
+    logarithm of `σγ`. By Ostrowski this is [M]'s condition at every place.
+  * `intLattice ≤ fracMult`, and `N = (intLattice ι).relIndex (fracMult σ α ℓ)`.
+  * The citation of (5.2) is replaced by **(5.1)**, including `N < ∞` (`matveev_prop51_index`);
+    (5.2) is now derived from it (`matveev_prop51`).
+  * 📌 Blichfeldt, counting form (`blichfeldt_count`, `Matveev/Cited/Blichfeldt.lean`): a
+    classical result and a candidate to prove later from Mathlib's `ZSpan` fundamental domain.
+  * 📌 [1] Lemma 5.1 (`matveev1_lemma51`): `Vol 𝒲₀ ≥ (½nη)^{−κ}Lⁿ/Ω`, with the hypothesis
+    "real logarithms if `κ = 1`".
+  * `exists_L0` gives (10.4) with `|L₀| = ⌈X⌉` instead of `[X] + 1`; both satisfy
+    `X ≤ |L₀| ≤ X + 1`.
+  * `Ls`, `vs_mem_Ls` and `two_smul_mem_Ls` give (10.5) and (9.2) (`Matveev/Multipowers.lean`).
 * ⬜ **M6c2c — §§11–12**: the parameters as Lean definitions, with their estimates.
 
 Original plan for M6c2:
@@ -249,6 +258,18 @@ Possibly also: Lemma 6.1 = [1] Lemma 13.1 (if the factor `2^{1−D}` matters); L
 [1] Lemma 3.2; and the counting Blichfeldt theorem, if proving it is too long.
 
 ## 3. Risks
+
+* **§3, `κ = 1` (found in M6c2b).** For `K ⊆ ℝ`, [M] assumes `α_j > 0` with real logarithms. It
+  passes to `Λ' = Σ b_j ln|α_j|` using `|Λ| ≥ |Λ'|`. But the `ln|α_j|` can be dependent over `ℤ`
+  even when the `ln α_j` are independent: for example `ln 2` and `ln(−2) = ln 2 + iπ`. Then
+  Theorem 2.1 does not apply to `Λ'`.
+  * If `Im Λ ≠ 0`, then `|Λ| ≥ π` (`Im ln α_j ∈ πℤ`), and Lemma 6.2 suffices.
+  * If `Im Λ = 0`, then `Λ = Λ'`, and the relations among the `ln|α_j|` have rank `≤ 1`. They
+    come from `∏ α_j^{m_j} = ±1`, which forces `Σ m_j ln α_j ∈ iπℤ ∖ 0`, so any two relations
+    are proportional. That case needs one more elimination step.
+
+  [1] Lemma 5.1 is cited with the hypothesis `hreal`, so the irreducible case must supply real
+  logarithms when `κ = 1`. Decide how to handle this in M6c3/M6c7.
 
 * **Size.** §§8–20 are about 30 pages of dense estimates, the largest milestone by far. Expect
   many sessions; every sub-step is its own commit.
