@@ -36,7 +36,22 @@ the induction/elimination pattern (`Baker/Elimination`, `Baker/Theorem31`).
 [M] proves Theorem 2.1 (independent logarithms, weighted `B` of (1.3)), then Theorem 2.2
 (dependent logarithms) and Corollary 2.3 in §21. [BMS] get the contract from Corollary 2.3.
 
-### Phase M6a — the contract from Corollary 2.3 ⬜
+### Phase M6a — the contract from Corollary 2.3 ✅ (2026-11-26)
+
+Done: `matveev` and `matveev_real` are proved from the cited `matveev_cor23`
+(`Matveev/Cited/MatveevCor23.lean`, the only `sorry` in the repository) by
+`matveev_of_cor23` / `matveev_real_of_cor23` (`Matveev/ContractReduction.lean`) and the numerics
+`num_complex`, `num_real` (`Matveev/ContractNumerics.lean`). Deviations from the plan below:
+`|Λ'| ≤ (3/2)|Λ|` (Mathlib's `norm_log_one_add_half_le_self`), and `|b₀| ≤ Σ|b_j| ≤ nB`
+(no integer `B'` needed). The numerics leave margin: complex `π e²/8 ≈ 2.90 ≤ 3`
+(`χ = 2`), real `e/2 ≈ 1.36 ≤ 1.4`.
+
+📌 **Pin (open):** the constant `C₁(n, χ)` was transcribed from the garbled text extraction
+as the first branch of the `min` in (2.6), `(1/χ)(en/2)^χ 30^{n+3} n^{3.5}`. It must be checked
+against the PDF, p. 1219. Supporting evidence: [BMS]'s constants follow from it with the margins
+above.
+
+The original plan:
 
 State [M] Corollary 2.3 in Lean (additive form `Λ' = b₁ ln α₁ + ⋯ + bₙ ln αₙ ≠ 0`, logarithms
 possibly dependent, `A_j ≥ max{D h(α_j), |ln α_j|, 0.16}`, `B = max |b_j|`,

@@ -1,6 +1,7 @@
 import Mathlib.NumberTheory.Height.NumberField
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Matveev.ContractReduction
 
 /-!
 # Matveev's theorem — the statements
@@ -63,7 +64,8 @@ theorem matveev {K : Type*} [Field K] [NumberField K] (σ : K →+* ℂ)
     let D : ℝ := Module.finrank ℚ K;
     -(C n * D ^ 2 * (1 + log D) * (1 + log (n * B)) * ∏ i, A i)
       < log ‖σ (∏ i, α i ^ b i) - 1‖ := by
-  sorry
+  intro D
+  exact matveev_of_cor23 σ hn α hα b A hA B hB hΛ
 
 /-- **Matveev's theorem** (real case).
 
@@ -78,6 +80,7 @@ theorem matveev_real {K : Type*} [Field K] [NumberField K] (σ : K →+* ℝ)
     let D : ℝ := Module.finrank ℚ K;
     -(CReal n * D ^ 2 * (1 + log D) * (1 + log B) * ∏ i, A i)
       < log |σ (∏ i, α i ^ b i) - 1| := by
-  sorry
+  intro D
+  exact matveev_real_of_cor23 σ hn α hα b A hA B hB hΛ
 
 end Matveev
