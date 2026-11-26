@@ -1,6 +1,7 @@
 import Matveev.GenBinom
 import Mathlib.Algebra.Polynomial.Degree.Lemmas
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.MvPolynomial.Degrees
 
 /-!
 # [M] Lemma 3.1: binomial and power bases
@@ -138,5 +139,26 @@ theorem lemma31_vanish {L : Type*} [Fintype L] {ι : Type*} [Fintype ι] [Decida
         refine sum_congr rfl fun l _ ↦ ?_
         rw [prod_mul_distrib]; ring
     _ = 0 := by rw [this, mul_zero]
+
+/-- **[M] Lemma 3.1** (polynomial form): binomial equations for all `‖m‖ ≤ M` imply
+`Σ_l c_l q(y_l) = 0` for every polynomial `q` of total degree `≤ M`. -/
+theorem lemma31_vanish_poly {L : Type*} [Fintype L] {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {c : ℂ} (hc : c ≠ 0) (w : ι → ℂ) (coef : L → ℂ) (y : L → ι → ℂ) (M : ℕ)
+    (h : ∀ m : ι → ℕ, ∑ j, m j ≤ M →
+      ∑ l, coef l * ∏ j, (mBinom ℂ (m j)).eval (c * (y l j - w j)) = 0)
+    (q : MvPolynomial ι ℂ) (hq : q.totalDegree ≤ M) :
+    ∑ l, coef l * MvPolynomial.eval (y l) q = 0 := by
+  simp_rw [MvPolynomial.eval_eq', mul_sum]
+  rw [sum_comm]
+  refine sum_eq_zero fun d hd ↦ ?_
+  have hdM : ∑ j, d j ≤ M := by
+    have := MvPolynomial.le_totalDegree hd
+    rw [Finsupp.sum_fintype _ _ (fun _ ↦ rfl)] at this
+    exact this.trans hq
+  have h0 := lemma31_vanish hc w coef y M h (fun j ↦ d j) hdM
+  calc ∑ l, coef l * (q.coeff d * ∏ j, y l j ^ d j)
+      = q.coeff d * ∑ l, coef l * ∏ j, y l j ^ d j := by
+        rw [mul_sum]; exact sum_congr rfl fun l _ ↦ by ring
+    _ = 0 := by rw [h0, mul_zero]
 
 end Matveev
