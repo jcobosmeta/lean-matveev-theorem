@@ -1,0 +1,193 @@
+# M6c — proving Matveev's Theorem 2.1 ([M] §§6–20): plan
+
+Plan written 2026-11-26 from a reading of [M] §§6–20 (Izv. Math. 64:6, pp. 1230–1262). Goal:
+replace the cited `matveev_thm21` (`Matveev/Cited/MatveevThm21.lean`) with a proof, so that only
+results from *other* papers remain cited (📌). Theorem 2.2 is already proved from Theorem 2.1 and
+the cited (21.5) (M6b2).
+
+## 0. Shape of Matveev's proof
+
+The proof is by induction on `n`, with two reductions followed by one long argument by
+contradiction.
+
+* **§6 Liouville.** For `Λ ∉ 2πiℤ`, Lemma 6.1 gives `|e^Λ − 1| ≥ 2^{1−D} e^{−nBAₙ}`. So we may
+  assume `|Λ| < 0.001` (Lemma 6.2) and
+  `B ≥ 0.99 (1/n) C(n) D² A₁⋯A_{n−1} C₀ W₀` (6.1), which implies (6.2)–(6.4). The case `n = 1`
+  is Lemma 6.3.
+* **§7 Reduction** (Lemma 7.1). Suppose there are `r < n` independent vectors `Z_i ∈ ℤⁿ` with
+  `m₀ b = Σ m_i Z_i` and `∏‖Z_i‖_A ≤ ½ (4e²)^{n−r} A₁⋯Aₙ` (7.2)–(7.3). Then Theorem 2.1 for
+  the `r` numbers `β_i = α^{Z_i}` (induction) gives the bound for `n`. Otherwise we are in the
+  **irreducible case**.
+* **§§8–20, the irreducible case.** Assume
+  `ln|Λ| < −2^{n+1} ϑ (…) D C₀ W₀ Ω` (12.2) and derive a contradiction:
+  1. Siegel's lemma builds the auxiliary functions
+     `F_s(Y) = Σ_l P_s(Y₀, l) Y^l` (§§9, 13–15). These use generalized binomial polynomials
+     `Δ(z, l, H)` (§8) and *fractional* multipowers `l ∈ L_s ⊂ (1/N)ℤⁿ` (§10, where
+     `N = [M̄ₙ : Mₙ]`).
+  2. For fixed `s`, the zeros are extrapolated in `n` steps `τ = 0, …, n` (§§16–17). Each step
+     uses interpolation and the product formula.
+  3. The argument is divided by 2 (§18), using Kummer theory with `p = 2` (Lemma 18.1). This is
+     repeated `S` times.
+  4. The zero estimate (§19, Prop. 19.2, from Wüstholz) is applied to `F_S`. It yields vectors
+     `Z_i` with (7.3) (§20), contradicting irreducibility. Separately, `C₀ < e^{−3}n²c₁/3`
+     ("small `Ω`") is the case where `F_S` is a polynomial in `Y₀` with too many zeros.
+
+## 1. Sub-steps
+
+Each sub-step ends with `lake build` green. `sorry`s are allowed only where listed (planned 🔶,
+or cited 📌).
+
+### M6c1 — the skeleton: Theorem 2.1 from the irreducible case ⬜
+
+Uses only §§6–7, whose formulas are already transcribed.
+
+* `liouville_exp` (Lemma 6.1, = [1] Lemma 13.1): `|e^Λ − 1| ≥ 2^{1−D} e^{−nBAₙ}`.
+  * Proof: Liouville (`Matveev/Liouville.lean`) for `γ − 1` with `γ = ∏ α_j^{b_j} ≠ 1`, and
+    `D h(γ) ≤ Σ|b_j| A_j ≤ nBAₙ`.
+  * The easy proof gives `2^{−D}`. The audit (M6c0) decides whether the factor 2 matters; if it
+    does, cite [1].
+* Lemmas 6.2 and 6.3, and (6.1)–(6.4) (numerics). They use (5.1) and (5.2), which come from
+  📌 Prop. 5.1 = [5] Thm 6.2. In our concrete form: for `ℤ`-independent logarithms,
+  `A₁⋯A_ν ξ₀(ν) D ln(e^{4+ν} D) > 1` (and with `N` for (5.1)).
+* Lemma 7.1 (prove).
+  * Heights: `D h(α^Z) ≤ Σ|z_j| A_j` (Mathlib's `logHeight₁` of products and powers), and
+    `|Z·ln α| ≤ ‖Z‖_A`.
+  * The bounds on `B'` and `m₀`: Cramer and Hadamard as in Lemma 4.4. Reuse
+    `abs_det_mul_prod_le` and `cramer_reduction` (`Matveev/Cramer.lean`), plus (5.2) and (6.4).
+* 🔶 `irreducible_case` (planned `sorry`). Hypotheses: `n ≥ 2`, independent logarithms,
+  primitive `b`, `bₙ ≠ 0`, `|Λ| < 0.001`, (6.1), and no `Z_i` with (7.2)–(7.3). Conclusion:
+  (2.3).
+* `matveev_thm21` is then proved by strong induction on `n`, and the cited file is retired (as
+  was done for Theorem 2.2).
+
+Outcome: the `sorry` moves into the irreducible case.
+
+### M6c0 — transcription and numeric audit of §§8–20 ⬜
+
+The text extraction garbles every formula of §§8–20.
+
+* **M6c0a — transcription.** Read the page images (pp. 1233–1262) section by section and add
+  the formulas to `pdf-transcriptions.md`. Reading the whole PDF costs a lot of context, so do
+  it in pieces.
+* **M6c0b — audit, in Python before any Lean.** Check every inequality that [M] says is
+  "verified directly for small `n` and asymptotically for large `n`":
+  * (6.3), (12.1), and the ratio `≤ 1` in Lemma 15.2;
+  * (17.7) and (18.5);
+  * the checks of (19.1) and (19.4) in §20;
+  * `g(ϱ) ≤ ½ (4e²)^{n−ϱ}` (20.3);
+  * `C(n)/C(n−1) > 4e(1 + 1/n)^{n+2}` (already proved: `four_e_sq_Cn_le`).
+
+  Check `n ≤ 10⁴` plus the asymptotics, record the margins, and flag anything false or tight,
+  as was done for (21.7) and `mid_numeric`. Lean needs proofs that are uniform in `n`.
+
+### M6c2 — parameters and basic objects (§§8–12) ⬜
+
+* §8: generalized binomial polynomials `Δ(z, l, H) = Δ(z, H)^λ Δ(z, h)`, compared with
+  `BinomialPoly.lean`.
+  * Lemma 8.1: 📌 cite [13] for the denominator bound `d₀(m₀) ≤ exp(1.03883 H m₀)`. Our
+    `BinomialDenom` and `BinomialLcm` give only `exp(O(k))`-type bounds, which are too weak.
+  * Lemmas 8.2 and 8.3: prove. They are elementary; 8.3 uses Stirling, as in
+    `Cor23Numerics.lean`.
+* §10: the lattice of fractional multipowers, in a concrete model:
+  `M̄ₙ = {l ∈ ℚⁿ : ∃ γ ∈ K, exp(Σ l_j ℓ_j) = σ γ}`, with `N = [M̄ₙ : ℤⁿ]` bounded by (5.1).
+  * The set `L₀` needs a *counting* Blichfeldt theorem:
+    `|W₀ ∩ (M̄ₙ + v₀)| ≥ Vol W₀ / covol` ([7] Ch. 3 Thm 1). Mathlib has only the two-point
+    version (`MeasureTheory.exists_pair_mem_lattice_not_disjoint_vadd`), so prove the counting
+    version (medium difficulty).
+  * The volume bound for `W₀`: 📌 cite [1] Lemma 5.1 (Brunn–Minkowski).
+* §§11–12: the parameters (`ϑ, μ, ε₀, ε₁, ε₂, C₀(N), W₀(N), S, G, M₀, T_s, X_s, L₀, L, H`) as
+  Lean definitions, with their estimates. Uses the M6c0 audit.
+
+### M6c3 — the initial auxiliary function (§§13–15) ⬜
+
+* §13: weighted lengths `‖a‖_Q` over Mathlib's places: Euclidean at the infinite places, max at
+  the finite ones. In [M]'s use (15.1) the weights are trivial at the finite places.
+  * Lemma 13.1: 📌 cite [8] Thm 3 (Siegel's lemma with weights and the discriminant).
+    `Matveev/Siegel.lean` (constant `C_K`, not explicit) is **not** reusable.
+  * Lemma 13.2 and (13.3): prove.
+* §14: Lemma 14.1 (`ln|Δ(K)| ≤ D ln D + 2D(D−1) max h(α_j)`): 📌 cite ([1] Lemma 6.2, Masser).
+  Lemma 14.2: prove.
+* §15: Lemmas 15.1 and 15.2, prove. The exponential part needs the heights `h(α, W)` of sets
+  (Lemma 5.4 = [1] Lemma 3.2). These are elementary from the definitions, so prove them, or cite
+  if they turn out long.
+
+### M6c4 — extrapolation of zeros (§§16–17) ⬜
+
+* Lemma 16.1 (the ratio bounds (16.2), (16.3) for `Q(z)/Q(ζ)`): elementary, prove.
+* Formula (16.1) is [M]'s residue-theorem interpolation, which Mathlib lacks. Plan: replace it
+  by the Schwarz lemma with multiplicities (`Matveev/Schwarz.lean`) for the exact-zero part
+  (`J₂ = 0`), and the approximate Schwarz lemma (`ApproxSchwarzSharp.lean`) for the error terms
+  `ε₀, ε₁, ε₂`. The bounds must reproduce (17.7) and (18.5); if they do not, prove (16.1) from
+  Mathlib's Cauchy integral formula (medium–hard). Check this early.
+* The product-formula step (17.2): Mathlib's `NumberField.prod_abs_eq_one`, or `Liouville.lean`.
+* The substitution error (9.4)/(17.4).
+
+### M6c5 — division of the argument (§18) ⬜
+
+* Lemma 18.1 with `p = 2`: for the numbers `ϑ_j` of a basis of `M̄ₙ`,
+  `[K(ϑ₁^{1/2}, …, ϑₙ^{1/2}) : K] = 2ⁿ`.
+* Mathlib's Kummer theory (`FieldTheory/KummerExtension.lean`) covers one radical at a time. 📌
+  Cite [15] Lemma 3 (the step `[K_{j+1} : K_j] = p` unless `ϑ_{j+1}` is a product of earlier
+  roots times a `p`-th power), and prove 18.1 from it by induction as [M] does.
+* Then (18.3)–(18.4): the `2ⁿ` square-root products are `K`-independent.
+* `KummerField.lean` (degree bounds and houses in root fields) is reusable for the arithmetic of
+  `K(ϑ^{1/2})`.
+
+### M6c6 — the zero estimate (§19) ⬜
+
+📌 Cite Prop. 19.2 directly (decided 2026-11-24, `wuestholz.md`). This avoids algebraic groups,
+Minkowski II and the Binet–Cauchy step. Statement:
+
+* data: the operators `∂_j` (3.1), and degrees `L_j`, zeros `X_τ`, multiplicities `M_τ`;
+* hypotheses: (19.1), (19.2), (19.4)–(19.6);
+* conclusion: independent `Z_1, …, Z_ϱ` with `b ∈ ⟨Z⟩_ℚ`, satisfying (19.7) or (19.8) with
+  `C(ϱ)` (19.9).
+
+All formulas are transcribed in `pdf-transcriptions.md` §19.
+
+### M6c7 — assembly (§20) ⬜
+
+* The small-`Ω` case (`C₀ < e^{−3} n² c₁/3`): `F_S` is a polynomial in `Y₀` with more than `L₀`
+  zeros.
+* Otherwise, translate the parameters into §19's, check (19.1), (19.4), (19.5), (19.6), and get
+  (19.7)/(19.8). Then (20.3) with `g(ϱ) ≤ ½(4e²)^{n−ϱ}` gives (7.3), a contradiction.
+* This retires the `irreducible_case` `sorry`.
+
+## 2. Citations (📌) at the end of M6c
+
+| Statement | Source | Used in |
+|---|---|---|
+| Prop. 5.1 ((5.1), (5.2)) | [5] Matveev 1999, Thm 6.2 | §§6, 7, 12, 14 |
+| Lemma 8.1 (`d₀(m₀) ≤ e^{1.03883 H m₀}`) | [13] | §15 |
+| [1] Lemma 5.1 (volume of `W₀`) | [1] Matveev 1998 (Brunn–Minkowski) | §10 |
+| Lemma 13.1 (Siegel's lemma) | [8] Matveev 1993, Thm 3 | §15 |
+| Lemma 14.1 (discriminant) | [1] Lemma 6.2 / Masser | §14 |
+| [15] Lemma 3 (Kummer step) | [15] | §18 |
+| Prop. 19.2 (zero estimate) | [M] from Wüstholz [19] Thm 1.1 | §20 |
+| (21.5) small relations (already cited) | [M] §21 | Theorem 2.2 |
+
+Possibly also: Lemma 6.1 = [1] Lemma 13.1 (if the factor `2^{1−D}` matters); Lemma 5.4 =
+[1] Lemma 3.2; and the counting Blichfeldt theorem, if proving it is too long.
+
+## 3. Risks
+
+* **Size.** §§8–20 are about 30 pages of dense estimates, the largest milestone by far. Expect
+  many sessions; every sub-step is its own commit.
+* **Numerics.** Matveev checks many inequalities "directly for small `n`, asymptotically for
+  large `n`", and Lean needs uniform proofs. The slack is thin: between `C(n)` and the contract
+  constant there is only about `(30/4e²)^n ≈ 1.015^n` plus polynomial factors. So Theorem 2.1's
+  constant cannot be loosened much, and M6c0 must come before the Lean work of M6c2–M6c7.
+* **New modelling.** The fractional multipowers `M̄ₙ`, `N` and `L_s` (§10), and the weighted
+  lengths over all places (§13), have no counterpart in M5.
+* **Interpolation (16.1).** Whether the Schwarz and approximate-Schwarz substitutes reach
+  (17.7) and (18.5) is the main technical risk; check it early in M6c4.
+* **Faithful statements of the citations.** [8] Thm 3 and Prop. 19.2 have intricate
+  hypotheses. Their Lean statements need the same care as Theorem 2.1 (verify against the PDF).
+
+## 4. Order
+
+1. M6c1 (skeleton; needs only §§6–7).
+2. M6c0 (transcription of §§8–20 and the numeric audit).
+3. M6c2 → M6c3 → M6c4 → M6c5 → M6c6 → M6c7.
+
+M6c6 (stating Prop. 19.2) can go earlier, since its formulas are already transcribed.

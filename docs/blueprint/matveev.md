@@ -149,6 +149,10 @@ Original plan:
 
 ### Phase M6c — Theorem 2.1 ([M] §6–§20) ⬜
 
+**Detailed plan: `docs/blueprint/m6c.md` (2026-11-26).** It has the sub-steps M6c0–M6c7, the
+citations, the risks and the order: skeleton first, then the transcription and numeric audit,
+then §§8–20. The table below is the earlier overview.
+
 | Step | [M] | Content | Reuse from M5 | New |
 |---|---|---|---|---|
 | T1 | §6 | Liouville: Lemma 6.1 (`|e^Λ − 1| ≥ 2^{1−D} e^{−nBA_n}`), Lemma 6.2 (`|Λ| ≥ 0.001`), Lemma 6.3 (`n = 1`), consequences (6.1)–(6.4) | `Liouville.lean` | explicit numerics |
