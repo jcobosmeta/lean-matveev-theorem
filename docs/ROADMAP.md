@@ -177,7 +177,9 @@ Each milestone ends with sorry-free Lean code merged on `main`.
   ✅ **M6a done (2026-11-26):** `matveev` and `matveev_real` are proved from Matveev's Corollary 2.3,
   first cited as `matveev_cor23` (its constant (2.6) later verified against the PDF). ✅ **M6b1 done (2026-11-26):** Corollary 2.3 is proved from Theorem 2.2
   (`Matveev/Cor23.lean`); cited Theorems 2.1 and 2.2 in `Matveev/Cited/`, constants (2.2) verified
-  against the PDF (2026-11-26; transcriptions in `docs/blueprint/pdf-transcriptions.md`). Proof map of that paper:
+  against the PDF (2026-11-26; transcriptions in `docs/blueprint/pdf-transcriptions.md`).
+  🔶 **M6b2:** Theorem 2.2 proved from Theorem 2.1 except the mixed-rank case `1 < r < n`
+  (`Matveev/Thm22.lean`, `matveev_thm22_mid`, planned `sorry`). Proof map of that paper:
   §4 lattices (geometry of numbers), §5 heights, §6 Liouville inequalities (and the cases
   `n = 1` and `|Λ| ≥ 0.001`), §7 the inductive assumption (reduction to linearly independent
   logarithms), §8 generalized binomial polynomials, §9 general form of auxiliary functions,
