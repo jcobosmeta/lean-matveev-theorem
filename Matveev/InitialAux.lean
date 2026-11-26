@@ -25,7 +25,8 @@ lemma mem_MsetI {ι : Type*} [Fintype ι] [DecidableEq ι] {M : ℕ} {m : ι →
     m ∈ MsetI ι M ↔ ∑ j, m j ≤ M := by
   simp only [MsetI, mem_filter, Fintype.mem_piFinset, mem_range, and_iff_right_iff_imp]
   intro h j
-  exact Nat.lt_succ_of_le ((Finset.single_le_sum (fun i _ ↦ Nat.zero_le (m i)) (mem_univ j)).trans h)
+  exact Nat.lt_succ_of_le
+    ((Finset.single_le_sum (fun i _ ↦ Nat.zero_le (m i)) (mem_univ j)).trans h)
 
 /-- `|{m : ι → ℕ : Σ m ≤ M}| ≤ (M + n)ⁿ/n!`, `n = |ι|`. -/
 lemma card_MsetI_le (ι : Type*) [Fintype ι] [DecidableEq ι] (M : ℕ) :
