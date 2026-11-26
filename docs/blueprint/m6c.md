@@ -288,7 +288,8 @@ Split into three sub-steps (2026-11-26):
   * 🔶 **M6c3c3 — Lemma 15.1 for `s = 0`** (plan 2026-11-26). The goal is exactly the hypothesis
     `ha` of `lemma152`: `‖a(x, m)‖_{𝒬'} ≤ 0.02 exp(Ln|x|/D + 2G + nε₁G)` for `x ∈ 𝒳₀`,
     `m ∈ Mset`. Pieces:
-    1. ⬜ **Algebra.** For integer-valued `ε` and any `δ`:
+    1. ✅ (`Matveev/Lemma151.lean`, `wLen_int_mul_le`) **Algebra.** For integer-valued `ε` and
+       any `δ`:
        `‖ε δ‖^{1/D} ≤ H(δ)^{1/D} √J max_u |ε_u| q_u` (Lemma 13.2). At the archimedean places
        `v(r) = |r|` for `r ∈ ℚ`; at the finite places `v(k) ≤ 1` for `k ∈ ℤ`. With
        `H(expVec) ≤ e^{n|x|L}` (`logHeight_expVec_le`).
