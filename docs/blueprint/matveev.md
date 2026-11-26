@@ -1,0 +1,127 @@
+# Blueprint M6: Matveev's theorem
+
+Goal: close `matveev` and `matveev_real` in `Matveev/Statement.lean` (the contract), following
+E. M. Matveev, *An explicit lower bound for a homogeneous rational linear form in the
+logarithms of algebraic numbers. II*, Izv. Math. 64:6 (2000) 1217–1269 (below: [M]), and the
+reduction of Bugeaud–Mignotte–Siksek, Ann. of Math. 163 (2006), proof of Theorem 9.4 ([BMS]).
+
+Status legend: ✅ done, 🔶 in progress, ⬜ not started, 📌 cited (a labelled `sorry`-ed theorem,
+transcribed from the source; Lean tracks everything that depends on it).
+
+## 0. What changes compared with M5
+
+* **Explicit constants everywhere.** The contract fixes `C(n) = 3·30^{n+4}(n+1)^{5.5}` and
+  `CReal(n) = 1.4·30^{n+3} n^{4.5}`. Baker's Theorem 3.1 (M5b) cannot give these: its constant is
+  ineffective in our formalization (`siegelConst K` is a `Classical.choose`) and in any case has
+  the wrong shape. So M6 is a formalization of [M] itself, with its numerics.
+* **Little slack.** [M] §21 derives Corollary 2.3 from Theorem 2.1 with "direct calculation for
+  small `n`", and [BMS] then loses another factor. Any lemma we replace by a weaker one forces a
+  re-check of the final constant. Rule for M6: every substitute lemma must be *at least as
+  strong* as [M]'s statement, or its loss must be recomputed against the contract before it is
+  adopted.
+* **Size.** [M] is 53 pages against about 12 for Baker Ch. 3, and it cites several results
+  from other papers. M6 is therefore split so that each phase ends in a checked statement, and
+  the cited inputs are isolated (section 2).
+
+What carries over from M5 (with explicit constants to be added where needed): heights and
+Liouville (`Liouville.lean`, `HeightArith.lean`, `Size.lean`), sized numbers (`Sized.lean`),
+binomial polynomials and their denominators (`BinomialPoly`, `BinomialLcm`, `BinomialDenom`),
+the Hermite/Schwarz interpolation with error terms (`ApproxSchwarz*`), the field of roots and
+the house-Liouville inequality (`KummerField.lean`), the extrapolation pattern
+(`Baker/ExtrapCh3`, `Lemma6*`, `Lemma7*`), Euler-operator uniqueness (`ShiftVandermonde`), and
+the induction/elimination pattern (`Baker/Elimination`, `Baker/Theorem31`).
+
+## 1. Proof map of [M] and the Lean phases
+
+[M] proves Theorem 2.1 (independent logarithms, weighted `B` of (1.3)), then Theorem 2.2
+(dependent logarithms) and Corollary 2.3 in §21. [BMS] get the contract from Corollary 2.3.
+
+### Phase M6a — the contract from Corollary 2.3 ⬜
+
+State [M] Corollary 2.3 in Lean (additive form `Λ' = b₁ ln α₁ + ⋯ + bₙ ln αₙ ≠ 0`, logarithms
+possibly dependent, `A_j ≥ max{D h(α_j), |ln α_j|, 0.16}`, `B = max |b_j|`,
+`ln |Λ'| > −C₁(n, χ) D² ln(eD) ln(eB)`, `χ = 1` if `K ⊂ ℝ`, else `2`) as a `sorry`-ed theorem
+`matveev_cor23`, and prove `matveev` and `matveev_real` from it ([BMS] Theorem 9.4):
+
+1. **Transcribe `C₁(n, χ)` exactly** from [M] (2.6), p. 1219. The extracted text mangles this
+   formula; it must be read off the PDF page. *This is the first task.*
+2. **Small `|Λ|`.** If `|Λ| ≥ 1/3` the contract holds trivially (`log |Λ| ≥ −log 3`).
+3. **Lifting to logarithms.** With `z = Σ b_j Log α_j` (principal branch), `e^z = ∏ α_j^{b_j}`.
+   If `|e^z − 1| < 1/3` there is `k ∈ ℤ` with `|z − 2πik| ≤ 2|e^z − 1|` (since
+   `|Log(1 + w)| ≤ |w|/(1 − |w|)`) and `|2k| ≤ nB'` with the integer `B' = max |b_j| ≤ B`
+   (`|Im z| ≤ π n B'`, and `|2k| ≤ nB' + 0.22` forces `|2k| ≤ nB'`). Put `b₀ = −2k`, `α₀ = −1`, `ln α₀ = πi`, `A₀ = π`
+   (`h(−1) = 0`). Then `Λ' = b₀ πi + z` satisfies `|Λ'| ≤ 2|Λ|` and `Λ' ≠ 0` (else
+   `∏ α_j^{b_j} = 1`).
+4. **Terms with `Log α_j = 0`** (`α_j = 1`, or real case `α_j = 1`) are dropped; the lost
+   factor `A_j ≥ 0.16` is paid by `0.16 · C₁(n+1) ≥ C₁(n)` (check numerically).
+5. **Real case:** `σ α_j > 0`, so `z` is real and `b₀ = 0`; Corollary 2.3 with `χ = 1` and `n`
+   terms.
+6. **Numerics:** `π · C₁(n+1, 2) · D² ln(eD) ln(e n B) + log 2 ≤ C(n) D² (1 + log D)(1 + log nB) ∏ A_j`
+   and the real analogue, using `ln(eD) = 1 + log D`, `ln(eB) = 1 + log B`. Small `n` by
+   `norm_num`, large `n` by a ratio argument.
+
+Outcome: the two contract `sorry`s are replaced by one `sorry` (`matveev_cor23`) whose
+statement is a faithful transcription of [M]. This also tests the contract early: if the
+numerics in step 6 failed, the contract would need discussion before any further work.
+
+### Phase M6b — Corollary 2.3 from Theorem 2.1 ([M] §21, §4) ⬜
+
+* Theorem 2.1 stated in Lean (`sorry`-ed): independent logarithms, `b_n ≠ 0`, weighted
+  `B = max{1, max |b_j| A_j / A_n}` (1.3), `ln |Λ| > −C(n) C₀ W₀ D² Ω`, with `C(n, χ)`, `C₀`,
+  `W₀` of (2.2) (**transcribe from the PDF**).
+* Theorem 2.2 from Theorem 2.1: `r = 1` by Liouville; `r = n`, `b_n = 0` by induction with the
+  `f(x) = a x ln(b/x)` monotonicity argument; `1 < r < n` by eliminating the dependent
+  logarithms with small integer relations (Lemma 4.3), Cramer's rule, Lemma 4.4 and Lemma 21.1.
+* Corollary 2.3 from Theorem 2.2: inequality (21.7), "large `n` by growth, small `n` by direct
+  calculation" — in Lean, an explicit threshold plus `norm_num` for each small `n`.
+* Inputs: Lemma 4.3 ([M]'s ref. [8], Theorem 2: small independent integer relations),
+  Lemma 4.4, Lemma 5.3 (lattice volumes in the logarithmic space), Proposition 5.2 (Voutier),
+  Proposition 5.1 (lower bound for products of heights) — see section 2.
+
+### Phase M6c — Theorem 2.1 ([M] §6–§20) ⬜
+
+| Step | [M] | Content | Reuse from M5 | New |
+|---|---|---|---|---|
+| T1 | §6 | Liouville: Lemma 6.1 (`|e^Λ − 1| ≥ 2^{1−D} e^{−nBA_n}`), Lemma 6.2 (`|Λ| ≥ 0.001`), Lemma 6.3 (`n = 1`), consequences (6.1)–(6.4) | `Liouville.lean` | explicit numerics |
+| T2 | §7 | Inductive assumption: Lemma 7.1 (reduction to `r < n` logarithms when vectors `Z_i` with (7.3) exist) | `Baker/Elimination`, `Theorem31` pattern | weighted sum-norms |
+| T3 | §8 | Generalized binomial polynomials `Δ(z, l, H)`: Lemma 8.1 (denominators, ref. [13]), 8.2, 8.3 (bounds for derivatives) | `BinomialPoly`, `BinomialLcm`, `BinomialDenom` | the `(z, l, H)` family |
+| T4 | §9 | Auxiliary functions, operators `∂_j = b_n Y_j ∂/∂Y_j − b_j Y_n ∂/∂Y_n` (3.1), Lemma 3.1 | `Baker/AuxGen` | operators `∂_j` |
+| T5 | §10, §22 | Set of multipowers, volume via Brunn–Minkowski (Prop. 22.1, Lemma 22.2) | — | Brunn–Minkowski (not in Mathlib) |
+| T6 | §11–§12 | Scheme of continuation, choice of parameters, reduction to (12.2) | `Lemma6Numerics`, `Params` style | the numerics (longest part) |
+| T7 | §13–§14 | Siegel's lemma, Bombieri–Vaaler type (Lemma 13.1 = ref. [8] Thm 3, Lemma 13.2), discriminant (Lemmas 14.1–14.2) | `Siegel.lean` (ineffective constant: **not** reusable as is) | explicit Siegel lemma |
+| T8 | §15 | Initial auxiliary function: Lemmas 15.1–15.2 | `Baker/SiegelCh3`, `ValuesGen` | — |
+| T9 | §16 | Interpolation formula, Lemma 16.1 (= ref. [1], Lemma 9.1) | `ApproxSchwarz*` | explicit form |
+| T10 | §17 | Extrapolation of zeros (the inductive step in `s`) | `Baker/ExtrapCh3`, `Lemma6Step` | — |
+| T11 | §18 | Division of the argument, Lemma 18.1 (Kummer, `p = 2`) | `KummerField.lean` | the Kummer lemma |
+| T12 | §19 | Zero estimate: Proposition 19.1 (Wüstholz) ⇒ Proposition 19.2 (via Minkowski II, Prop. 4.1) | — | see `wuestholz.md` |
+| T13 | §20 | Assembly: the small-`Ω` case, then Proposition 19.2 contradicts the inductive assumption | `Theorem31` | — |
+
+## 2. Inputs from other papers (decision needed)
+
+Already decided (2026-11-24): the Wüstholz multiplicity estimate is cited 📌
+(`docs/blueprint/wuestholz.md`). [M] also relies on these external results:
+
+| Input | Where used | Difficulty to prove | Recommendation |
+|---|---|---|---|
+| Wüstholz, Prop. 19.1 (or [M]'s Prop. 19.2 directly) | T12 | very hard (algebraic geometry) | 📌 cite; prefer citing Prop. 19.2, which is purely arithmetic |
+| Voutier, Prop. 5.2 (`max{d h(α), |ln α|} ≥ …`, Dobrowolski type) | (5.3), §21 | hard | 📌 cite |
+| Matveev [5] Thm 6.2, Prop. 5.1 (products of extended heights) | (5.1), (5.2) | hard | 📌 cite |
+| Minkowski's second theorem, Prop. 4.1 | T12, §4 | medium-large (classical, not in Mathlib) | prove (good Mathlib contribution); cite while T12 is open |
+| Lemma 4.3 (= [8] Thm 2) and Lemma 4.4 | §7, §21 | medium | prove |
+| Siegel lemma, Lemma 13.1 (= [8] Thm 3; Bombieri–Vaaler, Vaaler's cube slicing) | T7 | hard (Vaaler's inequality) | decide at T7: cite Vaaler's inequality, prove the rest |
+| Brunn–Minkowski, Prop. 22.1 | T5 | medium | prove or cite (classical) |
+| Lemma 8.1 (= [13]) | T3 | medium | prove (close to `BinomialLcm`) |
+| Lemmas 6.1, 14.1, 16.1 (from [1] = Matveev 1998) | T1, T7, T9 | easy–medium | prove |
+
+Every cited statement gets its own file under `Matveev/Cited/`, a docstring with the exact source
+and page, and a check against a second source where one exists.
+
+## 3. Order of work
+
+1. **M6a** (contract ⇐ Corollary 2.3). Small, and it validates the contract's constants first.
+2. **M6b** (Corollary 2.3 ⇐ Theorem 2.1), with the §4–§5 inputs stated (cited ones 📌).
+3. **M6c** in the order T1, T2, T3, T4, T9, T11 (pieces closest to M5 first), then T7, T8, T10,
+   T5, T6, T12, T13.
+
+The `sorry` count is the progress measure: after M6a there is one top-level `sorry`
+(`matveev_cor23`); after M6b, Theorem 2.1 plus the cited inputs; at the end, only the 📌 inputs.

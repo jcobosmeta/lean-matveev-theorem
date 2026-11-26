@@ -172,7 +172,8 @@ Each milestone ends with sorry-free Lean code merged on `main`.
   and induction on `n`. Most of these have direct counterparts in Matveev §7–§18; the
   blueprint orders the work so that the shared pieces come first.
 - **M6 — Matveev's refinements.** Close `matveev` and `matveev_real` in `Matveev/Statement.lean`
-  by following Matveev 2000. Proof map of that paper:
+  by following Matveev 2000. 🔶 **Plan (2026-11-26):** `docs/blueprint/matveev.md` (phases M6a
+  contract ⇐ Corollary 2.3, M6b Corollary 2.3 ⇐ Theorem 2.1, M6c Theorem 2.1; list of cited inputs). Proof map of that paper:
   §4 lattices (geometry of numbers), §5 heights, §6 Liouville inequalities (and the cases
   `n = 1` and `|Λ| ≥ 0.001`), §7 the inductive assumption (reduction to linearly independent
   logarithms), §8 generalized binomial polynomials, §9 general form of auxiliary functions,
