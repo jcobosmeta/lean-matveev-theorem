@@ -211,7 +211,16 @@ Original plan for M6c2:
 * §§11–12: the parameters (`ϑ, μ, ε₀, ε₁, ε₂, C₀(N), W₀(N), S, G, M₀, T_s, X_s, L₀, L, H`) as
   Lean definitions, with their estimates. Uses the M6c0 audit.
 
-### M6c3 — the initial auxiliary function (§§9, 13–15) 🔶
+### M6c3 — the initial auxiliary function (§§9, 13–15) ✅ for `s = 0` (2026-11-26)
+
+**Result:** `Valid.initial_aux` (`Matveev/InitialAux.lean`). It gives a nonzero solution `p` of
+(9.9) for `s = 0` with `‖p‖_𝒬 ≤ e^{nε₁G}`, from Lemmas 15.1 and 15.2. Its inputs are:
+* the hypotheses of `MData.Valid` ((5.1), (6.2), (6.3));
+* (5.3), `NL/A_j ≥ 600` and `A_j ≤ Ωξ₀(n−1)D ln(e^{n+3}D)` (both from (5.2));
+* `K = ℚ(α)`, and `𝓛₀ ⊆ 𝒲` with `X ≤ |𝓛₀| ≤ X + 1` (from `exists_L0`).
+
+Cited below it: Lemmas 8.1, 13.1 and 14.1. The cases `s > 0` (the values of the auxiliary
+functions at `x ∈ 2^{s−S}ℤ`) come in M6c4–M6c5.
 
 Split into three sub-steps (2026-11-26):
 

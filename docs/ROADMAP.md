@@ -185,6 +185,9 @@ Each milestone ends with sorry-free Lean code merged on `main`.
   `Matveev/Thm21.lean`) from the irreducible case (`matveev_irreducible`, planned `sorry`) and the
   cited (5.2). ✅ **M6c2 done (2026-11-26):** §8 (generalized binomials, Lemmas 8.2–8.3), §10
   (fractional multipowers, `L₀`, `L_s`) and §§11–12 (the parameters, (11.2), (11.5), (12.1)).
+  ✅ **M6c3 done for `s = 0` (2026-11-26):** §§13–15, the initial auxiliary function
+  (`Matveev/InitialAux.lean`: Lemmas 15.1, 15.2, with Siegel's lemma (13.1) and Masser's
+  discriminant bound (14.1) cited).
   Proof map of that
   paper:
   §4 lattices (geometry of numbers), §5 heights, §6 Liouville inequalities (and the cases
