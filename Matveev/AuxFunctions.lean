@@ -1,5 +1,6 @@
 import Matveev.InitialAux
 import Matveev.Lemma31
+import Matveev.JetCalc
 
 /-!
 # The auxiliary functions for general `s` ([M] §§9, 17)
@@ -222,6 +223,56 @@ lemma binomPart_eq (s : ℕ) (l : {l // l ∈ A.L₀}) (h : A.inLs s l) (m : ι 
   rw [hc, hr]
   push_cast
   ring
+
+/-! ### The jets of `Ψ_s` -/
+
+/-- The constant factor `σ(p(u)) d₀(m₀) Δ(Nχ̃(l_s − w), m̃)` of the term of `u`. -/
+noncomputable def Kc (s : ℕ) (m : ι → ℕ) (u : Fin (A.P.L0 + 1) × {l // l ∈ A.L₀}) : ℂ := by
+  classical
+  exact if h : A.inLs s u.2 then
+    A.σ (A.p u) * (d0 A.P.H A.hP.one_le_H (m A.j₀) A.P.L0 : ℂ) *
+      ((binomPart A.b A.j₀ (kInt (l := ((2 : ℝ) ^ s)⁻¹ • u.2.1)
+          (v₀ := ((2 : ℝ) ^ s)⁻¹ • A.v₀) h A.hN) m : ℚ) : ℂ)
+  else 0
+
+/-- The polynomial part `Δ^{[m₀]}(·, l₀, H)`. -/
+noncomputable def qpol (m : ι → ℕ) (u : Fin (A.P.L0 + 1) × {l // l ∈ A.L₀}) : Polynomial ℂ :=
+  Polynomial.hasseDeriv (m A.j₀) (genBinom ℂ A.P.H u.1)
+
+lemma term_eq (s : ℕ) (m : ι → ℕ) (u : Fin (A.P.L0 + 1) × {l // l ∈ A.L₀}) (z E : ℂ) :
+    A.term s m u z E = A.Kc s m u * ((A.qpol m u).eval ((2 : ℂ) ^ (A.P.S - s) * z) * E) := by
+  classical
+  unfold term Kc qpol
+  by_cases h : A.inLs s u.2
+  · simp only [h, ↓reduceDIte]; ring
+  · simp [h]
+
+/-- **The jets of `Ψ_s`** (17.6):
+`(1/τ!)Ψ_s^{(τ)}(x) = Σ_u K_u Σ_{i≤τ} c^i Δ^{[i]}q_u(cx) β_u^{τ−i}/(τ−i)! e^{β_u x}`, `c = 2^{S−s}`. -/
+lemma jet_psi (s : ℕ) (m : ι → ℕ) (x : ℂ) (τ : ℕ) :
+    iteratedDeriv τ (A.psi s m) x / τ.factorial =
+      ∑ u, A.Kc s m u * ∑ i ∈ range (τ + 1), ((2 : ℂ) ^ (A.P.S - s)) ^ i *
+        (Polynomial.hasseDeriv i (A.qpol m u)).eval ((2 : ℂ) ^ (A.P.S - s) * x) *
+        (A.beta (A.lam s u.2) ^ (τ - i) / (τ - i).factorial) *
+        Complex.exp (A.beta (A.lam s u.2) * x) := by
+  set c : ℂ := (2 : ℂ) ^ (A.P.S - s)
+  have hpsi : A.psi s m = fun z ↦ ∑ u, A.Kc s m u *
+      ((A.qpol m u).eval (c * z) * Complex.exp (A.beta (A.lam s u.2) * z)) := by
+    funext z
+    unfold psi
+    refine sum_congr rfl fun u _ ↦ ?_
+    rw [term_eq, mul_comm z]
+  have hcd : ∀ u, ContDiffAt ℂ τ (fun z ↦ A.Kc s m u *
+      ((A.qpol m u).eval (c * z) * Complex.exp (A.beta (A.lam s u.2) * z))) x := by
+    intro u
+    have hd : Differentiable ℂ (fun z ↦ A.Kc s m u *
+        ((A.qpol m u).eval (c * z) * Complex.exp (A.beta (A.lam s u.2) * z))) := fun z ↦
+      ((((A.qpol m u).differentiableAt).comp z (differentiableAt_id.const_mul c)).mul
+        (differentiableAt_id.const_mul _).cexp).const_mul _
+    exact hd.contDiff.contDiffAt
+  rw [hpsi, iteratedDeriv_fun_sum fun u _ ↦ hcd u, sum_div]
+  refine sum_congr rfl fun u _ ↦ ?_
+  rw [iteratedDeriv_const_mul_field, mul_div_assoc, jet_poly_exp]
 
 end AuxSetup
 
