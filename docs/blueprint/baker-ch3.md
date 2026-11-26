@@ -62,7 +62,7 @@ Matveev sharpens.
 | C8 ✅ | L3.6 | extrapolation: (3) for `l ≤ h k^{εJ}`, `|m| ≤ k/2^J`, `J < 8n/ε` | `vanishes_step` / `lemma4_step` pattern with C7 instead of the exact Schwarz lemma | §17 extrapolation |
 | C9 ✅ | L3.7 | proxies vanish at `l/k`, `0 ≤ l ≤ hk^{4n}` | C7 at the points `l/k`; field `K(α^{1/k})` (`IntermediateField.adjoin`, as in B0), `h(α^{1/k}) = h(α)/k` | **§18 division of the argument** |
 | C10 ✅ | §4 | C2 + C3 ⇒ `α^{λ/k} = α^{λ'/k}` for distinct `λ, λ'` ⇒ `Σ b'ᵢ log αᵢ = 2πij/k`, `|b'| ≤ 2L` ⇒ `j = 0` | B6-style; `Complex.exp_eq_one_iff` | §7 |
-| C11 🔶 | §4 | Induction on `n` ⇒ Theorem 3.1 (plan in step 10 below) | C0, C10; `n = 0` trivial | **§7 inductive assumption** |
+| C11 ✅ | §4 | Induction on `n` ⇒ Theorem 3.1 (`baker_effective`, step 10 below) | C0, C10; `n = 0` trivial | **§7 inductive assumption** |
 
 ## Main risk: the approximate interpolation formula (C7)
 
@@ -287,7 +287,8 @@ little is wasted.
      (C10b), contradicting `lemma7`. So `ω_λ = ω_{λ'}` for some `λ ≠ λ'`:
      `Σ_r (λ−λ')_r ℓ_r + (λ−λ')ₙ ℓₙ = 2πi j k`, and `|·| ≤ 2(N+1) L B_ℓ < 2πk` gives `j = 0`:
      an integer relation with coefficients `≤ L`, the input of the induction (C11).
-10. 🔶 **C11 plan: parameters, elimination, induction ⇒ Theorem 3.1.**
+10. ✅ **C11: parameters, elimination, induction ⇒ Theorem 3.1** (`Matveev.Baker.baker_effective`,
+    `Matveev/Baker/Theorem31.lean`, standard axioms only).
 
     **Form of the theorem.** Theorem 3.1 is not part of the contract (`Statement.lean` is
     Matveev's multiplicative form), so we choose the form that the proof needs. We measure the
@@ -342,7 +343,11 @@ little is wasted.
       from `Λ` itself rather than from `Λ'` keeps a common denominator). Original plan: from the relation, `Λ'` is a linear form in one fewer
       logarithm: if `bₙ ≠ 0`, substitute `ℓₙ = −(1/bₙ) Σ b_r ℓ_r`; otherwise eliminate an
       `ℓ_{r₀}` with `b_{r₀} ≠ 0`. The new coefficients are sized by `c(L₀) B^{c}` (C11a).
-    - **C11e — induction on `n`.** `n = 0`: Liouville for `β₀`. Step: drop any `ℓᵢ = 0`;
+    - ✅ **C11e — induction on `n`** (`Matveev/Baker/Theorem31.lean`: `baker_core` in the form
+      `Λ = 0 ∨ 1 ≤ |Λ| B^C`, `C ∈ ℕ`, by induction over all families at once; `baker_effective`
+      with `C + 1`). Done with `j` chosen by `β_j ≠ 0` and `main_step` applied to the split
+      `(ℓ ∘ j.succAbove, ℓ_j)` instead of reordering; constants are `Finset.sup` over the `n + 1`
+      splits; elimination from `Λ` (C11d). Original plan: `n = 0`: Liouville for `β₀`. Step: drop any `ℓᵢ = 0`;
       if all `βᵢ = 0` (`i ≥ 1`) use Liouville; otherwise reorder so that `βₙ ≠ 0` and divide
       by `−βₙ` (C11a inverse; `|Λ| = |σβₙ| |Λ'|`, `|σβₙ| ≥ B^{−c}`). If `|Λ'| < B^{−C₁}`,
       C11c–d give `Λ'` as a form in `n − 1` logarithms (a subfamily, one of finitely many),

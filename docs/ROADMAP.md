@@ -163,8 +163,10 @@ Each milestone ends with sorry-free Lean code merged on `main`.
   the book: `h = t^k` (integer powers only), a place-by-place height bound for the values of the
   auxiliary function, and coefficient extraction by a differential operator instead of Hermite
   interpolation (Lemma 7). Details in `docs/blueprint/baker-ch2.md`.
-  **Next inside M5 (M5b):** Baker's Theorem 3.1 (`|Λ| > B^{−C}`); blueprint
-  `docs/blueprint/baker-ch3.md`. New ingredients compared with Chapter 2: approximate vanishing
+  ✅ **M5b done (2026-11-26):** Baker's Theorem 3.1 (`|Λ| > B^{−C}`) is proved,
+  `Matveev.Baker.baker_effective` in `Matveev/Baker/Theorem31.lean`, standard axioms only, with the
+  coefficients measured by a common denominator `δ ≤ B` and houses `≤ B`. Blueprint
+  `docs/blueprint/baker-ch3.md`. The original M5b plan: New ingredients compared with Chapter 2: approximate vanishing
   and an interpolation formula with error terms (no residue theorem in Mathlib: main risk),
   binomial polynomials with an LCM bound (Chebyshev), the points `l/k` (field `K(α^{1/k})`),
   and induction on `n`. Most of these have direct counterparts in Matveev §7–§18; the

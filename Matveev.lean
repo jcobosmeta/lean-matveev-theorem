@@ -30,6 +30,7 @@ import Matveev.Baker.Relation
 import Matveev.Baker.Params
 import Matveev.Baker.MainStep
 import Matveev.Baker.Elimination
+import Matveev.Baker.Theorem31
 import Matveev.Baker.Lemma8
 import Matveev.Baker.LiouvilleBox
 import Matveev.Baker.QFormula
