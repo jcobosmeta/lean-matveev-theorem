@@ -270,10 +270,12 @@ Split into three sub-steps (2026-11-26):
   * 🔶 **M6c3c2 — the §9 objects, for `s = 0`** (design decided 2026-11-26). Lemma 15.2 needs
     only `s = 0` and `x ∈ 𝒳₀ ⊂ ℤ`. The cases `s > 0` and `x ∈ 2^{s−S}ℤ` are needed only in
     M6c4–M6c5, where the values leave `K` (Kummer extensions). Extend them there.
-    1. ⬜ The multi-indices `Mset n M = {m ∈ ℕⁿ : Σ m ≤ M}`, `|Mset| = C(M + n, n) ≤ (M + n)ⁿ/n!`.
-    2. ⬜ `N·𝓜ₙ ⊆ ℤⁿ` (index `N`), and the shift `w₀` with `l − w₀ ∈ N^{−1}ℤⁿ` for `l ∈ 𝓛₀` and
+    1. ✅ (`Matveev/Coeffs9.lean`) The multi-indices `Mset n M = {m ∈ ℕⁿ : Σ m ≤ M}`, `|Mset| = C(M + n, n) ≤ (M + n)ⁿ/n!`.
+    2. ✅ (`Coeffs9.lean`: `nsmul_mem_intLattice`, `shift`) `N·𝓜ₙ ⊆ ℤⁿ` (index `N`), and the shift `w₀` with `l − w₀ ∈ N^{−1}ℤⁿ` for `l ∈ 𝓛₀` and
        `|w₀,j| ≤ 1/(2N)` (9.7).
-    3. ⬜ The exponential part `ᾱ^{λx} ∈ K` for `λ = l − v₀ ∈ 𝓜ₙ`, `x ∈ ℤ`: the `fracMult`
+    3. 🔶 (the height bound is done: `Matveev/PlaceSum.lean`, `logHeight_le_of_log_eq`, with
+       `placeSum`, the product formula and `Σ_v |ln v(α)| = 2 logHeight₁ α`; the definition via
+       `fracMult` comes with item 4) The exponential part `ᾱ^{λx} ∈ K` for `λ = l − v₀ ∈ 𝓜ₙ`, `x ∈ ℤ`: the `fracMult`
        witness of `xλ` (`Classical.choose`). Its height (15.6):
        `ln H((ᾱ^{λx})_l) ≤ n|x|L`. This follows from `𝓛₀ ⊆ 𝒲₀`, the product formula, and
        `Σ_v |ln v(α)| = 2 logHeight₁ α`. It also needs Mathlib's `mulHeight` over places.
