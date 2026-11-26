@@ -267,19 +267,20 @@ Split into three sub-steps (2026-11-26):
     `≤ J ln q` by `pi_ratio_le`, so `I < J` and the Siegel bracket is `≤ 1`. Finally
     `√J ≤ e^{(n−½)ε₁G}` (`J_le`) and `|Δ|^{1/(2D)} ≤ e^{0.3ε₁G}` (`lemma142`) give
     `‖p‖_𝒬 ≤ e^{nε₁G}`.
-  * 🔶 **M6c3c2 — the §9 objects, for `s = 0`** (design decided 2026-11-26). Lemma 15.2 needs
+  * ✅ **M6c3c2 — the §9 objects, for `s = 0`** (design decided and done 2026-11-26). Lemma 15.2 needs
     only `s = 0` and `x ∈ 𝒳₀ ⊂ ℤ`. The cases `s > 0` and `x ∈ 2^{s−S}ℤ` are needed only in
     M6c4–M6c5, where the values leave `K` (Kummer extensions). Extend them there.
     1. ✅ (`Matveev/Coeffs9.lean`) The multi-indices `Mset n M = {m ∈ ℕⁿ : Σ m ≤ M}`, `|Mset| = C(M + n, n) ≤ (M + n)ⁿ/n!`.
     2. ✅ (`Coeffs9.lean`: `nsmul_mem_intLattice`, `shift`) `N·𝓜ₙ ⊆ ℤⁿ` (index `N`), and the shift `w₀` with `l − w₀ ∈ N^{−1}ℤⁿ` for `l ∈ 𝓛₀` and
        `|w₀,j| ≤ 1/(2N)` (9.7).
-    3. 🔶 (the height bound is done: `Matveev/PlaceSum.lean`, `logHeight_le_of_log_eq`, with
-       `placeSum`, the product formula and `Σ_v |ln v(α)| = 2 logHeight₁ α`; the definition via
-       `fracMult` comes with item 4) The exponential part `ᾱ^{λx} ∈ K` for `λ = l − v₀ ∈ 𝓜ₙ`, `x ∈ ℤ`: the `fracMult`
+    3. ✅ (`Matveev/PlaceSum.lean`: `placeSum`, the product formula, `Σ_v |ln v(α)| =
+       2 logHeight₁ α`, `logHeight_le_of_log_eq`; `Matveev/ExpPart.lean`: `expPart`, `expVec`,
+       `logHeight_expVec_le`) The exponential part `ᾱ^{λx} ∈ K` for `λ = l − v₀ ∈ 𝓜ₙ`, `x ∈ ℤ`: the `fracMult`
        witness of `xλ` (`Classical.choose`). Its height (15.6):
        `ln H((ᾱ^{λx})_l) ≤ n|x|L`. This follows from `𝓛₀ ⊆ 𝒲₀`, the product formula, and
        `Σ_v |ln v(α)| = 2 logHeight₁ α`. It also needs Mathlib's `mulHeight` over places.
-    4. ⬜ The coefficients (9.8) for `s = 0`:
+    4. ✅ (`Matveev/AuxSystem.lean`: `coeff`, with `polyPart_isInt` and `binomPart_isInt`; for the
+       binomial part `Δ(y, k) = multichoose y k ∈ ℤ`) The coefficients (9.8) for `s = 0`:
        `a(x, m̃')(l₀, l) = d₀(m₀) · hasse_{m₀}(Δ(·, l₀, H))(2^S x) · Δ(Nχ̃(l − w₀), m̃) · ᾱ^{λx}`.
        [M]'s `2^{−(S−s)m₀}(1/m₀!)Δ^{(m₀)}(2^{S−s}x)` is read as the `m₀`-th Hasse derivative of
        `z ↦ Δ(2^{S−s}z)` divided by `2^{(S−s)m₀}`, which is `hasse_{m₀}Δ(2^{S−s}x)`. So
