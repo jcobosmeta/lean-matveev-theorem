@@ -1,6 +1,8 @@
 import Matveev.InitialAux
 import Matveev.Lemma31
 import Matveev.JetCalc
+import Mathlib.Algebra.Order.Antidiag.Pi
+import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # The auxiliary functions for general `s` ([M] §§9, 17)
@@ -273,6 +275,164 @@ lemma jet_psi (s : ℕ) (m : ι → ℕ) (x : ℂ) (τ : ℕ) :
   rw [hpsi, iteratedDeriv_fun_sum fun u _ ↦ hcd u, sum_div]
   refine sum_congr rfl fun u _ ↦ ?_
   rw [iteratedDeriv_const_mul_field, mul_div_assoc, jet_poly_exp]
+
+/-! ### The true-exponential jets vanish -/
+
+end AuxSetup
+
+/-- The multinomial theorem divided by `n!`, over `ℂ`. -/
+lemma sum_piAntidiag_prod_div_C {J : Type*} [Fintype J] [DecidableEq J] (a : J → ℂ) (n : ℕ) :
+    ∑ t ∈ piAntidiag univ n, ∏ j, a j ^ t j / (t j).factorial =
+      (∑ j, a j) ^ n / n.factorial := by
+  rw [sum_pow_eq_sum_piAntidiag, sum_div]
+  refine sum_congr rfl fun t ht ↦ ?_
+  have hsum : ∑ j, t j = n := (mem_piAntidiag.mp ht).1
+  have hspec := Nat.multinomial_spec univ t
+  rw [hsum] at hspec
+  have hf : (∏ j, ((t j).factorial : ℂ)) ≠ 0 :=
+    prod_ne_zero_iff.mpr fun j _ ↦ by exact_mod_cast (Nat.factorial_pos _).ne'
+  have hn : (n.factorial : ℂ) = (∏ j, ((t j).factorial : ℂ)) * Nat.multinomial univ t := by
+    exact_mod_cast hspec.symm
+  have hmu : (Nat.multinomial univ t : ℂ) ≠ 0 := by exact_mod_cast (Nat.multinomial_pos _ _).ne'
+  rw [hn, prod_div_distrib]
+  field_simp
+
+namespace AuxSetup
+
+variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι] [DecidableEq ι]
+variable (A : AuxSetup K ι)
+
+/-- The multi-index `(m₀, m̃)` on `ι` from `m₀` and `m̃` on the indices `j ≠ j₀`. -/
+def joinIdx (m₀ : ℕ) (mt : A.Jdx → ℕ) (j : ι) : ℕ := by
+  classical
+  exact if h : j ∈ (univ : Finset ι).erase A.j₀ then mt ⟨j, h⟩ else m₀
+
+lemma joinIdx_j₀ (m₀ : ℕ) (mt : A.Jdx → ℕ) : A.joinIdx m₀ mt A.j₀ = m₀ := by
+  simp [joinIdx]
+
+lemma joinIdx_ne (m₀ : ℕ) (mt : A.Jdx → ℕ) (j : A.Jdx) : A.joinIdx m₀ mt j = mt j := by
+  simp [joinIdx, j.2]
+
+lemma sum_joinIdx (m₀ : ℕ) (mt : A.Jdx → ℕ) : ∑ j, A.joinIdx m₀ mt j = m₀ + ∑ j, mt j := by
+  rw [← add_sum_erase _ _ (mem_univ A.j₀), joinIdx_j₀, ← sum_coe_sort ((univ : Finset ι).erase A.j₀)]
+  congr 1
+  exact sum_congr rfl fun j _ ↦ A.joinIdx_ne m₀ mt j
+
+lemma sum_eq_j₀_add (m : ι → ℕ) : ∑ j, m j = m A.j₀ + ∑ j : A.Jdx, m j := by
+  rw [← add_sum_erase _ _ (mem_univ A.j₀), ← sum_coe_sort ((univ : Finset ι).erase A.j₀)]
+
+/-- The common coefficient `σ(p(u)) d₀(m₀) Δ^{[m₀]}(cx) e^{x λ·ℓ}` (zero off `L_s`). -/
+noncomputable def coefT (s : ℕ) (m : ι → ℕ) (x : ℂ) (u : Fin (A.P.L0 + 1) × {l // l ∈ A.L₀}) :
+    ℂ := by
+  classical
+  exact if A.inLs s u.2 then
+    A.σ (A.p u) * (d0 A.P.H A.hP.one_le_H (m A.j₀) A.P.L0 : ℂ) *
+      (A.qpol m u).eval ((2 : ℂ) ^ (A.P.S - s) * x) * Complex.exp (x * A.dot (A.lam s u.2))
+  else 0
+
+/-- `y_u = χ̃(λ_u)` and the shift `w`. -/
+noncomputable def yv (s : ℕ) (u : Fin (A.P.L0 + 1) × {l // l ∈ A.L₀}) (j : A.Jdx) : ℂ :=
+  ((A.chiT (A.lam s u.2) j : ℝ) : ℂ)
+
+noncomputable def wv (s : ℕ) (j : A.Jdx) : ℂ :=
+  -((A.chiT (((2 : ℝ) ^ s)⁻¹ • A.v₀ -
+    shift ((intLattice ι).relIndex A.lat) (((2 : ℝ) ^ s)⁻¹ • A.v₀)) j : ℝ) : ℂ)
+
+/-- `K_u q_u(cx) E = coefT_u · ∏_{j≠j₀} Δ(N(y_{u,j} − w_j), m_j) · E/e^{xλ·ℓ}`, in the case
+`E = e^{xλ·ℓ}`: the term of `strue`. -/
+lemma Kc_mul_eq (s : ℕ) (m : ι → ℕ) (x : ℂ) (u : Fin (A.P.L0 + 1) × {l // l ∈ A.L₀}) (F : ℂ) :
+    A.Kc s m u * (A.qpol m u).eval ((2 : ℂ) ^ (A.P.S - s) * x) * F *
+        Complex.exp (x * A.dot (A.lam s u.2)) =
+      A.coefT s m x u * (∏ j : A.Jdx, (mBinom ℂ (m j)).eval
+        (((intLattice ι).relIndex A.lat : ℂ) * (A.yv s u j - A.wv s j))) * F := by
+  classical
+  unfold Kc coefT
+  by_cases h : A.inLs s u.2
+  · simp only [h, ↓reduceDIte, ↓reduceIte]
+    rw [binomPart_eq A s u.2 h m]
+    unfold yv wv
+    ring
+  · simp [h]
+
+/-- **Core of `J₂ = 0`**: if `Φ_s(x, m') = 0` for all `‖m'‖ ≤ M`, and `‖m‖ + t ≤ M`, then
+`Σ_u K_u q_u(cx) β_u^t/t! e^{x λ_u·ℓ} = 0` (the jets of `Ψ_s` with the true exponentials). -/
+theorem core_vanish (s : ℕ) (x : ℤ) (M : ℕ) (hΦ : ∀ m' : ι → ℕ, ∑ j, m' j ≤ M → A.phiS s x m' = 0)
+    (m : ι → ℕ) (t : ℕ) (hmt : ∑ j, m j + t ≤ M) :
+    ∑ u, A.Kc s m u * (A.qpol m u).eval ((2 : ℂ) ^ (A.P.S - s) * x) *
+        (A.beta (A.lam s u.2) ^ t / t.factorial) * Complex.exp ((x : ℂ) * A.dot (A.lam s u.2)) =
+      0 := by
+  classical
+  set N : ℂ := ((intLattice ι).relIndex A.lat : ℂ)
+  have hN : N ≠ 0 := Nat.cast_ne_zero.mpr A.hN
+  have hb : (A.b A.j₀ : ℂ) ≠ 0 := by exact_mod_cast A.hb
+  -- the binomial equations, for the multi-indices with `j₀`-coordinate `m j₀`
+  have hbin : ∀ mt : A.Jdx → ℕ, ∑ j, mt j ≤ M - m A.j₀ →
+      ∑ u, A.coefT s m x u * ∏ j : A.Jdx, (mBinom ℂ (mt j)).eval (N * (A.yv s u j - A.wv s j)) =
+        0 := by
+    intro mt hmt'
+    set m' := A.joinIdx (m A.j₀) mt with hm'def
+    have hj : m' A.j₀ = m A.j₀ := A.joinIdx_j₀ _ _
+    have hm' : ∑ j, m' j ≤ M := by
+      rw [A.sum_joinIdx]; have := A.sum_eq_j₀_add m; omega
+    have h0 := congrArg A.σ (hΦ m' hm')
+    rw [map_zero, sigma_phiS] at h0
+    rw [← h0]
+    unfold strue
+    refine sum_congr rfl fun u _ ↦ ?_
+    have hq : A.qpol m' u = A.qpol m u := by unfold qpol; rw [hj]
+    have hc : A.coefT s m' (x : ℂ) u = A.coefT s m x u := by
+      unfold coefT; rw [hq, hj]
+    rw [term_eq]
+    have := A.Kc_mul_eq s m' (x : ℂ) u 1
+    rw [hq, mul_one, mul_one, hc] at this
+    rw [← mul_assoc, hq, this]
+    refine congrArg _ (prod_congr rfl fun j _ ↦ ?_)
+    rw [hm'def, A.joinIdx_ne]
+  -- expand `β^t/t!` by the multinomial theorem
+  have hβ : ∀ u, A.beta (A.lam s u.2) ^ t / t.factorial =
+      ∑ τt ∈ piAntidiag (univ : Finset A.Jdx) t,
+        ∏ j : A.Jdx, (A.yv s u j * A.ℓ j / A.b A.j₀) ^ τt j / (τt j).factorial := by
+    intro u
+    rw [beta_eq, ← sum_piAntidiag_prod_div_C]
+    rfl
+  have hstep : ∀ u, A.Kc s m u * (A.qpol m u).eval ((2 : ℂ) ^ (A.P.S - s) * x) *
+      (A.beta (A.lam s u.2) ^ t / t.factorial) * Complex.exp ((x : ℂ) * A.dot (A.lam s u.2)) =
+      ∑ τt ∈ piAntidiag (univ : Finset A.Jdx) t, A.coefT s m x u *
+        ∏ j : A.Jdx, ((mBinom ℂ (m j)).eval (N * (A.yv s u j - A.wv s j)) *
+          ((A.yv s u j * A.ℓ j / A.b A.j₀) ^ τt j / (τt j).factorial)) := by
+    intro u
+    rw [A.Kc_mul_eq s m (x : ℂ) u, hβ, mul_sum]
+    refine sum_congr rfl fun τt _ ↦ ?_
+    rw [prod_mul_distrib]; ring
+  simp_rw [hstep]
+  rw [sum_comm]
+  refine sum_eq_zero fun τt hτt ↦ ?_
+  have hτsum : ∑ j, τt j = t := (mem_piAntidiag.mp hτt).1
+  -- apply Lemma 3.1 with `r_j = Δ(N(Y − w_j), m_j) (Yℓ_j/b)^{τ_j}/τ_j!`
+  set r : A.Jdx → Polynomial ℂ := fun j ↦
+    (mBinom ℂ (m j)).comp (Polynomial.C N * (Polynomial.X - Polynomial.C (A.wv s j))) *
+      Polynomial.C ((A.ℓ j / A.b A.j₀) ^ τt j / (τt j).factorial) * Polynomial.X ^ τt j
+  have hr : ∀ j, (r j).natDegree ≤ m j + τt j := by
+    intro j
+    refine (Polynomial.natDegree_mul_le).trans ?_
+    refine add_le_add ((Polynomial.natDegree_mul_le).trans ?_) (by simp)
+    have h1 : ((mBinom ℂ (m j)).comp (Polynomial.C N *
+        (Polynomial.X - Polynomial.C (A.wv s j)))).natDegree ≤ m j := by
+      rw [Polynomial.natDegree_comp, natDegree_mBinom, natDegree_lin hN, mul_one]
+    have h2 := (Polynomial.natDegree_C ((A.ℓ j / A.b A.j₀) ^ τt j / (τt j).factorial)).le
+    omega
+  have hd : ∑ j : A.Jdx, (m j + τt j) ≤ M - m A.j₀ := by
+    rw [sum_add_distrib, hτsum]; have := A.sum_eq_j₀_add m; omega
+  have hv := lemma31_vanish_prod hN (A.wv s) (A.coefT s m x) (A.yv s) (M - m A.j₀) hbin r
+    (fun j ↦ m j + τt j) hr hd
+  rw [← hv]
+  refine sum_congr rfl fun u _ ↦ ?_
+  congr 1
+  refine prod_congr rfl fun j _ ↦ ?_
+  simp only [r, Polynomial.eval_mul, Polynomial.eval_comp, Polynomial.eval_C, Polynomial.eval_X,
+    Polynomial.eval_sub, Polynomial.eval_pow]
+  rw [div_pow, mul_pow]
+  ring
 
 end AuxSetup
 

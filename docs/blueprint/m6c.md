@@ -383,7 +383,9 @@ Sub-steps:
      * its algebraic version `Φ_s(x, m̃') ∈ K` (9.8), via `expPart` for `λ = l − v_s ∈ 𝓜ₙ`;
      * the substituted entire function `Ψ_s(z, m̃')`, (9.10), with `e^{zβ_l}`,
        `β_l = χ̃(l)·ℓ̃/b_n = l·ℓ − l_nΛ/b_n`.
-  3. 🔶 (`Matveev/JetCalc.lean`, `jet_poly_exp`: the jet of `q(cz)e^{βz}`) **The relations.**
+  3. ✅ (`JetCalc.lean`: `jet_poly_exp`; `AuxFunctions.lean`: `jet_psi`, `beta_eq`,
+     `binomPart_eq`, and `core_vanish`, i.e. `J₂ = 0`: the true-exponential jet combinations
+     vanish once the `Φ_s` do, via Lemma 3.1 in product form) **The relations.**
      * `σ(Φ_s(x, m̃'))` is `F_s(x, m̃')` up to the factor `e^{−x v_s·ℓ}` and `d₀ 2^{…}`.
      * `(1/τ!)Ψ_s^{(τ)}(x)` is a combination of the `F_s(x, m̃')` with `‖m̃'‖ ≤ m₀ + τ`, but
        with `e^{xβ_l}` in place of `e^{x l·ℓ}` (17.6).
