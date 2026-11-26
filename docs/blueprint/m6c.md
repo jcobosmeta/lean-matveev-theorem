@@ -317,16 +317,46 @@ Split into three sub-steps (2026-11-26):
        `X₀ ≤ 2c₁DW₀ + 1`, `H ≥ 0.96 ln W − 1` and the size of `C₀`). Also `H ≥ 1`.
     4. ✅ (`Valid.y_bound`, `Valid.lemma151`) Assemble: `0.01 · 1.6 ≤ 0.02`, `√J ≤ e^{(n−½)ε₁G}`.
 
-### M6c4 — extrapolation of zeros (§§16–17) ⬜
+### M6c4 — extrapolation of zeros (§§16–17) 🔶
 
-* Lemma 16.1 (the ratio bounds (16.2), (16.3) for `Q(z)/Q(ζ)`): elementary, prove.
-* Formula (16.1) is [M]'s residue-theorem interpolation, which Mathlib lacks. Plan: replace it
-  by the Schwarz lemma with multiplicities (`Matveev/Schwarz.lean`) for the exact-zero part
-  (`J₂ = 0`), and the approximate Schwarz lemma (`ApproxSchwarzSharp.lean`) for the error terms
-  `ε₀, ε₁, ε₂`. The bounds must reproduce (17.7) and (18.5); if they do not, prove (16.1) from
-  Mathlib's Cauchy integral formula (medium–hard). Check this early.
-* The product-formula step (17.2): Mathlib's `NumberField.prod_abs_eq_one`, or `Liouville.lean`.
-* The substitution error (9.4)/(17.4).
+**Key constraint (found 2026-11-26).** (17.7) closes with margin only
+`(n + 0.53) − (n + ¼·2.1) = 0.005` times `|𝒳_{s,ν}|(T_s + 1)/κ`. So the interpolation step must not
+lose a constant factor per zero:
+* Jensen centred at `z` loses `(R/(R − z₀))^N ≈ e^{0.11N}`. Enlarging the circle to `R + z₀` costs
+  `e^{N/η}`. Both break (17.7).
+* The approximate Schwarz lemma of M5 (`ApproxSchwarz*.lean`) is also too lossy here.
+* What works is [M]'s own bound: `G` has exact zeros of order `T + 1` on `𝒳` (`J₂ = 0`), so
+  `G/Q` is entire, and the maximum modulus principle gives
+  `|G(z)| ≤ max_{|ζ|=R} |Q(z)/Q(ζ)| |G(ζ)|`. That is even slightly better than (16.1), which
+  has a factor `R/(R − |z|)`. Combine it with Lemma 16.1 (16.2).
+
+Sub-steps:
+* ⬜ **M6c4a — Lemma 16.1 (16.2)**, elementary. For a symmetric arithmetic progression `𝒳` with
+  difference `δ`, `P(z) = ∏_{x∈𝒳}(z − x)`, `z` real, `z₀ = max(|z|, ½δ|𝒳|)` and `|ζ| = t > z₀`:
+  `|P(z)| ≤ P(z₀) ≤ (z₀/t)^{|𝒳|} P(t) ≤ (z₀/t)^{|𝒳|} |P(ζ)|`. The three steps are:
+  1. `|P(w + δ)| ≥ |P(w)|` for `w ≥ −δ/2` (shift by one step). On the last step use
+     `|P(w)| ≤ P(x_max + δ/2)` termwise, and `P` is increasing beyond `x_max`.
+  2. `t ↦ ∏(1 − x/t)` is nondecreasing for `t ≥ z₀`: pair `±x`, each pair gives
+     `2x²/(t² − x²) ≥ 0`.
+  3. `|ζ² − x²| ≥ t² − x²` (pairing again).
+  (16.3) is not needed: `J₂ = 0`.
+* ⬜ **M6c4b — exact-zero interpolation.** If `G` is entire with analytic order `≥ T + 1` at
+  each `x ∈ 𝒳`, then `G = Q·g` with `g` entire (factor one point at a time: `dslope`/analytic
+  order, `analyticOrderAt_mul`). The maximum modulus principle for `g` on `closedBall 0 R`
+  then gives the bound above.
+* ⬜ **M6c4c — the auxiliary functions for general `s`.** `F_s`, `Φ_s`, `Ψ_s` as functions of
+  `z ∈ ℂ`. Note `L_s − v_s ⊆ 𝓜ₙ`, so `Φ_s(x, m̃') ∈ K` for `x ∈ ℤ`: the factor `ᾱ^{v_s z}`
+  is pulled out as in (17.3). Then:
+  * the substitution (9.4) and its error (17.4);
+  * Lemma 3.1 / (17.6): the derivatives `Ψ_s^{(τ)}(x)/τ!` are linear combinations of the
+    `Φ_s(x, m̃')`, so by induction `J₂ = 0`;
+  * the bound `d₀ Σ |…| ≤ 0.01e^G`.
+
+  This is the largest modelling step of M6c4.
+* ⬜ **M6c4d — (17.2)**: `γ ∈ K` with `∏_v |γ|_v < 1` is `0` (product formula, `placeSum_log`).
+  The bound at `σ > κ` is (13.3), (15.5) and Lemma 15.2.
+* ⬜ **M6c4e — (17.7) numerics**, including the exponential part and `z₀ ≤ |𝒳_{s,ν}|`.
+* ⬜ **M6c4f — the induction step** `(s, ν) → (s, ν + 1)`, (17.1).
 
 ### M6c5 — division of the argument (§18) ⬜
 
