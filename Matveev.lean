@@ -97,6 +97,7 @@ import Matveev.Extrap
 import Matveev.ExtrapFun
 import Matveev.CircleNumerics
 import Matveev.JetBound
+import Matveev.PolyBoundC
 import Matveev.JetCalc
 import Matveev.Thm22Indep
 import Matveev.LiouvilleForm
