@@ -46,10 +46,8 @@ Done: `matveev` and `matveev_real` are proved from the cited `matveev_cor23`
 (no integer `B'` needed). The numerics leave margin: complex `π e²/8 ≈ 2.90 ≤ 3`
 (`χ = 2`), real `e/2 ≈ 1.36 ≤ 1.4`.
 
-📌 **Pin (open):** the constant `C₁(n, χ)` was transcribed from the garbled text extraction
-as the first branch of the `min` in (2.6), `(1/χ)(en/2)^χ 30^{n+3} n^{3.5}`. It must be checked
-against the PDF, p. 1219. Supporting evidence: [BMS]'s constants follow from it with the margins
-above.
+✅ **Pin resolved (2026-11-26):** `C₁(n, χ)` checked against the PDF, p. 1219 (see
+`pdf-transcriptions.md`).
 
 The original plan:
 
@@ -93,11 +91,11 @@ Sub-steps:
   `(1 + 1/n)^n ≤ e` and Bernoulli for `(30/(4e²))^n` reduce it to one polynomial inequality, so
   no case-by-case computation for small `n` is needed. (21.7) fails at `n = 1` (about
   `1.29·10⁶` against `1.10·10⁶`), which is why `n = 1` goes through Liouville.
-  📌 The constants (2.2) are pinned like (2.6) (`Matveev/MatveevConstants.lean`).
+  ✅ The constants (2.2) are verified against the PDF.
 * 🔶 **M6b2 — Theorem 2.2 from Theorem 2.1** ([M] §21), by the number `r` of independent
   logarithms (all `A_j ≥ 0.16`, which simplifies [M]'s uses of (5.3)):
   * ✅ **M6b2a — state Theorem 2.1** (`matveev_thm21`, `Matveev/Cited/MatveevThm21.lean`, cited
-    until M6c; constants (2.2) pinned).
+    until M6c; constants (2.2) verified).
   * ✅ **M6b2b — `r = n`** (`matveev_thm22_of_indep`, `Matveev/Thm22Indep.lean`). If `b_{j₀} ≠ 0`, Theorem 2.1 directly. If `b_{j₀} = 0`, Theorem 2.1 for
     the other `n − 1` terms with `B' = max{1, B A_{j₀}/A_{j₁}} ≤ 6.25 B A_{j₀}`; then
     `W₀(B') ≤ W₀(B) + ln(6.25 A_{j₀}) ≤ 6.25 A_{j₀} W₀(B)` and `6.25 C(n−1) ≤ C(n)`
@@ -107,8 +105,7 @@ Sub-steps:
     `max{D h(α*), |ln α*|} ≤ min A_j`.
   * ⬜ **M6b2d — `1 < r < n`.** Small independent integer relations (Lemma 4.3 = [8] Thm 2,
     📌 cited), Cramer's rule, Lemma 4.4, lattice volumes (Lemma 5.3), Lemma 21.1.
-    ⚠️ **Blocked on the PDF:** (4.1), (4.2), (5.5) and (21.4)–(21.6) are garbled in the text
-    extraction and must be read off pp. 1223–1229 and 1263–1265 before anything is stated.
+    The needed formulas are now transcribed from the page images in `pdf-transcriptions.md`.
   * ⬜ **Assembly:** choose a maximal independent subfamily and split on `r`.
 
 Original plan:
@@ -151,7 +148,7 @@ Already decided (2026-11-24): the Wüstholz multiplicity estimate is cited 📌
 | Input | Where used | Difficulty to prove | Recommendation |
 |---|---|---|---|
 | Wüstholz, Prop. 19.1 (or [M]'s Prop. 19.2 directly) | T12 | very hard (algebraic geometry) | 📌 cite; prefer citing Prop. 19.2, which is purely arithmetic |
-| Voutier, Prop. 5.2 (`max{d h(α), |ln α|} ≥ …`, Dobrowolski type) | (5.3), §21 | hard | 📌 cite |
+| Prop. 5.2 = Matveev 1996 (ref. [11], Cor. 4): `max{d h(α), \|ln α\|} ≥ 8/(9 d ln(2.2 d))` for `deg α = d > 1` | (5.3), §21 | hard | 📌 cite |
 | Matveev [5] Thm 6.2, Prop. 5.1 (products of extended heights) | (5.1), (5.2) | hard | 📌 cite |
 | Minkowski's second theorem, Prop. 4.1 | T12, §4 | medium-large (classical, not in Mathlib) | prove (good Mathlib contribution); cite while T12 is open |
 | Lemma 4.3 (= [8] Thm 2) and Lemma 4.4 | §7, §21 | medium | prove |

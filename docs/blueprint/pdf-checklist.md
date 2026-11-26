@@ -1,5 +1,9 @@
 # What we need read off the PDFs
 
+✅ **Matveev 2000 is now fully readable (2026-11-26):** the file reader renders all 53 pages as
+images. Items 1–7 and §19 are transcribed in `pdf-transcriptions.md`; the rest can be read on
+demand. Only the *other* sources below are still wanted.
+
 The text extraction garbles math symbols. Below is what has to be read from the page images,
 in priority order. A photo or screenshot of the page is enough. Alternatively, installing
 poppler (`pdftoppm`) lets Claude render the pages itself.

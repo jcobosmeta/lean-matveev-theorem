@@ -6,7 +6,10 @@ theorem on linear forms in logarithms III*, Theorem 1.1). Matveev states it in a
 "for the case of homogeneous linear forms", taking into account corrections from
 Baker–Wüstholz, Yu Kunrui and Waldschmidt.
 
-> ⚠️ **Incomplete transcription.** The text extracted from the PDF mangles Greek letters and
+> ✅ **Superseded (2026-11-26):** the statement has been read from the page images; see §19 of
+> `pdf-transcriptions.md`, which resolves every **[verify]** mark below.
+>
+> (Old note) ⚠️ **Incomplete transcription.** The text extracted from the PDF mangles Greek letters and
 > displayed formulas. The parts marked **[verify]** must be read off the PDF page (p. 1257)
 > before any Lean statement is written. Since we cite this result rather than prove it, a
 > transcription error would make the whole development unsound.

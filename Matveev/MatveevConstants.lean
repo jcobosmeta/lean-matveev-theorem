@@ -12,9 +12,9 @@ E. M. Matveev, Izv. Math. 64:6 (2000) ([M]), §2, p. 1219, formulas (2.2) and (2
 * `C₀ = ln(e^{4.4n+7} n^{5.5} D² ln(eD))` (`C0`), `W₀ = ln(1.5 e B D ln(eD))` (`W0`);
 * `C₁(n, χ) = (1/χ)(en/2)^χ 30^{n+3} n^{3.5}` (`C1`, the first branch of the `min` in (2.6)).
 
-📌 **To verify against the PDF (p. 1219).** The text extraction of (2.2) and (2.6) is garbled.
-These readings agree with the forms quoted in the literature, and [BMS]'s Theorem 9.4 follows
-from `C1` with small margins (`Matveev/ContractNumerics.lean`).
+✅ **Verified against the PDF, p. 1219 (2026-11-26):** (2.2) and (2.6) read exactly as above
+(the second branch of the `min` in (2.6) is `2^{6n+20}`; we cite only the first, a weaker
+statement).
 -/
 
 open Real

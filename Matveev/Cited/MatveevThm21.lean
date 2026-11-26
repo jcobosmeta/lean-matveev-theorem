@@ -21,7 +21,7 @@ Transcription notes (each makes our statement a consequence of [M]'s).
   `|b_j| A_j ≤ B A_{j₀}` is allowed, since `W₀` increases with `B`.
 * Linear independence over `ℤ` implies that the logarithms are nonzero.
 * `K ⊂ ℂ` is modelled by `σ : K →+* ℂ` (`χ = 1` iff `σ(K) ⊂ ℝ`); `D h = logHeight₁`.
-* ⚠️ The constants (2.2) are pinned for verification against the PDF (see `MatveevConstants`).
+* ✅ Statement and constants (2.2) verified against the PDF, p. 1219 (2026-11-26).
 -/
 
 open NumberField Height Real

@@ -21,7 +21,7 @@ Transcription notes (each makes our statement a consequence of [M]'s).
 * The distinguished index `n` of (1.3) is `j₀`; any `B ≥ 1` with `|b_j| A_j ≤ B A_{j₀}` is allowed
   (`W₀` increases with `B`); the order of the other terms is irrelevant.
 * `K ⊂ ℂ` is modelled by `σ : K →+* ℂ` (`χ = 1` iff `σ(K) ⊂ ℝ`); `D h = logHeight₁`.
-* ⚠️ The constants (2.2) are pinned for verification against the PDF (see `MatveevConstants`).
+* ✅ Statement and constants (2.2) verified against the PDF, p. 1219 (2026-11-26).
 -/
 
 open NumberField Height Real
