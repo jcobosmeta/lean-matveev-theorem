@@ -1,0 +1,34 @@
+import Mathlib.NumberTheory.Height.NumberField
+import Mathlib.NumberTheory.NumberField.Discriminant.Defs
+import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
+
+/-!
+# Cited: the discriminant of `ℚ(α₁, …, αₙ)` ([M] Lemma 14.1)
+
+📌 **Cited, not proved.** E. M. Matveev, Izv. Math. 64:6 (2000) ([M]), §14, Lemma 14.1
+(p. 1246). [M] quotes it from [1] (Matveev, Izv. Math. 62 (1998), part I), Lemma 6.2, which is
+due to Masser. If `K = ℚ(α₁, …, αₙ)` has degree `D`, then
+
+`ln |Δ(K)| ≤ D ln D + 2D(D − 1) max_j h(α_j)`.
+
+Transcription notes.
+* `h` is the absolute logarithmic Weil height, so `D h(α) = logHeight₁ α` (Mathlib). The bound
+  reads `ln|Δ(K)| ≤ D ln D + 2(D − 1) a` for any `a ≥ logHeight₁ α_j` (all `j`).
+* `K = ℚ(α₁, …, αₙ)` is `IntermediateField.adjoin ℚ (Set.range α) = ⊤`.
+* For a single generator this is the classical `|disc| ≤ D^D M(α)^{2D−2}` (Mahler measure).
+* ✅ Statement as transcribed from the page image, p. 1246 (2026-11-26).
+-/
+
+open NumberField Real Height
+
+namespace Matveev
+
+/-- 📌 **[M] Lemma 14.1** (cited; see the module docstring). -/
+theorem masser_discr {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι] (α : ι → K)
+    (hK : IntermediateField.adjoin ℚ (Set.range α) = ⊤) {a : ℝ}
+    (ha : ∀ j, logHeight₁ (α j) ≤ a) :
+    log |(discr K : ℝ)| ≤
+      Module.finrank ℚ K * log (Module.finrank ℚ K) + 2 * ((Module.finrank ℚ K : ℝ) - 1) * a := by
+  sorry
+
+end Matveev

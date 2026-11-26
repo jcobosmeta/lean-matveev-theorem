@@ -211,18 +211,38 @@ Original plan for M6c2:
 * §§11–12: the parameters (`ϑ, μ, ε₀, ε₁, ε₂, C₀(N), W₀(N), S, G, M₀, T_s, X_s, L₀, L, H`) as
   Lean definitions, with their estimates. Uses the M6c0 audit.
 
-### M6c3 — the initial auxiliary function (§§13–15) ⬜
+### M6c3 — the initial auxiliary function (§§9, 13–15) 🔶
 
-* §13: weighted lengths `‖a‖_Q` over Mathlib's places: Euclidean at the infinite places, max at
-  the finite ones. In [M]'s use (15.1) the weights are trivial at the finite places.
-  * Lemma 13.1: 📌 cite [8] Thm 3 (Siegel's lemma with weights and the discriminant).
-    `Matveev/Siegel.lean` (constant `C_K`, not explicit) is **not** reusable.
-  * Lemma 13.2 and (13.3): prove.
-* §14: Lemma 14.1 (`ln|Δ(K)| ≤ D ln D + 2D(D−1) max h(α_j)`): 📌 cite ([1] Lemma 6.2, Masser).
-  Lemma 14.2: prove.
-* §15: Lemmas 15.1 and 15.2, prove. The exponential part needs the heights `h(α, W)` of sets
-  (Lemma 5.4 = [1] Lemma 3.2). These are elementary from the definitions, so prove them, or cite
-  if they turn out long.
+Split into three sub-steps (2026-11-26):
+
+* ✅ **M6c3a — §§13–14** (2026-11-26). Done as planned below: `Matveev/WeightedLength.lean`
+  (`wArch`, `wLen`, (13.3) `abv_dot_le_wArch` / `abv_dot_le_iSup`, Lemma 13.2 `wLen_mul_le`),
+  📌 `matveev_lemma131` (`Matveev/Cited/MatveevSiegel.lean`), 📌 `masser_discr`
+  (`Matveev/Cited/Masser.lean`), and Lemma 14.2 (`lemma142_numeric`, `lemma142`,
+  `Matveev/Lemma142.lean`). The plan:
+  * Weighted lengths `‖a‖_𝒬` over Mathlib's admissible absolute values
+    (`Height.AdmissibleAbsValues`): weighted Euclidean at the archimedean places, max at the
+    finite ones. In [M]'s use (15.1) the weights are trivial at the finite places, so only
+    archimedean weights are modelled. We work with the `D`-th power (a product over places, like
+    Mathlib's `mulHeight`).
+  * Lemma 13.1: 📌 cite [8] Thm 3 in the form (13.2), `γ = √J |Δ(K)|^{1/(2D)}`, valid for any
+    rank. `Matveev/Siegel.lean` (constant `C_K`, not explicit) is **not** reusable.
+  * Lemma 13.2 and (13.3): prove. With Mathlib's `mulHeight`, Lemma 13.2 reads
+    `‖δε‖ ≤ H(δ)‖ε‖`.
+  * Lemma 14.1 (`ln|Δ(K)| ≤ D ln D + 2D(D−1) max h(α_j)` for `K = ℚ(α)`): 📌 cite ([1] Lemma
+    6.2, Masser).
+  * Lemma 14.2: prove, from (5.1) and (5.2) for the `n − 1` other logarithms
+    (`A_j ≤ Ωξ₀(n−1)D ln(e^{n+3}D)`). [M]'s split `(0.25 + 0.05)` does not literally cover
+    `½ ln D` when `D` is large, but the total `0.3ε₁G` does: in `ln² D` it compares `0.6` with
+    `0.5`.
+* ⬜ **M6c3b — §15 numerics.** These are statements about `MData`:
+  * `M₀ + ‖x‖ + ‖y‖ ≤ γ₀`. This needs `B` large, from (6.2), and `1/A_j ≤ 1.5D ln(eD)` (5.3).
+  * (15.4), (15.7), (15.8), (15.9), and `Π ≤ q^J` via (12.1).
+  * The `e^{ε₁G}` bounds of §12.
+* ⬜ **M6c3c — §9 and Lemmas 15.1–15.2.** Define the coefficients `a_s(l'; x, m̃')` of (9.8) and
+  the system (9.9). Then prove Lemma 15.1 (the bound (15.5) on `‖a_s‖`; the exponential part
+  needs the heights `h(α, W)` of sets, Lemma 5.4 = [1] Lemma 3.2, elementary, so prove them or
+  cite them if long), and Lemma 15.2 (Siegel's lemma gives `p` with `‖p‖_𝒬 ≤ e^{nε₁G}`).
 
 ### M6c4 — extrapolation of zeros (§§16–17) ⬜
 
@@ -273,8 +293,9 @@ All formulas are transcribed in `pdf-transcriptions.md` §19.
 | Prop. 5.1 ((5.1), (5.2)) | [5] Matveev 1999, Thm 6.2 | §§6, 7, 12, 14 |
 | Lemma 8.1 (`d₀(m₀) ≤ e^{1.03883 H m₀}`) | [13] | §15 |
 | [1] Lemma 5.1 (volume of `W₀`) | [1] Matveev 1998 (Brunn–Minkowski) | §10 |
-| Lemma 13.1 (Siegel's lemma) | [8] Matveev 1993, Thm 3 | §15 |
-| Lemma 14.1 (discriminant) | [1] Lemma 6.2 / Masser | §14 |
+| Blichfeldt, counting form (`blichfeldt_count`) | [7] Cassels Ch. 3 Thm 1 (classical; candidate to prove) | §10 |
+| Lemma 13.1 (Siegel's lemma) | [8] Matveev 1993, Thm 3 | §15 (`matveev_lemma131`) |
+| Lemma 14.1 (discriminant) | [1] Lemma 6.2 / Masser | §14 (`masser_discr`) |
 | [15] Lemma 3 (Kummer step) | [15] | §18 |
 | Prop. 19.2 (zero estimate) | [M] from Wüstholz [19] Thm 1.1 | §20 |
 | (21.5) small relations (already cited) | [M] §21 | Theorem 2.2 |
@@ -296,9 +317,11 @@ Possibly also: Lemma 6.1 = [1] Lemma 13.1 (if the factor `2^{1−D}` matters); L
   [1] Lemma 5.1 is cited with the hypothesis `hreal`, so the irreducible case must supply real
   logarithms when `κ = 1`. Decide how to handle this in M6c3/M6c7.
 
-* **§15, the bound `M₀ + ‖x‖ + ‖y‖ ≤ γ₀` (noticed in M6c2c).** Read naively from the text
-  extraction (the formula is garbled there), the chain gives `≈ 1.06 γ₀` at `n = 2`. Check the
-  formula on the page image (p. 1247) in M6c3 before formalizing it.
+* **§15, the bound `M₀ + ‖x‖ + ‖y‖ ≤ γ₀` (noticed in M6c2c; resolved in M6c3).** It holds
+  only because `B` is large: it needs `1 − 1/W ≥ (n − 1)(1.67 + δ)/(2(n + 1))` with
+  `W = BN·1.5D ln(eD)`, so `W ≳ 6`. (6.2) gives `B ≥ 1.98C(n)C₀D/(nξ₀(n−1))`, far larger.
+  [M]'s "taking into account the values of `B`" is this. (6.2) therefore becomes a hypothesis
+  of the §15 numerics (M6c3b).
 * **Size.** §§8–20 are about 30 pages of dense estimates, the largest milestone by far. Expect
   many sessions; every sub-step is its own commit.
 * **Numerics.** Matveev checks many inequalities "directly for small `n`, asymptotically for
