@@ -108,6 +108,57 @@ lemma phiS_zero (x : ℤ) (m : ι → ℕ) :
   rw [hk, he]
   rfl
 
+/-! ### The complex functions -/
+
+/-- The term of `u = (l₀, l)` in the complex functions, with exponential factor `E`:
+`σ(p(l₀, l)) d₀(m₀) Δ^{[m₀]}(2^{S−s}z, l₀, H) Δ(Nχ̃(λ − w), m̃) E` (zero unless `2^{−s}l ∈ L_s`). -/
+noncomputable def term (s : ℕ) (m : ι → ℕ) (u : Fin (A.P.L0 + 1) × {l // l ∈ A.L₀}) (z E : ℂ) :
+    ℂ := by
+  classical
+  exact if h : A.inLs s u.2 then
+    A.σ (A.p u) * (d0 A.P.H A.hP.one_le_H (m A.j₀) A.P.L0 : ℂ) *
+      (Polynomial.hasseDeriv (m A.j₀) (genBinom ℂ A.P.H u.1)).eval ((2 : ℂ) ^ (A.P.S - s) * z) *
+      ((binomPart A.b A.j₀ (kInt (l := ((2 : ℝ) ^ s)⁻¹ • u.2.1)
+          (v₀ := ((2 : ℝ) ^ s)⁻¹ • A.v₀) h A.hN) m : ℚ) : ℂ) * E
+  else 0
+
+/-- The function with the true exponentials, `z ↦ Σ_u term(z, e^{z λ·ℓ})`. Its values at
+integers are `σ(Φ_s(x, m))` (`sigma_phiS`). -/
+noncomputable def strue (s : ℕ) (m : ι → ℕ) (z : ℂ) : ℂ :=
+  ∑ u, A.term s m u z (Complex.exp (z * A.dot (A.lam s u.2)))
+
+/-- **The substituted function** `Ψ_s(z, m)` ((9.10)): `z ↦ Σ_u term(z, e^{zβ(λ)})`. -/
+noncomputable def psi (s : ℕ) (m : ι → ℕ) (z : ℂ) : ℂ :=
+  ∑ u, A.term s m u z (Complex.exp (z * A.beta (A.lam s u.2)))
+
+/-- **`σ(Φ_s(x, m)) = Σ_u term(x, e^{x λ·ℓ})`** for `x ∈ ℤ`. -/
+lemma sigma_phiS (s : ℕ) (x : ℤ) (m : ι → ℕ) : A.σ (A.phiS s x m) = A.strue s m x := by
+  classical
+  unfold phiS strue
+  rw [map_sum]
+  refine sum_congr rfl fun u _ ↦ ?_
+  unfold coeffS term
+  by_cases h : A.inLs s u.2
+  · simp only [h, ↓reduceDIte, map_mul]
+    rw [← expPart_exp]
+    have hpoly : ((polyPart A.P.H A.hP.one_le_H A.P.L0 (A.P.S - s) (m A.j₀) u.1 x : ℚ) : ℂ) =
+        (d0 A.P.H A.hP.one_le_H (m A.j₀) A.P.L0 : ℂ) *
+          (Polynomial.hasseDeriv (m A.j₀) (genBinom ℂ A.P.H u.1)).eval
+            ((2 : ℂ) ^ (A.P.S - s) * (x : ℂ)) := by
+      rw [polyPart]; push_cast; rw [hasse_genBinom_cast]; push_cast; ring_nf
+    have hexp : Complex.exp (∑ j, (((x • A.lam s u.2) j : ℝ) : ℂ) * A.ℓ j) =
+        Complex.exp ((x : ℂ) * A.dot (A.lam s u.2)) := by
+      congr 1
+      unfold dot
+      rw [mul_sum]
+      refine sum_congr rfl fun j _ ↦ ?_
+      simp [Pi.smul_apply, zsmul_eq_mul]; ring
+    have hσ : ∀ q : ℚ, A.σ (algebraMap ℚ K q) = (q : ℂ) := fun q ↦ by
+      rw [eq_ratCast (algebraMap ℚ K) q, map_ratCast]
+    rw [hσ, hσ, hpoly, hexp]
+    ring
+  · simp [h]
+
 end AuxSetup
 
 end Matveev

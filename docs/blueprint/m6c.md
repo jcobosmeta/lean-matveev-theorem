@@ -374,7 +374,8 @@ Sub-steps:
      `y`, by triangularity (`Δ(c(X − w), m)` has degree `m` and leading coefficient `c^m/m!`).
      So the equations with binomials, (9.9), and with powers, (9.5), are equivalent.
   2. 🔶 (`Matveev/AuxFunctions.lean`: `AuxSetup`, `lam`, `inLs`, `beta`, `coeffS`, `phiS`, and
-     `phiS_zero`, which links to `initial_aux`; the complex functions are still to do)
+     `phiS_zero`, which links to `initial_aux`; the complex side: `term`, `strue`, `psi`, and
+     `sigma_phiS : σ(Φ_s(x, m)) = strue s m x`)
      **Definitions for general `s`.** The coefficient of `l ∈ L_s` is `p(l₀, 2^s l)`, since
      `2^s L_s ⊆ 𝓛₀` ([M]: "this enables us to avoid renumbering the `p(l')`"). Define:
      * the true function `F_s(z, m̃') = Σ_{l∈L_s} P_s^{(m₀)}(z, l) χ̃(l)^{m̃} e^{z l·ℓ}`, with
@@ -382,7 +383,7 @@ Sub-steps:
      * its algebraic version `Φ_s(x, m̃') ∈ K` (9.8), via `expPart` for `λ = l − v_s ∈ 𝓜ₙ`;
      * the substituted entire function `Ψ_s(z, m̃')`, (9.10), with `e^{zβ_l}`,
        `β_l = χ̃(l)·ℓ̃/b_n = l·ℓ − l_nΛ/b_n`.
-  3. ⬜ **The relations.**
+  3. 🔶 (`Matveev/JetCalc.lean`, `jet_poly_exp`: the jet of `q(cz)e^{βz}`) **The relations.**
      * `σ(Φ_s(x, m̃'))` is `F_s(x, m̃')` up to the factor `e^{−x v_s·ℓ}` and `d₀ 2^{…}`.
      * `(1/τ!)Ψ_s^{(τ)}(x)` is a combination of the `F_s(x, m̃')` with `‖m̃'‖ ≤ m₀ + τ`, but
        with `e^{xβ_l}` in place of `e^{x l·ℓ}` (17.6).
