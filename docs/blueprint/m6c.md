@@ -340,7 +340,21 @@ Sub-steps:
      `2x²/(t² − x²) ≥ 0`.
   3. `|ζ² − x²| ≥ t² − x²` (pairing again).
   (16.3) is not needed: `J₂ = 0`.
-* ✅ **M6c4b — exact-zero interpolation** (`Matveev/ExactInterp.lean`, `norm_le_of_exact_zeros`). If `G` is entire with analytic order `≥ T + 1` at
+* ✅ **M6c4b — exact-zero interpolation** (`Matveev/ExactInterp.lean`, `norm_le_of_exact_zeros`).
+  **Correction (2026-11-26, from re-reading §§9, 17).** [M]'s "`J₂ = 0`" refers to the jets
+  written with the *true* exponentials `ᾱ^{lx}`. Those are the `Φ_s(x, m̃')`, which vanish by
+  induction. The function that is interpolated is the *substituted* one, `Ψ_s` / `𝒢_s`, with
+  `e^{xβ_l} = ᾱ^{lx}e^{−xl_nΛ/b_n}`. Its jets at `x ∈ 𝒳` are only small (`∝ |Λ|`; this is
+  `Δ₂`), not zero. So exact zeros do not apply directly. We need (16.1) with the term `f₂` and
+  its bound through (16.3). The Hermite interpolant of M5 (`ApproxSchwarz*.lean`) is too lossy
+  for `Δ₂`, since `ln(8R) ≫ ln(2e)` per zero. Plan:
+  * 📌 cite the bound that (16.1) gives (classical Hermite/residue formula):
+    `|f(z)| ≤ (R/(R − |z|)) max_{|ζ|=R}|Q(z)/Q(ζ)||f(ζ)| + Σ_{x,τ} (|f^{(τ)}(x)|/τ!) r^τ max_{Γ(x,r)}|Q(z)/Q(ζ)|`;
+  * 📌 cite (16.3) ([1] Lemma 9.1).
+
+  Both are external results; they are candidates to prove later, through the Hermite
+  construction of `ApproxSchwarz.lean` plus Cauchy estimates on the small circles.
+  `norm_le_of_exact_zeros` stays as a tool for that proof. If `G` is entire with analytic order `≥ T + 1` at
   each `x ∈ 𝒳`, then `G = Q·g` with `g` entire (factor one point at a time: `dslope`/analytic
   order, `analyticOrderAt_mul`). The maximum modulus principle for `g` on `closedBall 0 R`
   then gives the bound above.
