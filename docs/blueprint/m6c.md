@@ -254,10 +254,26 @@ Split into three sub-steps (2026-11-26):
   * (15.7): [M]'s `e^{(n−0.5)ε₁G}` has margin `0.9` at `n = 2`, `κ = 2` (`0.2` along our route).
     Lemmas 15.1 and 15.2 only need the coefficient `c` of `ε₁G` to satisfy `c/2 + 0.4 ≤ n` and
     `c/2 + 0.3 ≤ n`, so we prove `c = 2n − 1`.
-* ⬜ **M6c3c — §9 and Lemmas 15.1–15.2.** Define the coefficients `a_s(l'; x, m̃')` of (9.8) and
-  the system (9.9). Then prove Lemma 15.1 (the bound (15.5) on `‖a_s‖`; the exponential part
-  needs the heights `h(α, W)` of sets, Lemma 5.4 = [1] Lemma 3.2, elementary, so prove them or
-  cite them if long), and Lemma 15.2 (Siegel's lemma gives `p` with `‖p‖_𝒬 ≤ e^{nε₁G}`).
+* 🔶 **M6c3c — §9 and Lemmas 15.1–15.2.** Split into (plan written 2026-11-26):
+  * ⬜ **M6c3c1 — Lemma 15.2 from the bound (15.5)** (`Matveev/Lemma152.lean`). An abstract
+    system:
+    * unknowns `Fin (L₀ + 1) × T`, with `X ≤ |T| ≤ X + 1` (`T` plays `𝓛₀`) and weights
+      `q(l₀, l) = e^{C₀(L₀−l₀)}`, so `q = e^{C₀L₀/2}`;
+    * equations `𝒳₀ × Mi`, with `|Mi| ≤ ((1 + nε₁)C₀ξω)ⁿ/n!` (`Mi` plays `{‖m̃'‖ ≤ M₀}`);
+    * the hypothesis (15.5) for `s = 0`: `‖a_{x,m}‖_{𝒬'} ≤ 0.02 exp((1/D)Ln|x| + 2G + nε₁G)`.
+
+    Proof: `ln Π ≤ Σ(…) = |Mi|(Ln/D)X₀(X₀+1) + I(2 + nε₁)G ≤ IG(n + 1.5nε₂ + 2 + nε₁)`, then
+    `≤ J ln q` by `pi_ratio_le`, so `I < J` and the Siegel bracket is `≤ 1`. Finally
+    `√J ≤ e^{(n−½)ε₁G}` (`J_le`) and `|Δ|^{1/(2D)} ≤ e^{0.3ε₁G}` (`lemma142`) give
+    `‖p‖_𝒬 ≤ e^{nε₁G}`.
+  * ⬜ **M6c3c2 — the §9 objects.** The coefficients `a_s(l'; x, m̃')` of (9.8): the polynomial
+    part `d₀(m₀)2^{−(S−s)m₀}(1/m₀!)Δ^{(m₀)}(2^{S−s}x, l₀, H)`, the binomial part
+    `Δ(2^sNχ̃(l − w_s), m̃)` and the exponential part `ᾱ^{λx}`. Also the multi-index count
+    `#{‖m̃'‖ ≤ M} = C(M + n, n) ≤ (M + n)ⁿ/n!`. Decide here how to model `ᾱ^{λx}` for
+    `x ∈ 2^{s−S}ℤ`: it lies in a Kummer extension, and the norms are independent of the field.
+  * ⬜ **M6c3c3 — Lemma 15.1** ((15.5)): Lemma 13.2 splits off the exponential part. Its height is
+    (15.6), via the heights of sets (Lemma 5.4 = [1] Lemma 3.2). The polynomial part comes from
+    Lemma 8.2, the binomial part from Lemma 8.3 with (15.4), and the factor `√J` from `J_le`.
 
 ### M6c4 — extrapolation of zeros (§§16–17) ⬜
 
