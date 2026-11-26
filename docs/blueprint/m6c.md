@@ -369,7 +369,7 @@ Sub-steps:
   * the bound `d₀ Σ |…| ≤ 0.01e^G`.
 
   This is the largest modelling step of M6c4. Sub-plan (2026-11-26):
-  1. ⬜ **Lemma 3.1** (basis change). For `c ≠ 0` and a shift `w`, each monomial `∏_j y_j^{τ_j}` is
+  1. ✅ (`Matveev/Lemma31.lean`, `lemma31_vanish`) **Lemma 3.1** (basis change). For `c ≠ 0` and a shift `w`, each monomial `∏_j y_j^{τ_j}` is
      a combination `Σ_{‖m‖ ≤ ‖τ‖} a_m ∏_j Δ(c(y_j − w_j), m_j)` with coefficients independent of
      `y`, by triangularity (`Δ(c(X − w), m)` has degree `m` and leading coefficient `c^m/m!`).
      So the equations with binomials, (9.9), and with powers, (9.5), are equivalent.
