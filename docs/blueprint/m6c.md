@@ -368,7 +368,26 @@ Sub-steps:
     `Φ_s(x, m̃')`, so by induction `J₂ = 0`;
   * the bound `d₀ Σ |…| ≤ 0.01e^G`.
 
-  This is the largest modelling step of M6c4.
+  This is the largest modelling step of M6c4. Sub-plan (2026-11-26):
+  1. ⬜ **Lemma 3.1** (basis change). For `c ≠ 0` and a shift `w`, each monomial `∏_j y_j^{τ_j}` is
+     a combination `Σ_{‖m‖ ≤ ‖τ‖} a_m ∏_j Δ(c(y_j − w_j), m_j)` with coefficients independent of
+     `y`, by triangularity (`Δ(c(X − w), m)` has degree `m` and leading coefficient `c^m/m!`).
+     So the equations with binomials, (9.9), and with powers, (9.5), are equivalent.
+  2. ⬜ **Definitions for general `s`.** The coefficient of `l ∈ L_s` is `p(l₀, 2^s l)`, since
+     `2^s L_s ⊆ 𝓛₀` ([M]: "this enables us to avoid renumbering the `p(l')`"). Define:
+     * the true function `F_s(z, m̃') = Σ_{l∈L_s} P_s^{(m₀)}(z, l) χ̃(l)^{m̃} e^{z l·ℓ}`, with
+       `P_s(z, l) = Σ_{l₀} p(l₀, 2^s l) Δ(2^{S−s}z, l₀, H)`;
+     * its algebraic version `Φ_s(x, m̃') ∈ K` (9.8), via `expPart` for `λ = l − v_s ∈ 𝓜ₙ`;
+     * the substituted entire function `Ψ_s(z, m̃')`, (9.10), with `e^{zβ_l}`,
+       `β_l = χ̃(l)·ℓ̃/b_n = l·ℓ − l_nΛ/b_n`.
+  3. ⬜ **The relations.**
+     * `σ(Φ_s(x, m̃'))` is `F_s(x, m̃')` up to the factor `e^{−x v_s·ℓ}` and `d₀ 2^{…}`.
+     * `(1/τ!)Ψ_s^{(τ)}(x)` is a combination of the `F_s(x, m̃')` with `‖m̃'‖ ≤ m₀ + τ`, but
+       with `e^{xβ_l}` in place of `e^{x l·ℓ}` (17.6).
+     * `|e^{zβ_l} − e^{z l·ℓ}| ≤ |e^{z l·ℓ}| · 1.1|zl_nΛ/b_n|` (17.4).
+  4. ⬜ **Small jets.** If `Φ_s(x, m̃') = 0` for `x ∈ 𝒳_{s,ν}`, `‖m̃'‖ ≤ M_{s,ν}`, then the jets of
+     `Ψ_s` at `x` up to order `T_s` are at most the `Δ₂` errors (∝ `|Λ|`). This is the input to
+     `interp_bound`.
 * ✅ **M6c4d — (17.2)** (`Matveev/ZeroTest.lean`, `eq_zero_of_le`): `γ ∈ K` with `∏_v |γ|_v < 1` is `0` (product formula, `placeSum_log`).
   The bound at `σ > κ` is (13.3), (15.5) and Lemma 15.2.
 * ⬜ **M6c4e — (17.7) numerics**, including the exponential part and `z₀ ≤ |𝒳_{s,ν}|`.
