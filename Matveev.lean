@@ -94,6 +94,7 @@ import Matveev.Lemma31
 import Matveev.AuxFunctions
 import Matveev.SubstError
 import Matveev.Extrap
+import Matveev.ExtrapFun
 import Matveev.JetCalc
 import Matveev.Thm22Indep
 import Matveev.LiouvilleForm

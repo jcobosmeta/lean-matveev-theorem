@@ -408,6 +408,17 @@ Sub-steps:
      `|f(z)| ≤ R/(R − z₀)(z₀/R)^{X(T+1)}B + X(T+1)(2ez₀/(δX))^{X(T+1)}E`.
      The point sets: `𝒳_{s,ν}` (`ν ≥ 1`) is `X = 2^{ν+1}X_s + 1`, `δ = 1`; `𝒳_{s,0}` (`s > 0`) is
      `X = 2X_s`, `δ = 2`.
+  **Which function is interpolated (found 2026-11-27).** [M] (17.3) multiplies `Ψ_s` by
+  `ᾱ^{v_s z}`. Read with `z` as the variable, this is `f(ζ) = e^{ζ v_s·ℓ}Ψ_s(ζ)` (entire), with
+  exponents `β(λ) + v_s·ℓ = l·ℓ − λ_{j₀}Λ/b`, `l ∈ L_s ⊆ 2^{−s}𝒲₀`. So
+  `|f| ≤ … e^{2^{−s}η^{−1}L|ζ|}` on the circle: this is [M]'s factor `exp(η^{−1}2^{−s}L|ζ|)`.
+  Interpolating `Ψ_s` alone would give `2^{−s}·2η^{−1}L|ζ|` (since `λ ∈ 𝒲₀ − 𝒲₀`), doubling the
+  term `η^{−1}2^{−s}LR = |𝒳|(T+1)` of (17.7), which has only 0.005 of margin. Consequences:
+  * the jets of `f` at the nodes follow from those of `Ψ_s` by Leibniz with `e^{ζ v_s·ℓ}`:
+    `(1/τ!)f^{(τ)}(x) = Σ_{i≤τ} (v_s·ℓ)^{τ−i}/(τ−i)! e^{x v_s·ℓ} (1/i!)Ψ_s^{(i)}(x)`;
+  * at `z`, `|e^{z v_s·ℓ}| = e^{z Σ_j v_{s,j} ln|σα_j|}` cancels against the `−v_s` part of the
+    exponential bounds at the other places, by the product formula `Σ_v ln|α_j|_v = 0` (valid
+    for real exponents: it is a real-linear combination of the `ln|α_j|_v`).
   3. ⬜ **Setup data for the bounds.** Extend `AuxSetup` (or a `Bounds` structure on top) with
      the facts the estimates use: `𝓛₀ ⊆ 𝒲₀` ((10.2), (10.3): `|l_j| ≤ L/(2A_j)`,
      `|l·ℓ| ≤ η^{−1}L`), the bound `‖p‖ ≤ e^{nε₁G}` and the field `σ` real or complex (`κ`).
