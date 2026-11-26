@@ -434,6 +434,90 @@ theorem core_vanish (s : ℕ) (x : ℤ) (M : ℕ) (hΦ : ∀ m' : ι → ℕ, �
   rw [div_pow, mul_pow]
   ring
 
+
+/-- The binomial part only sees the coordinates `j ≠ j₀`. -/
+lemma binomPart_update (b : ι → ℤ) (j₀ : ι) (k : ι → ℤ) (m : ι → ℕ) (a : ℕ) :
+    binomPart b j₀ k (Function.update m j₀ a) = binomPart b j₀ k m := by
+  unfold binomPart
+  refine prod_congr rfl fun j hj ↦ ?_
+  rw [Function.update_of_ne (mem_erase.mp hj).1]
+
+lemma Kc_update (s : ℕ) (m : ι → ℕ) (i : ℕ) (u : Fin (A.P.L0 + 1) × {l // l ∈ A.L₀}) :
+    A.Kc s m u * (d0 A.P.H A.hP.one_le_H (m A.j₀ + i) A.P.L0 : ℂ) =
+      A.Kc s (Function.update m A.j₀ (m A.j₀ + i)) u *
+        (d0 A.P.H A.hP.one_le_H (m A.j₀) A.P.L0 : ℂ) := by
+  classical
+  unfold Kc
+  by_cases h : A.inLs s u.2
+  · simp only [h, ↓reduceDIte, Function.update_self, binomPart_update]
+    ring
+  · simp [h]
+
+lemma qpol_hasse (m : ι → ℕ) (i : ℕ) (u : Fin (A.P.L0 + 1) × {l // l ∈ A.L₀}) :
+    Polynomial.hasseDeriv i (A.qpol m u) =
+      ((i + m A.j₀).choose i : ℂ) • A.qpol (Function.update m A.j₀ (m A.j₀ + i)) u := by
+  unfold qpol
+  have h := LinearMap.congr_fun (Polynomial.hasseDeriv_comp (R := ℂ) i (m A.j₀))
+    (genBinom ℂ A.P.H u.1)
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.smul_apply] at h
+  rw [h, Function.update_self, add_comm i, Nat.cast_smul_eq_nsmul]
+
+/-- **The jets of `Ψ_s` are substitution errors**: if `Φ_s(x, m') = 0` for all `‖m'‖ ≤ M` and
+`‖m‖ + τ ≤ M`, then
+`(1/τ!)Ψ_s^{(τ)}(x) = Σ_u K_u Σ_{i≤τ} c^i Δ^{[i]}q_u(cx) β_u^{τ−i}/(τ−i)! (e^{β_u x} − e^{x λ_u·ℓ})`. -/
+theorem jet_psi_eq_diff (s : ℕ) (x : ℤ) (M : ℕ)
+    (hΦ : ∀ m' : ι → ℕ, ∑ j, m' j ≤ M → A.phiS s x m' = 0) (m : ι → ℕ) (τ : ℕ)
+    (hmτ : ∑ j, m j + τ ≤ M) :
+    iteratedDeriv τ (A.psi s m) x / τ.factorial =
+      ∑ u, A.Kc s m u * ∑ i ∈ range (τ + 1), ((2 : ℂ) ^ (A.P.S - s)) ^ i *
+        (Polynomial.hasseDeriv i (A.qpol m u)).eval ((2 : ℂ) ^ (A.P.S - s) * x) *
+        (A.beta (A.lam s u.2) ^ (τ - i) / (τ - i).factorial) *
+        (Complex.exp (A.beta (A.lam s u.2) * x) - Complex.exp ((x : ℂ) * A.dot (A.lam s u.2))) := by
+  classical
+  rw [A.jet_psi s m x τ]
+  -- the true-exponential part is zero
+  have hzero : ∑ u, A.Kc s m u * ∑ i ∈ range (τ + 1), ((2 : ℂ) ^ (A.P.S - s)) ^ i *
+      (Polynomial.hasseDeriv i (A.qpol m u)).eval ((2 : ℂ) ^ (A.P.S - s) * x) *
+      (A.beta (A.lam s u.2) ^ (τ - i) / (τ - i).factorial) *
+      Complex.exp ((x : ℂ) * A.dot (A.lam s u.2)) = 0 := by
+    simp_rw [mul_sum]
+    rw [sum_comm]
+    refine sum_eq_zero fun i hi ↦ ?_
+    have hi' : i ≤ τ := Nat.lt_succ_iff.mp (mem_range.mp hi)
+    set m'' := Function.update m A.j₀ (m A.j₀ + i)
+    have hsum : ∑ j, m'' j = ∑ j, m j + i := by
+      rw [sum_update_of_mem (mem_univ A.j₀), sdiff_singleton_eq_erase,
+        ← add_sum_erase _ _ (mem_univ A.j₀)]
+      ring
+    have hd0 : (d0 A.P.H A.hP.one_le_H (m A.j₀ + i) A.P.L0 : ℂ) ≠ 0 := by
+      exact_mod_cast (d0_pos _ _ _ _).ne'
+    have hcore := A.core_vanish s x M hΦ m'' (τ - i) (by omega)
+    -- rewrite each term through `m''`
+    have hterm : ∀ u, A.Kc s m u * (((2 : ℂ) ^ (A.P.S - s)) ^ i *
+        (Polynomial.hasseDeriv i (A.qpol m u)).eval ((2 : ℂ) ^ (A.P.S - s) * x) *
+        (A.beta (A.lam s u.2) ^ (τ - i) / (τ - i).factorial) *
+        Complex.exp ((x : ℂ) * A.dot (A.lam s u.2))) =
+        (((2 : ℂ) ^ (A.P.S - s)) ^ i * ((i + m A.j₀).choose i : ℂ) *
+          (d0 A.P.H A.hP.one_le_H (m A.j₀) A.P.L0 : ℂ) /
+          (d0 A.P.H A.hP.one_le_H (m A.j₀ + i) A.P.L0 : ℂ)) *
+        (A.Kc s m'' u * (A.qpol m'' u).eval ((2 : ℂ) ^ (A.P.S - s) * x) *
+          (A.beta (A.lam s u.2) ^ (τ - i) / (τ - i).factorial) *
+          Complex.exp ((x : ℂ) * A.dot (A.lam s u.2))) := by
+      intro u
+      have hK := A.Kc_update s m i u
+      have hKc : A.Kc s m u = A.Kc s m'' u * (d0 A.P.H A.hP.one_le_H (m A.j₀) A.P.L0 : ℂ) /
+          (d0 A.P.H A.hP.one_le_H (m A.j₀ + i) A.P.L0 : ℂ) := by
+        rw [eq_div_iff hd0]; exact hK
+      rw [A.qpol_hasse m i u, Polynomial.eval_smul, smul_eq_mul, hKc]
+      ring
+    rw [sum_congr rfl fun u _ ↦ hterm u, ← mul_sum, hcore, mul_zero]
+  rw [← sub_zero (∑ u, A.Kc s m u * _), ← hzero, ← sum_sub_distrib]
+  refine sum_congr rfl fun u _ ↦ ?_
+  rw [← mul_sub, ← sum_sub_distrib]
+  congr 1
+  refine sum_congr rfl fun i _ ↦ ?_
+  ring
+
 end AuxSetup
 
 end Matveev

@@ -390,7 +390,9 @@ Sub-steps:
      * `(1/τ!)Ψ_s^{(τ)}(x)` is a combination of the `F_s(x, m̃')` with `‖m̃'‖ ≤ m₀ + τ`, but
        with `e^{xβ_l}` in place of `e^{x l·ℓ}` (17.6).
      * `|e^{zβ_l} − e^{z l·ℓ}| ≤ |e^{z l·ℓ}| · 1.1|zl_nΛ/b_n|` (17.4).
-  4. ⬜ **Small jets.** If `Φ_s(x, m̃') = 0` for `x ∈ 𝒳_{s,ν}`, `‖m̃'‖ ≤ M_{s,ν}`, then the jets of
+  4. 🔶 (`jet_psi_eq_diff`: the jets of `Ψ_s` at `x` equal the sum with
+     `e^{β_u x} − e^{x λ_u·ℓ}` in place of `e^{β_u x}`; the quantitative bound via (17.4) and
+     Lemma 8.3 goes with M6c4e) **Small jets.** If `Φ_s(x, m̃') = 0` for `x ∈ 𝒳_{s,ν}`, `‖m̃'‖ ≤ M_{s,ν}`, then the jets of
      `Ψ_s` at `x` up to order `T_s` are at most the `Δ₂` errors (∝ `|Λ|`). This is the input to
      `interp_bound`.
 * ✅ **M6c4d — (17.2)** (`Matveev/ZeroTest.lean`, `eq_zero_of_le`): `γ ∈ K` with `∏_v |γ|_v < 1` is `0` (product formula, `placeSum_log`).
