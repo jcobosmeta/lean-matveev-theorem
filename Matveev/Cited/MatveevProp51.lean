@@ -18,8 +18,8 @@ for `ν` logarithms `ln α₁, …, ln α_ν` that are linearly independent over
 
 Transcription notes.
 * `K ⊂ ℂ` is modelled by `σ : K →+* ℂ`, `κ = chi σ`, and `D h = logHeight₁`.
-* [verify] The statement is read from the page image (see `docs/blueprint/pdf-transcriptions.md`
-  §5). The derivation of (5.1)/(5.2) from Prop. 5.1 is [M]'s, on p. 1228.
+* ✅ Verified against the page image, p. 1228 (2026-11-26): (5.2) is stated for `1 ≤ ν ≤ n`
+  logarithms that are linearly independent over `ℤ`. The derivation from Prop. 5.1 is [M]'s.
 -/
 
 open NumberField Height Real

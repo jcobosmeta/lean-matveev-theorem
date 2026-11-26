@@ -80,7 +80,48 @@ Uses only §§6–7, whose formulas are already transcribed.
 
 Outcome: the `sorry` moves into the irreducible case.
 
-### M6c0 — transcription and numeric audit of §§8–20 ⬜
+### M6c0 — transcription and numeric audit of §§8–20 ✅ (2026-11-26)
+
+**Done.** The formulas of §§3, 8–18 and 20 are transcribed from the page images in
+`pdf-transcriptions.md`. §§4–7, 19 and 21 were already there. The audit script is
+`docs/blueprint/m6c0_audit.py`; it checks `2 ≤ n ≤ 600` and `κ = 1, 2` in floating point.
+
+**Hold with margin:**
+
+| Inequality | Smallest margin |
+|---|---|
+| (12.1a) | 11% |
+| (12.2) ⇒ ¬(2.3) | 12% |
+| (17.7) | 0.005 (exact: `0.525 < 0.53`) |
+| (18.5) | 0.02 |
+| (19.1), `ν < n` | `f ≥ 5.2` |
+| (19.1), `ν = n` | log 0.62 |
+| (15.7) | log 0.92 |
+| (6.3) | 0.015, at `n = 6` |
+| the bounds on `ε₀, ε₁, ε₂, ξ` | — |
+| Lemma 15.2 | coefficient `< n` |
+
+**Thin:**
+* (12.1b): the relative margin tends to 0 like `0.1/n`; it is `1.6·10⁻⁴` at `n = 600`. It still
+  holds, since `ε₀, ε₁` decay exponentially.
+* `C(n)/C(n−1) > 4e(1 + 1/n)^{n+2}`: margin `0.003` at `n = 600`. Proved in Lean anyway
+  (`four_e_sq_Cn_le`).
+
+**Departures from [M] found by the audit:**
+1. **(20.3):** `g(ν) ≤ ½(4e²)^{n−ν}` is false at `n = ν = 2`, so it does not hold "for
+   `1 ≤ ν ≤ n`" as printed. But Prop. 19.2 only produces `1 ≤ ν < n`, and there the log margin
+   is `≥ 3.06`. Use `ν < n` in Lean.
+2. **The `Δ₂` estimate in §18:** it does **not** follow from (12.2) as printed (it fails for every
+   `n`, by a factor of about `1 + 2ε₂`). It does follow from the negation of (2.3),
+   `ln|Λ| ≤ −C(n) C₀ W₀ D² Ω`, with margin `0.52`. The Lean proof should assume this negation
+   directly. That is what `matveev_irreducible`'s contradiction hypothesis is anyway.
+3. **The size claims of §12:** `2ξ/ξ₀(n) > 1.3·10⁴` and `2ξ/(2(n+1)ξ₀(n−1)) > 2.8·10⁴` fail
+   slightly at `n = 2`, `κ = 1` (by `e^{−0.03}`). [M] states them only "as `n` grows". Check
+   where they are used (M6c2).
+4. **(5.2), the citation of M6c1:** confirmed on p. 1228 (`1 ≤ ν ≤ n`).
+
+**Not covered by the audit** (they depend on the data, not just on `n`; they are checked when
+formalized): Lemma 14.2, the `e^{ε₁G}` bounds in §12, and (15.4).
 
 The text extraction garbles every formula of §§8–20.
 
