@@ -5,6 +5,9 @@ import Mathlib.Data.Fin.Tuple.Basic
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.GroupTheory.OrderOfElement
+import Mathlib.Algebra.Order.Round
+import Matveev.FracMult
 
 /-!
 # The objects of [M] §9, for `s = 0`
@@ -14,6 +17,10 @@ Blueprint M6c3c2 (see `docs/blueprint/m6c.md` for the plan and the design decisi
 * `Mset n M = {m ∈ ℕⁿ : Σ m ≤ M}`: the multi-indices `m̃' = (m₀, …, m_{n−1})` with
   `‖m̃'‖ ≤ M`. Its size is at most `C(M + n, n) ≤ (M + n)ⁿ/n!` (`card_Mset_le`), which is the
   bound used for the number of equations `I` in (15.8).
+* `nsmul_mem_intLattice`: `N·𝓜ₙ ⊆ ℤⁿ` for a lattice `𝓜ₙ ⊇ ℤⁿ` of index `N` (Lagrange; this is
+  [M]'s `Nλ(μ) ∈ ℤⁿ`, (10.1)).
+* `shift w₀` (9.7): `w₀ = v₀ − [Nv₀]/N` satisfies `|w₀,j| ≤ 1/(2N)` (`abs_shift_le`), and
+  `N(l − w₀) ∈ ℤⁿ` whenever `l − v₀ ∈ 𝓜ₙ` (`nsmul_sub_shift_mem`).
 -/
 
 open Finset
@@ -62,5 +69,40 @@ lemma card_Mset_le (n M : ℕ) : ((Mset n M).card : ℝ) ≤ ((M : ℝ) + n) ^ n
   calc ((Mset n M).card : ℝ) ≤ ((M + n).choose n : ℝ) := by exact_mod_cast h
     _ ≤ (((M + n : ℕ) : ℝ) ^ n) / n.factorial := Nat.choose_le_pow_div n (M + n)
     _ = ((M : ℝ) + n) ^ n / n.factorial := by push_cast; ring
+
+/-- **`N·𝓜ₙ ⊆ ℤⁿ`**: if `ℤⁿ ⊆ Λ` has index `N`, then `N • l ∈ ℤⁿ` for `l ∈ Λ`. -/
+lemma nsmul_mem_intLattice {ι : Type*} {Λ : AddSubgroup (ι → ℝ)} {l : ι → ℝ} (hl : l ∈ Λ) :
+    (intLattice ι).relIndex Λ • l ∈ intLattice ι :=
+  AddSubgroup.nsmul_relIndex_mem (intLattice ι) hl
+
+/-- The shift `w₀ = v₀ − [Nv₀]/N` of (9.7) (`[·]` the nearest integer). -/
+noncomputable def shift {ι : Type*} (N : ℕ) (v₀ : ι → ℝ) : ι → ℝ :=
+  fun j ↦ v₀ j - round ((N : ℝ) * v₀ j) / N
+
+/-- `|w₀,j| ≤ 1/(2N)` (9.7). -/
+lemma abs_shift_le {ι : Type*} {N : ℕ} (hN : 0 < N) (v₀ : ι → ℝ) (j : ι) :
+    |shift N v₀ j| ≤ 1 / (2 * N) := by
+  have hN0 : (0 : ℝ) < N := by exact_mod_cast hN
+  have h := abs_sub_round ((N : ℝ) * v₀ j)
+  have e : shift N v₀ j = ((N : ℝ) * v₀ j - round ((N : ℝ) * v₀ j)) / N := by
+    unfold shift; field_simp
+  rw [e, abs_div, abs_of_pos hN0, div_le_div_iff₀ hN0 (by positivity)]
+  nlinarith
+
+/-- `N(l − w₀) ∈ ℤⁿ` whenever `l − v₀ ∈ Λ`, `Λ ⊇ ℤⁿ` of index `N`. -/
+lemma nsmul_sub_shift_mem {ι : Type*} {Λ : AddSubgroup (ι → ℝ)} {l v₀ : ι → ℝ}
+    (hl : l - v₀ ∈ Λ) (hN : (intLattice ι).relIndex Λ ≠ 0) (j : ι) :
+    ∃ k : ℤ, ((intLattice ι).relIndex Λ : ℝ) *
+      (l j - shift ((intLattice ι).relIndex Λ) v₀ j) = k := by
+  set N := (intLattice ι).relIndex Λ
+  obtain ⟨k, hk⟩ := nsmul_mem_intLattice hl j
+  refine ⟨k + round ((N : ℝ) * v₀ j), ?_⟩
+  have hN0 : (N : ℝ) ≠ 0 := by exact_mod_cast hN
+  simp only [Pi.smul_apply, Pi.sub_apply, nsmul_eq_mul] at hk
+  unfold shift
+  push_cast
+  rw [← hk]
+  field_simp
+  ring
 
 end Matveev
