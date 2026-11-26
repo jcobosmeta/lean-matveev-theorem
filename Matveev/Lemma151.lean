@@ -139,11 +139,12 @@ lemma Valid.L_nonneg (hP : P.Valid) : 0 ≤ P.L := by
 
 /-- **Piece 2 of Lemma 15.1** (via Lemma 8.3 and (15.4)): `d₀(m₀)|Δ(y, m̃)| ≤ 0.01e^G` when
 `m₀ + ‖m̃‖ ≤ M₀` and `Σ_j |y_j| ≤ (n − 1)BNL·1.5D ln(eD)(1 + 1/600)`. -/
-theorem Valid.binom_bound (hP : P.Valid) {J : Type*} [Fintype J] [DecidableEq J] (hH : 1 ≤ P.H)
+theorem Valid.binom_bound (hP : P.Valid) {J : Type*} [Fintype J] (hH : 1 ≤ P.H)
     (m₀ : ℕ) (m : J → ℕ) (hm : m₀ + ∑ j, m j ≤ P.M0) (y : J → ℤ)
     (hy : ∑ j, |(y j : ℝ)| ≤ ((P.n : ℝ) - 1) * (P.Wq * P.L * (1 + 1 / 600))) :
     (d0 P.H hH m₀ P.L0 : ℝ) * |∏ j, (((mBinom ℚ (m j)).eval (y j : ℚ) : ℚ) : ℝ)| ≤
       0.01 * exp P.G := by
+  classical
   set M' := ∑ j, m j with hM'
   have hmu := hP.mu_pos
   have hW1 : 1 ≤ P.Wq := by have := hP.Wq_ge; linarith
@@ -207,6 +208,179 @@ theorem Valid.binom_bound (hP : P.Valid) {J : Type*} [Fintype J] [DecidableEq J]
         mul_le_mul_of_nonneg_left hfac (rpow_nonneg hW0.le _)
     _ = 1.1 / √(2 * π * P.mu) * (exp 1 * P.gam0 / P.mu) ^ P.mu := by rw [e1]; ring
     _ ≤ 0.01 * exp P.G := hE
+
+end MData
+
+
+/-! ### Piece 3a: the numerical fact `e(1 + 2^S(|x| + 1)/H) ≤ e^{C₀}` -/
+
+/-- `ξ ≤ 2n²(2e²)^{n+1}e^{n+2.53}` for `n ≥ 2`, `κ ∈ {1, 2}`. -/
+lemma xiP_le (n κ : ℕ) (hn : 2 ≤ n) (hκ : κ = 1 ∨ κ = 2) :
+    xiP n κ ≤ 2 * (n : ℝ) ^ 2 * (2 * exp 1 ^ 2) ^ (n + 1) * exp ((n : ℝ) + 2.53) := by
+  have hn' : (1 : ℝ) ≤ (n : ℝ) / 2 := by
+    have : (2 : ℝ) ≤ n := by exact_mod_cast hn
+    linarith
+  rw [xiP_eq n κ (by rcases hκ with rfl | rfl <;> norm_num), xiCore_eq_Zf]
+  have hZ := Zf_le n (by omega)
+  have hp : ((n : ℝ) / 2) ^ κ ≤ ((n : ℝ) / 2) ^ 2 :=
+    pow_le_pow_right₀ hn' (by rcases hκ with rfl | rfl <;> norm_num)
+  have hE : exp ((κ : ℝ) + 0.53) ≤ exp 2.53 :=
+    exp_le_exp.mpr (by rcases hκ with rfl | rfl <;> norm_num)
+  have e : exp ((n : ℝ) + 2.53) = exp n * exp 2.53 := exp_add _ _
+  calc Zf n * exp n * ((n : ℝ) / 2) ^ κ * exp ((κ : ℝ) + 0.53)
+      ≤ (8 * (2 * exp 1 ^ 2) ^ (n + 1)) * exp n * ((n : ℝ) / 2) ^ 2 * exp 2.53 := by
+        gcongr
+    _ = 2 * (n : ℝ) ^ 2 * (2 * exp 1 ^ 2) ^ (n + 1) * exp ((n : ℝ) + 2.53) := by
+        rw [e]; ring
+
+namespace MData
+
+variable {P : MData}
+
+/-- `W₀ ≥ 18.5`, from (6.3). -/
+lemma Valid.W0N_ge (hP : P.Valid) : 18.5 ≤ P.W0N := by
+  have hlog2 : 0.69 ≤ log (P.n : ℝ) := by
+    have h2 : log 2 ≤ log (P.n : ℝ) := log_le_log (by norm_num) hP.n_ge
+    have := log_two_gt_d9
+    linarith
+  have := hP.h63; have := hP.W0_le; have := hP.logD; have := hP.n_ge
+  linarith
+
+/-- `H ≥ 0.85 W₀` (and so `H ≥ 1`). -/
+lemma Valid.H_ge (hP : P.Valid) : 0.85 * P.W0N ≤ P.H := by
+  have hW := hP.Wq_ge
+  have e : 1.5 * P.B * P.N * P.D * log (exp 1 * P.D) = P.Wq := by unfold Wq; ring
+  have hfl : 0.96 * log P.Wq - 1 ≤ (P.H : ℝ) := by
+    unfold H; rw [e]
+    have := Nat.lt_floor_add_one (0.96 * log P.Wq)
+    linarith
+  have hW0 := hP.W0N_eq_log
+  have hlog2 : 0.69 ≤ log (P.n : ℝ) := by
+    have h2 : log 2 ≤ log (P.n : ℝ) := log_le_log (by norm_num) hP.n_ge
+    have := log_two_gt_d9
+    linarith
+  have hWbig : 18.5 ≤ P.W0N := by
+    have := hP.h63; have := hP.W0_le; have := hP.logD; have := hP.n_ge
+    linarith
+  linarith
+
+lemma Valid.one_le_H (hP : P.Valid) : 1 ≤ P.H := by
+  have h := hP.H_ge
+  have : (10 : ℝ) ≤ P.H := by
+    have := hP.W0N_ge; linarith
+  exact_mod_cast (show (1 : ℝ) ≤ P.H by linarith)
+
+/-- **The numerical fact of Lemma 15.1**: `e(1 + 2^S(|x| + 1)/H) ≤ e^{C₀}` for `|x| ≤ X₀`. -/
+theorem Valid.poly_point_le (hP : P.Valid) {x : ℝ} (hx : |x| ≤ P.X 0) :
+    exp 1 * (1 + 2 ^ P.S * (|x| + 1) / P.H) ≤ exp P.C0N := by
+  have hn := hP.n_ge
+  have hD := hP.hD
+  have hN := hP.N_ge
+  have hL := hP.logeD
+  have hc1 := hP.c1_pos
+  have hW0 := hP.W0N_pos
+  have hHW := hP.H_ge
+  have hWbig : 18 ≤ P.W0N := by have := hP.W0N_ge; linarith
+  have hH0 : (0 : ℝ) < P.H := by linarith
+  have hS := two_pow_S_lt hP
+  have hX := hP.two_X0_add_one_le
+  have hSarg := hP.Sarg_ge
+  have hc1' : P.c1 ≤ 2.001 * ((P.n : ℝ) + 1) := by
+    have := eps0_le P.n P.κ hP.hn hP.hκ; unfold c1 e0; nlinarith
+  have hc16 : 6 ≤ P.c1 := by have := hP.e0_pos; unfold c1; nlinarith
+  -- `2^S(|x| + 1)/H ≤ 5 Sarg c₁ D`
+  have hx1 : |x| + 1 ≤ 2 * P.c1 * P.D * P.W0N + 2 := by linarith
+  have hq : 2 ^ P.S * (|x| + 1) / P.H ≤ 5 * P.Sarg * (P.c1 * P.D) := by
+    rw [div_le_iff₀ hH0]
+    have h1 : (2 : ℝ) ^ P.S * (|x| + 1) ≤ 2 * P.Sarg * (2 * P.c1 * P.D * P.W0N + 2) :=
+      mul_le_mul hS.le hx1 (by positivity) (by positivity)
+    have h2 : 2 * P.Sarg * (2 * P.c1 * P.D * P.W0N + 2) ≤
+        5 * P.Sarg * (P.c1 * P.D) * (0.85 * P.W0N) := by
+      have hcD : 6 ≤ P.c1 * P.D := by nlinarith
+      have : 2 * (2 * P.c1 * P.D * P.W0N + 2) ≤ 5 * (P.c1 * P.D) * (0.85 * P.W0N) := by nlinarith
+      nlinarith
+    have h3 : 5 * P.Sarg * (P.c1 * P.D) * (0.85 * P.W0N) ≤ 5 * P.Sarg * (P.c1 * P.D) * P.H :=
+      mul_le_mul_of_nonneg_left hHW (by positivity)
+    linarith
+  have hQ : exp 1 * (1 + 2 ^ P.S * (|x| + 1) / P.H) ≤ exp 1 * (6 * P.Sarg * (P.c1 * P.D)) := by
+    have hcD : 1 ≤ P.c1 * P.D := by nlinarith
+    have : 1 ≤ P.Sarg * (P.c1 * P.D) := one_le_mul_of_one_le_of_one_le hSarg hcD
+    gcongr
+    linarith
+  refine hQ.trans ?_
+  -- `e^{C₀} = e^{4.4n+7} n^{5.5} N D² ln(eD)`
+  have hC : exp P.C0N =
+      exp (4.4 * P.n + 7) * (P.n : ℝ) ^ (5.5 : ℝ) * P.N * P.D ^ 2 * log (exp 1 * P.D) := by
+    unfold C0N
+    rw [exp_log]
+    have := rpow_pos_of_pos (show (0 : ℝ) < P.n by linarith) (5.5 : ℝ)
+    positivity
+  rw [hC]
+  -- reduce to `3 e^{−2} n² ξ c₁ ≤ e^{4.4n+7} n^{5.5}`
+  have hn55 : (P.n : ℝ) ^ (5 : ℕ) ≤ (P.n : ℝ) ^ (5.5 : ℝ) := by
+    rw [← rpow_natCast]
+    exact rpow_le_rpow_of_exponent_le (by linarith) (by norm_num)
+  have hxi := xiP_le P.n P.κ hP.hn hP.hκ
+  have h27 : (2 * exp 1 ^ 2) ^ (P.n + 1) ≤ exp (2.7 * ((P.n : ℝ) + 1)) := by
+    calc (2 * exp 1 ^ 2) ^ (P.n + 1) ≤ exp 2.7 ^ (P.n + 1) :=
+          pow_le_pow_left₀ (by positivity) two_exp_sq_le_exp27 _
+      _ = exp (2.7 * ((P.n : ℝ) + 1)) := by rw [← exp_nat_mul]; push_cast; ring_nf
+  have hxi' : P.xi ≤ 2 * (P.n : ℝ) ^ 2 * exp (3.7 * P.n + 5.23) := by
+    have e : exp (2.7 * ((P.n : ℝ) + 1)) * exp ((P.n : ℝ) + 2.53) = exp (3.7 * P.n + 5.23) := by
+      rw [← exp_add]; ring_nf
+    calc P.xi ≤ 2 * (P.n : ℝ) ^ 2 * (2 * exp 1 ^ 2) ^ (P.n + 1) * exp ((P.n : ℝ) + 2.53) := hxi
+      _ ≤ 2 * (P.n : ℝ) ^ 2 * exp (2.7 * ((P.n : ℝ) + 1)) * exp ((P.n : ℝ) + 2.53) := by
+          gcongr
+      _ = 2 * (P.n : ℝ) ^ 2 * exp (3.7 * P.n + 5.23) := by rw [mul_assoc _ (exp _), e]
+  have hSdef : P.Sarg = 0.5 * exp (-3) * (P.n : ℝ) ^ 2 * P.xi * P.N * P.D * log (exp 1 * P.D) := rfl
+  -- the key inequality in `n`
+  have hkey : exp 1 * (6 * (0.5 * exp (-3) * (P.n : ℝ) ^ 2 * P.xi) * P.c1) ≤
+      exp (4.4 * P.n + 7) * (P.n : ℝ) ^ (5 : ℕ) := by
+    have e1 : exp 1 * exp (-3) = exp (-2) := by rw [← exp_add]; norm_num
+    have e2 : exp (-2) * exp (3.7 * (P.n : ℝ) + 5.23) = exp (3.7 * P.n + 3.23) := by
+      rw [← exp_add]; ring_nf
+    have hb : exp 1 * (6 * (0.5 * exp (-3) * (P.n : ℝ) ^ 2 * P.xi) * P.c1) ≤
+        3 * exp (-2) * (P.n : ℝ) ^ 2 * (2 * (P.n : ℝ) ^ 2 * exp (3.7 * P.n + 5.23)) *
+          (2.001 * ((P.n : ℝ) + 1)) := by
+      have : exp 1 * (6 * (0.5 * exp (-3) * (P.n : ℝ) ^ 2 * P.xi) * P.c1) =
+          3 * (exp 1 * exp (-3)) * (P.n : ℝ) ^ 2 * P.xi * P.c1 := by ring
+      rw [this, e1]
+      have := hP.xi_pos
+      gcongr
+    have hb2 : 3 * exp (-2) * (P.n : ℝ) ^ 2 * (2 * (P.n : ℝ) ^ 2 * exp (3.7 * P.n + 5.23)) *
+          (2.001 * ((P.n : ℝ) + 1)) =
+        12.006 * ((P.n : ℝ) ^ 4 * ((P.n : ℝ) + 1)) * exp (3.7 * P.n + 3.23) := by
+      rw [← e2]; ring
+    have hpoly : 12.006 * ((P.n : ℝ) ^ 4 * ((P.n : ℝ) + 1)) ≤ 18.01 * (P.n : ℝ) ^ 5 := by
+      nlinarith [pow_pos (show (0 : ℝ) < P.n by linarith) 4]
+    have h9 : (18.01 : ℝ) * exp (3.7 * P.n + 3.23) ≤ exp (4.4 * P.n + 7) := by
+      have : (18.01 : ℝ) ≤ exp (0.7 * P.n + 3.77) := by
+        have h5 : exp 5 ≤ exp (0.7 * (P.n : ℝ) + 3.77) := exp_le_exp.mpr (by linarith)
+        have e5 : exp 5 = exp 1 ^ 5 := by rw [← exp_nat_mul]; norm_num
+        have h27 : (2.7 : ℝ) ^ 5 ≤ exp 1 ^ 5 :=
+          pow_le_pow_left₀ (by norm_num) (by linarith [exp_one_gt_d9]) 5
+        rw [e5] at h5
+        linarith [show (18.01 : ℝ) ≤ 2.7 ^ 5 by norm_num]
+      calc (18.01 : ℝ) * exp (3.7 * P.n + 3.23) ≤ exp (0.7 * P.n + 3.77) * exp (3.7 * P.n + 3.23) :=
+            mul_le_mul_of_nonneg_right this (exp_pos _).le
+        _ = exp (4.4 * P.n + 7) := by rw [← exp_add]; ring_nf
+    calc exp 1 * (6 * (0.5 * exp (-3) * (P.n : ℝ) ^ 2 * P.xi) * P.c1)
+        ≤ 12.006 * ((P.n : ℝ) ^ 4 * ((P.n : ℝ) + 1)) * exp (3.7 * P.n + 3.23) := hb.trans hb2.le
+      _ ≤ 18.01 * (P.n : ℝ) ^ 5 * exp (3.7 * P.n + 3.23) :=
+          mul_le_mul_of_nonneg_right hpoly (exp_pos _).le
+      _ = (P.n : ℝ) ^ 5 * (18.01 * exp (3.7 * P.n + 3.23)) := by ring
+      _ ≤ (P.n : ℝ) ^ 5 * exp (4.4 * P.n + 7) := by gcongr
+      _ = exp (4.4 * P.n + 7) * (P.n : ℝ) ^ (5 : ℕ) := by ring
+  have hR : 0 ≤ (P.N : ℝ) * P.D ^ 2 * log (exp 1 * P.D) := by positivity
+  calc exp 1 * (6 * P.Sarg * (P.c1 * P.D))
+      = exp 1 * (6 * (0.5 * exp (-3) * (P.n : ℝ) ^ 2 * P.xi) * P.c1) *
+          ((P.N : ℝ) * P.D ^ 2 * log (exp 1 * P.D)) := by rw [hSdef]; ring
+    _ ≤ exp (4.4 * P.n + 7) * (P.n : ℝ) ^ (5 : ℕ) * ((P.N : ℝ) * P.D ^ 2 * log (exp 1 * P.D)) :=
+        mul_le_mul_of_nonneg_right hkey hR
+    _ ≤ exp (4.4 * P.n + 7) * (P.n : ℝ) ^ (5.5 : ℝ) *
+          ((P.N : ℝ) * P.D ^ 2 * log (exp 1 * P.D)) := by
+        gcongr
+    _ = _ := by ring
 
 end MData
 
