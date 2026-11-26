@@ -516,4 +516,64 @@ theorem Valid.poly_bound (hP : P.Valid) (hH : 1 ≤ P.H) (m₀ l₀ : ℕ) (hl�
 
 end MData
 
+
+/-! ### Piece 4: Lemma 15.1 for `s = 0` -/
+
+namespace MData
+
+variable {P : MData}
+
+/-- `|y_j| ≤ BNL·1.5D ln(eD)(1 + 1/600)` for `y_j = b_{j₀}k_j − b_jk_{j₀}`, `k = N(l − w₀)`. -/
+lemma Valid.y_bound (hP : P.Valid) {ι : Type*} {A : ι → ℝ} (hA : ∀ j, 0 < A j)
+    (hA53 : ∀ j, 1 / A j ≤ 1.5 * P.D * log (exp 1 * P.D)) (hA600 : ∀ j, 600 * A j ≤ P.N * P.L)
+    {b : ι → ℤ} {j₀ : ι} (hb : ∀ j, |(b j : ℝ)| * A j ≤ P.B * A j₀) {k : ι → ℤ}
+    (hk : ∀ j, |(k j : ℝ)| ≤ P.N * P.L / (2 * A j) + 1 / 2) (j : ι) :
+    |((b j₀ * k j - b j * k j₀ : ℤ) : ℝ)| ≤ P.Wq * P.L * (1 + 1 / 600) := by
+  have hAj := hA j
+  have hA0 := hA j₀
+  have hNL : 0 < P.N * P.L := by
+    have := hP.L_nonneg; have := hA600 j; linarith
+  have hbj₀ : |(b j₀ : ℝ)| ≤ P.B := by
+    have := hb j₀; exact le_of_mul_le_mul_right this hA0
+  have hbj : |(b j : ℝ)| ≤ P.B * A j₀ / A j := by
+    rw [le_div_iff₀ hAj]; exact hb j
+  -- `½(NL/A + 1) ≤ (NL/(2A))(1 + 1/600)` whenever `600A ≤ NL`
+  have half_le : ∀ a, 0 < a → 600 * a ≤ P.N * P.L →
+      P.N * P.L / (2 * a) + 1 / 2 ≤ P.N * P.L / (2 * a) * (1 + 1 / 600) := by
+    intro a ha h600
+    have : 1 / 2 ≤ P.N * P.L / (2 * a) * (1 / 600) := by
+      rw [div_mul_eq_mul_div, le_div_iff₀ (by positivity)]; nlinarith
+    linarith
+  have h1 : |(b j₀ : ℝ)| * |(k j : ℝ)| ≤ P.B * (P.N * P.L / (2 * A j) * (1 + 1 / 600)) :=
+    mul_le_mul hbj₀ ((hk j).trans (half_le _ hAj (hA600 j))) (abs_nonneg _) (by linarith [hP.hB])
+  have h2 : |(b j : ℝ)| * |(k j₀ : ℝ)| ≤
+      P.B * A j₀ / A j * (P.N * P.L / (2 * A j₀) * (1 + 1 / 600)) :=
+    mul_le_mul hbj ((hk j₀).trans (half_le _ hA0 (hA600 j₀))) (abs_nonneg _)
+      (by have := hP.hB; positivity)
+  have e2 : P.B * A j₀ / A j * (P.N * P.L / (2 * A j₀) * (1 + 1 / 600)) =
+      P.B * (P.N * P.L / (2 * A j) * (1 + 1 / 600)) := by field_simp
+  have hsum : |((b j₀ * k j - b j * k j₀ : ℤ) : ℝ)| ≤
+      P.B * (P.N * P.L / A j) * (1 + 1 / 600) := by
+    push_cast
+    calc |(b j₀ : ℝ) * k j - b j * k j₀| ≤ |(b j₀ : ℝ) * k j| + |(b j : ℝ) * k j₀| := abs_sub _ _
+      _ = |(b j₀ : ℝ)| * |(k j : ℝ)| + |(b j : ℝ)| * |(k j₀ : ℝ)| := by rw [abs_mul, abs_mul]
+      _ ≤ P.B * (P.N * P.L / (2 * A j) * (1 + 1 / 600)) +
+          P.B * (P.N * P.L / (2 * A j) * (1 + 1 / 600)) :=
+          add_le_add h1 (h2.trans e2.le)
+      _ = P.B * (P.N * P.L / A j) * (1 + 1 / 600) := by field_simp; ring
+  refine hsum.trans ?_
+  have hW : P.B * (P.N * P.L / A j) ≤ P.Wq * P.L := by
+    have e : P.B * (P.N * P.L / A j) = P.B * P.N * P.L * (1 / A j) := by ring
+    rw [e]
+    have : P.Wq = P.B * P.N * 1.5 * P.D * log (exp 1 * P.D) := rfl
+    rw [this]
+    have hB0 : 0 ≤ P.B * P.N * P.L := by
+      have := hP.hB; have := hP.N_ge; have := hP.L_nonneg; positivity
+    calc P.B * P.N * P.L * (1 / A j) ≤ P.B * P.N * P.L * (1.5 * P.D * log (exp 1 * P.D)) :=
+          mul_le_mul_of_nonneg_left (hA53 j) hB0
+      _ = _ := by ring
+  gcongr
+
+end MData
+
 end Matveev
