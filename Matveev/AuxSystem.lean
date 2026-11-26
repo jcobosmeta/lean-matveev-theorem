@@ -92,6 +92,11 @@ lemma kInt_spec {l v₀ : ι → ℝ} (hl : l - v₀ ∈ fracMult σ α ℓ)
       (l j - shift ((intLattice ι).relIndex (fracMult σ α ℓ)) v₀ j) = kInt hl hN j :=
   (nsmul_sub_shift_mem hl hN j).choose_spec
 
+lemma kInt_congr {l l' v₀ v₀' : ι → ℝ} (e1 : l = l') (e2 : v₀ = v₀')
+    (hl : l - v₀ ∈ fracMult σ α ℓ) (hl' : l' - v₀' ∈ fracMult σ α ℓ)
+    (hN : (intLattice ι).relIndex (fracMult σ α ℓ) ≠ 0) : kInt hl hN = kInt hl' hN := by
+  subst e1 e2; rfl
+
 /-- **The coefficients (9.8)** for `s = 0`: the coefficient of `p(l₀, l)` in the equation
 `(x, m)` of (9.9). -/
 noncomputable def coeff [CharZero K] [DecidableEq ι] (H : ℕ) (hH : 1 ≤ H) (L₀ S : ℕ) (b : ι → ℤ) (j₀ : ι)

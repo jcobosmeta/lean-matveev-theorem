@@ -36,6 +36,10 @@ lemma expPart_log {μ : ι → ℝ} (hμ : μ ∈ fracMult σ α ℓ) (v : Absol
     log (v (expPart σ α ℓ hμ)) = ∑ j, μ j * log (v (α j)) :=
   hμ.choose_spec.2.2 v
 
+lemma expPart_congr {μ μ' : ι → ℝ} (e : μ = μ') (hμ : μ ∈ fracMult σ α ℓ)
+    (hμ' : μ' ∈ fracMult σ α ℓ) : expPart σ α ℓ hμ = expPart σ α ℓ hμ' := by
+  subst e; rfl
+
 variable (σ α ℓ)
 
 /-- The exponential part of (9.8) for `s = 0`: `l ↦ ᾱ^{x(l − v₀)}` on `𝓛₀`. -/

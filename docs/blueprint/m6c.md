@@ -373,7 +373,9 @@ Sub-steps:
      a combination `Σ_{‖m‖ ≤ ‖τ‖} a_m ∏_j Δ(c(y_j − w_j), m_j)` with coefficients independent of
      `y`, by triangularity (`Δ(c(X − w), m)` has degree `m` and leading coefficient `c^m/m!`).
      So the equations with binomials, (9.9), and with powers, (9.5), are equivalent.
-  2. ⬜ **Definitions for general `s`.** The coefficient of `l ∈ L_s` is `p(l₀, 2^s l)`, since
+  2. 🔶 (`Matveev/AuxFunctions.lean`: `AuxSetup`, `lam`, `inLs`, `beta`, `coeffS`, `phiS`, and
+     `phiS_zero`, which links to `initial_aux`; the complex functions are still to do)
+     **Definitions for general `s`.** The coefficient of `l ∈ L_s` is `p(l₀, 2^s l)`, since
      `2^s L_s ⊆ 𝓛₀` ([M]: "this enables us to avoid renumbering the `p(l')`"). Define:
      * the true function `F_s(z, m̃') = Σ_{l∈L_s} P_s^{(m₀)}(z, l) χ̃(l)^{m̃} e^{z l·ℓ}`, with
        `P_s(z, l) = Σ_{l₀} p(l₀, 2^s l) Δ(2^{S−s}z, l₀, H)`;
