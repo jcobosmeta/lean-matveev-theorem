@@ -295,7 +295,8 @@ Split into three sub-steps (2026-11-26):
        `H(expVec) ≤ e^{n|x|L}` (`logHeight_expVec_le`).
        **Use `√J · max`, not the plain sum.** With `J ≤ e^{(2n−1)ε₁G}`, only `√J` keeps the
        coefficient at `(2n−1)/2 + 0.4 = n − 0.1 ≤ n`.
-    2. ⬜ **Binomial part**, `d₀(m₀)|Δ(Nχ̃(l − w₀), m̃)| ≤ 0.01e^G`. Use `lemma83_D_le` (only the
+    2. ✅ (`Valid.binom_bound`; directly via `prod_pow_div_le` and `pow_div_factorial_le`)
+       **Binomial part**, `d₀(m₀)|Δ(Nχ̃(l − w₀), m̃)| ≤ 0.01e^G`. Use `lemma83_D_le` (only the
        `t = 0` term), `d0_le` with `m₀ ≤ M₀ − ‖m̃‖`, `exp_H_le`, `gam0_bound`, `eq154`, and the
        bounds `|y_j| ≤ BNL·1.5D ln(eD)(1 + 1/600)` (from `|l_j| ≤ L/(2A_j)`, `|w₀,j| ≤ 1/(2N)`,
        (5.3) `1/A_j ≤ 1.5D ln(eD)` and `B ≥ |b_j|A_j/A_{j₀}`).
