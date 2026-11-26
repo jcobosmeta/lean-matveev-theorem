@@ -89,6 +89,7 @@ import Matveev.InitialAux
 import Matveev.Lemma161
 import Matveev.ExactInterp
 import Matveev.Cited.Interpolation
+import Matveev.ZeroTest
 import Matveev.Thm22Indep
 import Matveev.LiouvilleForm
 import Matveev.ConstBounds

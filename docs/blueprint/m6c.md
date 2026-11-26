@@ -369,7 +369,7 @@ Sub-steps:
   * the bound `d₀ Σ |…| ≤ 0.01e^G`.
 
   This is the largest modelling step of M6c4.
-* ⬜ **M6c4d — (17.2)**: `γ ∈ K` with `∏_v |γ|_v < 1` is `0` (product formula, `placeSum_log`).
+* ✅ **M6c4d — (17.2)** (`Matveev/ZeroTest.lean`, `eq_zero_of_le`): `γ ∈ K` with `∏_v |γ|_v < 1` is `0` (product formula, `placeSum_log`).
   The bound at `σ > κ` is (13.3), (15.5) and Lemma 15.2.
 * ⬜ **M6c4e — (17.7) numerics**, including the exponential part and `z₀ ≤ |𝒳_{s,ν}|`.
 * ⬜ **M6c4f — the induction step** `(s, ν) → (s, ν + 1)`, (17.1).
