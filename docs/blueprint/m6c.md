@@ -285,7 +285,8 @@ Split into three sub-steps (2026-11-26):
        [M]'s `2^{−(S−s)m₀}(1/m₀!)Δ^{(m₀)}(2^{S−s}x)` is read as the `m₀`-th Hasse derivative of
        `z ↦ Δ(2^{S−s}z)` divided by `2^{(S−s)m₀}`, which is `hasse_{m₀}Δ(2^{S−s}x)`. So
        `d₀(m₀)` makes it an integer (Lemma 8.1).
-  * 🔶 **M6c3c3 — Lemma 15.1 for `s = 0`** (plan 2026-11-26). The goal is exactly the hypothesis
+  * ✅ **M6c3c3 — Lemma 15.1 for `s = 0`** (2026-11-26: `Valid.lemma151`, `Matveev/Lemma151.lean`;
+    it needs the extra hypotheses (5.3) and `NL/A_j ≥ 600`, which `NL_ge` gives from (5.2)). The goal is exactly the hypothesis
     `ha` of `lemma152`: `‖a(x, m)‖_{𝒬'} ≤ 0.02 exp(Ln|x|/D + 2G + nε₁G)` for `x ∈ 𝒳₀`,
     `m ∈ Mset`. Pieces:
     1. ✅ (`Matveev/Lemma151.lean`, `wLen_int_mul_le`) **Algebra.** For integer-valued `ε` and
@@ -305,7 +306,7 @@ Split into three sub-steps (2026-11-26):
        (`sum_genBinom_hasse_le`), `H/e ≤ 0.4ε₁G`, and the numeric fact
        `e(1 + (2^S|x| + 1)/H) ≤ e^{C₀}` for `|x| ≤ X₀` (from `2^S < e^{−3}n²ξND ln(eD)`,
        `X₀ ≤ 2c₁DW₀ + 1`, `H ≥ 0.96 ln W − 1` and the size of `C₀`). Also `H ≥ 1`.
-    4. ⬜ Assemble: `0.01 · 1.6 ≤ 0.02`, `√J ≤ e^{(n−½)ε₁G}`.
+    4. ✅ (`Valid.y_bound`, `Valid.lemma151`) Assemble: `0.01 · 1.6 ≤ 0.02`, `√J ≤ e^{(n−½)ε₁G}`.
 
 ### M6c4 — extrapolation of zeros (§§16–17) ⬜
 

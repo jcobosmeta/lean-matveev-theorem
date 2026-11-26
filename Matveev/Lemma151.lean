@@ -1,6 +1,7 @@
 import Matveev.AuxSystem
 import Matveev.Params15
 import Matveev.Lemma83
+import Matveev.Lemma152
 
 /-!
 # [M] Lemma 15.1, for `s = 0`
@@ -573,6 +574,177 @@ lemma Valid.y_bound (hP : P.Valid) {ι : Type*} {A : ι → ℝ} (hA : ∀ j, 0 
           mul_le_mul_of_nonneg_left (hA53 j) hB0
       _ = _ := by ring
   gcongr
+
+end MData
+
+
+namespace MData
+
+variable {P : MData}
+
+set_option maxHeartbeats 1000000 in -- a long assembly of the pieces
+/-- **[M] Lemma 15.1** for `s = 0`: the bound (15.5) on the coefficient vectors (9.8),
+`‖a(x, m)‖_{𝒬'} ≤ 0.02 exp((1/D)Ln|x| + 2G + nε₁G)` for `x ∈ 𝒳₀`, `‖m‖ ≤ M₀`. The hypotheses
+on `A`, `b`, `𝓛₀` are those of [M] §§10–15: `A_j ≥ logHeight₁ α_j`, (5.3), `NL/A_j ≥ 600`,
+`|b_j|A_j ≤ BA_{j₀}`, `𝓛₀ ⊆ 𝒲` and `|𝓛₀| ≤ X + 1`. -/
+theorem Valid.lemma151 (hP : P.Valid) {K : Type*} [Field K] [NumberField K] {σ : K →+* ℂ}
+    {ι : Type*} [Fintype ι] [DecidableEq ι] {α : ι → K} {ℓ : ι → ℂ}
+    (hD : P.D = Module.finrank ℚ K) (hn : P.n = Fintype.card ι)
+    (hN : (intLattice ι).relIndex (fracMult σ α ℓ) ≠ 0)
+    (hNdef : P.N = (intLattice ι).relIndex (fracMult σ α ℓ)) (hα : ∀ j, α j ≠ 0)
+    {A : ι → ℝ} (hA : ∀ j, 0 < A j) (hAh : ∀ j, logHeight₁ (α j) ≤ A j)
+    (hA53 : ∀ j, 1 / A j ≤ 1.5 * P.D * log (exp 1 * P.D)) (hA600 : ∀ j, 600 * A j ≤ P.N * P.L)
+    {b : ι → ℤ} {j₀ : ι} (hb : ∀ j, |(b j : ℝ)| * A j ≤ P.B * A j₀)
+    {v₀ : ι → ℝ} {𝓛 : Finset (ι → ℝ)} (h𝓛 : ∀ l ∈ 𝓛, l - v₀ ∈ fracMult σ α ℓ)
+    (hne : 𝓛.Nonempty) (hbox : ∀ l ∈ 𝓛, ∀ j, |l j| ≤ P.L / (2 * A j))
+    (hcard : (𝓛.card : ℝ) ≤ P.Xc + 1)
+    (x : ℤ) (hx : x ∈ P.Xset 0 0) (m : ι → ℕ) (hm : ∑ j, m j ≤ P.M0) :
+    wLen P.qw (coeff P.H hP.one_le_H P.L0 P.S b j₀ v₀ 𝓛 h𝓛 hN x m) ^ (1 / P.D) ≤
+      0.02 * exp (P.L * P.n * |(x : ℝ)| / P.D + 2 * P.G + P.n * P.e1 * P.G) := by
+  classical
+  have hH := hP.one_le_H
+  have hD0 : 0 < P.D := by linarith [hP.hD]
+  set y := P.e1 * P.G with hy
+  have hy0 : 0 < y := by have := hP.e1_pos; have := hP.G_pos; positivity
+  -- the integer parts
+  have hpI : ∀ u : Fin (P.L0 + 1) × {l // l ∈ 𝓛}, ∃ k : ℤ,
+      polyPart P.H hH P.L0 P.S (m j₀) u.1 x = k :=
+    fun u ↦ polyPart_isInt _ hH _ _ _ _ (Nat.lt_succ_iff.mp u.1.2) x
+  have hbI : ∀ u : Fin (P.L0 + 1) × {l // l ∈ 𝓛}, ∃ k : ℤ,
+      binomPart b j₀ (kInt (h𝓛 u.2.1 u.2.2) hN) m = k :=
+    fun u ↦ binomPart_isInt b j₀ _ m
+  choose kp hkp using hpI
+  choose kb hkb using hbI
+  set kU : Fin (P.L0 + 1) × {l // l ∈ 𝓛} → ℤ := fun u ↦ kp u * kb u with hkU
+  set δ : Fin (P.L0 + 1) × {l // l ∈ 𝓛} → K := fun u ↦ expVec σ α ℓ v₀ 𝓛 h𝓛 x u.2 with hδ
+  have hcoeff : coeff P.H hH P.L0 P.S b j₀ v₀ 𝓛 h𝓛 hN x m = fun u ↦ (kU u : K) * δ u := by
+    funext u
+    simp only [coeff, hkp, hkb, hkU, hδ]
+    rw [map_mul, map_intCast, map_intCast]
+    push_cast
+    ring
+  have : Nonempty {l // l ∈ 𝓛} := ⟨⟨hne.choose, hne.choose_spec⟩⟩
+  have hqw : ∀ u : Fin (P.L0 + 1) × {l // l ∈ 𝓛}, 0 ≤ P.qw u := fun u ↦ (exp_pos _).le
+  have h1 := wLen_int_mul_le P.qw hqw kU δ
+  rw [← hD] at h1
+  rw [hcoeff]
+  -- the height of the exponential part
+  have hHt : mulHeight δ ^ (1 / P.D) ≤ exp (P.n * |(x : ℝ)| * P.L / P.D) := by
+    have hc : mulHeight δ ≤ mulHeight (expVec σ α ℓ v₀ 𝓛 h𝓛 x) :=
+      mulHeight_comp_le Prod.snd (expVec σ α ℓ v₀ 𝓛 h𝓛 x)
+    have hl := logHeight_expVec_le hα h𝓛 hne hA hAh hbox x
+    rw [logHeight_eq_log_mulHeight, log_le_iff_le_exp (mulHeight_pos _)] at hl
+    rw [← hn] at hl
+    calc mulHeight δ ^ (1 / P.D) ≤ exp (P.n * |(x : ℝ)| * P.L) ^ (1 / P.D) :=
+          rpow_le_rpow (mulHeight_pos _).le (hc.trans hl) (by positivity)
+      _ = exp (P.n * |(x : ℝ)| * P.L / P.D) := by rw [← exp_mul]; ring_nf
+  -- `√J ≤ e^{(n − ½)ε₁G}`
+  have hJ : √(Fintype.card (Fin (P.L0 + 1) × {l // l ∈ 𝓛}) : ℝ) ≤
+      exp ((2 * P.n - 1) * y / 2) := by
+    rw [exp_half]
+    apply sqrt_le_sqrt
+    rw [Fintype.card_prod, Fintype.card_fin, Fintype.card_coe]
+    push_cast
+    exact hP.J_le (Nat.cast_nonneg _) hcard
+  -- the maximum of `|k_u| q_u`
+  have hxX : |(x : ℝ)| ≤ P.X 0 := by
+    have h00 : P.Xset 0 0 = Icc (-(P.X 0 : ℤ)) (P.X 0) := by simp [Xset]
+    rw [h00, mem_Icc] at hx
+    have : |x| ≤ (P.X 0 : ℤ) := abs_le.mpr hx
+    exact_mod_cast this
+  have hNpos : 0 < (intLattice ι).relIndex (fracMult σ α ℓ) := Nat.pos_of_ne_zero hN
+  have hmax : ⨆ u, |(kU u : ℝ)| * P.qw u ≤
+      (1.6 * exp (0.4 * y) * exp P.G) * (0.01 * exp P.G) := by
+    refine ciSup_le fun u ↦ ?_
+    -- split `|k_u| q_u`
+    have hk : (kU u : ℝ) = (polyPart P.H hH P.L0 P.S (m j₀) u.1 x : ℝ) *
+        (binomPart b j₀ (kInt (h𝓛 u.2.1 u.2.2) hN) m : ℝ) := by
+      simp only [hkU, hkp, hkb]; push_cast; ring
+    have hpp : |(polyPart P.H hH P.L0 P.S (m j₀) u.1 x : ℝ)| =
+        (d0 P.H hH (m j₀) P.L0 : ℝ) * |(((Polynomial.hasseDeriv (m j₀) (genBinom ℚ P.H u.1)).eval
+          ((2 ^ P.S * x : ℤ) : ℚ) : ℚ) : ℝ)| := by
+      rw [polyPart]; push_cast; rw [abs_mul, Nat.abs_cast]
+    -- the polynomial part
+    have hP1 := hP.poly_bound hH (m j₀) u.1 (Nat.lt_succ_iff.mp u.1.2) x hxX
+    -- the binomial part, over `J = {j // j ∈ univ.erase j₀}`
+    set J := {j // j ∈ (univ : Finset ι).erase j₀}
+    have hkI : ∀ j, |((kInt (h𝓛 u.2.1 u.2.2) hN j : ℤ) : ℝ)| ≤ P.N * P.L / (2 * A j) + 1 / 2 := by
+      intro j
+      have hs := kInt_spec (h𝓛 u.2.1 u.2.2) hN j
+      rw [← hs, abs_mul, abs_of_nonneg (Nat.cast_nonneg _)]
+      have hw := abs_shift_le hNpos v₀ j
+      have hl := hbox u.2.1 u.2.2 j
+      have hR0 : (0 : ℝ) < (intLattice ι).relIndex (fracMult σ α ℓ) := by exact_mod_cast hNpos
+      calc ((intLattice ι).relIndex (fracMult σ α ℓ) : ℝ) *
+            |u.2.1 j - shift ((intLattice ι).relIndex (fracMult σ α ℓ)) v₀ j|
+          ≤ ((intLattice ι).relIndex (fracMult σ α ℓ) : ℝ) *
+            (|u.2.1 j| + |shift ((intLattice ι).relIndex (fracMult σ α ℓ)) v₀ j|) :=
+            mul_le_mul_of_nonneg_left (abs_sub _ _) hR0.le
+        _ ≤ ((intLattice ι).relIndex (fracMult σ α ℓ) : ℝ) *
+            (P.L / (2 * A j) + 1 / (2 * ((intLattice ι).relIndex (fracMult σ α ℓ) : ℝ))) := by
+            gcongr
+        _ = ((intLattice ι).relIndex (fracMult σ α ℓ) : ℝ) * P.L / (2 * A j) + 1 / 2 := by
+            field_simp
+        _ = P.N * P.L / (2 * A j) + 1 / 2 := by rw [hNdef]
+    have hyb := fun j ↦ hP.y_bound hA hA53 hA600 hb hkI j
+    have hbp : binomPart b j₀ (kInt (h𝓛 u.2.1 u.2.2) hN) m =
+        ∏ j : J, (mBinom ℚ (m j)).eval
+          (((b j₀ * kInt (h𝓛 u.2.1 u.2.2) hN j - b j * kInt (h𝓛 u.2.1 u.2.2) hN j₀ : ℤ)) : ℚ) := by
+      rw [binomPart, ← prod_coe_sort]
+    have hmJ : m j₀ + ∑ j : J, m j ≤ P.M0 := by
+      rw [sum_coe_sort ((univ : Finset ι).erase j₀) m, add_comm, sum_erase_add _ _ (mem_univ j₀)]
+      exact hm
+    have hcardJ : (Fintype.card J : ℝ) = (P.n : ℝ) - 1 := by
+      rw [Fintype.card_coe, card_erase_of_mem (mem_univ _), card_univ, hn]
+      have : 1 ≤ Fintype.card ι := by have := hP.hn; omega
+      push_cast [this]; ring
+    have hyJ : ∑ j : J, |((b j₀ * kInt (h𝓛 u.2.1 u.2.2) hN j -
+        b j * kInt (h𝓛 u.2.1 u.2.2) hN j₀ : ℤ) : ℝ)| ≤
+        ((P.n : ℝ) - 1) * (P.Wq * P.L * (1 + 1 / 600)) := by
+      calc _ ≤ ∑ _j : J, P.Wq * P.L * (1 + 1 / 600) := sum_le_sum fun j _ ↦ hyb j
+        _ = _ := by rw [sum_const, card_univ, nsmul_eq_mul, hcardJ]
+    have hB1 := hP.binom_bound hH (m j₀) (fun j : J ↦ m j) hmJ
+      (fun j : J ↦ b j₀ * kInt (h𝓛 u.2.1 u.2.2) hN j - b j * kInt (h𝓛 u.2.1 u.2.2) hN j₀) hyJ
+    have hbabs : (d0 P.H hH (m j₀) P.L0 : ℝ) *
+        |((binomPart b j₀ (kInt (h𝓛 u.2.1 u.2.2) hN) m : ℚ) : ℝ)| ≤ 0.01 * exp P.G := by
+      rw [hbp]; push_cast at hB1 ⊢; exact hB1
+    -- combine
+    have hq : P.qw u = exp (P.C0N * ((P.L0 : ℝ) - (u.1 : ℕ))) := rfl
+    have hh0 : 0 ≤ |(((Polynomial.hasseDeriv (m j₀) (genBinom ℚ P.H u.1)).eval
+        ((2 ^ P.S * x : ℤ) : ℚ) : ℚ) : ℝ)| * P.qw u := mul_nonneg (abs_nonneg _) (hqw u)
+    calc |(kU u : ℝ)| * P.qw u
+        = (|(((Polynomial.hasseDeriv (m j₀) (genBinom ℚ P.H u.1)).eval
+            ((2 ^ P.S * x : ℤ) : ℚ) : ℚ) : ℝ)| * P.qw u) *
+          ((d0 P.H hH (m j₀) P.L0 : ℝ) *
+            |((binomPart b j₀ (kInt (h𝓛 u.2.1 u.2.2) hN) m : ℚ) : ℝ)|) := by
+          rw [hk, abs_mul, hpp]; ring
+      _ ≤ (1.6 * exp (0.4 * y) * exp P.G) * (0.01 * exp P.G) := by
+          rw [hq] at hh0 ⊢
+          exact mul_le_mul hP1 hbabs (by positivity) (by positivity)
+  -- assemble
+  have hM0 : 0 ≤ ⨆ u, |(kU u : ℝ)| * P.qw u :=
+    (mul_nonneg (abs_nonneg _) (hqw (Classical.arbitrary _))).trans
+      (Finite.le_ciSup_of_le (Classical.arbitrary _) le_rfl)
+  calc wLen P.qw (fun u ↦ (kU u : K) * δ u) ^ (1 / P.D)
+      ≤ mulHeight δ ^ (1 / P.D) *
+          (√(Fintype.card (Fin (P.L0 + 1) × {l // l ∈ 𝓛}) : ℝ) * ⨆ u, |(kU u : ℝ)| * P.qw u) := h1
+    _ ≤ exp (P.n * |(x : ℝ)| * P.L / P.D) *
+          (exp ((2 * P.n - 1) * y / 2) * ((1.6 * exp (0.4 * y) * exp P.G) * (0.01 * exp P.G))) := by
+        gcongr
+    _ = 0.016 * (exp (P.n * |(x : ℝ)| * P.L / P.D) * exp ((2 * P.n - 1) * y / 2) *
+          exp (0.4 * y) * exp P.G * exp P.G) := by ring
+    _ = 0.016 * exp (P.n * |(x : ℝ)| * P.L / P.D + (2 * P.n - 1) * y / 2 + 0.4 * y + P.G + P.G) := by
+        rw [exp_add, exp_add, exp_add, exp_add]
+    _ ≤ 0.02 * exp (P.L * P.n * |(x : ℝ)| / P.D + 2 * P.G + P.n * P.e1 * P.G) := by
+        have hle : P.n * |(x : ℝ)| * P.L / P.D + (2 * P.n - 1) * y / 2 + 0.4 * y + P.G + P.G ≤
+            P.L * P.n * |(x : ℝ)| / P.D + 2 * P.G + P.n * P.e1 * P.G := by
+          have e : P.n * |(x : ℝ)| * P.L / P.D = P.L * P.n * |(x : ℝ)| / P.D := by ring
+          rw [e, hy]
+          have : 0 ≤ P.e1 * P.G := by positivity
+          nlinarith
+        have := exp_le_exp.mpr hle
+        have := exp_pos (P.n * |(x : ℝ)| * P.L / P.D + (2 * P.n - 1) * y / 2 + 0.4 * y + P.G + P.G)
+        nlinarith
 
 end MData
 
