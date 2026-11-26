@@ -1,4 +1,5 @@
 import Matveev.InitialAux
+import Matveev.Lemma31
 
 /-!
 # The auxiliary functions for general `s` ([M] §§9, 17)
@@ -158,6 +159,69 @@ lemma sigma_phiS (s : ℕ) (x : ℤ) (m : ι → ℕ) : A.σ (A.phiS s x m) = A.
     rw [hσ, hσ, hpoly, hexp]
     ring
   · simp [h]
+
+/-! ### The identities for Lemma 3.1 -/
+
+/-- `χ̃_j(t) = b_{j₀}t_j − b_jt_{j₀}`. -/
+def chiT (t : ι → ℝ) (j : ι) : ℝ := A.b A.j₀ * t j - A.b j * t A.j₀
+
+/-- The indices `j ≠ j₀`. -/
+abbrev Jdx := {j // j ∈ (univ : Finset ι).erase A.j₀}
+
+lemma chiT_add (t t' : ι → ℝ) (j : ι) : A.chiT (t + t') j = A.chiT t j + A.chiT t' j := by
+  unfold chiT; simp only [Pi.add_apply]; ring
+
+/-- `β(t) = (1/b_{j₀}) Σ_{j≠j₀} χ̃_j(t)ℓ_j`. -/
+lemma beta_eq (t : ι → ℝ) :
+    A.beta t = ∑ j : A.Jdx, ((A.chiT t j : ℝ) : ℂ) * A.ℓ j / A.b A.j₀ := by
+  have hb : (A.b A.j₀ : ℂ) ≠ 0 := by exact_mod_cast A.hb
+  have e1 : A.beta t = ∑ j, ((A.chiT t j : ℝ) : ℂ) * A.ℓ j / A.b A.j₀ := by
+    unfold beta beta.j₀ dot Lam chiT
+    rw [mul_sum, sum_div, ← sum_sub_distrib]
+    refine sum_congr rfl fun j _ ↦ ?_
+    push_cast
+    field_simp
+  rw [e1, ← add_sum_erase _ _ (mem_univ A.j₀), ← sum_coe_sort ((univ : Finset ι).erase A.j₀)]
+  have : A.chiT t A.j₀ = 0 := by unfold chiT; ring
+  rw [this]; simp
+
+/-- The binomial part in the form of Lemma 3.1: `Δ(Nχ̃(l_s − w), m̃) = ∏_{j≠j₀} Δ(N(y_j − w_j), m_j)`
+with `y = χ̃(λ)` and the shift `w_j = −χ̃_j(v_s − w_s)`, independent of `l`. -/
+lemma binomPart_eq (s : ℕ) (l : {l // l ∈ A.L₀}) (h : A.inLs s l) (m : ι → ℕ) :
+    ((binomPart A.b A.j₀ (kInt (l := ((2 : ℝ) ^ s)⁻¹ • l.1) (v₀ := ((2 : ℝ) ^ s)⁻¹ • A.v₀)
+        h A.hN) m : ℚ) : ℂ) =
+      ∏ j : A.Jdx, (mBinom ℂ (m j)).eval
+        (((intLattice ι).relIndex A.lat : ℂ) * (((A.chiT (A.lam s l) j : ℝ) : ℂ) -
+          -((A.chiT (((2 : ℝ) ^ s)⁻¹ • A.v₀ -
+            shift ((intLattice ι).relIndex A.lat) (((2 : ℝ) ^ s)⁻¹ • A.v₀)) j : ℝ) : ℂ))) := by
+  have hk : ∀ j, ((kInt (l := ((2 : ℝ) ^ s)⁻¹ • l.1) (v₀ := ((2 : ℝ) ^ s)⁻¹ • A.v₀)
+      h A.hN j : ℤ) : ℝ) = ((intLattice ι).relIndex A.lat : ℝ) *
+        ((((2 : ℝ) ^ s)⁻¹ • l.1) j - shift ((intLattice ι).relIndex A.lat)
+          (((2 : ℝ) ^ s)⁻¹ • A.v₀) j) := fun j ↦
+    (kInt_spec (l := ((2 : ℝ) ^ s)⁻¹ • l.1) (v₀ := ((2 : ℝ) ^ s)⁻¹ • A.v₀) h A.hN j).symm
+  rw [binomPart, Rat.cast_prod, ← prod_coe_sort]
+  refine prod_congr rfl fun j _ ↦ ?_
+  have hcast : ∀ (q : Polynomial ℚ) (r : ℚ), ((q.eval r : ℚ) : ℂ) = (q.map (algebraMap ℚ ℂ)).eval (r : ℂ) :=
+    fun q r ↦ by rw [Polynomial.eval_map]; exact (Polynomial.eval₂_at_apply (p := q) (algebraMap ℚ ℂ) r).symm
+  rw [hcast, map_mBinom]
+  congr 1
+  have hr : (((A.b A.j₀ * kInt (l := ((2 : ℝ) ^ s)⁻¹ • l.1) (v₀ := ((2 : ℝ) ^ s)⁻¹ • A.v₀)
+        h A.hN j - A.b j * kInt (l := ((2 : ℝ) ^ s)⁻¹ • l.1) (v₀ := ((2 : ℝ) ^ s)⁻¹ • A.v₀)
+        h A.hN A.j₀ : ℤ)) : ℝ) =
+      ((intLattice ι).relIndex A.lat : ℝ) * (A.chiT (A.lam s l) j -
+        -A.chiT (((2 : ℝ) ^ s)⁻¹ • A.v₀ -
+          shift ((intLattice ι).relIndex A.lat) (((2 : ℝ) ^ s)⁻¹ • A.v₀)) j) := by
+    push_cast
+    rw [hk, hk]
+    have hlam : A.lam s l = ((2 : ℝ) ^ s)⁻¹ • l.1 - ((2 : ℝ) ^ s)⁻¹ • A.v₀ := rfl
+    rw [hlam]
+    unfold chiT
+    simp only [Pi.sub_apply]
+    ring
+  have hc : ∀ z : ℤ, (((z : ℚ)) : ℂ) = (((z : ℝ)) : ℂ) := fun z ↦ by push_cast; rfl
+  rw [hc, hr]
+  push_cast
+  ring
 
 end AuxSetup
 
