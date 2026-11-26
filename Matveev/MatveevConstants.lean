@@ -41,6 +41,10 @@ noncomputable def C0 (m : ℕ) (D : ℝ) : ℝ :=
 /-- `W₀ = ln(1.5 e B D ln(eD))` (2.2). -/
 noncomputable def W0 (B D : ℝ) : ℝ := log (1.5 * exp 1 * B * D * log (exp 1 * D))
 
+/-- The constant `4 √n (n R)^{r/2}`, `R = D³ ln²(eD)`, of the small relations in [M] (21.5). -/
+noncomputable def Crel (n r : ℕ) (D : ℝ) : ℝ :=
+  4 * √(n : ℝ) * √(((n : ℝ) * (D ^ 3 * log (exp 1 * D) ^ 2)) ^ r)
+
 lemma chi_eq_one_or_two {K : Type*} [Field K] (σ : K →+* ℂ) : chi σ = 1 ∨ chi σ = 2 := by
   unfold chi
   split_ifs <;> simp

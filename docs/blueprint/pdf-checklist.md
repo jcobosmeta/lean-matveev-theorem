@@ -42,4 +42,6 @@ option.
 * Voutier, *An effective lower bound for the height of algebraic numbers*, Acta Arith. 74
   (1996): the bound behind Proposition 5.2.
 * Matveev's refs [5] (Theorem 6.2, Proposition 5.1) and [8] (Theorems 2–3, Lemmas 4.3 and 13.1).
+* For the cited (21.5) (`Matveev/Cited/MatveevRelations.lean`): [M] §22, the proof of Lemma 5.3,
+  and whether (21.5) also covers `K = ℚ` via (5.6). This is the [verify] mark there.
 * Matveev 1998, part I (ref. [1]): Lemmas 3.2, 6.2, 9.1, 13.1, used as Lemmas 5.4, 14.1, 16.1, 6.1.

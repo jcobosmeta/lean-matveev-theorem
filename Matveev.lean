@@ -63,6 +63,10 @@ import Matveev.Cor23
 import Matveev.Cited.MatveevThm21
 import Matveev.Thm22Indep
 import Matveev.LiouvilleForm
+import Matveev.Cramer
+import Matveev.Cited.MatveevRelations
+import Matveev.Thm22MidNumerics
+import Matveev.Thm22Mid
 import Matveev.Thm22
 import Matveev.ContractNumerics
 import Matveev.ContractReduction
