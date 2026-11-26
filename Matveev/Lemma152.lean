@@ -362,7 +362,8 @@ theorem Valid.lemma152 (hP : P.Valid) {K : Type*} [Field K] [NumberField K] {ι 
       _ = exp (∑ e : {x // x ∈ P.Xset 0 0} × Mi, f e) := (exp_sum _ _).symm
       _ ≤ exp z := by
           apply exp_le_exp.mpr
-          have hs : ∑ e : {x // x ∈ P.Xset 0 0} × Mi, f e = Bm * (P.L * P.n / P.D) * ((P.X 0 : ℝ) * (P.X 0 + 1)) +
+          have hs : ∑ e : {x // x ∈ P.Xset 0 0} × Mi, f e =
+              Bm * (P.L * P.n / P.D) * ((P.X 0 : ℝ) * (P.X 0 + 1)) +
               (2 * (P.X 0 : ℝ) + 1) * Bm * ((2 + P.n * P.e1) * P.G) := by
             simp only [hf, sum_add_distrib, sum_const, card_univ, nsmul_eq_mul]
             rw [← sum_div, ← mul_sum, hsumx]
@@ -372,18 +373,22 @@ theorem Valid.lemma152 (hP : P.Valid) {K : Type*} [Field K] [NumberField K] {ι 
           calc _ ≤ ((P.L0 : ℝ) + 1) * cT * (P.C0N * P.L0 / 2) := hnum
             _ = z := by rw [hz]; ring
   -- the bracket of (13.1) is `≤ 1`
-  have hbr0 : 0 ≤ (∏ u : Fin (P.L0 + 1) × T, P.qw u)⁻¹ * ∏ e : {x // x ∈ P.Xset 0 0} × Mi, max ((∏ u : Fin (P.L0 + 1) × T, P.qw u) ^
+  have hbr0 : 0 ≤ (∏ u : Fin (P.L0 + 1) × T, P.qw u)⁻¹ * ∏ e : {x // x ∈ P.Xset 0 0} × Mi,
+      max ((∏ u : Fin (P.L0 + 1) × T, P.qw u) ^
       (1 / (Fintype.card (Fin (P.L0 + 1) × T) : ℝ))) (wLen P.qw (a e) ^ (1 / P.D)) := by
     refine mul_nonneg (inv_nonneg.mpr (by rw [hQ]; exact (exp_pos _).le))
       (prod_nonneg fun e _ ↦ le_max_of_le_left (by rw [hq]; exact (exp_pos _).le))
-  have hbr1 : (∏ u : Fin (P.L0 + 1) × T, P.qw u)⁻¹ * ∏ e : {x // x ∈ P.Xset 0 0} × Mi, max ((∏ u : Fin (P.L0 + 1) × T, P.qw u) ^
+  have hbr1 : (∏ u : Fin (P.L0 + 1) × T, P.qw u)⁻¹ * ∏ e : {x // x ∈ P.Xset 0 0} × Mi,
+      max ((∏ u : Fin (P.L0 + 1) × T, P.qw u) ^
       (1 / (Fintype.card (Fin (P.L0 + 1) × T) : ℝ))) (wLen P.qw (a e) ^ (1 / P.D)) ≤ 1 := by
     rw [hQ, inv_mul_le_iff₀ (exp_pos _), mul_one]
     rw [← hQ] at hprod ⊢
     simpa [hQ] using hprod
   have hbr := rpow_le_one hbr0 hbr1
-    (show 0 ≤ 1 / ((Fintype.card (Fin (P.L0 + 1) × T) : ℝ) - Fintype.card ({x // x ∈ P.Xset 0 0} × Mi)) by
-      have : ((Fintype.card ({x // x ∈ P.Xset 0 0} × Mi) : ℕ) : ℝ) < Fintype.card (Fin (P.L0 + 1) × T) := by exact_mod_cast hIJ
+    (show 0 ≤ 1 / ((Fintype.card (Fin (P.L0 + 1) × T) : ℝ) -
+        Fintype.card ({x // x ∈ P.Xset 0 0} × Mi)) by
+      have : ((Fintype.card ({x // x ∈ P.Xset 0 0} × Mi) : ℕ) : ℝ) <
+          Fintype.card (Fin (P.L0 + 1) × T) := by exact_mod_cast hIJ
       exact div_nonneg zero_le_one (by linarith))
   -- `√J ≤ e^{(n − ½)ε₁G}` and `|Δ|^{1/(2D)} ≤ e^{0.3ε₁G}`
   have hsJ : √(Fintype.card (Fin (P.L0 + 1) × T) : ℝ) ≤ exp ((2 * P.n - 1) * y / 2) := by
@@ -404,7 +409,8 @@ theorem Valid.lemma152 (hP : P.Valid) {K : Type*} [Field K] [NumberField K] {ι 
       _ ≤ 0.3 * P.e1 * P.G := this
       _ = 0.3 * (P.e1 * P.G) := by ring
   calc wLen (fun u ↦ (P.qw u)⁻¹) p ^ (1 / P.D)
-      ≤ √(Fintype.card (Fin (P.L0 + 1) × T) : ℝ) * |(NumberField.discr K : ℝ)| ^ (1 / (2 * P.D)) * 1 := by
+      ≤ √(Fintype.card (Fin (P.L0 + 1) × T) : ℝ) *
+          |(NumberField.discr K : ℝ)| ^ (1 / (2 * P.D)) * 1 := by
         refine hpb.trans ?_
         gcongr
     _ ≤ exp ((2 * P.n - 1) * y / 2) * exp (0.3 * y) * 1 := by
