@@ -285,9 +285,25 @@ Split into three sub-steps (2026-11-26):
        [M]'s `2^{−(S−s)m₀}(1/m₀!)Δ^{(m₀)}(2^{S−s}x)` is read as the `m₀`-th Hasse derivative of
        `z ↦ Δ(2^{S−s}z)` divided by `2^{(S−s)m₀}`, which is `hasse_{m₀}Δ(2^{S−s}x)`. So
        `d₀(m₀)` makes it an integer (Lemma 8.1).
-  * ⬜ **M6c3c3 — Lemma 15.1** ((15.5)): Lemma 13.2 splits off the exponential part. Its height is
-    (15.6), via the heights of sets (Lemma 5.4 = [1] Lemma 3.2). The polynomial part comes from
-    Lemma 8.2, the binomial part from Lemma 8.3 with (15.4), and the factor `√J` from `J_le`.
+  * 🔶 **M6c3c3 — Lemma 15.1 for `s = 0`** (plan 2026-11-26). The goal is exactly the hypothesis
+    `ha` of `lemma152`: `‖a(x, m)‖_{𝒬'} ≤ 0.02 exp(Ln|x|/D + 2G + nε₁G)` for `x ∈ 𝒳₀`,
+    `m ∈ Mset`. Pieces:
+    1. ⬜ **Algebra.** For integer-valued `ε` and any `δ`:
+       `‖ε δ‖^{1/D} ≤ H(δ)^{1/D} √J max_u |ε_u| q_u` (Lemma 13.2). At the archimedean places
+       `v(r) = |r|` for `r ∈ ℚ`; at the finite places `v(k) ≤ 1` for `k ∈ ℤ`. With
+       `H(expVec) ≤ e^{n|x|L}` (`logHeight_expVec_le`).
+       **Use `√J · max`, not the plain sum.** With `J ≤ e^{(2n−1)ε₁G}`, only `√J` keeps the
+       coefficient at `(2n−1)/2 + 0.4 = n − 0.1 ≤ n`.
+    2. ⬜ **Binomial part**, `d₀(m₀)|Δ(Nχ̃(l − w₀), m̃)| ≤ 0.01e^G`. Use `lemma83_D_le` (only the
+       `t = 0` term), `d0_le` with `m₀ ≤ M₀ − ‖m̃‖`, `exp_H_le`, `gam0_bound`, `eq154`, and the
+       bounds `|y_j| ≤ BNL·1.5D ln(eD)(1 + 1/600)` (from `|l_j| ≤ L/(2A_j)`, `|w₀,j| ≤ 1/(2N)`,
+       (5.3) `1/A_j ≤ 1.5D ln(eD)` and `B ≥ |b_j|A_j/A_{j₀}`).
+    3. ⬜ **Polynomial part**,
+       `max_{l₀} |hasse_{m₀}Δ_{l₀}(2^S x)| e^{C₀(L₀−l₀)} ≤ 1.6e^{0.4ε₁G}e^G`. Use Lemma 8.2
+       (`sum_genBinom_hasse_le`), `H/e ≤ 0.4ε₁G`, and the numeric fact
+       `e(1 + (2^S|x| + 1)/H) ≤ e^{C₀}` for `|x| ≤ X₀` (from `2^S < e^{−3}n²ξND ln(eD)`,
+       `X₀ ≤ 2c₁DW₀ + 1`, `H ≥ 0.96 ln W − 1` and the size of `C₀`). Also `H ≥ 1`.
+    4. ⬜ Assemble: `0.01 · 1.6 ≤ 0.02`, `√J ≤ e^{(n−½)ε₁G}`.
 
 ### M6c4 — extrapolation of zeros (§§16–17) ⬜
 
