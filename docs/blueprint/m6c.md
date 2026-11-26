@@ -397,7 +397,27 @@ Sub-steps:
      `interp_bound`.
 * ✅ **M6c4d — (17.2)** (`Matveev/ZeroTest.lean`, `eq_zero_of_le`): `γ ∈ K` with `∏_v |γ|_v < 1` is `0` (product formula, `placeSum_log`).
   The bound at `σ > κ` is (13.3), (15.5) and Lemma 15.2.
-* ⬜ **M6c4e — (17.7) numerics**, including the exponential part and `z₀ ≤ |𝒳_{s,ν}|`.
+* ⬜ **M6c4e — the bounds of §17 and (17.7).** Sub-plan (2026-11-27):
+  1. ✅ **(17.4)**, `Matveev/SubstError.lean` (`norm_exp_beta_sub_le`, `_of_small`): `‖e^w − 1‖ ≤ ‖w‖e^{‖w‖}` (Mathlib
+     `norm_exp_sub_sum_le_norm_mul_exp`), so `≤ 1.1‖w‖` for `‖w‖ ≤ 0.09`. Then
+     `|e^{xβ(λ)} − e^{xλ·ℓ}| ≤ |e^{xλ·ℓ}|·‖xλ_{j₀}Λ/b‖e^{‖xλ_{j₀}Λ/b‖}`.
+  2. ✅ **Interpolation wrapper**, `Matveev/Extrap.lean` (`extrap_bound`): `interp_bound` with
+     (16.2) for `B₁` and (16.3) for `B₂`, `r = ½ min(δ, dist(z, 𝒳))`, `δ ≤ 2` (so `r ≤ 1`). For `f`
+     entire, `z` real off the nodes, `|z|, ½δX ≤ z₀ < R`, `|f| ≤ B` on `|ζ| = R` and jets
+     `≤ E` at the nodes up to order `T`:
+     `|f(z)| ≤ R/(R − z₀)(z₀/R)^{X(T+1)}B + X(T+1)(2ez₀/(δX))^{X(T+1)}E`.
+     The point sets: `𝒳_{s,ν}` (`ν ≥ 1`) is `X = 2^{ν+1}X_s + 1`, `δ = 1`; `𝒳_{s,0}` (`s > 0`) is
+     `X = 2X_s`, `δ = 2`.
+  3. ⬜ **Setup data for the bounds.** Extend `AuxSetup` (or a `Bounds` structure on top) with
+     the facts the estimates use: `𝓛₀ ⊆ 𝒲₀` ((10.2), (10.3): `|l_j| ≤ L/(2A_j)`,
+     `|l·ℓ| ≤ η^{−1}L`), the bound `‖p‖ ≤ e^{nε₁G}` and the field `σ` real or complex (`κ`).
+  4. ⬜ **Values on the circle** `|ζ| = R_{s,ν}`: Lemma 15.1 for complex `z` and general `s`,
+     with the extra factor `e^{η^{−1}2^{−s}L|ζ|}` and `|e^{ζβ}| ≤ e^{|ζ||β|}`.
+  5. ⬜ **Jets at the nodes**: `jet_psi_eq_diff`, (17.4) and Lemma 8.3 (`d₀Σ… ≤ 0.01e^G`) give
+     `E ≤ e^{c·ε₁G}|Λ|` times the polynomial-part bound.
+  6. ⬜ **Places `σ > κ`** for general `s`: (13.3), Lemma 15.1 for integer `z`, `‖p‖`.
+  7. ⬜ **(17.7) and `Δ₂`** numerics: `ln(8|J₁|) < 0` and the `Δ₂` term small by the negation of
+     (2.3) (`delta2_numeric`). Output: `∏_σ |Φ_s(z, m̃')|_σ < 1`, input to M6c4f.
 * ⬜ **M6c4f — the induction step** `(s, ν) → (s, ν + 1)`, (17.1).
 
 ### M6c5 — division of the argument (§18) ⬜

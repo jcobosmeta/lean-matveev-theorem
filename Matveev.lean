@@ -92,6 +92,8 @@ import Matveev.Cited.Interpolation
 import Matveev.ZeroTest
 import Matveev.Lemma31
 import Matveev.AuxFunctions
+import Matveev.SubstError
+import Matveev.Extrap
 import Matveev.JetCalc
 import Matveev.Thm22Indep
 import Matveev.LiouvilleForm
