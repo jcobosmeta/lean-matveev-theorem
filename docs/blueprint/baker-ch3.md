@@ -326,7 +326,10 @@ little is wasted.
       `HN9` (everything is `2^{a·poly}` times data constants; the gain `k 2^{(a−1)J_max}`
       wins once `(a−1)(m−1) > 8(N+1)m(2N+5) + c`), `Y_c ≤ k 2^{a(J_max+1)}` and
       `(N+1) L B_ℓ < 2πk` (`L = k 2^{−2am}`).
-    - **C11c — the main step.** For the normalized form `Λ' = σβ₀ + Σ_r σβ_r ℓ_r − ℓₙ` (all
+    - ✅ **C11c — the main step** (`Matveev/Baker/MainStep.lean`, `main_step`). Proved in the
+      form `|Λ'| ≤ B^{−C₁}` (so `Λ' = 0` is included), with `g = 2D + 1`, `B_c = B E`
+      (`E = 1 + Σ|ℓ_r|`), `B_ℓ = |ℓₙ| + 1 + Σ|ℓ_r|`, `h = ⌈aM log 2 + log E + log B⌉`,
+      `δ' = exp(−h K*)`. Original plan: for the normalized form `Λ' = σβ₀ + Σ_r σβ_r ℓ_r − ℓₙ` (all
       `ℓ ≠ 0`, `β`'s sized by `B`): there is `C₁` (data only) such that
       `0 < |Λ'| < B^{−C₁}` implies an integer relation `Σ b_r ℓ_r + bₙ ℓₙ = 0`, `|b| ≤ L₀`, not
       all `0`. Take `h = ⌈log k + log B⌉` (then `h ≥ log k`, `log B_c, log G_β, H_β ≤ g h`
