@@ -94,7 +94,8 @@ Sub-steps:
   ✅ The constants (2.2) are verified against the PDF.
 * ✅ **M6b2 — Theorem 2.2 from Theorem 2.1** ([M] §21), by the number `r` of independent
   logarithms (all `A_j ≥ 0.16`, which simplifies [M]'s uses of (5.3)):
-  * ✅ **M6b2a — state Theorem 2.1** (`matveev_thm21`, `Matveev/Cited/MatveevThm21.lean`, cited
+  * ✅ **M6b2a — state Theorem 2.1** (`matveev_thm21`; first cited, since M6c1 proved in
+    `Matveev/Thm21.lean` from the planned irreducible case;
     until M6c; constants (2.2) verified).
   * ✅ **M6b2b — `r = n`** (`matveev_thm22_of_indep`, `Matveev/Thm22Indep.lean`). If `b_{j₀} ≠ 0`, Theorem 2.1 directly. If `b_{j₀} = 0`, Theorem 2.1 for
     the other `n − 1` terms with `B' = max{1, B A_{j₀}/A_{j₁}} ≤ 6.25 B A_{j₀}`; then
@@ -147,7 +148,7 @@ Original plan:
   Lemma 4.4, Lemma 5.3 (lattice volumes in the logarithmic space), Proposition 5.2 (Voutier),
   Proposition 5.1 (lower bound for products of heights) — see section 2.
 
-### Phase M6c — Theorem 2.1 ([M] §6–§20) ⬜
+### Phase M6c — Theorem 2.1 ([M] §6–§20) 🔶 (M6c1 ✅)
 
 **Detailed plan: `docs/blueprint/m6c.md` (2026-11-26).** It has the sub-steps M6c0–M6c7, the
 citations, the risks and the order: skeleton first, then the transcription and numeric audit,

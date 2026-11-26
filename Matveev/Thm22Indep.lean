@@ -1,5 +1,5 @@
-import Matveev.Cited.MatveevThm21
-import Matveev.Cor23Numerics
+import Matveev.Thm21
+import Matveev.ConstBounds
 
 /-!
 # Theorem 2.2 for independent logarithms, from Theorem 2.1 ([M], §21, case `r = n`)
@@ -17,72 +17,6 @@ Blueprint M6b2b. All `A_j ≥ max{D h(α_j), |ln α_j|, 0.16}` and `ln α_j` lin
 open NumberField Height Real Finset
 
 namespace Matveev
-
-/-- `4e C(k, χ) ≤ C(k + 1, χ)`. -/
-lemma four_e_Cn_le (k χ : ℕ) (hχ : 0 < χ) : 4 * exp 1 * Cn k χ ≤ Cn (k + 1) χ := by
-  have hk0 : (0 : ℝ) ≤ k := Nat.cast_nonneg _
-  have hk1 : (0 : ℝ) < (k : ℝ) + 1 := by linarith
-  have hfac0 : (0 : ℝ) < k.factorial := by exact_mod_cast Nat.factorial_pos k
-  have hχ0 : (0 : ℝ) < χ := by exact_mod_cast hχ
-  have he : 0 < exp 1 := exp_pos 1
-  set P : ℝ := 16 / ((k.factorial : ℝ) * χ) * exp 1 ^ k with hP
-  have hP0 : 0 ≤ P := by positivity
-  have e1 : Cn (k + 1) χ = P * (4 * exp 1 * ((k + 2) / (k + 1)) * (2 * k + 3 + 2 * χ) *
-      (k + 3) * (4 * ((k : ℝ) + 2)) ^ (k + 1) * (exp 1 * (k + 1) / 2) ^ χ) := by
-    rw [Cn, hP, Nat.factorial_succ]
-    push_cast
-    field_simp
-    ring
-  have e2 : 4 * exp 1 * Cn k χ = P * (4 * exp 1 * 1 * (2 * k + 1 + 2 * χ) * (k + 2) *
-      (4 * ((k : ℝ) + 1)) ^ (k + 1) * (exp 1 * k / 2) ^ χ) := by
-    rw [Cn, hP]; ring
-  rw [e1, e2]
-  have h1 : (1 : ℝ) ≤ (k + 2) / (k + 1) := by rw [le_div_iff₀ hk1]; linarith
-  gcongr <;> linarith
-
-lemma C0_le_succ (k : ℕ) (hk : 1 ≤ k) {D : ℝ} (hD : 1 ≤ D) : C0 k D ≤ C0 (k + 1) D := by
-  rw [C0_eq k hk hD, C0_eq (k + 1) (by omega) hD]
-  have : log (k : ℝ) ≤ log ((k + 1 : ℕ) : ℝ) :=
-    log_le_log (by exact_mod_cast hk) (by exact_mod_cast Nat.le_succ k)
-  push_cast at this ⊢
-  linarith
-
-lemma W0_inner_pos {B D : ℝ} (hB : 0 < B) (hD : 1 ≤ D) :
-    0 < 1.5 * exp 1 * B * D * log (exp 1 * D) := by
-  have hL : 1 ≤ log (exp 1 * D) := by
-    rw [log_mul (exp_pos 1).ne' (by linarith), log_exp]; have := log_nonneg hD; linarith
-  have := exp_pos 1
-  have : 0 < D := by linarith
-  positivity
-
-lemma W0_mul_left {c B D : ℝ} (hc : 0 < c) (hB : 0 < B) (hD : 1 ≤ D) :
-    W0 (c * B) D = log c + W0 B D := by
-  rw [W0, W0, ← log_mul hc.ne' (W0_inner_pos hB hD).ne']
-  ring_nf
-
-lemma W0_mono {B B' D : ℝ} (hB : 0 < B) (hBB : B ≤ B') (hD : 1 ≤ D) : W0 B D ≤ W0 B' D := by
-  rw [W0, W0]
-  refine log_le_log (W0_inner_pos hB hD) ?_
-  have hL : 0 ≤ log (exp 1 * D) := by
-    rw [log_mul (exp_pos 1).ne' (by linarith), log_exp]; have := log_nonneg hD; linarith
-  have := exp_pos 1
-  have : 0 ≤ D := by linarith
-  gcongr
-
-lemma W0_ge_one {B D : ℝ} (hB : 1 ≤ B) (hD : 1 ≤ D) : 1 ≤ W0 B D := by
-  rw [W0]
-  calc (1 : ℝ) = log (exp 1) := (log_exp 1).symm
-    _ ≤ _ := log_le_log (exp_pos 1) ?_
-  have hL : 1 ≤ log (exp 1 * D) := by
-    rw [log_mul (exp_pos 1).ne' (by linarith), log_exp]; have := log_nonneg hD; linarith
-  have he := exp_pos 1
-  have h1 : exp 1 ≤ 1.5 * exp 1 := by linarith
-  have h2 : 1.5 * exp 1 ≤ 1.5 * exp 1 * B := le_mul_of_one_le_right (by positivity) hB
-  have h3 : 1.5 * exp 1 * B ≤ 1.5 * exp 1 * B * D :=
-    le_mul_of_one_le_right (by positivity) hD
-  have h4 : 1.5 * exp 1 * B * D ≤ 1.5 * exp 1 * B * D * log (exp 1 * D) :=
-    le_mul_of_one_le_right (by positivity) hL
-  linarith
 
 set_option maxHeartbeats 1000000 in
 -- one assembly of explicit facts

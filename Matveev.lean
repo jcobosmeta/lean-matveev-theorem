@@ -60,9 +60,14 @@ import Matveev.Statement
 import Matveev.MatveevConstants
 import Matveev.Cor23Numerics
 import Matveev.Cor23
-import Matveev.Cited.MatveevThm21
+import Matveev.Cited.MatveevProp51
+import Matveev.Thm21Irreducible
+import Matveev.CramerCoeffs
+import Matveev.Thm21Numerics
+import Matveev.Thm21
 import Matveev.Thm22Indep
 import Matveev.LiouvilleForm
+import Matveev.ConstBounds
 import Matveev.Cramer
 import Matveev.Cited.MatveevRelations
 import Matveev.Thm22MidNumerics

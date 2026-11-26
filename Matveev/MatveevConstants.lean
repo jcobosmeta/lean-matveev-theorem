@@ -45,6 +45,10 @@ noncomputable def W0 (B D : ℝ) : ℝ := log (1.5 * exp 1 * B * D * log (exp 1 
 noncomputable def Crel (n r : ℕ) (D : ℝ) : ℝ :=
   4 * √(n : ℝ) * √(((n : ℝ) * (D ^ 3 * log (exp 1 * D) ^ 2)) ^ r)
 
+/-- `ξ₀(ν)` of [M] (5.1)–(5.2): `ξ₀(0) = 1`, `ξ₀(1) = 1.5`, `ξ₀(ν) = 3.1^ν ν^χ / χ` for `ν ≥ 2`. -/
+noncomputable def xi0 (ν χ : ℕ) : ℝ :=
+  if ν = 0 then 1 else if ν = 1 then 1.5 else 3.1 ^ ν * (ν : ℝ) ^ χ / χ
+
 lemma chi_eq_one_or_two {K : Type*} [Field K] (σ : K →+* ℂ) : chi σ = 1 ∨ chi σ = 2 := by
   unfold chi
   split_ifs <;> simp

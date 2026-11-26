@@ -37,7 +37,25 @@ contradiction.
 Each sub-step ends with `lake build` green. `sorry`s are allowed only where listed (planned 🔶,
 or cited 📌).
 
-### M6c1 — the skeleton: Theorem 2.1 from the irreducible case ⬜
+### M6c1 — the skeleton: Theorem 2.1 from the irreducible case ✅ (2026-11-26)
+
+**Done.** `matveev_thm21` is proved in `Matveev/Thm21.lean`, and the cited
+`Matveev/Cited/MatveevThm21.lean` is retired.
+
+* **Remaining gaps.** The planned `sorry` `matveev_irreducible` (`Matveev/Thm21Irreducible.lean`,
+  with the definition `Reducible` of (7.2)–(7.3)), and the new citation 📌 `matveev_prop51`
+  ((5.2), `Matveev/Cited/MatveevProp51.lean`).
+* **Differences from [M]:**
+  * Lemma 6.1 is not used. Our `liouville_form` bounds `|Λ|` directly, so the reduction gives
+    `C(n) C₀ W₀ D² Ω ≤ 2n B A_{j₀}` (`T21_ge`).
+  * Lemma 4.4 becomes `cramer_coeffs` (`Matveev/CramerCoeffs.lean`). It uses column-sum norms,
+    so there is no factorial loss.
+  * The constants of Lemma 7.1 (`lemma71_numeric`) use the sharper ratio
+    `C(k+1) ≥ 4e² (k+1)/k · C(k)` (`four_e_sq_mul_Cn_le`).
+* **Not done yet** (left to the irreducible case): the reduction to primitive `b` and to
+  `|Λ| < 0.001`.
+
+The original plan for this step:
 
 Uses only §§6–7, whose formulas are already transcribed.
 

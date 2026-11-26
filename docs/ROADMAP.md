@@ -180,8 +180,10 @@ Each milestone ends with sorry-free Lean code merged on `main`.
   against the PDF (2026-11-26; transcriptions in `docs/blueprint/pdf-transcriptions.md`).
   ✅ **M6b2 done (2026-11-26):** Theorem 2.2 proved (`Matveev/Thm22.lean`, mixed case
   `Matveev/Thm22Mid.lean`). It uses two citations, Theorem 2.1 and the small relations (21.5)
-  (`Matveev/Cited/MatveevRelations.lean`). **Next: M6c**, proving Theorem 2.1: plan in
-  `docs/blueprint/m6c.md` (2026-11-26). Proof map of that
+  (`Matveev/Cited/MatveevRelations.lean`). **M6c** (proving Theorem 2.1): plan in
+  `docs/blueprint/m6c.md`. ✅ **M6c1 done (2026-11-26):** Theorem 2.1 is proved by induction (§§6–7,
+  `Matveev/Thm21.lean`) from the irreducible case (`matveev_irreducible`, planned `sorry`) and the
+  cited (5.2). Proof map of that
   paper:
   §4 lattices (geometry of numbers), §5 heights, §6 Liouville inequalities (and the cases
   `n = 1` and `|Λ| ≥ 0.001`), §7 the inductive assumption (reduction to linearly independent

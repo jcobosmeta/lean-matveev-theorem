@@ -28,16 +28,6 @@ namespace Matveev
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- A common denominator for finitely many rationals. -/
-lemma exists_common_den {ι : Type*} [Fintype ι] (q : ι → ℚ) :
-    ∃ N : ℕ, 0 < N ∧ ∃ p : ι → ℤ, ∀ j, (p j : ℚ) = q j * N := by
-  classical
-  refine ⟨∏ j, (q j).den, prod_pos fun j _ ↦ (q j).den_pos,
-    fun j ↦ (q j).num * ∏ i ∈ univ.erase j, ((q i).den : ℤ), fun j ↦ ?_⟩
-  rw [← mul_prod_erase univ (fun i ↦ (q i).den) (mem_univ j)]
-  push_cast
-  rw [← mul_assoc, Rat.mul_den_eq_num]
-
 /-- If the `ℚ`-span of `ℓ₁, …, ℓₙ` has dimension `1`, their `ℤ`-span is cyclic: there are
 `g = Σ c_j ℓ_j` and `m_j ∈ ℤ` with `ℓ_j = m_j g`. -/
 lemma exists_generator {ι : Type*} [Fintype ι] (ℓ : ι → ℂ) (j₁ : ι) (hj₁ : ℓ j₁ ≠ 0)
