@@ -433,7 +433,7 @@ Sub-steps:
        grows. It is tight in the `n`-coefficient: `ln ξ + (n+0.53)/κ + (n−1)ln 2 ≈ 4.386n` against
        `4.4n` (κ = 1). So it needs a sharp bound `ln ξ ≤ (ln 2 + 2)n + O(ln n)` (Stirling,
        `n! ≥ (n/e)^n√(2πn)`); `xiP_le` loses `eⁿ` and is too weak here.
-     * `d₀|Δ(y, m̃)|·|β|^t/t!` by Lemma 8.3 with `x_j = χ̃_j(λ)ℓ_j/b`, `|x_j| ≤ L(1+B)` (needs
+     * ✅ (`Matveev/JetBound.lean`: `gam0_bound2`, `binom_jet_bound`) `d₀|Δ(y, m̃)|·|β|^t/t!` by Lemma 8.3 with `x_j = χ̃_j(λ)ℓ_j/b`, `|x_j| ≤ L(1+B)` (needs
        `|ℓ_j| ≤ A_j`, from the contract's `‖log σα_j‖ ≤ A_j`): `gam0_bound` has room
        `L(1+B)/2` per `j`; a variant with `L(1+B)` holds since `B ≥ 31` (needs `B ≥ 6.1`).
   5. ⬜ **Jets at the nodes**: `jet_psi_eq_diff`, (17.4) and Lemma 8.3 (`d₀Σ… ≤ 0.01e^G`) give
