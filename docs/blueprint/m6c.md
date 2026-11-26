@@ -424,6 +424,17 @@ Sub-steps:
      `|l·ℓ| ≤ η^{−1}L`), the bound `‖p‖ ≤ e^{nε₁G}` and the field `σ` real or complex (`κ`).
   4. ⬜ **Values on the circle** `|ζ| = R_{s,ν}`: Lemma 15.1 for complex `z` and general `s`,
      with the extra factor `e^{η^{−1}2^{−s}L|ζ|}` and `|e^{ζβ}| ≤ e^{|ζ||β|}`.
+     * **The numerical crux** (`poly_circle_le`): `e(1 + 2^{S−s}(R_{s,ν} + 1)/H) ≤ e^{C₀(N)}` for
+       `ν ≤ n − 1` (so `Q^{l₀}e^{C₀(L₀−l₀)} ≤ e^G` as in `poly_bound`). With
+       `|𝒳_{s,ν}|(T_s+1) ≤ 2^ν(4DG + 3T_s + 3)`, `G/L = c₁W₀`, `H ≥ 0.85W₀`, `2^S ≤ 2·Sarg`, the
+       `D`, `N` terms cancel exactly and the check is in `n, κ` only. Checked numerically
+       (2026-11-27, `n ≤ 3000`): the log-margin `C₀ − ln Q` is `≥ 0.62` (κ = 1, n = 2), and
+       grows. It is tight in the `n`-coefficient: `ln ξ + (n+0.53)/κ + (n−1)ln 2 ≈ 4.386n` against
+       `4.4n` (κ = 1). So it needs a sharp bound `ln ξ ≤ (ln 2 + 2)n + O(ln n)` (Stirling,
+       `n! ≥ (n/e)^n√(2πn)`); `xiP_le` loses `eⁿ` and is too weak here.
+     * `d₀|Δ(y, m̃)|·|β|^t/t!` by Lemma 8.3 with `x_j = χ̃_j(λ)ℓ_j/b`, `|x_j| ≤ L(1+B)` (needs
+       `|ℓ_j| ≤ A_j`, from the contract's `‖log σα_j‖ ≤ A_j`): `gam0_bound` has room
+       `L(1+B)/2` per `j`; a variant with `L(1+B)` holds since `B ≥ 31` (needs `B ≥ 6.1`).
   5. ⬜ **Jets at the nodes**: `jet_psi_eq_diff`, (17.4) and Lemma 8.3 (`d₀Σ… ≤ 0.01e^G`) give
      `E ≤ e^{c·ε₁G}|Λ|` times the polynomial-part bound.
   6. ⬜ **Places `σ > κ`** for general `s`: (13.3), Lemma 15.1 for integer `z`, `‖p‖`.
