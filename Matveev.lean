@@ -95,6 +95,7 @@ import Matveev.AuxFunctions
 import Matveev.SubstError
 import Matveev.Extrap
 import Matveev.ExtrapFun
+import Matveev.CircleNumerics
 import Matveev.JetCalc
 import Matveev.Thm22Indep
 import Matveev.LiouvilleForm

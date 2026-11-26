@@ -424,7 +424,8 @@ Sub-steps:
      `|l·ℓ| ≤ η^{−1}L`), the bound `‖p‖ ≤ e^{nε₁G}` and the field `σ` real or complex (`κ`).
   4. ⬜ **Values on the circle** `|ζ| = R_{s,ν}`: Lemma 15.1 for complex `z` and general `s`,
      with the extra factor `e^{η^{−1}2^{−s}L|ζ|}` and `|e^{ζβ}| ≤ e^{|ζ||β|}`.
-     * **The numerical crux** (`poly_circle_le`): `e(1 + 2^{S−s}(R_{s,ν} + 1)/H) ≤ e^{C₀(N)}` for
+     * ✅ **The numerical crux** (`Matveev/CircleNumerics.lean`, `Valid.poly_circle_le`, via
+       `circle_core` and `xiP_stirling`, Mathlib's `le_factorial_stirling`): `e(1 + 2^{S−s}(R_{s,ν} + 1)/H) ≤ e^{C₀(N)}` for
        `ν ≤ n − 1` (so `Q^{l₀}e^{C₀(L₀−l₀)} ≤ e^G` as in `poly_bound`). With
        `|𝒳_{s,ν}|(T_s+1) ≤ 2^ν(4DG + 3T_s + 3)`, `G/L = c₁W₀`, `H ≥ 0.85W₀`, `2^S ≤ 2·Sarg`, the
        `D`, `N` terms cancel exactly and the check is in `n, κ` only. Checked numerically
