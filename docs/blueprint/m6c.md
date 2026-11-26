@@ -352,6 +352,8 @@ Sub-steps:
     `|f(z)| ≤ (R/(R − |z|)) max_{|ζ|=R}|Q(z)/Q(ζ)||f(ζ)| + Σ_{x,τ} (|f^{(τ)}(x)|/τ!) r^τ max_{Γ(x,r)}|Q(z)/Q(ζ)|`;
   * 📌 cite (16.3) ([1] Lemma 9.1).
 
+  Done: `Matveev/Cited/Interpolation.lean` (`interp_bound`, `lemma161_small_circle`; (16.3) was
+  checked numerically first).
   Both are external results; they are candidates to prove later, through the Hermite
   construction of `ApproxSchwarz.lean` plus Cauchy estimates on the small circles.
   `norm_le_of_exact_zeros` stays as a tool for that proof. If `G` is entire with analytic order `≥ T + 1` at
