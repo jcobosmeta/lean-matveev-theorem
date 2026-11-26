@@ -161,4 +161,39 @@ theorem lemma31_vanish_poly {L : Type*} [Fintype L] {ι : Type*} [Fintype ι] [D
         rw [mul_sum]; exact sum_congr rfl fun l _ ↦ by ring
     _ = 0 := by rw [h0, mul_zero]
 
+/-- **[M] Lemma 3.1** (product form): binomial equations for all `‖m‖ ≤ M` imply
+`Σ_l c_l ∏_j r_j(y_{l,j}) = 0` for one-variable polynomials `r_j` with `Σ_j deg r_j ≤ M`. -/
+theorem lemma31_vanish_prod {L : Type*} [Fintype L] {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {c : ℂ} (hc : c ≠ 0) (w : ι → ℂ) (coef : L → ℂ) (y : L → ι → ℂ) (M : ℕ)
+    (h : ∀ m : ι → ℕ, ∑ j, m j ≤ M →
+      ∑ l, coef l * ∏ j, (mBinom ℂ (m j)).eval (c * (y l j - w j)) = 0)
+    (r : ι → ℂ[X]) (d : ι → ℕ) (hr : ∀ j, (r j).natDegree ≤ d j) (hd : ∑ j, d j ≤ M) :
+    ∑ l, coef l * ∏ j, (r j).eval (y l j) = 0 := by
+  classical
+  choose a ha using fun j ↦ exists_eq_sum_binom (w := w j) hc (d j) (r j) (hr j)
+  have hexp : ∀ l, ∏ j, (r j).eval (y l j) = ∑ m ∈ Fintype.piFinset fun j ↦ range (d j + 1),
+      ∏ j, (a j (m j) * (mBinom ℂ (m j)).eval (c * (y l j - w j))) := by
+    intro l
+    calc ∏ j, (r j).eval (y l j) = ∏ j, ∑ m ∈ range (d j + 1),
+          a j m * (mBinom ℂ m).eval (c * (y l j - w j)) := by
+          refine prod_congr rfl fun j _ ↦ ?_
+          rw [ha j]
+          simp only [eval_finsetSum, eval_mul, eval_C]
+          refine sum_congr rfl fun m _ ↦ ?_
+          simp [binomB, eval_comp]
+      _ = _ := prod_univ_sum _ _
+  simp_rw [hexp, mul_sum]
+  rw [sum_comm]
+  refine sum_eq_zero fun m hm ↦ ?_
+  have hmM : ∑ j, m j ≤ M := by
+    refine le_trans (sum_le_sum fun j _ ↦ ?_) hd
+    exact Nat.lt_succ_iff.mp (mem_range.mp (Fintype.mem_piFinset.mp hm j))
+  have := h m hmM
+  calc ∑ l, coef l * ∏ j, (a j (m j) * (mBinom ℂ (m j)).eval (c * (y l j - w j)))
+      = (∏ j, a j (m j)) * ∑ l, coef l * ∏ j, (mBinom ℂ (m j)).eval (c * (y l j - w j)) := by
+        rw [mul_sum]
+        refine sum_congr rfl fun l _ ↦ ?_
+        rw [prod_mul_distrib]; ring
+    _ = 0 := by rw [this, mul_zero]
+
 end Matveev
