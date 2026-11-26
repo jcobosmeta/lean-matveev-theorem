@@ -72,6 +72,8 @@ import Matveev.FracMult
 import Matveev.Cited.Blichfeldt
 import Matveev.Cited.Matveev1Lemma51
 import Matveev.Multipowers
+import Matveev.ParamNumerics
+import Matveev.Params
 import Matveev.Thm22Indep
 import Matveev.LiouvilleForm
 import Matveev.ConstBounds

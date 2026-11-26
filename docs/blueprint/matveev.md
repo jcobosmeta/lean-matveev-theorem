@@ -148,7 +148,7 @@ Original plan:
   Lemma 4.4, Lemma 5.3 (lattice volumes in the logarithmic space), Proposition 5.2 (Voutier),
   Proposition 5.1 (lower bound for products of heights) — see section 2.
 
-### Phase M6c — Theorem 2.1 ([M] §6–§20) 🔶 (M6c1 ✅)
+### Phase M6c — Theorem 2.1 ([M] §6–§20) 🔶 (M6c0, M6c1, M6c2 ✅)
 
 **Detailed plan: `docs/blueprint/m6c.md` (2026-11-26).** It has the sub-steps M6c0–M6c7, the
 citations, the risks and the order: skeleton first, then the transcription and numeric audit,

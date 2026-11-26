@@ -116,8 +116,11 @@ Outcome: the `sorry` moves into the irreducible case.
    `ln|Λ| ≤ −C(n) C₀ W₀ D² Ω`, with margin `0.52`. The Lean proof should assume this negation
    directly. That is what `matveev_irreducible`'s contradiction hypothesis is anyway.
 3. **The size claims of §12:** `2ξ/ξ₀(n) > 1.3·10⁴` and `2ξ/(2(n+1)ξ₀(n−1)) > 2.8·10⁴` fail
-   slightly at `n = 2`, `κ = 1` (by `e^{−0.03}`). [M] states them only "as `n` grows". Check
-   where they are used (M6c2).
+   slightly at `n = 2`, `κ = 1` (by `e^{−0.03}`). [M] states them only "as `n` grows".
+   **Checked in M6c2c:** they enter only as "large": `M₀` from below, and `NL/A_j` through the
+   tiny term `1/(NL/A_j)` in the §15 estimate of `‖x‖ + ‖y‖`. Lean has `2ξ/ξ₀(n) ≥ 10⁴`
+   (`eps1_le_1e4`) for every `n ≥ 2`; the `NL/A_j` bound needs (5.2) for `n − 1` logarithms and
+   comes with §15 (M6c3).
 4. **(5.2), the citation of M6c1:** confirmed on p. 1228 (`1 ≤ ν ≤ n`).
 
 **Not covered by the audit** (they depend on the data, not just on `n`; they are checked when
@@ -166,7 +169,29 @@ Split into three sub-steps:
   * `exists_L0` gives (10.4) with `|L₀| = ⌈X⌉` instead of `[X] + 1`; both satisfy
     `X ≤ |L₀| ≤ X + 1`.
   * `Ls`, `vs_mem_Ls` and `two_smul_mem_Ls` give (10.5) and (9.2) (`Matveev/Multipowers.lean`).
-* ⬜ **M6c2c — §§11–12**: the parameters as Lean definitions, with their estimates.
+* ✅ **M6c2c — §§11–12** (2026-11-26):
+  * `Matveev/ParamNumerics.lean`: `η, ξ, ε₀, ε₁, ε₂` (`etaP`, `xiP`, `eps0`, `eps1`, `eps2`), as
+    functions of `n, κ`. For **all** `n ≥ 2` (where [M] says "directly for small `n`,
+    asymptotically for large `n`"):
+    * **(12.1)** (`eq121a`, `eq121b`);
+    * `ξ ≥ 10⁵`, `ε₀ ≤ 3·10⁻⁴`, `ε₁ ≤ 10⁻⁴`, `ε₂ ≤ 5·10⁻³`;
+    * the decay `(n + 1)(n + 3)ε₀ ≤ 0.004`, `n(n + 1)(n + 3)ε₁ ≤ 0.012`. This decay is what
+      makes (12.1b), with its thin margin, hold uniformly.
+    * `C(n)κ(n + 2.1)e^{0.53} = 2^{n+2}(2n + 1 + 2κ)(n + 2)ξ` (`Cn_mul_eq`) and the `Δ₂` bound
+      (`delta2_numeric`), which settles audit departure 2.
+
+    The proofs use the `κ`-free part `ξ̃(n)` of `ξ`, which grows by `≥ 2e²` per step
+    (`xiCore_succ`, from `(1 + 1/(n+1))^{n+2} ≥ e`).
+  * `Matveev/Params.lean`: `MData` (`n, κ, D, N, B, Ω`) and `MData.Valid`. `Valid` assumes (5.1)
+    and (6.3); the derivation of (6.3) from the Liouville reduction and (5.2) is left for M6c7.
+    The parameters: `C₀(N), W₀(N), γ, ω, G, C₀ξω, c₁, S, M₀, T_s, M_s, M_{s,ν}, X_s, 𝒳_{s,ν}, L,
+    L₀, H, R_{s,ν}`. Proved:
+    * `G = C₀(1)W₀(1)ξDΩ` and `1 ≤ γ ≤ N`;
+    * `ε₁ξω min{C₀, W₀} ≥ 1`, `W₀ > C₀/2`, `2c₁W₀ε₂ ≥ 1` and `c₁ ≤ C₀ξω`;
+    * (11.1), **(11.2)** for every `s` (via `Σ_{t≤s}[m/2^t] ≤ 2m − 1`), **(11.5)**;
+    * `0.5e^{−3}n²ξND ln(eD) ≤ 2^S < e^{−3}n²ξND ln(eD)`.
+  * Left for the steps that use them (M6c3): the `e^{ε₁G}` bounds for `M₀ + n, L₀, L, L/A_j, G,
+    X₀, 2^S`.
 
 Original plan for M6c2:
 
@@ -271,6 +296,9 @@ Possibly also: Lemma 6.1 = [1] Lemma 13.1 (if the factor `2^{1−D}` matters); L
   [1] Lemma 5.1 is cited with the hypothesis `hreal`, so the irreducible case must supply real
   logarithms when `κ = 1`. Decide how to handle this in M6c3/M6c7.
 
+* **§15, the bound `M₀ + ‖x‖ + ‖y‖ ≤ γ₀` (noticed in M6c2c).** Read naively from the text
+  extraction (the formula is garbled there), the chain gives `≈ 1.06 γ₀` at `n = 2`. Check the
+  formula on the page image (p. 1247) in M6c3 before formalizing it.
 * **Size.** §§8–20 are about 30 pages of dense estimates, the largest milestone by far. Expect
   many sessions; every sub-step is its own commit.
 * **Numerics.** Matveev checks many inequalities "directly for small `n`, asymptotically for
