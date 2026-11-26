@@ -65,6 +65,9 @@ import Matveev.Thm21Irreducible
 import Matveev.CramerCoeffs
 import Matveev.Thm21Numerics
 import Matveev.Thm21
+import Matveev.GenBinom
+import Matveev.Lemma83
+import Matveev.Cited.MatveevLemma81
 import Matveev.Thm22Indep
 import Matveev.LiouvilleForm
 import Matveev.ConstBounds

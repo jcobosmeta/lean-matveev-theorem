@@ -139,7 +139,27 @@ The text extraction garbles every formula of §§8–20.
   Check `n ≤ 10⁴` plus the asymptotics, record the margins, and flag anything false or tight,
   as was done for (21.7) and `mid_numeric`. Lean needs proofs that are uniform in `n`.
 
-### M6c2 — parameters and basic objects (§§8–12) ⬜
+### M6c2 — parameters and basic objects (§§8–12) 🔶
+
+Split into three sub-steps:
+
+* ✅ **M6c2a — §8** (2026-11-26):
+  * `mBinom`, `genBinom` (`Δ(z, k)`, `Δ(z, l, H)`) in `Matveev/GenBinom.lean`.
+  * Lemma 8.1 is 📌 cited (`matveev_lemma81`, `Matveev/Cited/MatveevLemma81.lean`; (8.2) only).
+  * **Lemma 8.2** is proved: `sum_genBinom_hasse_le`, with the pairs `(m, τ)` merged into
+    weights `(1 + |c|)^k`.
+  * **Lemma 8.3** is proved: `lemma83_D_le` and `lemma83` in `Matveev/Lemma83.lean`, for every
+    real `μ > 0`; [M] assumed `μ ≥ 1`.
+  * (8.5) is `pow_div_factorial_le`. Its proof uses a tangent bound, Stirling for `M ≥ 3`, and
+    numerics for `M ≤ 2`.
+* ⬜ **M6c2b — §10**:
+  * the fractional multipower lattice `𝓜ₙ` and the index `N` (concrete model below);
+  * the counting Blichfeldt theorem;
+  * [1] Lemma 5.1 (📌);
+  * the sets `L_s` of (10.4), (10.5).
+* ⬜ **M6c2c — §§11–12**: the parameters as Lean definitions, with their estimates.
+
+Original plan for M6c2:
 
 * §8: generalized binomial polynomials `Δ(z, l, H) = Δ(z, H)^λ Δ(z, h)`, compared with
   `BinomialPoly.lean`.
