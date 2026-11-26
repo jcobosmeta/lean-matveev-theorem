@@ -384,4 +384,136 @@ theorem Valid.poly_point_le (hP : P.Valid) {x : ℝ} (hx : |x| ≤ P.X 0) :
 
 end MData
 
+
+/-! ### Piece 3b: the polynomial part -/
+
+lemma map_mBinom (k : ℕ) : (mBinom ℚ k).map (algebraMap ℚ ℂ) = mBinom ℂ k := by
+  simp [mBinom, Polynomial.map_mul, Polynomial.map_prod]
+
+lemma map_genBinom (H l : ℕ) : (genBinom ℚ H l).map (algebraMap ℚ ℂ) = genBinom ℂ H l := by
+  rw [genBinom, genBinom, Polynomial.map_mul, Polynomial.map_pow, map_mBinom, map_mBinom]
+
+lemma natDegree_mBinom_le (R : Type*) [Field R] (k : ℕ) : (mBinom R k).natDegree ≤ k := by
+  unfold mBinom
+  refine (Polynomial.natDegree_C_mul_le ((k.factorial : R)⁻¹) _).trans ?_
+  refine (Polynomial.natDegree_prod_le (range k)
+    (fun i : ℕ ↦ Polynomial.X + Polynomial.C (i : R))).trans ?_
+  have : ∀ i ∈ range k, (Polynomial.X + Polynomial.C (i : R)).natDegree ≤ (1 : ℕ) :=
+    fun i _ ↦ (Polynomial.natDegree_X_add_C (i : R)).le
+  refine (sum_le_sum this).trans ?_
+  simp
+
+lemma natDegree_genBinom_le (R : Type*) [Field R] (H l : ℕ) :
+    (genBinom R H l).natDegree ≤ l := by
+  unfold genBinom
+  refine (Polynomial.natDegree_mul_le).trans ?_
+  have h1 := Polynomial.natDegree_pow_le (p := mBinom R H) (n := l / H)
+  have h2 := natDegree_mBinom_le R H
+  have h3 := natDegree_mBinom_le R (l % H)
+  calc (mBinom R H ^ (l / H)).natDegree + (mBinom R (l % H)).natDegree
+      ≤ l / H * H + l % H := add_le_add (h1.trans (Nat.mul_le_mul_left _ h2)) h3
+    _ = l := by rw [mul_comm]; exact Nat.div_add_mod l H
+
+/-- The value of a Hasse derivative of `Δ(·, l, H)` at a rational point, as a complex number. -/
+lemma hasse_genBinom_cast (k H l : ℕ) (r : ℚ) :
+    ((((Polynomial.hasseDeriv k (genBinom ℚ H l)).eval r : ℚ) : ℂ)) =
+      (Polynomial.hasseDeriv k (genBinom ℂ H l)).eval (r : ℂ) := by
+  rw [← map_genBinom, Polynomial.hasseDeriv_map, Polynomial.eval_map,
+    show ((r : ℚ) : ℂ) = algebraMap ℚ ℂ r from rfl, Polynomial.eval₂_hom]
+  rfl
+
+lemma exp_div_exp_sub_one_le : exp 1 / (exp 1 - 1) ≤ 1.6 := by
+  have := exp_one_gt_d9
+  rw [div_le_iff₀ (by linarith)]
+  linarith
+
+namespace MData
+
+variable {P : MData}
+
+/-- **Piece 3 of Lemma 15.1** (Lemma 8.2): for `l₀ ≤ L₀` and `|x| ≤ X₀`,
+`|Δ^{[m₀]}(2^S x, l₀, H)| e^{C₀(L₀−l₀)} ≤ 1.6e^{0.4ε₁G}e^G`. -/
+theorem Valid.poly_bound (hP : P.Valid) (hH : 1 ≤ P.H) (m₀ l₀ : ℕ) (hl₀ : l₀ ≤ P.L0) (x : ℤ)
+    (hx : |(x : ℝ)| ≤ P.X 0) :
+    |(((Polynomial.hasseDeriv m₀ (genBinom ℚ P.H l₀)).eval ((2 ^ P.S * x : ℤ) : ℚ) : ℚ) : ℝ)| *
+        exp (P.C0N * ((P.L0 : ℝ) - l₀)) ≤ 1.6 * exp (0.4 * (P.e1 * P.G)) * exp P.G := by
+  set c : ℂ := (2 : ℂ) ^ P.S with hc
+  set z : ℂ := (x : ℂ) with hz
+  set Q : ℝ := exp 1 * (1 + ‖c‖ * (‖z‖ + 1) / P.H) with hQ
+  have hcn : ‖c‖ = 2 ^ P.S := by rw [hc, norm_pow]; simp
+  have hzn : ‖z‖ = |(x : ℝ)| := by rw [hz, Complex.norm_intCast]
+  have hQ0 : 0 < Q := by rw [hQ]; positivity
+  have hQe : Q ≤ exp P.C0N := by
+    rw [hQ, hcn, hzn]
+    exact hP.poly_point_le hx
+  -- the value as a complex number
+  set h : ℝ := |(((Polynomial.hasseDeriv m₀ (genBinom ℚ P.H l₀)).eval
+      ((2 ^ P.S * x : ℤ) : ℚ) : ℚ) : ℝ)| with hh
+  have hhc : h = ‖(Polynomial.hasseDeriv m₀ (genBinom ℂ P.H l₀)).eval (c * z)‖ := by
+    have key : (Polynomial.hasseDeriv m₀ (genBinom ℂ P.H l₀)).eval (c * z) =
+        ((((Polynomial.hasseDeriv m₀ (genBinom ℚ P.H l₀)).eval ((2 ^ P.S * x : ℤ) : ℚ) : ℚ)) : ℂ) := by
+      rw [hasse_genBinom_cast]
+      congr 1
+      rw [hc, hz]; push_cast; ring
+    rw [key, hh, Complex.norm_ratCast]
+  -- Lemma 8.2: `h ≤ 1.6 e^{H/e} Q^{l₀}`
+  have h82 : h ≤ 1.6 * exp (P.H / exp 1) * Q ^ l₀ := by
+    rcases Nat.lt_or_ge l₀ m₀ with hlt | hge
+    · -- `m₀ > deg`: the Hasse derivative vanishes
+      have h0 : Polynomial.hasseDeriv m₀ (genBinom ℚ P.H l₀) = 0 :=
+        Polynomial.hasseDeriv_eq_zero_of_lt_natDegree _ _
+          (lt_of_le_of_lt (natDegree_genBinom_le ℚ P.H l₀) hlt)
+      rw [hh, h0]; simp; positivity
+    · have hsum := sum_genBinom_hasse_le P.H hH c z P.L0
+      have hterm : (1 + ‖c‖) ^ m₀ * ‖(Polynomial.hasseDeriv m₀ (genBinom ℂ P.H l₀)).eval (c * z)‖ /
+          Q ^ l₀ ≤ exp 1 / (exp 1 - 1) * exp (P.H / exp 1) := by
+        refine le_trans ?_ hsum
+        have hin : (1 + ‖c‖) ^ m₀ * ‖(Polynomial.hasseDeriv m₀ (genBinom ℂ P.H l₀)).eval (c * z)‖ ≤
+            ∑ k ∈ range (l₀ + 1), (1 + ‖c‖) ^ k *
+              ‖(Polynomial.hasseDeriv k (genBinom ℂ P.H l₀)).eval (c * z)‖ :=
+          single_le_sum (f := fun k ↦ (1 + ‖c‖) ^ k *
+              ‖(Polynomial.hasseDeriv k (genBinom ℂ P.H l₀)).eval (c * z)‖)
+            (fun k _ ↦ by positivity) (mem_range.mpr (Nat.lt_succ_of_le hge))
+        calc (1 + ‖c‖) ^ m₀ * ‖(Polynomial.hasseDeriv m₀ (genBinom ℂ P.H l₀)).eval (c * z)‖ /
+              Q ^ l₀
+            ≤ (∑ k ∈ range (l₀ + 1), (1 + ‖c‖) ^ k *
+              ‖(Polynomial.hasseDeriv k (genBinom ℂ P.H l₀)).eval (c * z)‖) / Q ^ l₀ :=
+              div_le_div_of_nonneg_right hin (by positivity)
+          _ ≤ _ := single_le_sum (f := fun l ↦ (∑ k ∈ range (l + 1), (1 + ‖c‖) ^ k *
+              ‖(Polynomial.hasseDeriv k (genBinom ℂ P.H l)).eval (c * z)‖) / Q ^ l)
+              (fun l _ ↦ by positivity) (mem_range.mpr (Nat.lt_succ_of_le hl₀))
+      have h1 : 1 ≤ (1 + ‖c‖) ^ m₀ := one_le_pow₀ (by linarith [norm_nonneg c])
+      have hn0 : 0 ≤ ‖(Polynomial.hasseDeriv m₀ (genBinom ℂ P.H l₀)).eval (c * z)‖ := norm_nonneg _
+      rw [div_le_iff₀ (by positivity)] at hterm
+      rw [hhc]
+      have := exp_div_exp_sub_one_le
+      have hE := exp_pos (P.H / exp 1)
+      have hQl := pow_pos hQ0 l₀
+      calc ‖(Polynomial.hasseDeriv m₀ (genBinom ℂ P.H l₀)).eval (c * z)‖
+          ≤ (1 + ‖c‖) ^ m₀ * ‖(Polynomial.hasseDeriv m₀ (genBinom ℂ P.H l₀)).eval (c * z)‖ :=
+            le_mul_of_one_le_left hn0 h1
+        _ ≤ exp 1 / (exp 1 - 1) * exp (P.H / exp 1) * Q ^ l₀ := hterm
+        _ ≤ 1.6 * exp (P.H / exp 1) * Q ^ l₀ := by gcongr
+  -- `Q^{l₀} e^{C₀(L₀−l₀)} ≤ e^{C₀L₀} ≤ e^G`
+  have hQL : Q ^ l₀ * exp (P.C0N * ((P.L0 : ℝ) - l₀)) ≤ exp P.G := by
+    have hC0L0 : P.C0N * P.L0 ≤ P.G := by
+      have : (P.L0 : ℝ) ≤ P.W0N * P.xi * P.om :=
+        Nat.floor_le (by have := hP.W0N_pos; have := hP.xi_pos; have := hP.om_pos; positivity)
+      have h := mul_le_mul_of_nonneg_left this hP.C0N_pos.le
+      calc P.C0N * P.L0 ≤ P.C0N * (P.W0N * P.xi * P.om) := h
+        _ = P.G := by unfold G; ring
+    calc Q ^ l₀ * exp (P.C0N * ((P.L0 : ℝ) - l₀))
+        ≤ exp P.C0N ^ l₀ * exp (P.C0N * ((P.L0 : ℝ) - l₀)) := by gcongr
+      _ = exp (P.C0N * P.L0) := by rw [← exp_nat_mul, ← exp_add]; ring_nf
+      _ ≤ exp P.G := exp_le_exp.mpr hC0L0
+  have hHe : exp (P.H / exp 1) ≤ exp (0.4 * (P.e1 * P.G)) := exp_le_exp.mpr hP.H_div_e_le
+  have he0 := exp_pos (P.C0N * ((P.L0 : ℝ) - l₀))
+  calc h * exp (P.C0N * ((P.L0 : ℝ) - l₀))
+      ≤ 1.6 * exp (P.H / exp 1) * Q ^ l₀ * exp (P.C0N * ((P.L0 : ℝ) - l₀)) :=
+        mul_le_mul_of_nonneg_right h82 he0.le
+    _ = 1.6 * exp (P.H / exp 1) * (Q ^ l₀ * exp (P.C0N * ((P.L0 : ℝ) - l₀))) := by ring
+    _ ≤ 1.6 * exp (0.4 * (P.e1 * P.G)) * exp P.G := by gcongr
+
+end MData
+
 end Matveev

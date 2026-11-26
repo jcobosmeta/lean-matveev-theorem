@@ -300,7 +300,7 @@ Split into three sub-steps (2026-11-26):
        `t = 0` term), `d0_le` with `m₀ ≤ M₀ − ‖m̃‖`, `exp_H_le`, `gam0_bound`, `eq154`, and the
        bounds `|y_j| ≤ BNL·1.5D ln(eD)(1 + 1/600)` (from `|l_j| ≤ L/(2A_j)`, `|w₀,j| ≤ 1/(2N)`,
        (5.3) `1/A_j ≤ 1.5D ln(eD)` and `B ≥ |b_j|A_j/A_{j₀}`).
-    3. ⬜ **Polynomial part**,
+    3. ✅ (`Valid.poly_point_le`, `Valid.H_ge`, `Valid.poly_bound`) **Polynomial part**,
        `max_{l₀} |hasse_{m₀}Δ_{l₀}(2^S x)| e^{C₀(L₀−l₀)} ≤ 1.6e^{0.4ε₁G}e^G`. Use Lemma 8.2
        (`sum_genBinom_hasse_le`), `H/e ≤ 0.4ε₁G`, and the numeric fact
        `e(1 + (2^S|x| + 1)/H) ≤ e^{C₀}` for `|x| ≤ X₀` (from `2^S < e^{−3}n²ξND ln(eD)`,
