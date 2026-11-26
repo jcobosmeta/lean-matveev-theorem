@@ -1,4 +1,5 @@
 import Matveev.Params15
+import Matveev.Cited.MatveevSiegel
 
 /-!
 # [M] Lemma 15.2: the initial auxiliary function
@@ -120,7 +121,8 @@ theorem Valid.lemma152_numeric (hP : P.Valid) {Bm c : ℝ} (hBm0 : 0 ≤ Bm)
     linarith
   -- Step 2: `I ≤ 4c₁DW₀(1 + 1.5ε₂) · ((1 + nε₁)μ)ⁿ/n!`
   have hI : (2 * X0 + 1) * Bm ≤
-      4 * P.c1 * P.D * P.W0N * (1 + 1.5 * P.e2) * (((1 + P.n * P.e1) * P.mu) ^ P.n / P.n.factorial) := by
+      4 * P.c1 * P.D * P.W0N * (1 + 1.5 * P.e2) *
+        (((1 + P.n * P.e1) * P.mu) ^ P.n / P.n.factorial) := by
     have h2X' : 2 * X0 + 1 ≤ 4 * P.c1 * P.D * P.W0N * (1 + 1.5 * P.e2) := by
       have e : 4 * P.c1 * P.D * P.W0N * (1 + 1.5 * P.e2) =
           4 * P.c1 * P.D * P.W0N + 4 * P.c1 * P.D * P.W0N * (1.5 * P.e2) := by ring
@@ -170,7 +172,8 @@ theorem Valid.lemma152_numeric (hP : P.Valid) {Bm c : ℝ} (hBm0 : 0 ≤ Bm)
   have hA0 : 0 < Afac := by positivity
   have hlhs : 4 * P.c1 * P.D * P.W0N * (1 + 1.5 * P.e2) *
       (((1 + P.n * P.e1) * P.mu) ^ P.n / P.n.factorial) * (P.G * Y) =
-      Afac * (8 * P.c1 ^ (P.n + 1) / P.n.factorial * ((1 + 1.5 * P.e2) * (1 + P.n * P.e1) ^ P.n * Y)) := by
+      Afac * (8 * P.c1 ^ (P.n + 1) / P.n.factorial *
+        ((1 + 1.5 * P.e2) * (1 + P.n * P.e1) ^ P.n * Y)) := by
     rw [hAfac, mul_pow]; field_simp; ring
   have hrhs : P.W0N * Zf P.n * (P.gam * P.D) * P.L ^ P.n * (P.G * (1 - P.e1) / 2) =
       Afac * (Zf P.n * P.gam * (1 - P.e1)) := by
@@ -203,6 +206,215 @@ theorem Valid.lemma152_numeric (hP : P.Valid) {Bm c : ℝ} (hBm0 : 0 ≤ Bm)
     _ ≤ Afac * (Zf P.n * P.gam * (1 - P.e1)) := mul_le_mul_of_nonneg_left hbr hA0.le
     _ = P.W0N * Zf P.n * (P.gam * P.D) * P.L ^ P.n * (P.G * (1 - P.e1) / 2) := hrhs.symm
     _ ≤ _ := hJ
+
+end MData
+
+/-- `Σ_{l₀ ≤ L} (L − l₀) = L(L + 1)/2`. -/
+lemma sum_fin_sub (L : ℕ) : ∑ i : Fin (L + 1), ((L : ℝ) - (i : ℕ)) = L * (L + 1) / 2 := by
+  rw [Fin.sum_univ_eq_sum_range (fun i ↦ (L : ℝ) - i) (L + 1), sum_sub_distrib, sum_const,
+    card_range, nsmul_eq_mul]
+  have h := sum_range_id_mul_two (L + 1)
+  have h' : (∑ i ∈ range (L + 1), (i : ℝ)) * 2 = (L + 1) * L := by
+    have := congrArg (fun k : ℕ ↦ (k : ℝ)) h
+    push_cast at this
+    simpa using this
+  push_cast
+  linarith
+
+namespace MData
+
+variable {P : MData}
+
+/-- The weights (15.1): `q(l₀, l) = e^{C₀(L₀−l₀)}` at the archimedean places. -/
+noncomputable def qw (P : MData) {T : Type*} (u : Fin (P.L0 + 1) × T) : ℝ :=
+  exp (P.C0N * ((P.L0 : ℝ) - (u.1 : ℕ)))
+
+set_option maxHeartbeats 1000000 in -- a long assembly of explicit estimates
+/-- **[M] Lemma 15.2** (for an abstract system of the shape (9.9), `s = 0`). The unknowns are
+`Fin (L₀ + 1) × T` with `X ≤ |T| ≤ X + 1`, the weights are (15.1), and the equations are
+indexed by `𝒳₀ × Mi` with `|Mi| ≤ ((1 + nε₁)C₀ξω)ⁿ/n!`. If the coefficient vectors satisfy
+(15.5), `‖a_{x,m}‖_{𝒬'} ≤ 0.02 exp((1/D)Ln|x| + 2G + nε₁G)`, then there is a nonzero solution
+with `‖p‖_𝒬 ≤ e^{nε₁G}`. Here `K = ℚ(α₁, …, αₙ)` (for the discriminant, Lemma 14.2). -/
+theorem Valid.lemma152 (hP : P.Valid) {K : Type*} [Field K] [NumberField K] {ι : Type*}
+    [Fintype ι] (α : ι → K) (hK : IntermediateField.adjoin ℚ (Set.range α) = ⊤)
+    (hD : P.D = Module.finrank ℚ K) {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
+    (hα : ∀ j, Height.logHeight₁ (α j) ≤ a₀)
+    (ha₀B : a₀ ≤ P.Ω * xi0 (P.n - 1) P.κ * P.D * log (exp ((P.n : ℝ) + 3) * P.D))
+    {T Mi : Type*} [Fintype T] [Fintype Mi]
+    (hT : P.Xc ≤ Fintype.card T) (hT' : (Fintype.card T : ℝ) ≤ P.Xc + 1)
+    (hMi : (Fintype.card Mi : ℝ) ≤ ((1 + P.n * P.e1) * P.mu) ^ P.n / P.n.factorial)
+    (a : {x // x ∈ P.Xset 0 0} × Mi → Fin (P.L0 + 1) × T → K)
+    (ha : ∀ e, wLen (P.qw) (a e) ^ (1 / P.D) ≤
+      0.02 * exp (P.L * P.n * |((e.1 : ℤ) : ℝ)| / P.D + 2 * P.G + P.n * P.e1 * P.G)) :
+    ∃ p : Fin (P.L0 + 1) × T → K, p ≠ 0 ∧ (∀ e, ∑ u, a e u * p u = 0) ∧
+      wLen (fun u ↦ (P.qw u)⁻¹) p ^ (1 / P.D) ≤ exp (P.n * P.e1 * P.G) := by
+  classical
+  have hn := hP.n_ge
+  have hG := hP.G_pos
+  have he1 := hP.e1_pos
+  have hD0 : 0 < P.D := by linarith [hP.hD]
+  set y := P.e1 * P.G with hy
+  have hy0 : 0 < y := by positivity
+  -- sizes
+  have hX0card : (Fintype.card {x // x ∈ P.Xset 0 0} : ℝ) = 2 * P.X 0 + 1 := by
+    rw [Fintype.card_coe, card_Xset]; simp
+  set Bm : ℝ := (Fintype.card Mi : ℝ) with hBm
+  set cT : ℝ := (Fintype.card T : ℝ) with hcT
+  have hI : (Fintype.card ({x // x ∈ P.Xset 0 0} × Mi) : ℝ) = (2 * P.X 0 + 1) * Bm := by
+    rw [Fintype.card_prod]; push_cast; rw [hX0card]
+  have hJ : (Fintype.card (Fin (P.L0 + 1) × T) : ℝ) = ((P.L0 : ℝ) + 1) * cT := by
+    rw [Fintype.card_prod, Fintype.card_fin]; push_cast; ring
+  have hnum := hP.lemma152_numeric (Nat.cast_nonneg _) hMi hT
+  -- `Σ_e |x_e| = |Mi| X₀(X₀ + 1)`
+  have hsumx : ∑ e : {x // x ∈ P.Xset 0 0} × Mi, |((e.1 : ℤ) : ℝ)| =
+      Bm * ((P.X 0 : ℝ) * (P.X 0 + 1)) := by
+    have h00 : P.Xset 0 0 = Icc (-(P.X 0 : ℤ)) (P.X 0) := by simp [Xset]
+    have hs : ∑ x : {x // x ∈ P.Xset 0 0}, |((x : ℤ) : ℝ)| = (P.X 0 : ℝ) * (P.X 0 + 1) := by
+      rw [sum_coe_sort (P.Xset 0 0) (fun x : ℤ ↦ |(x : ℝ)|), h00]
+      have h2 := congrArg (fun k : ℤ ↦ (k : ℝ)) (sum_abs_Icc (P.X 0))
+      push_cast at h2
+      exact h2
+    calc ∑ e : {x // x ∈ P.Xset 0 0} × Mi, |((e.1 : ℤ) : ℝ)|
+        = ∑ x : {x // x ∈ P.Xset 0 0}, ∑ _m : Mi, |((x : ℤ) : ℝ)| :=
+          Fintype.sum_prod_type _
+      _ = ∑ x : {x // x ∈ P.Xset 0 0}, Bm * |((x : ℤ) : ℝ)| := by
+          simp [sum_const, nsmul_eq_mul, hBm]
+      _ = Bm * ((P.X 0 : ℝ) * (P.X 0 + 1)) := by rw [← mul_sum, hs]
+  -- positivity facts
+  have hL0 : 0 ≤ (P.L0 : ℝ) := Nat.cast_nonneg _
+  have hXc0 : 0 < P.Xc := by
+    unfold Xc
+    have hη : 0 < ((P.n : ℝ) / 2 * P.eta)⁻¹ := by
+      have := etaP_pos P.n P.κ; unfold eta; positivity
+    have hLp : 0 < P.L := by unfold L; exact div_pos hP.mu_pos hP.c1_pos
+    have hN0 : (0 : ℝ) < P.N := by linarith [hP.N_ge]
+    exact mul_pos (pow_pos hη _) (div_pos (mul_pos hN0 (pow_pos hLp _)) hP.hΩ)
+  have hcT0 : 0 < cT := lt_of_lt_of_le hXc0 hT
+  have hJ0 : 0 < (Fintype.card (Fin (P.L0 + 1) × T) : ℝ) := by rw [hJ]; positivity
+  have hC0L0 : P.C0N * P.L0 ≤ P.G := by
+    have : (P.L0 : ℝ) ≤ P.W0N * P.xi * P.om :=
+      Nat.floor_le (by have := hP.W0N_pos; have := hP.xi_pos; have := hP.om_pos; positivity)
+    have h := mul_le_mul_of_nonneg_left this hP.C0N_pos.le
+    calc P.C0N * P.L0 ≤ P.C0N * (P.W0N * P.xi * P.om) := h
+      _ = P.G := by unfold G; ring
+  have hfirst : 0 ≤ Bm * (P.L * P.n / P.D) * ((P.X 0 : ℝ) * (P.X 0 + 1)) := by
+    have : 0 ≤ P.L := by unfold L; exact div_nonneg hP.mu_pos.le hP.c1_pos.le
+    positivity
+  -- `I < J`
+  have hIJ : Fintype.card ({x // x ∈ P.Xset 0 0} × Mi) < Fintype.card (Fin (P.L0 + 1) × T) := by
+    have h1 : (2 * (P.X 0 : ℝ) + 1) * Bm * ((2 + P.n * P.e1) * P.G) ≤
+        ((P.L0 : ℝ) + 1) * cT * (P.G / 2) := by
+      have : ((P.L0 : ℝ) + 1) * cT * (P.C0N * P.L0 / 2) ≤ ((P.L0 : ℝ) + 1) * cT * (P.G / 2) := by
+        gcongr
+      linarith
+    have hI0 : 0 ≤ (2 * (P.X 0 : ℝ) + 1) * Bm := by positivity
+    have h2 : (2 * (P.X 0 : ℝ) + 1) * Bm * (2 * P.G) ≤
+        (2 * (P.X 0 : ℝ) + 1) * Bm * ((2 + P.n * P.e1) * P.G) := by
+      apply mul_le_mul_of_nonneg_left _ hI0
+      have : 0 ≤ P.n * P.e1 * P.G := by positivity
+      nlinarith
+    have : (Fintype.card ({x // x ∈ P.Xset 0 0} × Mi) : ℝ) < Fintype.card (Fin (P.L0 + 1) × T) := by
+      rw [hI, hJ]; nlinarith
+    exact_mod_cast this
+  obtain ⟨p, hp0, hpeq, hpb⟩ := matveev_lemma131 hIJ a P.qw (fun u ↦ exp_pos _)
+  refine ⟨p, hp0, hpeq, ?_⟩
+  rw [← hD] at hpb
+  -- the product of the weights, `∏ q = e^{C₀|T|L₀(L₀+1)/2}`
+  set z : ℝ := P.C0N * (cT * ((P.L0 : ℝ) * (P.L0 + 1) / 2)) with hz
+  have hQ : ∏ u : Fin (P.L0 + 1) × T, P.qw u = exp z := by
+    unfold qw
+    rw [← exp_sum, hz]
+    congr 1
+    rw [← mul_sum, Fintype.sum_prod_type]
+    simp only [sum_const, card_univ, nsmul_eq_mul]
+    rw [← hcT, ← mul_sum, sum_fin_sub]
+  have hq : (∏ u : Fin (P.L0 + 1) × T, P.qw u) ^ (1 / (Fintype.card (Fin (P.L0 + 1) × T) : ℝ)) =
+      exp (P.C0N * P.L0 / 2) := by
+    rw [hQ, ← exp_mul]
+    congr 1
+    rw [hz, hJ]; field_simp
+  -- each factor of `Π`
+  set f : {x // x ∈ P.Xset 0 0} × Mi → ℝ :=
+    fun e ↦ P.L * P.n * |((e.1 : ℤ) : ℝ)| / P.D + 2 * P.G + P.n * P.e1 * P.G
+    with hf
+  have hmax : ∀ e : {x // x ∈ P.Xset 0 0} × Mi,
+      max ((∏ u : Fin (P.L0 + 1) × T, P.qw u) ^ (1 / (Fintype.card (Fin (P.L0 + 1) × T) : ℝ)))
+      (wLen P.qw (a e) ^ (1 / P.D)) ≤ exp (f e) := by
+    intro e
+    have hfe : 2 * P.G ≤ f e := by
+      have : 0 ≤ P.L * P.n * |((e.1 : ℤ) : ℝ)| / P.D := by
+        have : 0 ≤ P.L := by unfold L; exact div_nonneg hP.mu_pos.le hP.c1_pos.le
+        positivity
+      have : 0 ≤ P.n * P.e1 * P.G := by positivity
+      simp only [hf]; linarith
+    refine max_le ?_ ?_
+    · rw [hq]; exact exp_le_exp.mpr (by linarith)
+    · have := ha e
+      have := exp_pos (f e)
+      simp only [hf] at *
+      linarith
+  have hprod : ∏ e : {x // x ∈ P.Xset 0 0} × Mi,
+      max ((∏ u : Fin (P.L0 + 1) × T, P.qw u) ^ (1 / (Fintype.card (Fin (P.L0 + 1) × T) : ℝ)))
+      (wLen P.qw (a e) ^ (1 / P.D)) ≤ exp z := by
+    calc _ ≤ ∏ e : {x // x ∈ P.Xset 0 0} × Mi, exp (f e) :=
+          prod_le_prod₀ (fun e _ ↦ le_max_of_le_left
+            (by rw [hq]; exact (exp_pos _).le)) fun e _ ↦ hmax e
+      _ = exp (∑ e : {x // x ∈ P.Xset 0 0} × Mi, f e) := (exp_sum _ _).symm
+      _ ≤ exp z := by
+          apply exp_le_exp.mpr
+          have hs : ∑ e : {x // x ∈ P.Xset 0 0} × Mi, f e = Bm * (P.L * P.n / P.D) * ((P.X 0 : ℝ) * (P.X 0 + 1)) +
+              (2 * (P.X 0 : ℝ) + 1) * Bm * ((2 + P.n * P.e1) * P.G) := by
+            simp only [hf, sum_add_distrib, sum_const, card_univ, nsmul_eq_mul]
+            rw [← sum_div, ← mul_sum, hsumx]
+            have : (Fintype.card ({x // x ∈ P.Xset 0 0} × Mi) : ℝ) = (2 * P.X 0 + 1) * Bm := hI
+            rw [this]; ring
+          rw [hs]
+          calc _ ≤ ((P.L0 : ℝ) + 1) * cT * (P.C0N * P.L0 / 2) := hnum
+            _ = z := by rw [hz]; ring
+  -- the bracket of (13.1) is `≤ 1`
+  have hbr0 : 0 ≤ (∏ u : Fin (P.L0 + 1) × T, P.qw u)⁻¹ * ∏ e : {x // x ∈ P.Xset 0 0} × Mi, max ((∏ u : Fin (P.L0 + 1) × T, P.qw u) ^
+      (1 / (Fintype.card (Fin (P.L0 + 1) × T) : ℝ))) (wLen P.qw (a e) ^ (1 / P.D)) := by
+    refine mul_nonneg (inv_nonneg.mpr (by rw [hQ]; exact (exp_pos _).le))
+      (prod_nonneg fun e _ ↦ le_max_of_le_left (by rw [hq]; exact (exp_pos _).le))
+  have hbr1 : (∏ u : Fin (P.L0 + 1) × T, P.qw u)⁻¹ * ∏ e : {x // x ∈ P.Xset 0 0} × Mi, max ((∏ u : Fin (P.L0 + 1) × T, P.qw u) ^
+      (1 / (Fintype.card (Fin (P.L0 + 1) × T) : ℝ))) (wLen P.qw (a e) ^ (1 / P.D)) ≤ 1 := by
+    rw [hQ, inv_mul_le_iff₀ (exp_pos _), mul_one]
+    rw [← hQ] at hprod ⊢
+    simpa [hQ] using hprod
+  have hbr := rpow_le_one hbr0 hbr1
+    (show 0 ≤ 1 / ((Fintype.card (Fin (P.L0 + 1) × T) : ℝ) - Fintype.card ({x // x ∈ P.Xset 0 0} × Mi)) by
+      have : ((Fintype.card ({x // x ∈ P.Xset 0 0} × Mi) : ℕ) : ℝ) < Fintype.card (Fin (P.L0 + 1) × T) := by exact_mod_cast hIJ
+      exact div_nonneg zero_le_one (by linarith))
+  -- `√J ≤ e^{(n − ½)ε₁G}` and `|Δ|^{1/(2D)} ≤ e^{0.3ε₁G}`
+  have hsJ : √(Fintype.card (Fin (P.L0 + 1) × T) : ℝ) ≤ exp ((2 * P.n - 1) * y / 2) := by
+    rw [exp_half]
+    apply sqrt_le_sqrt
+    rw [hJ]
+    exact hP.J_le (Nat.cast_nonneg _) hT'
+  have hΔ : |(NumberField.discr K : ℝ)| ^ (1 / (2 * P.D)) ≤ exp (0.3 * y) := by
+    have hΔ0 : 0 < |(NumberField.discr K : ℝ)| := by
+      have := NumberField.discr_ne_zero K
+      positivity
+    rw [rpow_def_of_pos hΔ0]
+    apply exp_le_exp.mpr
+    have := hP.lemma142 α hK hD ha₀ hα ha₀B
+    rw [hy]
+    calc log |(NumberField.discr K : ℝ)| * (1 / (2 * P.D))
+        = log |(NumberField.discr K : ℝ)| / (2 * P.D) := by ring
+      _ ≤ 0.3 * P.e1 * P.G := this
+      _ = 0.3 * (P.e1 * P.G) := by ring
+  calc wLen (fun u ↦ (P.qw u)⁻¹) p ^ (1 / P.D)
+      ≤ √(Fintype.card (Fin (P.L0 + 1) × T) : ℝ) * |(NumberField.discr K : ℝ)| ^ (1 / (2 * P.D)) * 1 := by
+        refine hpb.trans ?_
+        gcongr
+    _ ≤ exp ((2 * P.n - 1) * y / 2) * exp (0.3 * y) * 1 := by
+        gcongr
+    _ ≤ exp (P.n * P.e1 * P.G) := by
+        rw [mul_one, ← exp_add]
+        apply exp_le_exp.mpr
+        rw [hy]
+        have : 0 ≤ P.e1 * P.G := by positivity
+        nlinarith
 
 end MData
 

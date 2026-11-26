@@ -255,8 +255,9 @@ Split into three sub-steps (2026-11-26):
     Lemmas 15.1 and 15.2 only need the coefficient `c` of `ε₁G` to satisfy `c/2 + 0.4 ≤ n` and
     `c/2 + 0.3 ≤ n`, so we prove `c = 2n − 1`.
 * 🔶 **M6c3c — §9 and Lemmas 15.1–15.2.** Split into (plan written 2026-11-26):
-  * ⬜ **M6c3c1 — Lemma 15.2 from the bound (15.5)** (`Matveev/Lemma152.lean`). An abstract
-    system:
+  * ✅ **M6c3c1 — Lemma 15.2 from the bound (15.5)** (`Matveev/Lemma152.lean`, 2026-11-26:
+    `lemma152_numeric`, `lemma152`; only the cited Lemmas 13.1 and 14.1 remain below it). An
+    abstract system:
     * unknowns `Fin (L₀ + 1) × T`, with `X ≤ |T| ≤ X + 1` (`T` plays `𝓛₀`) and weights
       `q(l₀, l) = e^{C₀(L₀−l₀)}`, so `q = e^{C₀L₀/2}`;
     * equations `𝒳₀ × Mi`, with `|Mi| ≤ ((1 + nε₁)C₀ξω)ⁿ/n!` (`Mi` plays `{‖m̃'‖ ≤ M₀}`);
