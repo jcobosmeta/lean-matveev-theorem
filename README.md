@@ -49,6 +49,7 @@ equations like perfect powers in the Fibonacci sequence.
 | Baker Ch. 3 (M5b), C11a: sized algebraic numbers (common denominator + house bound): conjugate and height bounds, closure under `+`, `·`, inverses (`Matveev/Sized.lean`) | ✅ proved |
 | Baker Ch. 3 (M5b), C11b: the parameters `m = 4D+5`, `J = a(m−1)`, `Y_c = (L+1)^{N+1}(L+2)` satisfy the numerical conditions of Lemma 7 and of the integer relation for all large `a` (`Matveev/Baker/Params.lean`, `params_ok`) | ✅ proved |
 | Baker Ch. 3 (M5b), C11c: the main step: if `\|Λ'\| ≤ B^{−C₁}` for `Λ' = σβ₀ + Σ σβ_r ℓ_r − ℓₙ` with sized `β`'s, the logarithms satisfy an integer relation with bounded coefficients (`Matveev/Baker/MainStep.lean`, `main_step`) | ✅ proved |
+| Baker Ch. 3 (M5b), C11d: normalization (divide by a nonzero coefficient), Liouville for sized numbers, and elimination of one logarithm via an integer relation (`Matveev/Baker/Elimination.lean`) | ✅ proved |
 
 See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the proof strategy, milestones, and what Mathlib
 already provides.

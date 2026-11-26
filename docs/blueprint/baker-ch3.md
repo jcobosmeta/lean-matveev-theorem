@@ -335,7 +335,11 @@ little is wasted.
       all `0`. Take `h = ⌈log k + log B⌉` (then `h ≥ log k`, `log B_c, log G_β, H_β ≤ g h`
       and `h ≤ c log B`), `δ' = |Λ'|`; `Hδ`, `Hδ9` hold since `log δ' < −C₁ log B` and the
       required constants are `≤ c · h`. Then `lemma7` + `exists_int_relation`.
-    - **C11d — elimination.** From the relation, `Λ'` is a linear form in one fewer
+    - ✅ **C11d — elimination** (`Matveev/Baker/Elimination.lean`: `Sized.one_le_norm_mul_pow`
+      (`1 ≤ |σx| G^D`), `normalize` (`Λ = σ(−β_j) Λ'`, `β'` sized by `B^{D+1}`),
+      `relation_insertNth`, `eliminate` (`c_j Λ` is a form in the other `n` logarithms, with
+      coefficients `c_j β_{s(k)} − c_{s(k)} β_j` sized by `(δ, 2 max(1, L₀) B)`; eliminating
+      from `Λ` itself rather than from `Λ'` keeps a common denominator). Original plan: from the relation, `Λ'` is a linear form in one fewer
       logarithm: if `bₙ ≠ 0`, substitute `ℓₙ = −(1/bₙ) Σ b_r ℓ_r`; otherwise eliminate an
       `ℓ_{r₀}` with `b_{r₀} ≠ 0`. The new coefficients are sized by `c(L₀) B^{c}` (C11a).
     - **C11e — induction on `n`.** `n = 0`: Liouville for `β₀`. Step: drop any `ℓᵢ = 0`;
