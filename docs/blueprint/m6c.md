@@ -235,10 +235,25 @@ Split into three sub-steps (2026-11-26):
     (`A_j ≤ Ωξ₀(n−1)D ln(e^{n+3}D)`). [M]'s split `(0.25 + 0.05)` does not literally cover
     `½ ln D` when `D` is large, but the total `0.3ε₁G` does: in `ln² D` it compares `0.6` with
     `0.5`.
-* ⬜ **M6c3b — §15 numerics.** These are statements about `MData`:
-  * `M₀ + ‖x‖ + ‖y‖ ≤ γ₀`. This needs `B` large, from (6.2), and `1/A_j ≤ 1.5D ln(eD)` (5.3).
-  * (15.4), (15.7), (15.8), (15.9), and `Π ≤ q^J` via (12.1).
-  * The `e^{ε₁G}` bounds of §12.
+* ✅ **M6c3b — §15 numerics** (2026-11-26, `Matveev/Params15.lean`). `MData.Valid` now also
+  assumes (6.2). Proved:
+  * `W = BN·1.5D ln(eD) ≥ 7` (`Wq_ge`, from (6.2) via `nξ₀(n−1) ≤ C(n)`), and
+    `NL/A_j ≥ 600` for `A_j ≤ Ωξ₀(n−1)D ln(e^{n+3}D)` (`NL_ge`).
+  * **`M₀ + ‖x‖ + ‖y‖ ≤ γ₀`** (`gam0_bound`), given the §15 coordinate bounds.
+  * **(15.4)**: `e^{1.04H} ≤ γ₀/μ` (`exp_H_le`) and `(1.1/√(2πμ))(eγ₀/μ)^μ ≤ 0.01e^G` (`eq154`),
+    since `(eγ₀/μ)^μ = e^{μW₀} = e^G` exactly; `H/e ≤ 0.4ε₁G` (`H_div_e_le`).
+  * The pieces of `I`: `M₀ + n ≤ (1 + nε₁)C₀ξω`, `2X₀ + 1 ≤ 4c₁DW₀ + 3`,
+    `3/(4c₁DW₀) ≤ 1.5ε₂`.
+  * **The ratio of Lemma 15.2** (`pi_ratio_le`), from (12.1b) and `γ ≥ 1`.
+  * **(15.7)** as `J ≤ e^{(2n−1)ε₁G}` (`J_le`), for any `|𝓛₀| ≤ X + 1`.
+
+  Departures from [M] (also in the module docstring):
+  * (15.8) as transcribed, `I ≤ 4c₁DW₀(1 + ¼ε₂)(…)`, is false when `c₁DW₀ε₂` is near `½`. The
+    factor is really `1 + 3/(4c₁DW₀) ≤ 1 + 1.5ε₂`. The ratio of Lemma 15.2 still comes out `≤ 1`
+    by (12.1b): (12.1b) has `(1 + 2ε₂)` and `3nε₁`, which absorb it.
+  * (15.7): [M]'s `e^{(n−0.5)ε₁G}` has margin `0.9` at `n = 2`, `κ = 2` (`0.2` along our route).
+    Lemmas 15.1 and 15.2 only need the coefficient `c` of `ε₁G` to satisfy `c/2 + 0.4 ≤ n` and
+    `c/2 + 0.3 ≤ n`, so we prove `c = 2n − 1`.
 * ⬜ **M6c3c — §9 and Lemmas 15.1–15.2.** Define the coefficients `a_s(l'; x, m̃')` of (9.8) and
   the system (9.9). Then prove Lemma 15.1 (the bound (15.5) on `‖a_s‖`; the exponential part
   needs the heights `h(α, W)` of sets, Lemma 5.4 = [1] Lemma 3.2, elementary, so prove them or

@@ -19,7 +19,8 @@ Blueprint M6c2c. The data `n, κ, D, N, B, Ω` (`MData`) determine the parameter
 Here `C0 n D`, `W0 B D` (of the main theorem) are `C₀(1)`, `W₀(1)`.
 
 The hypotheses (`MData.Valid`) are `n ≥ 2`, `κ ∈ {1, 2}`, `D, N, B ≥ 1`, `Ω > 0`, [M] (5.1)
-and [M] (6.3) (`W₀(1) ≥ 2.25n + 1.5 ln n + 13 + 2 ln D`). Under them we prove the estimates of
+[M] (6.3) (`W₀(1) ≥ 2.25n + 1.5 ln n + 13 + 2 ln D`) and [M] (6.2)
+(`B ≥ 1.98C(n)C₀D/(nξ₀(n − 1))`, used in §15). Under them we prove the estimates of
 §§11–12:
 
 * `G = C₀(1)W₀(1)ξDΩ` (`G_eq`), `1 ≤ γ ≤ N`;
@@ -62,6 +63,7 @@ structure Valid : Prop where
   hΩ : 0 < P.Ω
   h51 : 1 < P.Ω * xi0 P.n P.κ * (P.D / P.N) * log (exp (4 + P.n) * P.D)
   h63 : 2.25 * (P.n : ℝ) + 1.5 * log P.n + 13 + 2 * log P.D ≤ W0 P.B P.D
+  h62 : 1.98 * Cn P.n P.κ * C0 P.n P.D * P.D / (P.n * xi0 (P.n - 1) P.κ) ≤ P.B
 
 noncomputable def eta : ℝ := etaP P.n P.κ
 noncomputable def xi : ℝ := xiP P.n P.κ
