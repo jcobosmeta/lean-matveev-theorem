@@ -331,7 +331,7 @@ lose a constant factor per zero:
   has a factor `R/(R − |z|)`. Combine it with Lemma 16.1 (16.2).
 
 Sub-steps:
-* ⬜ **M6c4a — Lemma 16.1 (16.2)**, elementary. For a symmetric arithmetic progression `𝒳` with
+* ✅ **M6c4a — Lemma 16.1 (16.2)** (`Matveev/Lemma161.lean`, `norm_apP_le`), elementary. For a symmetric arithmetic progression `𝒳` with
   difference `δ`, `P(z) = ∏_{x∈𝒳}(z − x)`, `z` real, `z₀ = max(|z|, ½δ|𝒳|)` and `|ζ| = t > z₀`:
   `|P(z)| ≤ P(z₀) ≤ (z₀/t)^{|𝒳|} P(t) ≤ (z₀/t)^{|𝒳|} |P(ζ)|`. The three steps are:
   1. `|P(w + δ)| ≥ |P(w)|` for `w ≥ −δ/2` (shift by one step). On the last step use
