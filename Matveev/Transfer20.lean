@@ -136,4 +136,76 @@ lemma famCoeff_ne_zero {T : Type*} (L : Option ι → ℕ) (E : T → ι → ℕ
 
 end Family
 
+namespace AuxSetup
+
+variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι] [DecidableEq ι]
+variable (A : AuxSetup K ι)
+
+/-- The `l ∈ 𝓛₀` with `2^{−S}l ∈ L_S`. -/
+def Lcls : Type _ := {l : {l // l ∈ A.L₀} // A.inLs A.P.S l}
+
+noncomputable instance : Fintype A.Lcls := by
+  classical exact Subtype.fintype _
+
+/-- `k(l) = N(2^{−S}l − w_S) ∈ ℤⁿ`. -/
+noncomputable def kS (l : A.Lcls) : ι → ℤ :=
+  kInt (l := ((2 : ℝ) ^ A.P.S)⁻¹ • l.1.1) (v₀ := ((2 : ℝ) ^ A.P.S)⁻¹ • A.v₀) l.2 A.hN
+
+/-- `r = [N 2^{−S}v₀]`. -/
+noncomputable def rS (j : ι) : ℤ :=
+  round (((intLattice ι).relIndex A.lat : ℝ) * (((2 : ℝ) ^ A.P.S)⁻¹ • A.v₀) j)
+
+/-- `θ_j = ℓ_j/N`. -/
+noncomputable def theta (j : ι) : ℂ := A.ℓ j / ((intLattice ι).relIndex A.lat : ℂ)
+
+/-- `k(l) = Nλ + r`. -/
+lemma kS_eq (l : A.Lcls) (j : ι) :
+    (A.kS l j : ℝ) = (intLattice ι).relIndex A.lat * A.lam A.P.S l.1 j + A.rS j := by
+  have h := kInt_spec (l := ((2 : ℝ) ^ A.P.S)⁻¹ • l.1.1) (v₀ := ((2 : ℝ) ^ A.P.S)⁻¹ • A.v₀)
+    l.2 A.hN j
+  have hN0 : ((intLattice ι).relIndex A.lat : ℝ) ≠ 0 := by exact_mod_cast A.hN
+  unfold kS rS
+  rw [← h]
+  unfold shift lam
+  simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  field_simp
+  ring
+
+/-- `λ·ℓ = Σ_j (k_j − r_j)θ_j`. -/
+lemma dot_lam_eq (l : A.Lcls) :
+    A.dot (A.lam A.P.S l.1) = ∑ j, ((A.kS l j - A.rS j : ℤ) : ℂ) * A.theta j := by
+  have hN0 : ((intLattice ι).relIndex A.lat : ℂ) ≠ 0 := by exact_mod_cast A.hN
+  unfold dot theta
+  refine sum_congr rfl fun j _ ↦ ?_
+  have h := A.kS_eq l j
+  have : (A.lam A.P.S l.1 j : ℂ) =
+      ((A.kS l j - A.rS j : ℤ) : ℂ) / ((intLattice ι).relIndex A.lat : ℂ) := by
+    rw [eq_div_iff hN0]
+    have : ((A.kS l j - A.rS j : ℤ) : ℝ) = (intLattice ι).relIndex A.lat * A.lam A.P.S l.1 j := by
+      push_cast; linarith
+    exact_mod_cast (by rw [this]; ring : ((A.lam A.P.S l.1 j : ℝ) *
+      ((intLattice ι).relIndex A.lat : ℝ) : ℝ) = ((A.kS l j - A.rS j : ℤ) : ℝ))
+  rw [this]
+  ring
+
+/-- `l ↦ k(l)` is injective. -/
+lemma kS_injective : Function.Injective A.kS := by
+  intro l l' h
+  have hN0 : ((intLattice ι).relIndex A.lat : ℝ) ≠ 0 := by exact_mod_cast A.hN
+  have hlam : A.lam A.P.S l.1 = A.lam A.P.S l'.1 := by
+    funext j
+    have h1 := A.kS_eq l j
+    have h2 := A.kS_eq l' j
+    rw [congrFun h j] at h1
+    have := h1.symm.trans h2
+    have h3 : ((intLattice ι).relIndex A.lat : ℝ) * A.lam A.P.S l.1 j =
+        ((intLattice ι).relIndex A.lat : ℝ) * A.lam A.P.S l'.1 j := by linarith
+    exact mul_left_cancel₀ hN0 h3
+  have h2S : ((2 : ℝ) ^ A.P.S)⁻¹ ≠ 0 := by positivity
+  have e : ((2 : ℝ) ^ A.P.S)⁻¹ • l.1.1 = ((2 : ℝ) ^ A.P.S)⁻¹ • l'.1.1 := by
+    have := hlam; unfold lam at this; exact sub_left_injective this
+  exact Subtype.ext (Subtype.ext (smul_right_injective _ h2S e))
+
+end AuxSetup
+
 end Matveev
