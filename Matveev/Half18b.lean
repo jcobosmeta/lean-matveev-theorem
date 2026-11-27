@@ -1,5 +1,6 @@
 import Matveev.Half18
 import Matveev.Cited.HeightBaseChange
+import Matveev.SigmaPlace
 
 /-!
 # Bounds for `Φ'_s(x/2, m̃)` in `K_n` ([M] §18)
@@ -197,6 +198,55 @@ theorem Hyp.placeSum_expBH_le (hA : A.Hyp a) (s : ℕ) (y : ℤ) :
     _ = (Module.finrank ℚ B.halfField : ℝ) / A.P.D *
         (1 * (|((2 * y + 1 : ℤ) : ℝ) / 2| * (((2 : ℝ) ^ s)⁻¹ * A.P.L))) := by
         field_simp
+
+
+/-- The embedding `σ' : K_n → ℂ` (the inclusion). -/
+noncomputable abbrev σL : B.halfField →+* ℂ := (B.halfField).val.toRingHom
+
+/-- `|e^{−(x/2)v_s·ℓ}| ≤ e^{expBH(v_{σ'})}`. -/
+lemma Hyp.norm_exp_neg_half_le (hA : A.Hyp a) (s : ℕ) (y : ℤ) :
+    ‖Complex.exp (-(A.dot (A.vs s) * ((((2 * y + 1 : ℤ) : ℝ) / 2 : ℝ) : ℂ)))‖ ≤
+      exp (expBH B a s y (NumberField.place (σL B))) := by
+  rw [Complex.norm_exp]
+  refine exp_le_exp.mpr ?_
+  set c : ℝ := ((2 * y + 1 : ℤ) : ℝ) / 2 with hc
+  have hre : (-(A.dot (A.vs s) * (c : ℂ))).re =
+      ∑ j, (-(c * A.vs s j)) * log ‖A.σ (A.α j)‖ := by
+    unfold dot
+    rw [Complex.neg_re, sum_mul, Complex.re_sum, ← sum_neg_distrib]
+    refine sum_congr rfl fun j _ ↦ ?_
+    have : ((A.vs s j : ℂ) * A.ℓ j * (c : ℂ)).re = A.vs s j * c * (A.ℓ j).re := by
+      simp [Complex.mul_re]; ring
+    rw [this, re_ℓ]; ring
+  rw [hre]
+  unfold expBH
+  simp only [NumberField.place_apply]
+  have hσ : ∀ j, ‖(σL B) (A.ιL B (A.α j))‖ = ‖A.σ (A.α j)‖ := fun j ↦ rfl
+  simp only [hσ]
+  rw [← hc]
+  have h0 : 0 ≤ ∑ j, |c| * (((2 : ℝ) ^ s)⁻¹ * (A.P.L / (2 * a j))) * |log ‖A.σ (A.α j)‖| := by
+    refine sum_nonneg fun j _ ↦ ?_
+    have := A.hP.L_nonneg; have := hA.ha j; positivity
+  linarith
+
+/-- **The place of `σ'`**: `|σ'Φ'_s(x/2, m̃)| ≤ e^{expBH(v_{σ'})}(|f_s(x/2)| + |Δ₀(x/2)|)`. -/
+theorem Hyp.norm_phiHalf_le (hA : A.Hyp a) {s : ℕ} (hs : s < A.P.S) (y : ℤ) (m : ι → ℕ) :
+    ‖(σL B) (A.phiHalf B s y m)‖ ≤ exp (expBH B a s y (NumberField.place (σL B))) *
+      (‖A.fS s m ((((2 * y + 1 : ℤ) : ℝ) / 2 : ℝ) : ℂ)‖ +
+        ‖A.delta0 s m ((((2 * y + 1 : ℤ) : ℝ) / 2 : ℝ) : ℂ)‖) := by
+  set z : ℂ := ((((2 * y + 1 : ℤ) : ℝ) / 2 : ℝ) : ℂ) with hz
+  have hval : (σL B) (A.phiHalf B s y m) = A.strue s m z := by
+    have := A.coe_phiHalf B hs y m
+    rw [show (σL B) (A.phiHalf B s y m) = ((A.phiHalf B s y m : B.halfField) : ℂ) from rfl, this,
+      hz]
+    push_cast; rfl
+  rw [hval]
+  have e : A.strue s m z = Complex.exp (-(A.dot (A.vs s) * z)) * (A.fS s m z + A.delta0 s m z) := by
+    rw [← exp_strue_eq, ← mul_assoc, ← Complex.exp_add, neg_add_cancel, Complex.exp_zero,
+      one_mul]
+  rw [e, norm_mul]
+  exact mul_le_mul (hA.norm_exp_neg_half_le B s y) (norm_add_le _ _) (norm_nonneg _)
+    (exp_pos _).le
 
 end AuxSetup
 
