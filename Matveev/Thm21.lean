@@ -24,7 +24,7 @@ The proof is by strong induction on `n` (`thm21_step`):
   `β_i = α^{Z_i}`, `A'_i = ‖Z_i‖_A`, `r` independent logarithms, so Theorem 2.1 for `r` applies,
   with the constants in `lemma71_numeric`.
 * **Irreducible forms**: `matveev_irreducible` (`Matveev/ReduceField.lean`), from the planned
-  `sorry` `matveev_irreducible_core` over `ℚ(α)` or `ℚ(α, i)` (M6c2–M6c7).
+  `sorry` `matveev_irreducible_main` (`Matveev/Core.lean`), over `ℚ(α)` or `ℚ(α, i)` (M6c7).
 
 Cited: (5.2) (`matveev_prop51`, from [M] Prop. 5.1 = [5] Thm 6.2).
 -/

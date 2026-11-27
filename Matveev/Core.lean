@@ -1,0 +1,64 @@
+import Matveev.Setup7b
+
+/-!
+# Theorem 2.1 in the irreducible case ([M] §§8–20)
+
+Blueprint M6c7b9. `matveev_irreducible_core` follows from the setup (`exists_setup`: the data
+`S : AuxSetup K ι`, `S.Hyp A`, `p ≠ 0`, `‖p‖_𝒬 ≤ e^{nε₁G}`, `|𝓛₀| ≤ X + 1`, `κ_σ = χ`, and
+(17.1) at `(0, 0)`) and `matveev_irreducible_main`.
+
+🔶 `matveev_irreducible_main` is **the planned `sorry`** of M6c7c–f: assume
+`ln|Λ| ≤ −C(n)C₀W₀D²Ω`. Then (12.1) holds (`Valid.lam_bound`), so (17.1) propagates to `Van S n`
+(`vanish_all`, `van_succ_zero`). The small-`ω` case (20.1) is excluded, Prop. 19.2 applies, and
+(20.3) with `g(ν) ≤ ½(4e²)^{n−ν}` contradicts irreducibility.
+-/
+
+open NumberField Height Real Finset
+
+namespace Matveev
+
+/-- 🔶 **The irreducible case from the setup** (planned `sorry`, M6c7c–f; see the module
+docstring). -/
+theorem matveev_irreducible_main {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι]
+    [DecidableEq ι] (S : AuxSetup K ι) (A : ι → ℝ) (hS : S.Hyp A) (hp : S.p ≠ 0)
+    (hLp : log (wLen (fun u ↦ (S.P.qw u)⁻¹) S.p) ≤ S.P.D * (S.P.n * S.P.e1 * S.P.G))
+    (hL₀c : (S.L₀.card : ℝ) ≤ S.P.Xc + 1) (hκ : S.kapSigma = S.P.κ) (h00 : S.Van 0 0)
+    (hind : LinearIndependent ℤ S.ℓ) (hreal : S.P.κ = 1 → ∀ j, (S.ℓ j).im = 0)
+    (hΩ : S.P.Ω = ∏ j, A j)
+    (hL : 0.99 * (Cn S.P.n S.P.κ * C0 S.P.n S.P.D * W0 S.P.B S.P.D * S.P.D ^ 2 * S.P.Ω) ≤
+      S.P.n * (S.P.B * A S.j₀))
+    (hirr : ¬ Reducible S.b A) :
+    -(Cn S.P.n S.P.κ * C0 S.P.n S.P.D * W0 S.P.B S.P.D * S.P.D ^ 2 * S.P.Ω) < log ‖S.Lam‖ := by
+  sorry
+
+/-- **Theorem 2.1 in the irreducible case** for `K` with Masser's discriminant bound (for example
+`K = ℚ(α)`), from `exists_setup` and `matveev_irreducible_main`. The general case is
+`matveev_irreducible` (`Matveev/ReduceField.lean`). -/
+theorem matveev_irreducible_core {K : Type*} [Field K] [NumberField K] (σ : K →+* ℂ)
+    {ι : Type*} [Fintype ι] (α : ι → K) (hdisc : DiscBound K α) (ℓ : ι → ℂ)
+    (hℓ : ∀ j, Complex.exp (ℓ j) = σ (α j)) (hind : LinearIndependent ℤ ℓ)
+    (hreal : chi σ = 1 → ∀ j, (ℓ j).im = 0)
+    (b : ι → ℤ) (A : ι → ℝ) (hA : ∀ j, logHeight₁ (α j) ≤ A j ∧ ‖ℓ j‖ ≤ A j)
+    (j₀ : ι) (hbj₀ : b j₀ ≠ 0) (B : ℝ) (hB1 : 1 ≤ B) (hBw : ∀ j, (|b j| : ℝ) * A j ≤ B * A j₀)
+    (hn : 2 ≤ Fintype.card ι)
+    (hL : 0.99 * (Cn (Fintype.card ι) (chi σ) * C0 (Fintype.card ι) (Module.finrank ℚ K) *
+        W0 B (Module.finrank ℚ K) * (Module.finrank ℚ K : ℝ) ^ 2 * ∏ j, A j) ≤
+        Fintype.card ι * (B * A j₀))
+    (hirr : ¬ Reducible b A) :
+    -(Cn (Fintype.card ι) (chi σ) * C0 (Fintype.card ι) (Module.finrank ℚ K) *
+        W0 B (Module.finrank ℚ K) * (Module.finrank ℚ K : ℝ) ^ 2 * ∏ j, A j)
+      < log ‖∑ j, (b j : ℂ) * ℓ j‖ := by
+  classical
+  obtain ⟨S, hS, hσ, hα, hℓS, hb, hj₀, hPn, hPκ, hPD, hPB, hPΩ, hp, hLp, hL₀c, hκ, h00⟩ :=
+    exists_setup σ α hdisc ℓ hℓ hind hreal b A hA j₀ hbj₀ B hB1 hBw hn hL
+  have hL' : 0.99 * (Cn S.P.n S.P.κ * C0 S.P.n S.P.D * W0 S.P.B S.P.D * S.P.D ^ 2 * S.P.Ω) ≤
+      S.P.n * (S.P.B * A S.j₀) := by
+    rw [hPn, hPκ, hPD, hPB, hPΩ, hj₀]; exact hL
+  have h := matveev_irreducible_main S A hS hp hLp hL₀c hκ h00 (by rw [hℓS]; exact hind)
+    (by rw [hPκ, hℓS]; exact hreal) hPΩ hL' (by rw [hb]; exact hirr)
+  have hLam : S.Lam = ∑ j, (b j : ℂ) * ℓ j := by
+    unfold AuxSetup.Lam; rw [hb, hℓS]
+  rw [hLam, hPn, hPκ, hPD, hPB, hPΩ] at h
+  exact h
+
+end Matveev

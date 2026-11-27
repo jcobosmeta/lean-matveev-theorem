@@ -633,7 +633,7 @@ contradiction with `¬Reducible`. Steps:
 * 7b2 ✅ (`Eq6263.lean`, `eq62_63`) **(6.2) and (6.3)** from (6.1) and (5.2) for the `n − 1`
   logarithms other than `j₀`: `w = W₀ − 2 ln D` has `w − ln w ≥ ln K ≥ T − ln T`, so `w ≥ T`.
 * 7b3 ✅ (`ReduceField.lean`) **`K = ℚ(α)`**: `matveev_irreducible` from
-  `matveev_irreducible_core` (the planned `sorry`, now with `hK : ℚ(α) = K`) over `E = ℚ(α)`.
+  `matveev_irreducible_core` (then with `hK : ℚ(α) = K`, now `DiscBound`) over `E = ℚ(α)`.
   Heights drop by `[E:ℚ]/[K:ℚ]` (cited base change), `χ` can only drop
   (`C(n, 1) ≤ C(n, 2)`), and `C₀, W₀, D²` grow with `D`.
 * 7b4 ✅ (`Setup20.lean`, `exists_valid`) **`MData.Valid`** for `P = (n, χ, D, N, B, A₁⋯Aₙ)`:
@@ -674,13 +674,10 @@ contradiction with `¬Reducible`. Steps:
   `|𝓛₀| ≤ X + 1`, `κ_σ = χ` (`kapSigma_eq_chi`, the multiplicity of the place), `Van 0 0`.
   Pieces: `exists_valid`; `NL_ge` with `A_j ≤ Ωξ₀(n−1)D ln(e^{n+3}D)` ((5.2) on `univ.erase j`);
   `exists_L0` with `Λ = 𝓜ₙ`, `η = P.η ≥ 9 ≥ 2/n`, `L = μ/c₁ > 0`; `initial_aux`; `vanish_zero_base`.
-* 7b9 ⬜ **The core from the setup**: `matveev_irreducible_core` from `exists_setup` and the
+* 7b9 ✅ (`Core.lean`) **The core from the setup**: `matveev_irreducible_core` from `exists_setup` and the
   planned `sorry` `matveev_irreducible_main` (stated for `S`, `A`; it is 7c–7f).
-* 7b ⬜ **The setup.** From the hypotheses of `matveev_irreducible`: WLOG `K = ℚ(α)` (check
-  where `Thm21.lean` stands on this), `P = (n, κ_σ, D, N, B, Ω)` with `MData.Valid` ((5.1) cited,
-  (6.2), (6.3) from the Liouville reduction), `κ_σ = kapSigma` (for `P.κ = chi σ`), `𝓛₀` from
-  `exists_L0`, `p` from `initial_aux`, and `AuxSetup.Hyp`. [1] Lemma 5.1 is cited with real
-  logarithms when `κ = 1`; the core has them (`hreal`, 7b6).
+* 7b ✅ **The setup** = 7b0–7b9. What is left of the core is the planned `sorry`
+  `matveev_irreducible_main` (`Core.lean`), stated for `S : AuxSetup K ι` with `S.Hyp A`.
 * 7c ⬜ **The chain**: `Van 0 0` (`vanish_zero_base`), then `vanish_all` and `van_succ_zero`
   alternately up to `Van S n`.
 * 7d ⬜ **The small-`ω` case** (20.1).

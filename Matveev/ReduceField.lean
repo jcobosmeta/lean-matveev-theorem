@@ -1,4 +1,4 @@
-import Matveev.Thm21Irreducible
+import Matveev.Core
 import Matveev.ConstMono
 import Matveev.Thm21Numerics
 import Matveev.MixedField
