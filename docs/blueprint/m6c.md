@@ -562,11 +562,11 @@ Sub-plan:
   stronger than (12.2) by the factor `2(n+2)/((n+2.1)e^{0.53}) ≥ 1.148` (`Cn_mul_eq`). So M6c5
   assumes `ln|Λ| < −1.14·2^{n+1}((2n+1)/κ + 2)DG` (margin `0.26B` at κ = 2, n = 2). M6c7 gets it
   from the negation of (2.3) via `Cn_mul_eq`.
-* 5e ⬜ **Analysis at `z = x/2`**: `fS_add_delta0_le` with nodes `𝒳_{s,n}` (`δ = 1`), `ρ = R'`,
+* 5e ✅ (`Matveev/Phi185.lean`, with `Div18.lean` and `Eq185.lean` parameter facts) **Analysis at `z = x/2`**: `fS_add_delta0_le` with nodes `𝒳_{s,n}` (`δ = 1`), `ρ = R'`,
   `z₀ = |𝒳_{s,n}|/2`, `r = ¼`. Needs `X_{s+1} ≤ 2X_s` (from `T_{s+1} + 1 ≥ (T_s + 1)/2`), so
   `|x| ≤ 2X_{s+1} − 1 ≤ 2^{n+1}X_s` and `|x/2| ≤ z₀`; and `M_{s+1} = M_{s,n} − T_s`.
-* 5f ⬜ **Numerics (18.5)** with `R'`, and `Δ₂` (with `|x| ≤ z₀ ≤ R'/η`, as in §17).
-* 5g ⬜ **Splitting (18.3)–(18.4)**: `Φ'_s(x/2, m̃) = Σ_δ c_δ ω^δ` with `c_δ ∈ K`, so all `c_δ = 0`. The
+* 5f ✅ (`Hyp.phiHalf_eq_zero`: (18.1), `Φ'_s(x/2, m̃) = 0` in `K_n`) **Numerics (18.5)** with `R'`, and `Δ₂` (with `|x| ≤ z₀ ≤ R'/η`, as in §17).
+* 5g ⬜ (resume here) **Splitting (18.3)–(18.4)**: `Φ'_s(x/2, m̃) = Σ_δ c_δ ω^δ` with `c_δ ∈ K`, so all `c_δ = 0`. The
   `δ = 0` part is the level-`(s+1)` sum with level-`s` binomials. Lemma 3.1 (`lemma31_vanish_prod`)
   converts to the level-`(s+1)` binomials, giving `Φ_{s+1}(x, m̃) = 0`, i.e. (17.1) at `(s+1, 0)`.
 
