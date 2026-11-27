@@ -718,7 +718,7 @@ contradiction with `¬Reducible`. Steps:
     of `Q_K` and the factor `ϑ^{−2^nX_S K}`) gives `x' ∈ [0, X']`. The coefficients `c_k` of
     `P = Σ_K ϑ^{−2^nX_S K} Q_K(Y₀ − 2^nX_S) Y^K` are not all zero (`hpv`: `K(v₀)` carries
     `p(·, v₀) ≠ 0`, and distinct `l` give distinct `K`).
-  * **7e2 ⬜ (19.1)** (`Num191.lean`). Our reduction (2026-11-27), with `u = C₀ω/c₁`,
+  * **7e2 ✅ (19.1)** (`Num191.lean`, `Hyp191.lean`, `Hyp.h191`). Our reduction (2026-11-27), with `u = C₀ω/c₁`,
     `X'_ν + 1 ≥ X'/(n+1)`, `X' ≥ 2^{n+2}DG/(T_S + 1)`, `M'_ν + 1 ≥ M'/(n+1) ≥ 6n³u`,
     `binom(M + k, k) ≥ (M + 1)^k/k!`, `L'_j ≤ 3e³u/n²` (as in 7d) and `L'₀ ≤ W₀ξω`:
     * `ν < n`: `T_S + 1 ≤ 5e³u/n²` (from (20.1) and `2^S ≥ Sarg`), so (19.1) follows from

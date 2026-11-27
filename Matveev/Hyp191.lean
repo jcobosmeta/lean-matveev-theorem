@@ -557,6 +557,140 @@ lemma reduced_eq (A : AuxSetup K ι) :
             rw [← pow_add]; ring_nf
           rw [this]; field_simp
 
+/-- **(19.1), `ν = n`**, as a real inequality. -/
+lemma Hyp.case_eq (hA : A.Hyp a) (hΩ : A.P.Ω = ∏ j, a j) :
+    ((A.P.n + 1).factorial : ℝ) * ∏ i, (A.Lp a i : ℝ) <
+      (A.Xp : ℝ) / ((A.P.n : ℝ) + 1) * (6 * (A.P.n : ℝ) ^ 3 * A.uS) ^ A.P.n /
+        A.P.n.factorial := by
+  have hP := A.hP
+  set n : ℝ := (A.P.n : ℝ) with hndef
+  have hn := hP.n_ge
+  have hu := A.uS_pos
+  have hD := hP.hD
+  have hC := hP.C0N_pos
+  have hΩ0 := hP.hΩ
+  set Q := A.P.W0N * A.P.xi * A.P.om with hQ
+  have hQ0 : 0 < Q := by have := hP.W0N_pos; have := hP.xi_pos; have := hP.om_pos; positivity
+  set w := (A.P.N : ℝ) * A.P.xi / 2 ^ A.P.S with hw
+  have hw0 : 0 < w := by have := hP.N_ge; have := hP.xi_pos; positivity
+  have hprod := hA.prod_univ_Lp_le hΩ
+  have hZ : (A.P.N : ℝ) * (((2 : ℝ) ^ A.P.S)⁻¹ * A.P.L) = w * A.uS := by
+    rw [hw, L_eq_xi_uS]; field_simp
+  rw [hZ] at hprod
+  have hred := A.reduced_eq
+  rw [← hndef, ← hw] at hred
+  have hX := A.Xp_mul_ge
+  have hG : A.P.G = A.P.C0N * Q := by unfold MData.G; rw [hQ]; ring
+  set T := (A.P.T A.P.S : ℝ) + 1 with hT
+  have hT0 : 0 < T := by positivity
+  have hf1 : (0 : ℝ) < (A.P.n + 1).factorial := by exact_mod_cast Nat.factorial_pos _
+  have hf2 : (0 : ℝ) < A.P.n.factorial := by exact_mod_cast Nat.factorial_pos _
+  have hn1 : 0 < n + 1 := by linarith
+  set F := (n + 1) * A.P.n.factorial * T * A.P.Ω with hF
+  have hF0 : 0 < F := by positivity
+  have hQu : 0 < Q * A.uS ^ A.P.n := by positivity
+  -- multiply by `F/(Q uⁿ)`
+  have h1 : ((A.P.n + 1).factorial : ℝ) * ∏ i, (A.Lp a i : ℝ) ≤
+      ((A.P.n + 1).factorial : ℝ) * (Q * (w * A.uS) ^ A.P.n / A.P.Ω) :=
+    mul_le_mul_of_nonneg_left hprod hf1.le
+  have h2 : ((A.P.n + 1).factorial : ℝ) * (Q * (w * A.uS) ^ A.P.n / A.P.Ω) =
+      (((A.P.n + 1).factorial : ℝ) * A.P.n.factorial * (n + 1) * T * w ^ A.P.n) *
+        (Q * A.uS ^ A.P.n) / F := by
+    rw [hF, mul_pow]; field_simp
+  have h3 : (((A.P.n + 1).factorial : ℝ) * A.P.n.factorial * (n + 1) * T * w ^ A.P.n) *
+        (Q * A.uS ^ A.P.n) / F <
+      (2 ^ (A.P.n + 2) * A.P.D * A.P.C0N * A.P.Ω * (6 * n ^ 3) ^ A.P.n) *
+        (Q * A.uS ^ A.P.n) / F := by
+    rw [div_lt_div_iff_of_pos_right hF0]
+    exact mul_lt_mul_of_pos_right hred hQu
+  have h4 : (2 ^ (A.P.n + 2) * A.P.D * A.P.C0N * A.P.Ω * (6 * n ^ 3) ^ A.P.n) *
+        (Q * A.uS ^ A.P.n) / F ≤
+      (A.Xp : ℝ) / (n + 1) * (6 * n ^ 3 * A.uS) ^ A.P.n / A.P.n.factorial := by
+    have hXT : 2 ^ (A.P.n + 2) * A.P.D * A.P.C0N * Q ≤ (A.Xp : ℝ) * T := by
+      calc 2 ^ (A.P.n + 2) * A.P.D * A.P.C0N * Q = 2 ^ (A.P.n + 2) * A.P.D * A.P.G := by
+            rw [hG]; ring
+        _ ≤ _ := hX
+    have e1 : (2 ^ (A.P.n + 2) * A.P.D * A.P.C0N * A.P.Ω * (6 * n ^ 3) ^ A.P.n) *
+        (Q * A.uS ^ A.P.n) / F = (2 ^ (A.P.n + 2) * A.P.D * A.P.C0N * Q) *
+          ((6 * n ^ 3 * A.uS) ^ A.P.n / ((n + 1) * A.P.n.factorial * T)) := by
+      rw [hF]; simp only [mul_pow]; field_simp
+    have e2 : (A.Xp : ℝ) / (n + 1) * (6 * n ^ 3 * A.uS) ^ A.P.n / A.P.n.factorial =
+        ((A.Xp : ℝ) * T) * ((6 * n ^ 3 * A.uS) ^ A.P.n / ((n + 1) * A.P.n.factorial * T)) := by
+      simp only [mul_pow]; field_simp
+    rw [e1, e2]
+    exact mul_le_mul_of_nonneg_right hXT (by positivity)
+  linarith
+
+/-- **(19.1)** ([M] §20), for the data `X'_ν = ⌊X'/(n+1)⌋`, `M'_ν = ⌊M'/(n+1)⌋` and the box `L'`,
+under (20.1). -/
+theorem Hyp.h191 (hA : A.Hyp a) (hΩ : A.P.Ω = ∏ j, a j)
+    (h201 : exp (-3) * (A.P.n : ℝ) ^ 2 * A.P.c1 / 3 ≤ A.P.C0N * A.P.om) :
+    ∀ ν ≤ Fintype.card ι, ∀ S : Finset (Option ι), S.card = ν + 1 →
+      (ν + 1).factorial * ∏ i ∈ S, A.Lp a i <
+        (A.Xp / (Fintype.card ι + 1) + 1) *
+          (A.Mp / (Fintype.card ι + 1) + ν + 1 - (if ν = Fintype.card ι then 1 else 0)).choose
+            (ν + 1 - (if ν = Fintype.card ι then 1 else 0)) := by
+  intro ν hν S hS
+  rw [← hA.hn] at hν ⊢
+  set q := A.Xp / (A.P.n + 1) with hq
+  set r := A.Mp / (A.P.n + 1) with hr
+  have hP := A.hP
+  have hn := hP.n_ge
+  have hu := A.uS_pos
+  have hn1 : 0 < A.P.n + 1 := by omega
+  have hqR : (A.Xp : ℝ) / ((A.P.n : ℝ) + 1) ≤ (q : ℝ) + 1 := by
+    have := natCast_div_le_add_one A.Xp (A.P.n + 1) hn1; push_cast at this; exact this
+  have hrR : 6 * (A.P.n : ℝ) ^ 3 * A.uS ≤ (r : ℝ) + 1 := by
+    have := natCast_div_le_add_one A.Mp (A.P.n + 1) hn1; push_cast at this
+    exact A.Mp_div_ge.trans this
+  have hX0 : 0 ≤ (A.Xp : ℝ) / ((A.P.n : ℝ) + 1) := by positivity
+  rcases Nat.lt_or_ge ν A.P.n with hlt | hge
+  · -- `ν < n`
+    rw [if_neg (by omega), Nat.sub_zero, Nat.sub_zero]
+    have hc := hA.case_lt h201 hlt S hS
+    have hch : ((r : ℝ) + 1) ^ (ν + 1) / (ν + 1).factorial ≤
+        ((r + ν + 1).choose (ν + 1) : ℝ) := by
+      have := Nat.pow_le_choose (α := ℝ) (ν + 1) (r + ν + 1)
+      rwa [show r + ν + 1 + 1 - (ν + 1) = r + 1 by
+        rw [show r + ν + 1 + 1 = (r + 1) + (ν + 1) by ring, Nat.add_sub_cancel],
+        Nat.cast_add, Nat.cast_one] at this
+    have hpow : (6 * (A.P.n : ℝ) ^ 3 * A.uS) ^ (ν + 1) ≤ ((r : ℝ) + 1) ^ (ν + 1) :=
+      pow_le_pow_left₀ (by positivity) hrR _
+    have hf : (0 : ℝ) < (ν + 1).factorial := by exact_mod_cast Nat.factorial_pos _
+    have key : ((ν + 1).factorial : ℝ) * ∏ i ∈ S, (A.Lp a i : ℝ) <
+        ((q : ℝ) + 1) * ((r + ν + 1).choose (ν + 1) : ℝ) := by
+      calc ((ν + 1).factorial : ℝ) * ∏ i ∈ S, (A.Lp a i : ℝ)
+          < (A.Xp : ℝ) / ((A.P.n : ℝ) + 1) * (6 * (A.P.n : ℝ) ^ 3 * A.uS) ^ (ν + 1) /
+              (ν + 1).factorial := hc
+        _ = (A.Xp : ℝ) / ((A.P.n : ℝ) + 1) *
+              ((6 * (A.P.n : ℝ) ^ 3 * A.uS) ^ (ν + 1) / (ν + 1).factorial) := by ring
+        _ ≤ ((q : ℝ) + 1) * (((r : ℝ) + 1) ^ (ν + 1) / (ν + 1).factorial) := by gcongr
+        _ ≤ ((q : ℝ) + 1) * ((r + ν + 1).choose (ν + 1) : ℝ) := by gcongr
+    exact_mod_cast key
+  · -- `ν = n`: `S` is everything
+    obtain rfl : ν = A.P.n := by omega
+    rw [if_pos rfl, Nat.add_sub_cancel, Nat.add_sub_cancel]
+    have hSu : S = univ := by
+      apply eq_univ_of_card
+      rw [hS, Fintype.card_option, ← hA.hn]
+    rw [hSu]
+    have hc := hA.case_eq hΩ
+    have hch : ((r : ℝ) + 1) ^ A.P.n / A.P.n.factorial ≤ ((r + A.P.n).choose A.P.n : ℝ) := by
+      have := Nat.pow_le_choose (α := ℝ) A.P.n (r + A.P.n)
+      rwa [show r + A.P.n + 1 - A.P.n = r + 1 by
+        rw [show r + A.P.n + 1 = (r + 1) + A.P.n by ring, Nat.add_sub_cancel],
+        Nat.cast_add, Nat.cast_one] at this
+    have hpow : (6 * (A.P.n : ℝ) ^ 3 * A.uS) ^ A.P.n ≤ ((r : ℝ) + 1) ^ A.P.n :=
+      pow_le_pow_left₀ (by positivity) hrR _
+    have key : ((A.P.n + 1).factorial : ℝ) * ∏ i, (A.Lp a i : ℝ) <
+        ((q : ℝ) + 1) * ((r + A.P.n).choose A.P.n : ℝ) := by
+      calc ((A.P.n + 1).factorial : ℝ) * ∏ i, (A.Lp a i : ℝ)
+          < (A.Xp : ℝ) / ((A.P.n : ℝ) + 1) * (6 * (A.P.n : ℝ) ^ 3 * A.uS) ^ A.P.n / A.P.n.factorial := hc
+        _ = (A.Xp : ℝ) / ((A.P.n : ℝ) + 1) * ((6 * (A.P.n : ℝ) ^ 3 * A.uS) ^ A.P.n / A.P.n.factorial) := by ring
+        _ ≤ ((q : ℝ) + 1) * (((r : ℝ) + 1) ^ A.P.n / A.P.n.factorial) := by gcongr
+        _ ≤ ((q : ℝ) + 1) * ((r + A.P.n).choose A.P.n : ℝ) := by gcongr
+    exact_mod_cast key
+
 end AuxSetup
 
 end Matveev
