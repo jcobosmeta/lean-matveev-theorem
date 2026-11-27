@@ -67,7 +67,7 @@ theorem matveev_irreducible_K {K : Type*} [Field K] [NumberField K] (σ : K →+
       < log ‖∑ j, (b j : ℂ) * ℓ j‖ := by
   by_cases hχ : chi σ = 1
   swap
-  · exact matveev_irreducible_core σ α hK ℓ hℓ hind (fun h ↦ absurd h hχ) b A hA j₀ hbj₀ B hB1
+  · exact matveev_irreducible_core σ α (discBound_of_adjoin α hK) ℓ hℓ hind (fun h ↦ absurd h hχ) b A hA j₀ hbj₀ B hB1
       hBw hn hL hirr
   have hσr : ∀ x, (σ x).im = 0 := by
     unfold chi at hχ
@@ -156,7 +156,7 @@ theorem matveev_irreducible_K {K : Type*} [Field K] [NumberField K] (σ : K →+
     · rw [hIm, Complex.im_sum]
       refine Finset.sum_eq_zero fun j _ ↦ ?_
       rw [hℓ'def]; simp
-  have := matveev_irreducible_core σ α' hK' ℓ' hℓ' hind' (fun _ j ↦ by rw [hℓ'def]; simp) b A hA'
+  have := matveev_irreducible_core σ α' (discBound_of_adjoin α' hK') ℓ' hℓ' hind' (fun _ j ↦ by rw [hℓ'def]; simp) b A hA'
     j₀ hbj₀ B hB1 hBw hn hL hirr
   rw [hΛ'] at this
   exact this

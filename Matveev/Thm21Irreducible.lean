@@ -1,4 +1,5 @@
 import Matveev.MatveevConstants
+import Matveev.DiscBound
 import Mathlib.LinearAlgebra.LinearIndependent.Defs
 
 /-!
@@ -14,7 +15,8 @@ by induction (Lemma 7.1, `Matveev/Thm21.lean`).
 auxiliary functions, Siegel's lemma, extrapolation, division of the argument and the zero
 estimate, [M] §§8–20). Its hypotheses are what the reductions of `Matveev/Thm21.lean` provide:
 
-* `K = ℚ(α)` (`Matveev/ReduceField.lean` reduces to it);
+* Masser's discriminant bound (`DiscBound`, [M] Lemma 14.1), which holds for `K = ℚ(α)`
+  (`Matveev/ReduceField.lean` reduces to it);
 * real logarithms when `χ = 1` ([M] §3; `Matveev/RealLogs.lean` reduces to it);
 * `n ≥ 2` and `b_{j₀} ≠ 0`;
 * the Liouville reduction `0.99·C(n) C₀ W₀ D² Ω ≤ n B A_{j₀}` ([M]'s (6.1); it gives (6.2) and
@@ -36,8 +38,7 @@ def Reducible {ι : Type*} [Fintype ι] (b : ι → ℤ) (A : ι → ℝ) : Prop
 /-- 🔶 **Theorem 2.1 in the irreducible case, for `K = ℚ(α)`** (planned `sorry`, M6c2–M6c7; see
 the module docstring). The general case is `matveev_irreducible` (`Matveev/ReduceField.lean`). -/
 theorem matveev_irreducible_core {K : Type*} [Field K] [NumberField K] (σ : K →+* ℂ)
-    {ι : Type*} [Fintype ι] (α : ι → K) (hK : IntermediateField.adjoin ℚ (Set.range α) = ⊤)
-    (ℓ : ι → ℂ)
+    {ι : Type*} [Fintype ι] (α : ι → K) (hdisc : DiscBound K α) (ℓ : ι → ℂ)
     (hℓ : ∀ j, Complex.exp (ℓ j) = σ (α j)) (hind : LinearIndependent ℤ ℓ)
     (hreal : chi σ = 1 → ∀ j, (ℓ j).im = 0)
     (b : ι → ℤ) (A : ι → ℝ) (hA : ∀ j, logHeight₁ (α j) ≤ A j ∧ ‖ℓ j‖ ≤ A j)

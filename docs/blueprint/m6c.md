@@ -649,6 +649,27 @@ contradiction with `¬Reducible`. Steps:
   for `n − 1` (needs the induction hypothesis, as in `lemma71`). `|m*|` is bounded by the cited
   small relations (21.5), and the slack is `C(n) ≥ 4e²C(n − 1)` and `A_{j₁} ≥ π`, against
   `ln B' ≤ ln B + O(ln Ω)`. The numerics are still to be checked.
+* 7b6 ⬜ **Avoiding the §3 gap** (decided 2026-11-27, replaces the plan for
+  `matveev_real_dependent`). The elimination above loses too much: the relation from (21.5) has
+  `ln X ≈ (n/2) ln(nD³ln²(eD))`, against a slack of only `4e²π W₀(B)`, so it fails for large `n`
+  (`n ≳ 120` with huge `D`). The contract never needs `χ = 1` with non-real logarithms:
+  * the real contract assumes `σα_i > 0`, so its logarithms are real;
+  * for the complex contract with real `σ`, `|Λ| < 1/3` forces `1 + Λ > 0`, and then
+    `α'_i = ±α_i > 0` gives the same `Λ` with real logarithms `ln|σα_i|` (or `|Λ| > 1` when the
+    sign is `−1`). So it follows from the real contract (`CReal n ≤ C n`, `ln B ≤ ln(nB)`).
+
+  So the internal Theorem 2.1 (and 2.2, Cor. 2.3) get the hypothesis
+  `hreal : chi σ = 1 → ∀ j, (ℓ j).im = 0`. The only remaining case of the reduction to `ℚ(α)` is
+  **mixed**: `σ(K) ⊄ ℝ`, `σ(ℚ(α)) ⊆ ℝ`, some `ℓ_j` non-real. There we use
+  `F = ℚ(σα, i) ⊆ ℂ` instead of `ℚ(α)`. Then `χ_F = 2`, and `[F:ℚ] ≤ 2[ℚ(α):ℚ] ≤ D`
+  (`[K:ℚ(α)] ≥ 2`). The heights over `F` are at most those over `K`. Masser's bound (14.1)
+  holds for `F` since `F = ℚ(α, i)` and `h(i) = 0`. Steps:
+  * 7b6a ✅ (`DiscBound.lean`) the core takes a discriminant bound `hdisc` (Lemma 14.1 for the given `a`) in place of
+    `hK : ℚ(α) = K` (only `lemma142` uses `hK`, through `masser_discr`); `hdisc` from a generating
+    family whose extra members have height `0`.
+  * 7b6b ⬜ `hreal` in `Thm21Fin`, `matveev_thm21`, Theorems 2.2 and Cor. 2.3, and the complex
+    contract for real `σ` from the real contract.
+  * 7b6c ⬜ the mixed case over `F`; delete `RealLogs.lean` and `matveev_real_dependent`.
 * 7b ⬜ **The setup.** From the hypotheses of `matveev_irreducible`: WLOG `K = ℚ(α)` (check
   where `Thm21.lean` stands on this), `P = (n, κ_σ, D, N, B, Ω)` with `MData.Valid` ((5.1) cited,
   (6.2), (6.3) from the Liouville reduction), `κ_σ = kapSigma` (for `P.κ = chi σ`), `𝓛₀` from

@@ -1,5 +1,5 @@
 import Matveev.Params
-import Matveev.Cited.Masser
+import Matveev.DiscBound
 
 /-!
 # [M] Lemma 14.2: the discriminant is small
@@ -104,14 +104,14 @@ theorem Valid.lemma142_numeric (hP : P.Valid) {a : ℝ}
     _ ≤ X * (0.15 * (C0 P.n P.D * W0 P.B P.D)) := by gcongr
     _ = 0.15 * X * (C0 P.n P.D * W0 P.B P.D) := by ring
 
-/-- **[M] Lemma 14.2**: `(1/(2D)) ln|Δ(K)| ≤ 0.3ε₁G` for `K = ℚ(α₁, …, αₙ)`, given
-`D h(α_j) ≤ a ≤ Ωξ₀(n − 1)D ln(e^{n+3}D)`. -/
+/-- **[M] Lemma 14.2**: `(1/(2D)) ln|Δ(K)| ≤ 0.3ε₁G`, given Lemma 14.1 (`DiscBound`, for example
+`K = ℚ(α)`) and `D h(α_j) ≤ a ≤ Ωξ₀(n − 1)D ln(e^{n+3}D)`. -/
 theorem Valid.lemma142 (hP : P.Valid) {K : Type*} [Field K] [NumberField K] {ι : Type*}
-    [Fintype ι] (α : ι → K) (hK : IntermediateField.adjoin ℚ (Set.range α) = ⊤)
+    [Fintype ι] (α : ι → K) (hdisc : DiscBound K α)
     (hD : P.D = Module.finrank ℚ K) {a : ℝ} (ha0 : 0 ≤ a) (ha : ∀ j, logHeight₁ (α j) ≤ a)
     (haB : a ≤ P.Ω * xi0 (P.n - 1) P.κ * P.D * log (exp ((P.n : ℝ) + 3) * P.D)) :
     log |(discr K : ℝ)| / (2 * P.D) ≤ 0.3 * P.e1 * P.G := by
-  have hM := masser_discr α hK ha
+  have hM := hdisc a ha0 ha
   rw [← hD] at hM
   have hN := hP.lemma142_numeric haB
   have hD0 : 0 < P.D := by linarith [hP.hD]

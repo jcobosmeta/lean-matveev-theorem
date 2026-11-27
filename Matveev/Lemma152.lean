@@ -234,9 +234,9 @@ set_option maxHeartbeats 1000000 in -- a long assembly of explicit estimates
 `Fin (L₀ + 1) × T` with `X ≤ |T| ≤ X + 1`, the weights are (15.1), and the equations are
 indexed by `𝒳₀ × Mi` with `|Mi| ≤ ((1 + nε₁)C₀ξω)ⁿ/n!`. If the coefficient vectors satisfy
 (15.5), `‖a_{x,m}‖_{𝒬'} ≤ 0.02 exp((1/D)Ln|x| + 2G + nε₁G)`, then there is a nonzero solution
-with `‖p‖_𝒬 ≤ e^{nε₁G}`. Here `K = ℚ(α₁, …, αₙ)` (for the discriminant, Lemma 14.2). -/
+with `‖p‖_𝒬 ≤ e^{nε₁G}`. The discriminant enters through `DiscBound K α` (Lemma 14.2). -/
 theorem Valid.lemma152 (hP : P.Valid) {K : Type*} [Field K] [NumberField K] {ι : Type*}
-    [Fintype ι] (α : ι → K) (hK : IntermediateField.adjoin ℚ (Set.range α) = ⊤)
+    [Fintype ι] (α : ι → K) (hdisc : DiscBound K α)
     (hD : P.D = Module.finrank ℚ K) {a₀ : ℝ} (ha₀ : 0 ≤ a₀)
     (hα : ∀ j, Height.logHeight₁ (α j) ≤ a₀)
     (ha₀B : a₀ ≤ P.Ω * xi0 (P.n - 1) P.κ * P.D * log (exp ((P.n : ℝ) + 3) * P.D))
@@ -402,7 +402,7 @@ theorem Valid.lemma152 (hP : P.Valid) {K : Type*} [Field K] [NumberField K] {ι 
       positivity
     rw [rpow_def_of_pos hΔ0]
     apply exp_le_exp.mpr
-    have := hP.lemma142 α hK hD ha₀ hα ha₀B
+    have := hP.lemma142 α hdisc hD ha₀ hα ha₀B
     rw [hy]
     calc log |(NumberField.discr K : ℝ)| * (1 / (2 * P.D))
         = log |(NumberField.discr K : ℝ)| / (2 * P.D) := by ring

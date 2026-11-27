@@ -52,7 +52,7 @@ variable {P : MData}
 `p` of the system (9.9) with `‖p‖_𝒬 ≤ e^{nε₁G}`. -/
 theorem Valid.initial_aux (hP : P.Valid) {K : Type*} [Field K] [NumberField K] {σ : K →+* ℂ}
     {ι : Type*} [Fintype ι] [DecidableEq ι] {α : ι → K} {ℓ : ι → ℂ}
-    (hK : IntermediateField.adjoin ℚ (Set.range α) = ⊤)
+    (hdisc : DiscBound K α)
     (hD : P.D = Module.finrank ℚ K) (hn : P.n = Fintype.card ι)
     (hN : (intLattice ι).relIndex (fracMult σ α ℓ) ≠ 0)
     (hNdef : P.N = (intLattice ι).relIndex (fracMult σ α ℓ)) (hα : ∀ j, α j ≠ 0)
@@ -84,7 +84,7 @@ theorem Valid.initial_aux (hP : P.Valid) {K : Type*} [Field K] [NumberField K] {
       0.02 * exp (P.L * P.n * |((e.1 : ℤ) : ℝ)| / P.D + 2 * P.G + P.n * P.e1 * P.G) :=
     fun e ↦ hP.lemma151 hD hn hN hNdef hα hA hAh hA53 hA600 hb h𝓛 hne hbox hcard' e.1 e.1.2
       e.2.1 (mem_MsetI.mp e.2.2)
-  obtain ⟨p, hp0, hpeq, hpb⟩ := hP.lemma152 α hK hD ha₀ (fun j ↦ (hAh j).trans (hAa j)) ha₀B
+  obtain ⟨p, hp0, hpeq, hpb⟩ := hP.lemma152 α hdisc hD ha₀ (fun j ↦ (hAh j).trans (hAa j)) ha₀B
     hT hT' hMi a hbound
   refine ⟨p, hp0, fun x hx m hm ↦ ?_, hpb⟩
   exact hpeq (⟨x, hx⟩, ⟨m, mem_MsetI.mpr hm⟩)
