@@ -729,8 +729,13 @@ contradiction with `¬Reducible`. Steps:
       `(n+1)!n!(n+1)(n+4)(2e³)ⁿξ₀(n) < 2^{n+2}C₀6ⁿn^{5n}` (margin 1.39 at `n = 2`).
       If `T_S ≥ 1`: `T_S + 1 ≤ 2·2^{−S}ξu` and `γ ≤ N`, `c₁ ≥ 2(n+1)`; then
       `(n+1)!n!(2e³)^{n+1} < 2^{n+2}6ⁿn^{5n+2}` (margin 3 at `n = 2`).
-  * **7e3 ⬜ (19.4)–(19.6)**: `|Σ b_jθ_j| = |Λ|/N < 2π/(X' + 1)` (from `ln|Λ| ≤ −T`),
-    `L'_j < M'₀ + 1` (20.2), `M'_n + n < n(n + 1)L₀`.
+  * **7e3 ✅ (19.4)–(19.6)** (`Hyp194.lean`: `h194`, `Hyp.h195`, `h196`):
+    - (19.4): `Σ b_jθ_j = Λ/N`, so `|Σ b_jθ_j| ≤ |Λ|`. `Valid.lam_bound` gives `|Λ| < e^{−z}`,
+      `z = 2^{n+1}DG` (the factor `1.14((2n+1)/κ + 2) ≥ 1`). `X_S ≤ 2DG + 1`, so with `DG ≥ G ≥ μ ≥ 10⁴`,
+      `X' + 1 ≤ 2z + 2^{n+1} + 1 ≤ 3z`, and `3z e^{−z} ≤ 3z/(1 + z) < 3 < 2π`.
+    - (19.5): `L'_j ≤ 3e³u/n² ≤ 6n³u ≤ M'/(n+1)` (`e³ < 20.1 ≤ 2n⁵`), so `L'_j ≤ ⌊M'/(n+1)⌋`.
+    - (19.6): `M' ≤ M₀ ≤ μ = C₀ξω < 2W₀ξω` (`half_C0N_lt`), `L₀ > W₀ξω − 1`, `μ ≥ 10⁴`, so
+      `⌊M'/(n+1)⌋ + n ≤ μ/3 + n < 3n(μ/2 − 1) ≤ n(n+1)L₀`.
   * **7e4 ⬜** `matveev_prop192` gives `ν < n`, `Z`, and (19.7) or (19.8).
 * 7f ⬜ **(20.3)** with `g(ν) ≤ ½(4e²)^{n−ν}`, so the form is `Reducible`: a contradiction.
 
