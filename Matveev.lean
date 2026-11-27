@@ -105,6 +105,7 @@ import Matveev.JetNodes
 import Matveev.PlaceBounds
 import Matveev.SigmaPlace
 import Matveev.ZeroTestS
+import Matveev.AssembleY
 import Matveev.JetCalc
 import Matveev.Thm22Indep
 import Matveev.LiouvilleForm
