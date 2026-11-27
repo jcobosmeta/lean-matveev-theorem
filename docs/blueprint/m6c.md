@@ -460,6 +460,8 @@ Sub-steps:
      * `max_u v(δ_u) ≥ 1` at every place (the term `l = v₀` has `λ = 0`), so the `σ` copies of
        the general bound can be dropped.
   7. Plan (2026-11-27) for the assembly at `σ`:
+     * ✅ 7a (`Matveev/SigmaPlace.lean`: `norm_sigma_phiS_le`, `norm_delta0_le`) and 7b (`Matveev/ZeroTestS.lean`:
+       `Hyp.phiS_eq_zero`, the zero test over all places with `κ_σ = kapSigma`). Left: 7c, the numerics.
      * 7a: `σ(Φ_s(z)) = strue(z)` and `e^{z v_s·ℓ}strue(z) = f_s(z) + Δ₀`, with
        `Δ₀ = Σ_u term_u e^{z v_s·ℓ}(e^{zλ·ℓ} − e^{zβ})`. So
        `|σΦ| ≤ |e^{−z v_s·ℓ}|(|f_s(z)| + |Δ₀|)`, and `ln|e^{−z v_s·ℓ}| = −z Σ_j v_{s,j} ln|σα_j| ≤ expB(v_σ)`.
