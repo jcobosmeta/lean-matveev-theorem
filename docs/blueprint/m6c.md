@@ -446,6 +446,18 @@ Sub-steps:
   5. ✅ (`Matveev/JetNodes.lean`: `norm_jet_psi_le`, with `errX` = `e^{2|x|2^{−s}L/η}We^W`, `W = |x|(L/a_{j₀})|Λ|`; the jets of `f_s` then follow by `norm_jet_fS_le`) **Jets at the nodes**: `jet_psi_eq_diff`, (17.4) and Lemma 8.3 (`d₀Σ… ≤ 0.01e^G`) give
      `E ≤ e^{c·ε₁G}|Λ|` times the polynomial-part bound.
   6. ⬜ **Places `σ > κ`** for general `s`: (13.3), Lemma 15.1 for integer `z`, `‖p‖`.
+     Plan (2026-11-27). Write `coeffS s z m u = k_u δ_u`, with `k_u ∈ ℤ` and `δ_u = ᾱ^{zλ_u}`.
+     * 6a: `|k_u|q_u ≤ c` for `|z| ≤ R_{s,ν}` (the integer-point form of `norm_Kc_qpol_le`).
+     * 6b: per place `v`: arch `v(Φ) ≤ max_u v(δ_u) · c · √J · wArch(q⁻¹, v, p)`
+       (`sum_le_sqrt_card_mul`); nonarch `v(Φ) ≤ max_u v(δ_u) · max_u v(p_u)` (`v(k_u) ≤ 1`).
+     * 6c: **the exponential part per place**, exactly as in (15.6):
+       `log v(δ_u) = Σ_j zλ_{u,j} log v(α_j) ≤ Σ_j R_j|log v(α_j)| − Σ_j z v_{s,j} log v(α_j)`, with
+       `R_j = |z|2^{−s}L/(2a_j)`. Summed over all places this is `≤ n|z|2^{−s}L` (product formula
+       for the `v_s` part, `placeSum_abs_log` for the rest). At `σ` the `−v_s` term is
+       `−Re(z v_s·ℓ)` and cancels the factor `e^{z v_s·ℓ}` of `f_s`. Do **not** go through
+       `logHeight` here: dropping the cancellation costs `½n|z|2^{−s}L`, and (17.7) has no room.
+     * `max_u v(δ_u) ≥ 1` at every place (the term `l = v₀` has `λ = 0`), so the `σ` copies of
+       the general bound can be dropped.
   7. ⬜ **(17.7) and `Δ₂`** numerics: `ln(8|J₁|) < 0` and the `Δ₂` term small by the negation of
      (2.3) (`delta2_numeric`). Output: `∏_σ |Φ_s(z, m̃')|_σ < 1`, input to M6c4f.
 * ⬜ **M6c4f — the induction step** `(s, ν) → (s, ν + 1)`, (17.1).
