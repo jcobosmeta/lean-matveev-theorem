@@ -553,7 +553,7 @@ Sub-plan:
     `X² − σ(ϑ_j)` at most doubles the degree);
   * 5d3 ✅ (`Matveev/HalfField.lean`: `HalfData`, `halfField`, `finrank_halfField_le`, `exists_half`, `log_half`): `ω_λ = ∏_j ω_{e_j}^{μ_j} ∈ L` for `λ = Σ μ_j e_j ∈ 𝓜ₙ`, and at every place `w` of `L`,
     `ln w(ω_λ) = ½ Σ_i λ_i ln w(α_i)` (from `ω_λ² = σ(ᾱ^λ)`);
-  * 5d4 ⬜ (resume here): the element `Φ'_s(x/2, m̃) ∈ L` with `σ'(Φ') = strue s m (x/2)`, its
+  * 5d4 ✅ (`Matveev/Half18.lean`: `phiHalf`, `coe_phiHalf`; `Matveev/Half18b.lean`: `kHalf_le`, `abv_deltaH_le`, `placeSum_expBH_le`; 📌 `Matveev/Cited/HeightBaseChange.lean`: `logHeight₁_ringHom`, `wLen_ringHom`): the element `Φ'_s(x/2, m̃) ∈ L` with `σ'(Φ') = strue s m (x/2)`, its
   coefficients `k_u` (`2^{S−s}x/2 ∈ ℤ` since `s < S`) and the exponential parts.
 * 5e ⬜ **Analysis at `z = x/2`**: `fS_add_delta0_le` with nodes `𝒳_{s,n}` (`δ = 1`), `ρ = R'`,
   `z₀ = |𝒳_{s,n}|/2`, `r = ¼`.
@@ -594,7 +594,7 @@ All formulas are transcribed in `pdf-transcriptions.md` §19.
 | Lemma 14.1 (discriminant) | [1] Lemma 6.2 / Masser | §14 (`masser_discr`) |
 | Kummer: square roots in distinct classes are independent (`kummer_sqrt_indep`) | [15] Lemma 3 / Lang, *Algebra* VI §8 | §18 (Lemma 18.1) |
 | (16.1) interpolation bound (`interp_bound`), (16.3) (`lemma161_small_circle`) | classical residue formula; [1] Lemma 9.1 | §§17–18 |
-| Height base change (`logHeight₁`, `wLen` under `K → L`) — planned | classical | §18 |
+| Height base change (`logHeight₁_ringHom`, `wLen_ringHom`) | Bombieri–Gubler Prop. 1.5.13 | §18 |
 | Prop. 19.2 (zero estimate) | [M] from Wüstholz [19] Thm 1.1 | §20 |
 | (21.5) small relations (already cited) | [M] §21 | Theorem 2.2 |
 

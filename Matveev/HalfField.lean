@@ -50,7 +50,7 @@ lemma ω_sq (j : Fin B.r) : B.ω j ^ 2 = σ (B.ϑ j) := by
 /-- **The field `K_n`**: `σ(K)(ω_{e₁}, …, ω_{e_{n'}})`. -/
 noncomputable abbrev halfField : IntermediateField ℚ ℂ := rootField σ B.ω
 
-lemma numberField_halfField : NumberField B.halfField :=
+instance numberField_halfField : NumberField B.halfField :=
   numberField_rootField σ B.ω (by norm_num : (0 : ℕ) < 2) B.ω_sq
 
 /-- `[K_n : ℚ] ≤ 2^{n'}D`. -/
