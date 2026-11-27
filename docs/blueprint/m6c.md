@@ -493,7 +493,7 @@ Sub-steps:
   7. ⬜ **(17.7) and `Δ₂`** numerics: `ln(8|J₁|) < 0` and the `Δ₂` term small by the negation of
      (2.3) (`delta2_numeric`). Output: `∏_σ |Φ_s(z, m̃')|_σ < 1`, input to M6c4f.
 * ⬜ **M6c4f — the induction step** `(s, ν) → (s, ν + 1)`, (17.1). Sub-plan (2026-11-27):
-  1. ⬜ **Nodes** (`Matveev/Nodes.lean`): `𝒳_{s,ν}` is `apPt X δ` with `X = |𝒳_{s,ν}|` and
+  1. ✅ **Nodes** (`Matveev/Nodes.lean`: `nodes_mem`, `abs_le_card`, `one_le_card_Xset`): `𝒳_{s,ν}` is `apPt X δ` with `X = |𝒳_{s,ν}|` and
      `δ = 1` (`ν ≥ 1` or `s = 0`), `δ = 2` (`ν = 0`, `s > 0`): each `apPt X δ k` is an element of
      `𝒳_{s,ν}`; also `|z| ≤ X` for `z ∈ 𝒳_{s,ν+1}`, and `X ≥ 1`. Then `z₀ = max(Xδ/2, |z|)`.
   2. ⬜ **`LamSmall` from (12.2)**: `ln|Λ| < −2^{n+1}((2n+1)/κ + 2)DG` implies `LamSmall a s ν` for

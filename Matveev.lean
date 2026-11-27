@@ -107,6 +107,7 @@ import Matveev.SigmaPlace
 import Matveev.ZeroTestS
 import Matveev.AssembleY
 import Matveev.Eq177
+import Matveev.Nodes
 import Matveev.JetCalc
 import Matveev.Thm22Indep
 import Matveev.LiouvilleForm
