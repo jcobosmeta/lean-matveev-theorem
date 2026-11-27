@@ -437,6 +437,12 @@ Sub-steps:
      * ✅ (`Matveev/JetBound.lean`: `gam0_bound2`, `binom_jet_bound`) `d₀|Δ(y, m̃)|·|β|^t/t!` by Lemma 8.3 with `x_j = χ̃_j(λ)ℓ_j/b`, `|x_j| ≤ L(1+B)` (needs
        `|ℓ_j| ≤ A_j`, from the contract's `‖log σα_j‖ ≤ A_j`): `gam0_bound` has room
        `L(1+B)/2` per `j`; a variant with `L(1+B)` holds since `B ≥ 31` (needs `B ≥ 6.1`).
+     * ✅ `PolyBoundC.lean` (`poly_bound_C`, `poly_bound_R`: the polynomial part for `|z| ≤ R_{s,ν}`),
+       `ExpBounds.lean` (`|λ_j| ≤ L/a_j`, `|β| ≤ (n−1)L(1+B)`, `|β + v_s·ℓ| ≤ 2^{−s}L/η + (L/a_{j₀})|Λ|`).
+     * ⬜ **Next (resume here):** `CircleBound.lean`: per term
+       `‖Kc s m u‖‖qpol(cζ)‖ ≤ ‖σp_u‖ qw_u⁻¹ · 0.01e^G · 1.6e^{0.4ε₁G}e^G` (`binom_jet` with `t = 0`,
+       `poly_bound_R` with `k = m₀`), then `‖f_s(ζ)‖ ≤ Σ_u ‖σp_u‖qw_u⁻¹ · C · e^{‖ζ‖ρ}` with `ρ` from
+       `norm_expo_le`, and `Σ_u ‖σp_u‖qw_u⁻¹ ≤ √J · wArch` at `σ` (Cauchy–Schwarz).
   5. ⬜ **Jets at the nodes**: `jet_psi_eq_diff`, (17.4) and Lemma 8.3 (`d₀Σ… ≤ 0.01e^G`) give
      `E ≤ e^{c·ε₁G}|Λ|` times the polynomial-part bound.
   6. ⬜ **Places `σ > κ`** for general `s`: (13.3), Lemma 15.1 for integer `z`, `‖p‖`.
