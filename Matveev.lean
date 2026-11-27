@@ -110,6 +110,7 @@ import Matveev.Eq177
 import Matveev.Nodes
 import Matveev.LamSmall
 import Matveev.Induction17
+import Matveev.Div18
 import Matveev.JetCalc
 import Matveev.Thm22Indep
 import Matveev.LiouvilleForm
