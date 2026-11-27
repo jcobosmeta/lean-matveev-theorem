@@ -197,6 +197,10 @@ Each milestone ends with sorry-free Lean code merged on `main`.
   change of heights cited). It needs `ln|Λ| < −1.14·2^{n+1}((2n+1)/κ + 2)DG`, from (12.1) in M6c7.
   ✅ **M6c6 done (2026-11-27):** §19, the zero estimate: [M] Prop. 19.2 cited
   (`Matveev/Cited/MatveevProp192.lean`, `matveev_prop192`).
+  🔶 **M6c7 in progress:** the reductions before §§8–20 are done (`Assembly20`, `W0Numerics`,
+  `Eq6263`, `ReduceField`, `Setup20`, `RealLogs`). New planned `sorry`: `matveev_real_dependent`
+  (`Matveev/RealLogs.lean`), the case of real `σ` where the `ln|α_j|` are `ℤ`-dependent although
+  the `ln α_j` are not, a gap in [M] §3 (see `m6c.md`, M6c7b5).
   Proof map of that
   paper:
   §4 lattices (geometry of numbers), §5 heights, §6 Liouville inequalities (and the cases
