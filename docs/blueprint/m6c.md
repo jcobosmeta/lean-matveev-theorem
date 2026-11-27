@@ -555,8 +555,16 @@ Sub-plan:
     `ln w(ω_λ) = ½ Σ_i λ_i ln w(α_i)` (from `ω_λ² = σ(ᾱ^λ)`);
   * 5d4 ✅ (`Matveev/Half18.lean`: `phiHalf`, `coe_phiHalf`; `Matveev/Half18b.lean`: `kHalf_le`, `abv_deltaH_le`, `placeSum_expBH_le`; 📌 `Matveev/Cited/HeightBaseChange.lean`: `logHeight₁_ringHom`, `wLen_ringHom`): the element `Φ'_s(x/2, m̃) ∈ L` with `σ'(Φ') = strue s m (x/2)`, its
   coefficients `k_u` (`2^{S−s}x/2 ∈ ℤ` since `s < S`) and the exponential parts.
+* **The `Δ₂` budget of §18 (found 2026-11-27).** With `N = |𝒳_{s,n}|(T_s+1) ≈ 2B`,
+  `B = 2^{n+1}DG`, the node term dominates unless
+  `ln|Λ| < −2.014B((n + 0.525)/κ + 1 + 1.5/η)`. At κ = 2, n = 2 this is `4.87B`, more than the
+  `4.5B` of (12.2) as used in §17. [M] closes this through (12.1): the negation of (2.3) is
+  stronger than (12.2) by the factor `2(n+2)/((n+2.1)e^{0.53}) ≥ 1.148` (`Cn_mul_eq`). So M6c5
+  assumes `ln|Λ| < −1.14·2^{n+1}((2n+1)/κ + 2)DG` (margin `0.26B` at κ = 2, n = 2). M6c7 gets it
+  from the negation of (2.3) via `Cn_mul_eq`.
 * 5e ⬜ **Analysis at `z = x/2`**: `fS_add_delta0_le` with nodes `𝒳_{s,n}` (`δ = 1`), `ρ = R'`,
-  `z₀ = |𝒳_{s,n}|/2`, `r = ¼`.
+  `z₀ = |𝒳_{s,n}|/2`, `r = ¼`. Needs `X_{s+1} ≤ 2X_s` (from `T_{s+1} + 1 ≥ (T_s + 1)/2`), so
+  `|x| ≤ 2X_{s+1} − 1 ≤ 2^{n+1}X_s` and `|x/2| ≤ z₀`; and `M_{s+1} = M_{s,n} − T_s`.
 * 5f ⬜ **Numerics (18.5)** with `R'`, and `Δ₂` (with `|x| ≤ z₀ ≤ R'/η`, as in §17).
 * 5g ⬜ **Splitting (18.3)–(18.4)**: `Φ'_s(x/2, m̃) = Σ_δ c_δ ω^δ` with `c_δ ∈ K`, so all `c_δ = 0`. The
   `δ = 0` part is the level-`(s+1)` sum with level-`s` binomials. Lemma 3.1 (`lemma31_vanish_prod`)
