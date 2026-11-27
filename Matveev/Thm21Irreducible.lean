@@ -11,13 +11,14 @@ weighted sum-norms `‖Z_i‖_A = Σ_j |Z_{i,j}| A_j` satisfy
 `∏ ‖Z_i‖_A ≤ ½ (4e²)^{n−r} A₁ ⋯ Aₙ` ((7.2), (7.3); `Reducible`). A reducible form is handled
 by induction (Lemma 7.1, `Matveev/Thm21.lean`).
 
-`matveev_irreducible_core` (for `K = ℚ(α)`) is the remaining case. It is **a planned `sorry`** (steps M6c2–M6c7: the
+`matveev_irreducible_core` is the remaining case. It is **a planned `sorry`** (steps M6c2–M6c7: the
 auxiliary functions, Siegel's lemma, extrapolation, division of the argument and the zero
 estimate, [M] §§8–20). Its hypotheses are what the reductions of `Matveev/Thm21.lean` provide:
 
 * Masser's discriminant bound (`DiscBound`, [M] Lemma 14.1), which holds for `K = ℚ(α)`
   (`Matveev/ReduceField.lean` reduces to it);
-* real logarithms when `χ = 1` ([M] §3; `Matveev/RealLogs.lean` reduces to it);
+* real logarithms when `χ = 1` ([M] §3). Theorem 2.1 assumes them; when `σ(K) ⊄ ℝ` but
+  `σ(ℚ(α)) ⊆ ℝ`, `Matveev/ReduceField.lean` works over `ℚ(α, i)` instead;
 * `n ≥ 2` and `b_{j₀} ≠ 0`;
 * the Liouville reduction `0.99·C(n) C₀ W₀ D² Ω ≤ n B A_{j₀}` ([M]'s (6.1); it gives (6.2) and
   (6.3), which fail with the factor `2n` in place of `n/0.99`);

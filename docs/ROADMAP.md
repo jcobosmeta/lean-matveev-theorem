@@ -198,9 +198,12 @@ Each milestone ends with sorry-free Lean code merged on `main`.
   ✅ **M6c6 done (2026-11-27):** §19, the zero estimate: [M] Prop. 19.2 cited
   (`Matveev/Cited/MatveevProp192.lean`, `matveev_prop192`).
   🔶 **M6c7 in progress:** the reductions before §§8–20 are done (`Assembly20`, `W0Numerics`,
-  `Eq6263`, `ReduceField`, `Setup20`, `RealLogs`). New planned `sorry`: `matveev_real_dependent`
-  (`Matveev/RealLogs.lean`), the case of real `σ` where the `ln|α_j|` are `ℤ`-dependent although
-  the `ln α_j` are not, a gap in [M] §3 (see `m6c.md`, M6c7b5).
+  `Eq6263`, `ReduceField`, `Setup20`, `DiscBound`, `MixedField`). [M] §3 has a gap for real `σ`
+  (the `ln|α_j|` can be `ℤ`-dependent although the `ln α_j` are not). It is avoided, not filled
+  (M6c7b6, `m6c.md`): the internal Theorems 2.1, 2.2 and Cor. 2.3 assume real logarithms when
+  `χ = 1` (`hreal`; the contract is unchanged). The complex contract for real `σ` follows from the
+  real contract (`matveev_of_cor23_real_sigma`), and the case `σ(K) ⊄ ℝ`, `σ(ℚ(α)) ⊆ ℝ` is
+  handled over `ℚ(α, i)`. The core now takes Masser's bound (`DiscBound`) instead of `K = ℚ(α)`.
   Proof map of that
   paper:
   §4 lattices (geometry of numbers), §5 heights, §6 Liouville inequalities (and the cases
