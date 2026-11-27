@@ -741,7 +741,7 @@ contradiction with `¬Reducible`. Steps:
     - 7e4b ✅: `vth_alg` (`vth^N = σ(α_j)`) and `Hyp.prop192_apply`.
 * 7f ⬜ **(20.3)** with `g(ν) ≤ ½(4e²)^{n−ν}`, so the form is `Reducible`: a contradiction.
   Our plan (2026-11-27), with `X = ⌊X'/(n+1)⌋`, `M = ⌊M'/(n+1)⌋`, `Aᵢ = Σ_j a_j|Z_ij|`:
-  * 7f1 ⬜ (19.7) ⇒ the (19.8) form `(X+1)C(M+ν,ν)∏Aᵢ ≤ C(ν)(ν+1)L₀∏_S a_jL'_j`, via
+  * 7f1 ✅ (`Reduce203.lean`: `le_of_197`, `reducible_of_bound`) (19.7) ⇒ the (19.8) form `(X+1)C(M+ν,ν)∏Aᵢ ≤ C(ν)(ν+1)L₀∏_S a_jL'_j`, via
     `(M+ν)C(M+ν−1,ν−1) = νC(M+ν,ν)` and `M + ν ≤ ν(ν+1)L₀` (`M ≤ μ/3 < 2W₀ξω/3`, `L₀ > W₀ξω − 1`).
     Clearing denominators of `q` (`IsLocalization.exist_integer_multiples_of_finset`) gives `m₀ b = Σ mᵢZᵢ`.
   * 7f2 ⬜ the (19.8) form ⇒ `∏Aᵢ ≤ Ω·C(ν)(ν+1)!·5e³(e³/(3n⁵))^ν/(2^{n+3}n²)`, from
