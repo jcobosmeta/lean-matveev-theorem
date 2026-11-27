@@ -133,3 +133,5 @@ import Matveev.Thm22Mid
 import Matveev.Thm22
 import Matveev.ContractNumerics
 import Matveev.ContractReduction
+import Matveev.KummerSplit
+import Matveev.Split18

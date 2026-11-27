@@ -566,9 +566,22 @@ Sub-plan:
   `z₀ = |𝒳_{s,n}|/2`, `r = ¼`. Needs `X_{s+1} ≤ 2X_s` (from `T_{s+1} + 1 ≥ (T_s + 1)/2`), so
   `|x| ≤ 2X_{s+1} − 1 ≤ 2^{n+1}X_s` and `|x/2| ≤ z₀`; and `M_{s+1} = M_{s,n} − T_s`.
 * 5f ✅ (`Hyp.phiHalf_eq_zero`: (18.1), `Φ'_s(x/2, m̃) = 0` in `K_n`) **Numerics (18.5)** with `R'`, and `Δ₂` (with `|x| ≤ z₀ ≤ R'/η`, as in §17).
-* 5g ⬜ (resume here) **Splitting (18.3)–(18.4)**: `Φ'_s(x/2, m̃) = Σ_δ c_δ ω^δ` with `c_δ ∈ K`, so all `c_δ = 0`. The
+* 5g 🔶 (resume at 5g3) **Splitting (18.3)–(18.4)**: `Φ'_s(x/2, m̃) = Σ_δ c_δ ω^δ` with `c_δ ∈ K`, so all `c_δ = 0`. The
   `δ = 0` part is the level-`(s+1)` sum with level-`s` binomials. Lemma 3.1 (`lemma31_vanish_prod`)
   converts to the level-`(s+1)` binomials, giving `Φ_{s+1}(x, m̃) = 0`, i.e. (17.1) at `(s+1, 0)`.
+  The splitting needs no `K_n`: `coe_phiHalf` gives `strue s m̃ (x/2) = 0` in `ℂ`, and Kummer is
+  applied with `f = σ : K → ℂ`. Sub-steps:
+  * 5g1 ✅ (`KummerSplit.lean`, `kummer_split`) For `t_u ∈ 𝓜ₙ`, `a_u ∈ K`:
+    `Σ_u σ(a_u)ω_{t_u} = 0 ⇒ Σ_{u : t_u/2 ∈ 𝓜ₙ} a_u ᾱ^{t_u/2} = 0`. Proof: classes of the setoid
+    `u ~ u' ⇔ (t_u − t_{u'})/2 ∈ 𝓜ₙ` on `U`, representatives `r_c`, `ω_{t_u} = ω_{t_{r_c}}σ(ᾱ^{μ_u})`
+    with `μ_u = (t_u − t_{r_c})/2`; `kummer_sqrt_indep` (distinctness by `half_mem_of_ratio`), then
+    the class of `0` multiplied by `ᾱ^{t_r/2}`.
+  * 5g2 ✅ (`Split18.lean`, `phiMix`, `phiMix_eq_zero`) The mixed sum
+    `Σ_{u ∈ L_{s+1}} polyPart(S−s−1, x)·Δ_s(m̃)·ᾱ^{xλ'_u}·p_u` (level-`s` binomials) is `0`, from
+    `phiHalf_eq_zero` via `U = {u // u ∈ L_s}`, `t_u = λ_u`, `a_u = k_u ᾱ^{yλ_u} p_u`.
+  * 5g3 ⬜ (`Split18.lean`, `phiS_succ_of_mix`, `Hyp.van_succ_zero`) Lemma 3.1 with `c = 2N`,
+    `y_u = χ̃(λ'_u)`, `w = w_s/2` (since `χ̃(λ_u) = 2χ̃(λ'_u)`), `r_j = Δ(N(X − w_{s+1,j}), m_j)`:
+    `phiMix = 0` for all `‖m‖ ≤ M` ⇒ `Φ_{s+1}(x, m) = 0`. So `Van s n ⇒ Van (s+1) 0`.
 
 ### M6c6 — the zero estimate (§19) ⬜
 
