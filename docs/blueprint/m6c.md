@@ -614,6 +614,23 @@ All formulas are transcribed in `pdf-transcriptions.md` §19.
   (19.7)/(19.8). Then (20.3) with `g(ϱ) ≤ ½(4e²)^{n−ϱ}` gives (7.3), a contradiction.
 * This retires the `irreducible_case` `sorry`.
 
+Sub-plan (2026-11-27). `matveev_irreducible` assumes `¬(−C(n)C₀W₀D²Ω < ln|Λ|)` towards a
+contradiction with `¬Reducible`. Steps:
+* 7a ✅ (`Assembly20.lean`, `Valid.lam_bound`) **The `Λ` bound of M6c5**: `ln|Λ| ≤ −C(n)C₀W₀D²Ω`
+  ⇒ `ln|Λ| < −1.14·2^{n+1}((2n+1)/κ + 2)DG`, from `G = C₀W₀ξDΩ` and `Cn_mul_eq`: the ratio is
+  `2(n + 2)/((n + 2.1)e^{0.53}) ≥ 1.148` (needs `e^{0.53} ≤ 1.705`).
+* 7b ⬜ **The setup.** From the hypotheses of `matveev_irreducible`: WLOG `K = ℚ(α)` (check
+  where `Thm21.lean` stands on this), `P = (n, κ_σ, D, N, B, Ω)` with `MData.Valid` ((5.1) cited,
+  (6.2), (6.3) from the Liouville reduction), `κ_σ = kapSigma` (for `P.κ = chi σ`), `𝓛₀` from
+  `exists_L0`, `p` from `initial_aux`, and `AuxSetup.Hyp`. Open risk: [1] Lemma 5.1 is cited
+  with real logarithms when `κ = 1` (§3 below).
+* 7c ⬜ **The chain**: `Van 0 0` (`vanish_zero_base`), then `vanish_all` and `van_succ_zero`
+  alternately up to `Van S n`.
+* 7d ⬜ **The small-`ω` case** (20.1).
+* 7e ⬜ **Prop. 19.2 applied**: `zeroVal` from `Φ_S` (Lemma 3.1 powers ↔ binomials, the node shift),
+  and the numerics (19.1), (19.4)–(19.6).
+* 7f ⬜ **(20.3)** with `g(ν) ≤ ½(4e²)^{n−ν}`, so the form is `Reducible`: a contradiction.
+
 ## 2. Citations (📌) at the end of M6c
 
 | Statement | Source | Used in |
