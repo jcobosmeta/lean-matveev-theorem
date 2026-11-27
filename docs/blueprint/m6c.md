@@ -459,6 +459,20 @@ Sub-steps:
        `logHeight` here: dropping the cancellation costs `½n|z|2^{−s}L`, and (17.7) has no room.
      * `max_u v(δ_u) ≥ 1` at every place (the term `l = v₀` has `λ = 0`), so the `σ` copies of
        the general bound can be dropped.
+  7. Plan (2026-11-27) for the assembly at `σ`:
+     * 7a: `σ(Φ_s(z)) = strue(z)` and `e^{z v_s·ℓ}strue(z) = f_s(z) + Δ₀`, with
+       `Δ₀ = Σ_u term_u e^{z v_s·ℓ}(e^{zλ·ℓ} − e^{zβ})`. So
+       `|σΦ| ≤ |e^{−z v_s·ℓ}|(|f_s(z)| + |Δ₀|)`, and `ln|e^{−z v_s·ℓ}| = −z Σ_j v_{s,j} ln|σα_j| ≤ expB(v_σ)`.
+     * 7b: put `b(v) = expB(v) + g(v)`, with `g(v_σ) = ln(|f_s(z)| + |Δ₀|)`, `g = ln(c√J wArch_v(p))` at the
+       other archimedean places and `g = ln max_u v(p_u)` at the finite ones. Then
+       `Σ_v b ≤ n|z|2^{−s}L + D ln(c√J) + ln‖p‖ + κ_σ ln Y`, where `|f_s(z)| + |Δ₀| ≤ S_σ c Y` and
+       `S_σ = Σ_u |σp_u|q_u⁻¹ ≤ √J wArch_σ(p)`. This needs `|archAbsVal| = D` and the
+       multiplicity `κ_σ` of `v_σ` in `archAbsVal`.
+     * **`P.κ` must be `κ_σ`** (found 2026-11-27): `ln Y ≈ −N(n + 0.53)/P.κ`, `N = |𝒳_{s,ν}|(T_s+1)`, and it
+       enters multiplied by `κ_σ`. With `κ_σ = 1`, `P.κ = 2` the gain is only `−N(n+0.53)/2`, which does not
+       beat `N(n + 0.525)`. So M6c7 must use `P.κ = κ_σ` (1 for real `σ`, also when some `σα_j < 0`). The
+       κ = 1 requirement is weaker than the κ = 2 constant for `n ≥ 2`, so this is harmless.
+     * 7c: the numerics (17.7) and `Δ₂` below.
   7. ⬜ **(17.7) and `Δ₂`** numerics: `ln(8|J₁|) < 0` and the `Δ₂` term small by the negation of
      (2.3) (`delta2_numeric`). Output: `∏_σ |Φ_s(z, m̃')|_σ < 1`, input to M6c4f.
 * ⬜ **M6c4f — the induction step** `(s, ν) → (s, ν + 1)`, (17.1).
