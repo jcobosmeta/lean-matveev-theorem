@@ -506,7 +506,7 @@ Sub-steps:
      others are off the nodes, and `phiS_eq_zero_177` applies. The base `s = 0` is `phiS_zero` +
      `initial_aux`; for `s > 0` it comes from §18 (M6c5).
 
-### M6c5 — division of the argument (§18) ⬜
+### M6c5 — division of the argument (§18) ✅
 
 Goal: (17.1) at `(s, n)` implies (17.1) at `(s + 1, 0)`, for `s + 1 ≤ S`. [M]: first
 `F_s(x/2, m̃') = 0` for `x ∈ 𝒳_{s+1,0}` (odd), `‖m̃'‖ ≤ M_{s+1}` (18.1). This is an extrapolation
@@ -545,7 +545,7 @@ Sub-plan:
   `ϑ_{j+1}` is a square only if `ϑ_{j+1} = ∏_{i≤j} ϑ_i^{r_i}γ²`, `γ ∈ K`), and prove: the `2ⁿ`
   products `∏ ω_j^{δ_j}` are `K`-linearly independent. A relation `∏ϑ_i^{r_i} = γ²` would put
   `½Σ r_i e_i ∈ 𝓜ₙ`, contradicting that `e` is a basis.
-* 5d ⬜ **The field `L` and the element**. The numerics need `[L:ℚ] ≤ 2ⁿD`; `finrank_rootField_le`
+* 5d ✅ **The field `L` and the element**. The numerics need `[L:ℚ] ≤ 2ⁿD`; `finrank_rootField_le`
   (`≤ D(2D)ⁿ`) is too weak. So:
   * 5d1 ✅ (`Matveev/LatBasis.lean`, `exists_lat_basis`): a `ℤ`-basis `e₁, …, e_{n'}` (`n' ≤ n`) of `𝓜ₙ` (`ℤⁿ ⊆ 𝓜ₙ ⊆ N⁻¹ℤⁿ`, so `𝓜ₙ` is a subgroup of a
     free module of rank `n`; Mathlib `Submodule.basisOfPid`);
@@ -566,7 +566,7 @@ Sub-plan:
   `z₀ = |𝒳_{s,n}|/2`, `r = ¼`. Needs `X_{s+1} ≤ 2X_s` (from `T_{s+1} + 1 ≥ (T_s + 1)/2`), so
   `|x| ≤ 2X_{s+1} − 1 ≤ 2^{n+1}X_s` and `|x/2| ≤ z₀`; and `M_{s+1} = M_{s,n} − T_s`.
 * 5f ✅ (`Hyp.phiHalf_eq_zero`: (18.1), `Φ'_s(x/2, m̃) = 0` in `K_n`) **Numerics (18.5)** with `R'`, and `Δ₂` (with `|x| ≤ z₀ ≤ R'/η`, as in §17).
-* 5g 🔶 (resume at 5g3) **Splitting (18.3)–(18.4)**: `Φ'_s(x/2, m̃) = Σ_δ c_δ ω^δ` with `c_δ ∈ K`, so all `c_δ = 0`. The
+* 5g ✅ (`KummerSplit.lean`, `Split18.lean`, `Step18.lean`: `Hyp.van_succ_zero`) **Splitting (18.3)–(18.4)**: `Φ'_s(x/2, m̃) = Σ_δ c_δ ω^δ` with `c_δ ∈ K`, so all `c_δ = 0`. The
   `δ = 0` part is the level-`(s+1)` sum with level-`s` binomials. Lemma 3.1 (`lemma31_vanish_prod`)
   converts to the level-`(s+1)` binomials, giving `Φ_{s+1}(x, m̃) = 0`, i.e. (17.1) at `(s+1, 0)`.
   The splitting needs no `K_n`: `coe_phiHalf` gives `strue s m̃ (x/2) = 0` in `ℂ`, and Kummer is
@@ -579,7 +579,7 @@ Sub-plan:
   * 5g2 ✅ (`Split18.lean`, `phiMix`, `phiMix_eq_zero`) The mixed sum
     `Σ_{u ∈ L_{s+1}} polyPart(S−s−1, x)·Δ_s(m̃)·ᾱ^{xλ'_u}·p_u` (level-`s` binomials) is `0`, from
     `phiHalf_eq_zero` via `U = {u // u ∈ L_s}`, `t_u = λ_u`, `a_u = k_u ᾱ^{yλ_u} p_u`.
-  * 5g3 ⬜ (`Split18.lean`, `phiS_succ_of_mix`, `Hyp.van_succ_zero`) Lemma 3.1 with `c = 2N`,
+  * 5g3 ✅ (`Step18.lean`, `phiS_succ_of_mix`, `Hyp.van_succ_zero`) Lemma 3.1 with `c = 2N`,
     `y_u = χ̃(λ'_u)`, `w = w_s/2` (since `χ̃(λ_u) = 2χ̃(λ'_u)`), `r_j = Δ(N(X − w_{s+1,j}), m_j)`:
     `phiMix = 0` for all `‖m‖ ≤ M` ⇒ `Φ_{s+1}(x, m) = 0`. So `Van s n ⇒ Van (s+1) 0`.
 

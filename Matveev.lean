@@ -135,3 +135,4 @@ import Matveev.ContractNumerics
 import Matveev.ContractReduction
 import Matveev.KummerSplit
 import Matveev.Split18
+import Matveev.Step18
