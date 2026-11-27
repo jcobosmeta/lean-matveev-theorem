@@ -252,6 +252,72 @@ lemma T_S_add_one_le (A : AuxSetup K ι)
       2 * exp 3 * A.uS / (A.P.n : ℝ) ^ 2 + 3 * exp 3 * A.uS / (A.P.n : ℝ) ^ 2 := by ring
   rw [e]; linarith
 
+/-- `∏_{i∈S} L'_i ≤ W₀ξω·(3e³u/n²)^ν` for `|S| = ν + 1`. -/
+lemma Hyp.prod_Lp_le (hA : A.Hyp a) {ν : ℕ} (S : Finset (Option ι)) (hS : S.card = ν + 1) :
+    ∏ i ∈ S, (A.Lp a i : ℝ) ≤
+      A.P.W0N * A.P.xi * A.P.om * (3 * exp 3 * A.uS / (A.P.n : ℝ) ^ 2) ^ ν := by
+  classical
+  set Q := A.P.W0N * A.P.xi * A.P.om with hQ
+  set ℓ := 3 * exp 3 * A.uS / (A.P.n : ℝ) ^ 2 with hℓ
+  have hℓ0 : 0 ≤ ℓ := by have := A.uS_pos; have := exp_pos 3; positivity
+  have hℓQ : ℓ ≤ Q := A.ell_le_Q
+  set Bf : Option ι → ℝ := fun o ↦ o.elim Q fun _ ↦ ℓ with hBf
+  have hle : ∏ i ∈ S, (A.Lp a i : ℝ) ≤ ∏ i ∈ S, Bf i := by
+    refine Finset.prod_le_prod₀ (fun i _ ↦ Nat.cast_nonneg _) fun i _ ↦ ?_
+    cases i with
+    | none => exact A.Lp_none_le a
+    | some j => exact hA.Lp_some_le j
+  refine hle.trans ?_
+  by_cases h0 : none ∈ S
+  · rw [← mul_prod_erase S Bf h0]
+    have hcard : (S.erase none).card = ν := by rw [card_erase_of_mem h0, hS]; rfl
+    have : ∏ i ∈ S.erase none, Bf i = ℓ ^ ν := by
+      rw [← hcard]
+      refine prod_eq_pow_card fun i hi ↦ ?_
+      cases i with
+      | none => exact absurd rfl (mem_erase.mp hi).1
+      | some j => rfl
+    rw [this]
+    exact le_rfl
+  · have : ∏ i ∈ S, Bf i = ℓ ^ (ν + 1) := by
+      rw [← hS]
+      refine prod_eq_pow_card fun i hi ↦ ?_
+      cases i with
+      | none => exact absurd hi h0
+      | some j => rfl
+    rw [this, pow_succ, mul_comm]
+    exact mul_le_mul_of_nonneg_right hℓQ (pow_nonneg hℓ0 _)
+
+/-- `∏_i L'_i ≤ W₀ξω·(2^{−S}NL)ⁿ/Ω`. -/
+lemma Hyp.prod_univ_Lp_le (hA : A.Hyp a) (hΩ : A.P.Ω = ∏ j, a j) :
+    ∏ i, (A.Lp a i : ℝ) ≤ A.P.W0N * A.P.xi * A.P.om *
+      ((A.P.N : ℝ) * (((2 : ℝ) ^ A.P.S)⁻¹ * A.P.L)) ^ A.P.n / A.P.Ω := by
+  have hP := A.hP
+  rw [Fintype.prod_option]
+  have hLpos : 0 < A.P.L := div_pos hP.mu_pos hP.c1_pos
+  have hsome : ∀ j, (A.Lp a (some j) : ℝ) ≤
+      (A.P.N : ℝ) * (((2 : ℝ) ^ A.P.S)⁻¹ * A.P.L) / a j := by
+    intro j
+    have ha := hA.ha j
+    unfold Lp; simp only [Option.elim]
+    rw [← hA.hNdef]
+    refine (Nat.floor_le ?_).trans (le_of_eq ?_)
+    · exact mul_nonneg (Nat.cast_nonneg _) (mul_nonneg (by positivity) (div_nonneg hLpos.le ha.le))
+    · field_simp
+  have hprod : ∏ j, (A.Lp a (some j) : ℝ) ≤
+      ((A.P.N : ℝ) * (((2 : ℝ) ^ A.P.S)⁻¹ * A.P.L)) ^ A.P.n / A.P.Ω := by
+    refine (Finset.prod_le_prod₀ (fun j _ ↦ Nat.cast_nonneg _) fun j _ ↦ hsome j).trans
+      (le_of_eq ?_)
+    rw [prod_div_distrib, prod_const, card_univ, ← hA.hn, hΩ]
+  have h0 := A.Lp_none_le a
+  have hQ0 : 0 ≤ A.P.W0N * A.P.xi * A.P.om := by
+    have := hP.W0N_pos; have := hP.xi_pos; have := hP.om_pos; positivity
+  calc (A.Lp a none : ℝ) * ∏ j, (A.Lp a (some j) : ℝ)
+      ≤ A.P.W0N * A.P.xi * A.P.om *
+          (((A.P.N : ℝ) * (((2 : ℝ) ^ A.P.S)⁻¹ * A.P.L)) ^ A.P.n / A.P.Ω) :=
+        mul_le_mul h0 hprod (prod_nonneg fun j _ ↦ Nat.cast_nonneg _) hQ0
+    _ = _ := by ring
+
 end AuxSetup
 
 end Matveev
