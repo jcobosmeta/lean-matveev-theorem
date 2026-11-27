@@ -129,6 +129,129 @@ lemma ell_le_Q (A : AuxSetup K ι) :
     exact mul_le_mul_of_nonneg_left hn2 this.le
   linarith
 
+/-- `X' = 2t₀ = 2^{n+1}X_S`. -/
+noncomputable def Xp (A : AuxSetup K ι) : ℕ := 2 * A.t0
+
+/-- `M' = M_{S,n}`. -/
+noncomputable def Mp (A : AuxSetup K ι) : ℕ := (A.P.Mnu A.P.S A.P.n).toNat
+
+lemma natCast_div_le_add_one (x b : ℕ) (hb : 0 < b) : (x : ℝ) / b ≤ ((x / b : ℕ) : ℝ) + 1 := by
+  have h := Nat.div_add_mod x b
+  have hm := Nat.mod_lt x hb
+  have hb' : (0 : ℝ) < b := by exact_mod_cast hb
+  rw [div_le_iff₀ hb']
+  have : (x : ℝ) ≤ b * (x / b : ℕ) + b := by
+    have : x ≤ b * (x / b) + b := by omega
+    exact_mod_cast this
+  linarith
+
+/-- `X'(T_S + 1) ≥ 2^{n+2}DG`. -/
+lemma Xp_mul_ge (A : AuxSetup K ι) :
+    2 ^ (A.P.n + 2) * A.P.D * A.P.G ≤ (A.Xp : ℝ) * ((A.P.T A.P.S : ℝ) + 1) := by
+  have h := MData.X_mul_ge (P := A.P) A.P.S
+  have e : (A.Xp : ℝ) = 2 ^ (A.P.n + 1) * A.P.X A.P.S := by
+    unfold Xp t0; push_cast; ring
+  rw [e]
+  have h2 : (0 : ℝ) < 2 ^ (A.P.n + 1) := by positivity
+  calc 2 ^ (A.P.n + 2) * A.P.D * A.P.G = 2 ^ (A.P.n + 1) * (2 * A.P.D * A.P.G) := by ring
+    _ ≤ 2 ^ (A.P.n + 1) * (A.P.X A.P.S * ((A.P.T A.P.S : ℝ) + 1)) :=
+        mul_le_mul_of_nonneg_left h h2.le
+    _ = _ := by ring
+
+/-- `6n³u ≤ M'/(n+1)`. -/
+lemma Mp_div_ge (A : AuxSetup K ι) :
+    6 * (A.P.n : ℝ) ^ 3 * A.uS ≤ (A.Mp : ℝ) / ((A.P.n : ℝ) + 1) := by
+  have hP := A.hP
+  have h := hP.Mnu_ge A.P.S
+  have he0 := hP.e0_pos
+  have hmu := hP.mu_pos
+  have hn := hP.n_ge
+  have hM0 : (0 : ℤ) ≤ A.P.Mnu A.P.S A.P.n := by
+    have : (0 : ℝ) < A.P.e0 * A.P.mu / (1 + A.P.e0) + A.P.n := by positivity
+    exact_mod_cast (this.trans_le h).le
+  have hMp : (A.Mp : ℝ) = (A.P.Mnu A.P.S A.P.n : ℝ) := by
+    unfold Mp; rw [show ((A.P.Mnu A.P.S A.P.n).toNat : ℝ) = ((A.P.Mnu A.P.S A.P.n).toNat : ℤ) by
+      rfl, Int.toNat_of_nonneg hM0]
+  rw [hMp, le_div_iff₀ (by linarith)]
+  have hxe : A.P.e0 * A.P.xi = 3 * (A.P.n : ℝ) ^ 3 := by
+    unfold MData.e0 MData.xi eps0
+    have := hP.xi_pos; unfold MData.xi at this
+    field_simp
+  have e : 6 * (A.P.n : ℝ) ^ 3 * A.uS * ((A.P.n : ℝ) + 1) = A.P.e0 * A.P.mu / (1 + A.P.e0) := by
+    unfold uS MData.c1 MData.mu
+    have hc : (1 + A.P.e0) ≠ 0 := by linarith
+    have hn1 : ((A.P.n : ℝ) + 1) ≠ 0 := by linarith
+    field_simp
+    rw [show A.P.C0N * A.P.om * 2 * A.P.e0 * A.P.xi = 2 * (A.P.e0 * A.P.xi) * (A.P.C0N * A.P.om)
+      by ring, hxe]
+    ring
+  rw [e]; linarith
+
+/-- `T_S ≤ 2^{−S}ξu`. -/
+lemma T_S_le (A : AuxSetup K ι) : (A.P.T A.P.S : ℝ) ≤ A.P.xi * A.uS / 2 ^ A.P.S := by
+  have h := A.hP.T_le A.P.S
+  refine h.trans (le_of_eq ?_)
+  unfold uS MData.mu
+  have := A.hP.c1_pos
+  field_simp
+
+/-- `2^{−S}ξu ≤ 2e³u/n²`. -/
+lemma xi_u_le (A : AuxSetup K ι) :
+    A.P.xi * A.uS / 2 ^ A.P.S ≤ 2 * exp 3 * A.uS / (A.P.n : ℝ) ^ 2 := by
+  have hP := A.hP
+  have hN := hP.N_ge
+  have hD := hP.hD
+  have hl := hP.logeD
+  have hn := hP.n_ge
+  have hu := A.uS_pos
+  have h := A.Nxi_le
+  have hxi : A.P.xi / 2 ^ A.P.S ≤ 2 * exp 3 / (A.P.n : ℝ) ^ 2 := by
+    have hNDl : 1 ≤ (A.P.N : ℝ) * (A.P.D * log (exp 1 * A.P.D)) := by
+      have : 1 ≤ A.P.D * log (exp 1 * A.P.D) := one_le_mul_of_one_le_of_one_le hD hl
+      nlinarith
+    have h2 : 0 < (2 : ℝ) ^ A.P.S := by positivity
+    have e1 : A.P.xi / 2 ^ A.P.S =
+        ((A.P.N : ℝ) * A.P.xi / 2 ^ A.P.S) / A.P.N := by field_simp
+    rw [e1, div_le_iff₀ (by linarith)]
+    refine h.trans ?_
+    rw [div_le_iff₀ (by positivity)]
+    have e2 : 2 * exp 3 / (A.P.n : ℝ) ^ 2 * A.P.N * ((A.P.n : ℝ) ^ 2 * A.P.D *
+        log (exp 1 * A.P.D)) = 2 * exp 3 * ((A.P.N : ℝ) * (A.P.D * log (exp 1 * A.P.D))) := by
+      field_simp
+    rw [e2]
+    have := exp_pos 3
+    nlinarith
+  calc A.P.xi * A.uS / 2 ^ A.P.S = A.P.xi / 2 ^ A.P.S * A.uS := by ring
+    _ ≤ 2 * exp 3 / (A.P.n : ℝ) ^ 2 * A.uS := mul_le_mul_of_nonneg_right hxi hu.le
+    _ = _ := by ring
+
+/-- (20.1) gives `1 ≤ 3e³u/n²`. -/
+lemma one_le_of_201 (A : AuxSetup K ι)
+    (h201 : exp (-3) * (A.P.n : ℝ) ^ 2 * A.P.c1 / 3 ≤ A.P.C0N * A.P.om) :
+    1 ≤ 3 * exp 3 * A.uS / (A.P.n : ℝ) ^ 2 := by
+  have hP := A.hP
+  have hn := hP.n_ge
+  have hc := hP.c1_pos
+  unfold uS
+  rw [le_div_iff₀ (by positivity)]
+  have : exp (-3) * exp 3 = 1 := by rw [← exp_add]; norm_num
+  have h3 : (A.P.n : ℝ) ^ 2 = 3 * exp 3 * (exp (-3) * (A.P.n : ℝ) ^ 2 * A.P.c1 / 3) / A.P.c1 := by
+    field_simp; rw [mul_comm (exp 3), this]
+  rw [one_mul, h3]
+  have h0 : (0 : ℝ) < 3 * exp 3 := by positivity
+  rw [mul_div_assoc]
+  gcongr
+
+/-- Under (20.1), `T_S + 1 ≤ 5e³u/n²`. -/
+lemma T_S_add_one_le (A : AuxSetup K ι)
+    (h201 : exp (-3) * (A.P.n : ℝ) ^ 2 * A.P.c1 / 3 ≤ A.P.C0N * A.P.om) :
+    (A.P.T A.P.S : ℝ) + 1 ≤ 5 * exp 3 * A.uS / (A.P.n : ℝ) ^ 2 := by
+  have h1 := A.T_S_le.trans A.xi_u_le
+  have h2 := A.one_le_of_201 h201
+  have e : 5 * exp 3 * A.uS / (A.P.n : ℝ) ^ 2 =
+      2 * exp 3 * A.uS / (A.P.n : ℝ) ^ 2 + 3 * exp 3 * A.uS / (A.P.n : ℝ) ^ 2 := by ring
+  rw [e]; linarith
+
 end AuxSetup
 
 end Matveev
