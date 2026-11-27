@@ -188,6 +188,9 @@ Each milestone ends with sorry-free Lean code merged on `main`.
   ✅ **M6c3 done for `s = 0` (2026-11-26):** §§13–15, the initial auxiliary function
   (`Matveev/InitialAux.lean`: Lemmas 15.1, 15.2, with Siegel's lemma (13.1) and Masser's
   discriminant bound (14.1) cited).
+  ✅ **M6c4 done (2026-11-27):** §§16–17, the extrapolation of zeros (`Matveev/Eq177.lean`,
+  `Matveev/Induction17.lean`: (17.1) for all `ν ≤ n` from `ν = 0`, under the (12.2)-type bound on
+  `|Λ|`; the interpolation formula (16.1) and (16.3) cited).
   Proof map of that
   paper:
   §4 lattices (geometry of numbers), §5 heights, §6 Liouville inequalities (and the cases

@@ -317,7 +317,7 @@ Split into three sub-steps (2026-11-26):
        `X₀ ≤ 2c₁DW₀ + 1`, `H ≥ 0.96 ln W − 1` and the size of `C₀`). Also `H ≥ 1`.
     4. ✅ (`Valid.y_bound`, `Valid.lemma151`) Assemble: `0.01 · 1.6 ≤ 0.02`, `√J ≤ e^{(n−½)ε₁G}`.
 
-### M6c4 — extrapolation of zeros (§§16–17) 🔶
+### M6c4 — extrapolation of zeros (§§16–17) ✅
 
 **Key constraint (found 2026-11-26).** (17.7) closes with margin only
 `(n + 0.53) − (n + ¼·2.1) = 0.005` times `|𝒳_{s,ν}|(T_s + 1)/κ`. So the interpolation step must not
