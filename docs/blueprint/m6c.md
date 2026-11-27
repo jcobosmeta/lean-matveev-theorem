@@ -747,7 +747,7 @@ contradiction with `¬Reducible`. Steps:
   * 7f2 ✅ (`Bound198.lean`: `Hyp.bound_198`, `key_203`) the (19.8) form ⇒ `∏Aᵢ ≤ Ω·C(ν)(ν+1)!·5e³(e³/(3n⁵))^ν/(2^{n+3}n²)`, from
     `a_jL'_j ≤ 2^{−S}NξU ≤ 2e³u/(n²D ln(eD))`, `L₀ ≤ W₀ξω`, `X+1 ≥ 2^{n+2}DG/((n+1)(T_S+1))`,
     `C(M+ν,ν) ≥ (6n³u)^ν/ν!`, `T_S + 1 ≤ 5e³u/n²`, `u = C₀ω/c₁`, `γ ≤ N`, `c₁ ≥ 2(n+1)`, `D, ln(eD) ≥ 1`.
-  * 7f3 ⬜ numerics: `C(ν)² ≤ (8n/π)^ν(ν!)³C(n,ν)` (log-convexity `Γ(ν/2+1)² ≤ ν!`), then squared:
+  * 7f3 ✅ (`Num203.lean`: `C192_sq_le`, `g203_le`) numerics: `C(ν)² ≤ (8n/π)^ν(ν!)³C(n,ν)` (log-convexity `Γ(ν/2+1)² ≤ ν!`), then squared:
     `25e⁶/64·2^{−n}(8e⁶/27)^ν n^{−4ν−2} ≤ ¼(16e⁴)^{n−ν}` (`n ≥ 4`: base `≤ 1`; `n = 2, 3` by hand;
     margin ≈ 3 at `n = 2`, `ν = 1`).
   * 7f4 ⬜ assemble: `Reducible b a`, contradicting `hirr`; `matveev_irreducible_large` done.
