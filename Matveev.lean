@@ -117,6 +117,7 @@ import Matveev.Kummer18
 import Matveev.LatBasis
 import Matveev.RootField2
 import Matveev.HalfField
+import Matveev.Half18
 import Matveev.JetCalc
 import Matveev.Thm22Indep
 import Matveev.LiouvilleForm
