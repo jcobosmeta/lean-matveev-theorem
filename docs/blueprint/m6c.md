@@ -701,7 +701,7 @@ contradiction with `¬Reducible`. Steps:
   It exports `p(l₀, v₀) ≠ 0` for some `l₀` (`hpv`). At level `S`, the coefficient of `λ = 0` is
   then `p(·, v₀) ≠ 0` (distinct `λ` give distinct monomials, and the `Δ(x, l₀, H)` have
   distinct degrees).
-* 7e ⬜ **Prop. 19.2 applied**: `zeroVal` from `Φ_S` (Lemma 3.1 powers ↔ binomials, the node shift),
+* 7e ✅ **Prop. 19.2 applied**: `zeroVal` from `Φ_S` (Lemma 3.1 powers ↔ binomials, the node shift),
   and the numerics (19.1), (19.4)–(19.6). Plan (2026-11-27), following [M] §20:
   * **Data.** `θ_j = ℓ_j/N`, `ϑ_j = e^{θ_j}` (algebraic, not in `K`: `ϑ_j^N = σα_j`; `θ`
     independent). `L'₀ = L₀`, `L'_j = ⌊2^{−S}NL/A_j⌋`; `X' = |𝒳_{S,n}| − 1 = 2^{n+1}X_S`,
@@ -736,9 +736,9 @@ contradiction with `¬Reducible`. Steps:
     - (19.5): `L'_j ≤ 3e³u/n² ≤ 6n³u ≤ M'/(n+1)` (`e³ < 20.1 ≤ 2n⁵`), so `L'_j ≤ ⌊M'/(n+1)⌋`.
     - (19.6): `M' ≤ M₀ ≤ μ = C₀ξω < 2W₀ξω` (`half_C0N_lt`), `L₀ > W₀ξω − 1`, `μ ≥ 10⁴`, so
       `⌊M'/(n+1)⌋ + n ≤ μ/3 + n < 3n(μ/2 − 1) ≤ n(n+1)L₀`.
-  * **7e4 ⬜** `matveev_prop192` gives `ν < n`, `Z`, and (19.7) or (19.8).
+  * **7e4 ✅** `matveev_prop192` gives `ν < n`, `Z`, and (19.7) or (19.8).
     - 7e4a ✅ (`Apply192.lean`): sums of `⌊X'/(n+1)⌋`, `⌊M'/(n+1)⌋`; `Hyp.h192`; `theta_linInd`.
-    - 7e4b ⬜: `vth j` algebraic (`vth^N = σ(α_j)`), then the application of `matveev_prop192`.
+    - 7e4b ✅: `vth_alg` (`vth^N = σ(α_j)`) and `Hyp.prop192_apply`.
 * 7f ⬜ **(20.3)** with `g(ν) ≤ ½(4e²)^{n−ν}`, so the form is `Reducible`: a contradiction.
 
 ## 2. Citations (📌) at the end of M6c
