@@ -206,6 +206,146 @@ lemma kS_injective : Function.Injective A.kS := by
     have := hlam; unfold lam at this; exact sub_left_injective this
   exact Subtype.ext (Subtype.ext (smul_right_injective _ h2S e))
 
+/-- **Lemma 3.1 applied to (17.1)**: if `Φ_s(x, m') = 0` for all `‖m'‖ ≤ M`, then for polynomials
+`r_j` (`j ≠ j₀`) with `m₀ + Σ deg r_j ≤ M`, `Σ_u coefT_u ∏_j r_j(χ̃_j(λ_u)) = 0`. -/
+theorem power_vanish (s : ℕ) (x : ℤ) (M : ℕ)
+    (hΦ : ∀ m' : ι → ℕ, ∑ j, m' j ≤ M → A.phiS s x m' = 0) (m : ι → ℕ)
+    (r : A.Jdx → ℂ[X]) (d : A.Jdx → ℕ) (hr : ∀ j, (r j).natDegree ≤ d j)
+    (hd : m A.j₀ + ∑ j, d j ≤ M) :
+    ∑ u, A.coefT s m x u * ∏ j : A.Jdx, (r j).eval (A.yv s u j) = 0 := by
+  classical
+  set N : ℂ := ((intLattice ι).relIndex A.lat : ℂ)
+  have hN : N ≠ 0 := Nat.cast_ne_zero.mpr A.hN
+  have hbin : ∀ mt : A.Jdx → ℕ, ∑ j, mt j ≤ M - m A.j₀ →
+      ∑ u, A.coefT s m x u * ∏ j : A.Jdx, (mBinom ℂ (mt j)).eval (N * (A.yv s u j - A.wv s j)) =
+        0 := by
+    intro mt hmt'
+    set m' := A.joinIdx (m A.j₀) mt with hm'def
+    have hj : m' A.j₀ = m A.j₀ := A.joinIdx_j₀ _ _
+    have hm' : ∑ j, m' j ≤ M := by
+      rw [A.sum_joinIdx]; omega
+    have h0 := congrArg A.σ (hΦ m' hm')
+    rw [map_zero, sigma_phiS] at h0
+    rw [← h0]
+    unfold strue
+    refine sum_congr rfl fun u _ ↦ ?_
+    have hq : A.qpol m' u = A.qpol m u := by unfold qpol; rw [hj]
+    have hc : A.coefT s m' (x : ℂ) u = A.coefT s m x u := by
+      unfold coefT; rw [hq, hj]
+    rw [term_eq]
+    have := A.Kc_mul_eq s m' (x : ℂ) u 1
+    rw [hq, mul_one, mul_one, hc] at this
+    rw [← mul_assoc, hq, this]
+    refine congrArg _ (prod_congr rfl fun j _ ↦ ?_)
+    rw [hm'def, A.joinIdx_ne]
+  exact lemma31_vanish_prod hN (A.wv s) (A.coefT s m x) (A.yv s) (M - m A.j₀) hbin r d hr
+    (by omega)
+
+/-- The offset `lo_j = ⌈N(−2^{−S}L/(2a_j) − w_j)⌉`. -/
+noncomputable def loS (a : ι → ℝ) (j : ι) : ℤ :=
+  ⌈((intLattice ι).relIndex A.lat : ℝ) * (-(((2 : ℝ) ^ A.P.S)⁻¹ * (A.P.L / (2 * a j))) -
+    shift ((intLattice ι).relIndex A.lat) (((2 : ℝ) ^ A.P.S)⁻¹ • A.v₀) j)⌉
+
+/-- The exponents `K(l) = k(l) − lo`. -/
+noncomputable def KS (a : ι → ℝ) (l : A.Lcls) (j : ι) : ℤ := A.kS l j - A.loS a j
+
+/-- The box `L'₀ = L₀`, `L'_j = ⌊2^{−S}NL/a_j⌋`. -/
+noncomputable def Lp (a : ι → ℝ) : Option ι → ℕ := fun o ↦ o.elim A.P.L0 fun j ↦
+  ⌊((intLattice ι).relIndex A.lat : ℝ) * (((2 : ℝ) ^ A.P.S)⁻¹ * (A.P.L / a j))⌋₊
+
+/-- The exponents as natural numbers. -/
+noncomputable def ES (a : ι → ℝ) (l : A.Lcls) (j : ι) : ℕ := (A.KS a l j).toNat
+
+/-- `ϑ_j = e^{θ_j}`. -/
+noncomputable def vth (j : ι) : ℂ := Complex.exp (A.theta j)
+
+/-- The node shift `t₀ = 2ⁿX_S`. -/
+noncomputable def t0 : ℕ := 2 ^ A.P.n * A.P.X A.P.S
+
+/-- `Q_l(Y₀) = Σ_{l₀} σ(p(l₀, l))Δ(Y₀, l₀, H)`. -/
+noncomputable def Qp (l : A.Lcls) : ℂ[X] :=
+  ∑ l₀ : Fin (A.P.L0 + 1), C (A.σ (A.p (l₀, l.1))) * genBinom ℂ A.P.H l₀
+
+/-- The shifted polynomials `ϑ^{−t₀K} Q_l(Y₀ − t₀)` of `P`. -/
+noncomputable def Qsh (a : ι → ℝ) (l : A.Lcls) : ℂ[X] :=
+  C (Complex.exp (-((A.t0 : ℂ) * ∑ j, (A.KS a l j : ℂ) * A.theta j))) *
+    (A.Qp l).comp (X - C (A.t0 : ℂ))
+
+variable {A} {a : ι → ℝ}
+
+lemma Hyp.KS_bounds (hA : A.Hyp a) (l : A.Lcls) (j : ι) :
+    0 ≤ A.KS a l j ∧ (A.KS a l j : ℝ) ≤
+      ((intLattice ι).relIndex A.lat : ℝ) * (((2 : ℝ) ^ A.P.S)⁻¹ * (A.P.L / a j)) := by
+  set N : ℝ := ((intLattice ι).relIndex A.lat : ℝ)
+  have hN0 : (0 : ℝ) < N := Nat.cast_pos.mpr (Nat.pos_of_ne_zero A.hN)
+  set w := shift ((intLattice ι).relIndex A.lat) (((2 : ℝ) ^ A.P.S)⁻¹ • A.v₀) j
+  have hk := kInt_spec (l := ((2 : ℝ) ^ A.P.S)⁻¹ • l.1.1) (v₀ := ((2 : ℝ) ^ A.P.S)⁻¹ • A.v₀)
+    l.2 A.hN j
+  have hb := hA.hbox l.1.1 l.1.2 j
+  have hlj := abs_le.mp hb
+  have h2 : 0 < ((2 : ℝ) ^ A.P.S)⁻¹ := by positivity
+  set lr := N * (-(((2 : ℝ) ^ A.P.S)⁻¹ * (A.P.L / (2 * a j))) - w) with hlr
+  have hkr : lr ≤ (A.kS l j : ℝ) := by
+    unfold kS; rw [← hk]
+    simp only [Pi.smul_apply, smul_eq_mul]
+    rw [hlr]
+    have : -(((2 : ℝ) ^ A.P.S)⁻¹ * (A.P.L / (2 * a j))) ≤ ((2 : ℝ) ^ A.P.S)⁻¹ * l.1.1 j := by
+      have := mul_le_mul_of_nonneg_left hlj.1 h2.le; linarith
+    nlinarith
+  have hlo1 : (A.loS a j : ℝ) < lr + 1 := Int.ceil_lt_add_one lr
+  have hlo2 : lr ≤ A.loS a j := Int.le_ceil lr
+  constructor
+  · have : A.loS a j ≤ A.kS l j := Int.ceil_le.mpr hkr
+    unfold KS; omega
+  · unfold KS
+    push_cast
+    have hku : (A.kS l j : ℝ) ≤ N * (((2 : ℝ) ^ A.P.S)⁻¹ * (A.P.L / (2 * a j)) - w) := by
+      unfold kS; rw [← hk]
+      simp only [Pi.smul_apply, smul_eq_mul]
+      have : ((2 : ℝ) ^ A.P.S)⁻¹ * l.1.1 j ≤ ((2 : ℝ) ^ A.P.S)⁻¹ * (A.P.L / (2 * a j)) :=
+        mul_le_mul_of_nonneg_left hlj.2 h2.le
+      nlinarith
+    have e : N * (((2 : ℝ) ^ A.P.S)⁻¹ * (A.P.L / a j)) =
+        N * (((2 : ℝ) ^ A.P.S)⁻¹ * (A.P.L / (2 * a j)) - w) - lr := by
+      rw [hlr]; have := hA.ha j; field_simp; ring
+    rw [e]; linarith
+
+lemma Hyp.ES_le (hA : A.Hyp a) (l : A.Lcls) (j : ι) : A.ES a l j ≤ A.Lp a (some j) := by
+  obtain ⟨h0, h1⟩ := hA.KS_bounds l j
+  unfold ES Lp
+  simp only [Option.elim]
+  apply Nat.le_floor
+  have e : ((A.KS a l j).toNat : ℝ) = (A.KS a l j : ℝ) := by
+    exact_mod_cast Int.toNat_of_nonneg h0
+  rw [e]; exact h1
+
+lemma Hyp.ES_cast (hA : A.Hyp a) (l : A.Lcls) (j : ι) : ((A.ES a l j : ℕ) : ℤ) = A.KS a l j :=
+  Int.toNat_of_nonneg (hA.KS_bounds l j).1
+
+lemma Hyp.ES_injective (hA : A.Hyp a) : Function.Injective (A.ES a) := by
+  intro l l' h
+  apply A.kS_injective
+  funext j
+  have h1 := hA.ES_cast l j
+  have h2 := hA.ES_cast l' j
+  rw [congrFun h j] at h1
+  have : A.KS a l j = A.KS a l' j := h1.symm.trans h2
+  unfold KS at this; omega
+
+lemma natDegree_Qp_le (l : A.Lcls) : (A.Qp l).natDegree ≤ A.P.L0 := by
+  unfold Qp
+  refine natDegree_sum_le_of_forall_le _ _ fun l₀ _ ↦ ?_
+  refine (natDegree_C_mul_le _ _).trans ?_
+  exact (natDegree_genBinom_le ℂ _ _).trans (Nat.lt_succ_iff.mp l₀.2)
+
+lemma natDegree_Qsh_le (l : A.Lcls) : (A.Qsh a l).natDegree ≤ A.P.L0 := by
+  unfold Qsh
+  refine (natDegree_C_mul_le _ _).trans ?_
+  rw [natDegree_comp, natDegree_X_sub_C, mul_one]
+  exact natDegree_Qp_le l
+
 end AuxSetup
+
+
 
 end Matveev
