@@ -1,5 +1,5 @@
 import Matveev.Thm21Numerics
-import Matveev.Thm21Irreducible
+import Matveev.ReduceField
 import Matveev.Cited.MatveevProp51
 import Matveev.CramerCoeffs
 import Matveev.LiouvilleForm
@@ -22,8 +22,8 @@ The proof is by strong induction on `n` (`thm21_step`):
   `cramer_coeffs` gives `c₀ b = Σ c_i Z_i` with small `c`. Then `c₀ Λ = Σ c_i ln β_i` with
   `β_i = α^{Z_i}`, `A'_i = ‖Z_i‖_A`, `r` independent logarithms, so Theorem 2.1 for `r` applies,
   with the constants in `lemma71_numeric`.
-* **Irreducible forms**: `matveev_irreducible` (`Matveev/Thm21Irreducible.lean`), a planned
-  `sorry` (M6c2–M6c7).
+* **Irreducible forms**: `matveev_irreducible` (`Matveev/ReduceField.lean`), from the planned
+  `sorry` `matveev_irreducible_core` for `K = ℚ(α)` (M6c2–M6c7).
 
 Cited: (5.2) (`matveev_prop51`, from [M] Prop. 5.1 = [5] Thm 6.2).
 -/

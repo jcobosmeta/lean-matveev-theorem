@@ -10,7 +10,7 @@ weighted sum-norms `‖Z_i‖_A = Σ_j |Z_{i,j}| A_j` satisfy
 `∏ ‖Z_i‖_A ≤ ½ (4e²)^{n−r} A₁ ⋯ Aₙ` ((7.2), (7.3); `Reducible`). A reducible form is handled
 by induction (Lemma 7.1, `Matveev/Thm21.lean`).
 
-`matveev_irreducible` is the remaining case. It is **a planned `sorry`** (steps M6c2–M6c7: the
+`matveev_irreducible_core` (for `K = ℚ(α)`) is the remaining case. It is **a planned `sorry`** (steps M6c2–M6c7: the
 auxiliary functions, Siegel's lemma, extrapolation, division of the argument and the zero
 estimate, [M] §§8–20). Its hypotheses are what the reductions of `Matveev/Thm21.lean` provide:
 
@@ -31,10 +31,11 @@ def Reducible {ι : Type*} [Fintype ι] (b : ι → ℤ) (A : ι → ℝ) : Prop
     (∃ (m₀ : ℤ) (m : Fin r → ℤ), m₀ ≠ 0 ∧ m₀ • b = ∑ i, m i • Z i) ∧
     ∏ i, (∑ j, |(Z i j : ℝ)| * A j) ≤ 1 / 2 * (4 * exp 1 ^ 2) ^ (Fintype.card ι - r) * ∏ j, A j
 
-/-- 🔶 **Theorem 2.1 in the irreducible case** (planned `sorry`, M6c2–M6c7; see the module
-docstring). -/
-theorem matveev_irreducible {K : Type*} [Field K] [NumberField K] (σ : K →+* ℂ)
-    {ι : Type*} [Fintype ι] (α : ι → K) (ℓ : ι → ℂ)
+/-- 🔶 **Theorem 2.1 in the irreducible case, for `K = ℚ(α)`** (planned `sorry`, M6c2–M6c7; see
+the module docstring). The general case is `matveev_irreducible` (`Matveev/ReduceField.lean`). -/
+theorem matveev_irreducible_core {K : Type*} [Field K] [NumberField K] (σ : K →+* ℂ)
+    {ι : Type*} [Fintype ι] (α : ι → K) (hK : IntermediateField.adjoin ℚ (Set.range α) = ⊤)
+    (ℓ : ι → ℂ)
     (hℓ : ∀ j, Complex.exp (ℓ j) = σ (α j)) (hind : LinearIndependent ℤ ℓ)
     (b : ι → ℤ) (A : ι → ℝ) (hA : ∀ j, logHeight₁ (α j) ≤ A j ∧ ‖ℓ j‖ ≤ A j)
     (j₀ : ι) (hbj₀ : b j₀ ≠ 0) (B : ℝ) (hB1 : 1 ≤ B) (hBw : ∀ j, (|b j| : ℝ) * A j ≤ B * A j₀)

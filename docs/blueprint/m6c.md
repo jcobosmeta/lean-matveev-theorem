@@ -632,6 +632,10 @@ contradiction with `¬Reducible`. Steps:
   `le_log_one_add_of_nonneg`), reduces to a polynomial in `m = n − 9` with positive coefficients.
 * 7b2 ✅ (`Eq6263.lean`, `eq62_63`) **(6.2) and (6.3)** from (6.1) and (5.2) for the `n − 1`
   logarithms other than `j₀`: `w = W₀ − 2 ln D` has `w − ln w ≥ ln K ≥ T − ln T`, so `w ≥ T`.
+* 7b3 ✅ (`ReduceField.lean`) **`K = ℚ(α)`**: `matveev_irreducible` from
+  `matveev_irreducible_core` (the planned `sorry`, now with `hK : ℚ(α) = K`) over `E = ℚ(α)`.
+  Heights drop by `[E:ℚ]/[K:ℚ]` (cited base change), `χ` can only drop
+  (`C(n, 1) ≤ C(n, 2)`), and `C₀, W₀, D²` grow with `D`.
 * 7b ⬜ **The setup.** From the hypotheses of `matveev_irreducible`: WLOG `K = ℚ(α)` (check
   where `Thm21.lean` stands on this), `P = (n, κ_σ, D, N, B, Ω)` with `MData.Valid` ((5.1) cited,
   (6.2), (6.3) from the Liouville reduction), `κ_σ = kapSigma` (for `P.κ = chi σ`), `𝓛₀` from
