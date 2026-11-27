@@ -318,6 +318,82 @@ lemma Hyp.prod_univ_Lp_le (hA : A.Hyp a) (hΩ : A.P.Ω = ∏ j, a j) :
         mul_le_mul h0 hprod (prod_nonneg fun j _ ↦ Nat.cast_nonneg _) hQ0
     _ = _ := by ring
 
+/-- **(19.1), `ν < n`**, as a real inequality. -/
+lemma Hyp.case_lt (hA : A.Hyp a)
+    (h201 : exp (-3) * (A.P.n : ℝ) ^ 2 * A.P.c1 / 3 ≤ A.P.C0N * A.P.om)
+    {ν : ℕ} (hν : ν < A.P.n) (S : Finset (Option ι)) (hS : S.card = ν + 1) :
+    ((ν + 1).factorial : ℝ) * ∏ i ∈ S, (A.Lp a i : ℝ) <
+      (A.Xp : ℝ) / ((A.P.n : ℝ) + 1) * (6 * (A.P.n : ℝ) ^ 3 * A.uS) ^ (ν + 1) /
+        (ν + 1).factorial := by
+  have hP := A.hP
+  have hn := hP.n_ge
+  have hu := A.uS_pos
+  have hD := hP.hD
+  set n : ℝ := (A.P.n : ℝ) with hndef
+  set Q := A.P.W0N * A.P.xi * A.P.om with hQ
+  have hQ0 : 0 < Q := by have := hP.W0N_pos; have := hP.xi_pos; have := hP.om_pos; positivity
+  have hC15 : (15 : ℝ) ≤ A.P.C0N := by
+    have := hP.C0_ge; have := hP.C0_le; have := hP.logD; linarith
+  have key := num191_lt hP.hn hν hC15 hD
+  rw [← hndef] at key
+  have hT := A.T_S_add_one_le h201
+  have hX := A.Xp_mul_ge
+  have hT0 : (0 : ℝ) < (A.P.T A.P.S : ℝ) + 1 := by positivity
+  have hG : A.P.G = A.P.C0N * Q := by unfold MData.G; rw [hQ]; ring
+  -- `X' ≥ 2^{n+2}DC₀Qn²/(5e³u)`
+  have he0 := exp_pos 3
+  have hXlow : 2 ^ (A.P.n + 2) * A.P.D * A.P.C0N * Q * n ^ 2 / (5 * exp 3 * A.uS) ≤
+      (A.Xp : ℝ) := by
+    rw [div_le_iff₀ (by positivity)]
+    have h1 : 2 ^ (A.P.n + 2) * A.P.D * A.P.C0N * Q * n ^ 2 ≤
+        (A.Xp : ℝ) * ((A.P.T A.P.S : ℝ) + 1) * n ^ 2 := by
+      calc 2 ^ (A.P.n + 2) * A.P.D * A.P.C0N * Q * n ^ 2 = (2 ^ (A.P.n + 2) * A.P.D * A.P.G) * n ^ 2 := by
+            rw [hG]; ring
+        _ ≤ _ := mul_le_mul_of_nonneg_right hX (by positivity)
+    have h2 : (A.Xp : ℝ) * ((A.P.T A.P.S : ℝ) + 1) * n ^ 2 ≤
+        (A.Xp : ℝ) * (5 * exp 3 * A.uS / n ^ 2) * n ^ 2 := by
+      gcongr
+    have h3 : (A.Xp : ℝ) * (5 * exp 3 * A.uS / n ^ 2) * n ^ 2 = (A.Xp : ℝ) * (5 * exp 3 * A.uS) := by
+      field_simp
+    linarith
+  have hprod := hA.prod_Lp_le S hS
+  have hf0 : (0 : ℝ) < (ν + 1).factorial := by exact_mod_cast Nat.factorial_pos _
+  have hn0 : (0 : ℝ) < n := by linarith
+  -- the comparison
+  set F := (5 * exp 3 * A.uS * (n + 1) * (ν + 1).factorial) with hF
+  have hF0 : 0 < F := by positivity
+  rw [← sub_pos]
+  have hmain : ((ν + 1).factorial : ℝ) * (Q * (3 * exp 3 * A.uS / n ^ 2) ^ ν) * F <
+      2 ^ (A.P.n + 2) * A.P.D * A.P.C0N * Q * n ^ 2 / (5 * exp 3 * A.uS) *
+        (6 * n ^ 3 * A.uS) ^ (ν + 1) / (n + 1) / (ν + 1).factorial * F := by
+    have hpos : 0 < Q * A.uS ^ (ν + 1) / n ^ (2 * ν) := by positivity
+    have e1 : ((ν + 1).factorial : ℝ) * (Q * (3 * exp 3 * A.uS / n ^ 2) ^ ν) * F =
+        (((ν + 1).factorial : ℝ) ^ 2 * (3 * exp 3) ^ ν * (5 * exp 3 * (n + 1))) *
+          (Q * A.uS ^ (ν + 1) / n ^ (2 * ν)) := by
+      rw [hF, div_pow, mul_pow, mul_pow, ← pow_mul]; field_simp; ring
+    have e2 : 2 ^ (A.P.n + 2) * A.P.D * A.P.C0N * Q * n ^ 2 / (5 * exp 3 * A.uS) *
+        (6 * n ^ 3 * A.uS) ^ (ν + 1) / (n + 1) / (ν + 1).factorial * F =
+        (2 ^ (A.P.n + 2) * A.P.D * A.P.C0N * 6 ^ (ν + 1) * n ^ (5 * ν + 5)) *
+          (Q * A.uS ^ (ν + 1) / n ^ (2 * ν)) := by
+      rw [hF, mul_pow, mul_pow, ← pow_mul]
+      field_simp
+      ring
+    rw [e1, e2]
+    exact mul_lt_mul_of_pos_right key hpos
+  have hlhs : ((ν + 1).factorial : ℝ) * ∏ i ∈ S, (A.Lp a i : ℝ) ≤
+      ((ν + 1).factorial : ℝ) * (Q * (3 * exp 3 * A.uS / n ^ 2) ^ ν) :=
+    mul_le_mul_of_nonneg_left hprod hf0.le
+  have hrhs : 2 ^ (A.P.n + 2) * A.P.D * A.P.C0N * Q * n ^ 2 / (5 * exp 3 * A.uS) *
+        (6 * n ^ 3 * A.uS) ^ (ν + 1) / (n + 1) / (ν + 1).factorial ≤
+      (A.Xp : ℝ) / (n + 1) * (6 * n ^ 3 * A.uS) ^ (ν + 1) / (ν + 1).factorial := by
+    have : 0 < (6 * n ^ 3 * A.uS) ^ (ν + 1) := by positivity
+    have e : (A.Xp : ℝ) / (n + 1) * (6 * n ^ 3 * A.uS) ^ (ν + 1) / (ν + 1).factorial =
+        (A.Xp : ℝ) * (6 * n ^ 3 * A.uS) ^ (ν + 1) / (n + 1) / (ν + 1).factorial := by ring
+    rw [e]
+    gcongr
+  have := lt_of_mul_lt_mul_right hmain hF0.le
+  linarith
+
 end AuxSetup
 
 end Matveev
