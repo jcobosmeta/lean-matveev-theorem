@@ -625,6 +625,13 @@ contradiction with `¬Reducible`. Steps:
   `W₀ = ln(1.5eBD ln(eD))` with `B` from the reduction and (5.2) for `n − 1` logarithms). With [M]'s
   (6.1), `0.99·C(n)C₀W₀D²Ω ≤ nBA_{j₀}`, they hold (margins `0.13`, `0.51`). So `T21_ge` now gives
   `T ≥ 100(D + 1) ln 2` (from `C(n) ≥ 280ξ₀(n)`), and `matveev_irreducible` takes (6.1).
+* 7b1 ✅ (`W0Numerics.lean`, `w0_core`) **The numerical core of (6.2)–(6.3)**, for every
+  `n ≥ 2`: `e^{2.25n+13}n√n(n + 3)nξ₀(n − 1) ≤ 1.5e·0.99(4.4n + 7)(2.25n + 13)C(n)` (log-margin
+  `≥ 0.14`, at `n = 6`, κ = 1). Base cases `n ≤ 9` by rational bounds on `e`, `e^{1/4}`, `√n`;
+  for `n ≥ 9` the ratio step, with `(1 + 1/m)^{m+1} ≥ e(1 + 1/(2m + 1))` (Mathlib's
+  `le_log_one_add_of_nonneg`), reduces to a polynomial in `m = n − 9` with positive coefficients.
+* 7b2 ✅ (`Eq6263.lean`, `eq62_63`) **(6.2) and (6.3)** from (6.1) and (5.2) for the `n − 1`
+  logarithms other than `j₀`: `w = W₀ − 2 ln D` has `w − ln w ≥ ln K ≥ T − ln T`, so `w ≥ T`.
 * 7b ⬜ **The setup.** From the hypotheses of `matveev_irreducible`: WLOG `K = ℚ(α)` (check
   where `Thm21.lean` stands on this), `P = (n, κ_σ, D, N, B, Ω)` with `MData.Valid` ((5.1) cited,
   (6.2), (6.3) from the Liouville reduction), `κ_σ = kapSigma` (for `P.κ = chi σ`), `𝓛₀` from
