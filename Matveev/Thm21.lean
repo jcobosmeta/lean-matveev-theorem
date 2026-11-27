@@ -233,11 +233,16 @@ theorem thm21_step (σ : K →+* ℂ) {ι : Type*} [Fintype ι]
   have hsb : ∑ j, |(b j : ℝ)| * A j ≤ Fintype.card ι * (B * A j₀) := by
     have := sum_le_sum (fun j (_ : j ∈ univ) ↦ hBw j)
     rwa [sum_const, card_univ, nsmul_eq_mul] at this
+  have hL99 : 0.99 * (Cn (Fintype.card ι) (chi σ) * C0 (Fintype.card ι) D * W0 B D * D ^ 2 *
+      ∏ j, A j) ≤ Fintype.card ι * (B * A j₀) := by linarith
+  have hT0 : 0 ≤ 100 * (D + 1) * log 2 := by
+    have := log_pos one_lt_two; have : 0 ≤ D + 1 := by linarith
+    positivity
   have hL : Cn (Fintype.card ι) (chi σ) * C0 (Fintype.card ι) D * W0 B D * D ^ 2 * ∏ j, A j ≤
       2 * Fintype.card ι * (B * A j₀) := by linarith
   by_cases hred : Reducible b A
   · exact lemma71 σ α ℓ hℓ hind b A hA j₀ hbj₀ B hB1 hBw hL hred IH
-  · exact matveev_irreducible σ α ℓ hℓ hind b A hA j₀ hbj₀ B hB1 hBw hn2 hL hred
+  · exact matveev_irreducible σ α ℓ hℓ hind b A hA j₀ hbj₀ B hB1 hBw hn2 hL99 hred
 
 /-- Theorem 2.1 for every `n` (indexed by `Fin n`), by strong induction. -/
 theorem thm21_fin (σ : K →+* ℂ) (n : ℕ) : Thm21Fin σ n := by

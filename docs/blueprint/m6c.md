@@ -619,6 +619,12 @@ contradiction with `¬Reducible`. Steps:
 * 7a ✅ (`Assembly20.lean`, `Valid.lam_bound`) **The `Λ` bound of M6c5**: `ln|Λ| ≤ −C(n)C₀W₀D²Ω`
   ⇒ `ln|Λ| < −1.14·2^{n+1}((2n+1)/κ + 2)DG`, from `G = C₀W₀ξDΩ` and `Cn_mul_eq`: the ratio is
   `2(n + 2)/((n + 2.1)e^{0.53}) ≥ 1.148` (needs `e^{0.53} ≤ 1.705`).
+* 7b0 ✅ **The Liouville reduction sharpened** (found 2026-11-27). With
+  `C(n)C₀W₀D²Ω ≤ 2nBA_{j₀}` (the old hypothesis), (6.2) and (6.3) **fail** (log-margins `−0.55`
+  at `n = 600`, `−0.20` at `n = 7`, κ = 1; `m6c7_reduction_audit.py`: fixed point for
+  `W₀ = ln(1.5eBD ln(eD))` with `B` from the reduction and (5.2) for `n − 1` logarithms). With [M]'s
+  (6.1), `0.99·C(n)C₀W₀D²Ω ≤ nBA_{j₀}`, they hold (margins `0.13`, `0.51`). So `T21_ge` now gives
+  `T ≥ 100(D + 1) ln 2` (from `C(n) ≥ 280ξ₀(n)`), and `matveev_irreducible` takes (6.1).
 * 7b ⬜ **The setup.** From the hypotheses of `matveev_irreducible`: WLOG `K = ℚ(α)` (check
   where `Thm21.lean` stands on this), `P = (n, κ_σ, D, N, B, Ω)` with `MData.Valid` ((5.1) cited,
   (6.2), (6.3) from the Liouville reduction), `κ_σ = kapSigma` (for `P.κ = chi σ`), `𝓛₀` from

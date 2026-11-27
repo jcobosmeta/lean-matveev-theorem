@@ -8,7 +8,7 @@ Blueprint M6c1.
 * `xi0_le`: `ξ₀(ν) ≤ 2 · 6.2^ν`; `Cn_ge_pow`: `C(n) ≥ 50000 · 29.55^{n−1}`.
 * `Cn_add_ge_mul`: `C(r + j) ≥ (4e²)^j (r + j)/r · C(r)`. This is sharper than `Cn_add_ge`; the
   factor `(r + j)/r` comes from `((k+1)/k)^χ` in the ratio `C(k+1)/C(k)`.
-* `T21_ge`: the target `C(n) C₀ W₀ D² Ω` is at least `2(D + 1) ln 2`, given (5.2).
+* `T21_ge`: the target `C(n) C₀ W₀ D² Ω` is at least `100(D + 1) ln 2`, given (5.2).
 * `n_one_numeric` (Lemma 6.3) and `lemma71_numeric` (the constants of Lemma 7.1).
 -/
 
@@ -141,7 +141,7 @@ lemma C0_mul_gt {n χ : ℕ} (hn : 1 ≤ n) (hχ : χ = 1 ∨ χ = 2) {D Ω : �
 /-- The target is at least `2(D + 1) ln 2` (for the Liouville reduction), given (5.2). -/
 lemma T21_ge {n χ : ℕ} (hn : 1 ≤ n) (hχ : χ = 1 ∨ χ = 2) {D B Ω : ℝ} (hD : 1 ≤ D)
     (hB : 1 ≤ B) (hΩ : 0 ≤ Ω) (h51 : 1 < Ω * xi0 n χ * D * log (exp (4 + n) * D)) :
-    2 * (D + 1) * log 2 ≤ Cn n χ * C0 n D * W0 B D * D ^ 2 * Ω := by
+    100 * (D + 1) * log 2 ≤ Cn n χ * C0 n D * W0 B D * D ^ 2 * Ω := by
   have h1 := C0_mul_gt hn hχ hD hΩ h51
   have hx := xi0_le n χ hχ
   have hx0 := xi0_pos n χ hχ
@@ -150,15 +150,15 @@ lemma T21_ge {n χ : ℕ} (hn : 1 ≤ n) (hχ : χ = 1 ∨ χ = 2) {D B Ω : ℝ
   have h62 : (6.2 : ℝ) ^ n = 6.2 * 6.2 ^ (n - 1) := by
     rw [← pow_succ', show n - 1 + 1 = n by omega]
   have h29 : (6.2 : ℝ) ^ (n - 1) ≤ 29.55 ^ (n - 1) := pow_le_pow_left₀ (by norm_num) (by norm_num) _
-  have hCx : 2.8 * xi0 n χ ≤ Cn n χ := by nlinarith
+  have hCx : 280 * xi0 n χ ≤ Cn n χ := by nlinarith
   have hl2 := log_two_lt_d9
   have hC0 : 0 ≤ C0 n D * D * Ω := by
     have := xi0_pos n χ hχ; nlinarith
-  -- `C(n) C₀ D Ω ≥ 2.8`
-  have h2 : 2.8 ≤ Cn n χ * (C0 n D * D * Ω) := by
-    calc (2.8 : ℝ) = 2.8 * 1 := by ring
-      _ ≤ 2.8 * (C0 n D * D * Ω * xi0 n χ) := by nlinarith
-      _ = 2.8 * xi0 n χ * (C0 n D * D * Ω) := by ring
+  -- `C(n) C₀ D Ω ≥ 280`
+  have h2 : 280 ≤ Cn n χ * (C0 n D * D * Ω) := by
+    calc (280 : ℝ) = 280 * 1 := by ring
+      _ ≤ 280 * (C0 n D * D * Ω * xi0 n χ) := by nlinarith
+      _ = 280 * xi0 n χ * (C0 n D * D * Ω) := by ring
       _ ≤ Cn n χ * (C0 n D * D * Ω) := mul_le_mul_of_nonneg_right hCx hC0
   have h3 : Cn n χ * (C0 n D * D * Ω) * D ≤ Cn n χ * C0 n D * W0 B D * D ^ 2 * Ω := by
     have : 0 ≤ Cn n χ * (C0 n D * D * Ω) * D := by
