@@ -547,7 +547,7 @@ Sub-plan:
   `½Σ r_i e_i ∈ 𝓜ₙ`, contradicting that `e` is a basis.
 * 5d ⬜ **The field `L` and the element**. The numerics need `[L:ℚ] ≤ 2ⁿD`; `finrank_rootField_le`
   (`≤ D(2D)ⁿ`) is too weak. So:
-  * 5d1: a `ℤ`-basis `e₁, …, e_{n'}` (`n' ≤ n`) of `𝓜ₙ` (`ℤⁿ ⊆ 𝓜ₙ ⊆ N⁻¹ℤⁿ`, so `𝓜ₙ` is a subgroup of a
+  * 5d1 ✅ (`Matveev/LatBasis.lean`, `exists_lat_basis`): a `ℤ`-basis `e₁, …, e_{n'}` (`n' ≤ n`) of `𝓜ₙ` (`ℤⁿ ⊆ 𝓜ₙ ⊆ N⁻¹ℤⁿ`, so `𝓜ₙ` is a subgroup of a
     free module of rank `n`; Mathlib `Submodule.basisOfPid`);
   * 5d2: `L = σ(K)(ω_{e₁}, …, ω_{e_{n'}})`, `ω_e = halfRoot ℓ e`, with `[L:ℚ] ≤ 2^{n'}D` (each root of
     `X² − σ(ϑ_j)` at most doubles the degree);
