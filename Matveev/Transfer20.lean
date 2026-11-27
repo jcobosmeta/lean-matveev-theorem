@@ -344,7 +344,57 @@ lemma natDegree_Qsh_le (l : A.Lcls) : (A.Qsh a l).natDegree ≤ A.P.L0 := by
   rw [natDegree_comp, natDegree_X_sub_C, mul_one]
   exact natDegree_Qp_le l
 
+/-- `(∂^μ Q)(x) = μ!·(hasse_μ Q)(x)`. -/
+lemma eval_iterate_derivative_eq_hasse (Q : ℂ[X]) (μ : ℕ) (x : ℂ) :
+    (derivative^[μ] Q).eval x = μ.factorial * (hasseDeriv μ Q).eval x := by
+  have e := congrFun (factorial_smul_hasseDeriv (R := ℂ) (k := μ)) Q
+  rw [← e]
+  simp [nsmul_eq_mul]
+
+/-- **`zeroVal` of the shifted family** (`x = x' − t₀`). -/
+lemma Hyp.zeroVal_eq (hA : A.Hyp a) (μ₀ : ℕ) (μ : ι → ℕ) (x' : ℕ) :
+    zeroVal A.b A.j₀ A.vth (A.Lp a) (famCoeff (A.ES a) (A.Qsh a)) μ₀ μ x' =
+      μ₀.factorial * ∑ l : A.Lcls,
+        Complex.exp (((x' : ℂ) - A.t0) * ∑ j, (A.KS a l j : ℂ) * A.theta j) *
+        (hasseDeriv μ₀ (A.Qp l)).eval ((x' : ℂ) - A.t0) *
+        ∏ j ∈ univ.erase A.j₀, (((A.b A.j₀ * A.KS a l j - A.b j * A.KS a l A.j₀ : ℤ)) : ℂ) ^ μ j := by
+  rw [zeroVal_family A.b A.j₀ A.vth (A.Lp a) (A.ES a) hA.ES_injective (A.Qsh a)
+    (fun l ↦ natDegree_Qsh_le l) (fun l j ↦ hA.ES_le l j), mul_sum]
+  refine sum_congr rfl fun l _ ↦ ?_
+  have hder : (derivative^[μ₀] (A.Qsh a l)).eval (x' : ℂ) =
+      Complex.exp (-((A.t0 : ℂ) * ∑ j, (A.KS a l j : ℂ) * A.theta j)) *
+        (μ₀.factorial * (hasseDeriv μ₀ (A.Qp l)).eval ((x' : ℂ) - A.t0)) := by
+    unfold Qsh
+    rw [iterate_derivative_C_mul, iterate_derivative_comp_sub, eval_mul, eval_C, eval_comp]
+    simp only [eval_sub, eval_X, eval_C]
+    rw [eval_iterate_derivative_eq_hasse]
+  have hprod : ∏ j ∈ univ.erase A.j₀,
+      (((A.b A.j₀ * (A.ES a l j : ℤ) - A.b j * (A.ES a l A.j₀ : ℤ) : ℤ)) : ℂ) ^ μ j =
+      ∏ j ∈ univ.erase A.j₀, (((A.b A.j₀ * A.KS a l j - A.b j * A.KS a l A.j₀ : ℤ)) : ℂ) ^ μ j := by
+    refine prod_congr rfl fun j _ ↦ ?_
+    rw [hA.ES_cast l j, hA.ES_cast l A.j₀]
+  have hvth : ∏ j, A.vth j ^ (x' * A.ES a l j) =
+      Complex.exp ((x' : ℂ) * ∑ j, (A.KS a l j : ℂ) * A.theta j) := by
+    unfold vth
+    simp_rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_sum, mul_sum]
+    congr 1
+    refine sum_congr rfl fun j _ ↦ ?_
+    have : ((x' * A.ES a l j : ℕ) : ℂ) = (x' : ℂ) * (A.KS a l j : ℂ) := by
+      have h' : ((A.ES a l j : ℕ) : ℂ) = ((A.KS a l j : ℤ) : ℂ) := by
+        exact_mod_cast hA.ES_cast l j
+      push_cast; rw [h']
+    rw [this]; ring
+  rw [hder, hprod, hvth]
+  have hexp : Complex.exp (-((A.t0 : ℂ) * ∑ j, (A.KS a l j : ℂ) * A.theta j)) *
+      Complex.exp ((x' : ℂ) * ∑ j, (A.KS a l j : ℂ) * A.theta j) =
+      Complex.exp (((x' : ℂ) - A.t0) * ∑ j, (A.KS a l j : ℂ) * A.theta j) := by
+    rw [← Complex.exp_add]; ring_nf
+  rw [← hexp]
+  ring
+
 end AuxSetup
+
 
 
 
