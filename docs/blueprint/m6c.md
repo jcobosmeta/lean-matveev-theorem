@@ -551,9 +551,9 @@ Sub-plan:
     free module of rank `n`; Mathlib `Submodule.basisOfPid`);
   * 5d2 ✅ (`Matveev/RootField2.lean`, `finrank_rootField_le_two_pow`): `L = σ(K)(ω_{e₁}, …, ω_{e_{n'}})`, `ω_e = halfRoot ℓ e`, with `[L:ℚ] ≤ 2^{n'}D` (each root of
     `X² − σ(ϑ_j)` at most doubles the degree);
-  * 5d3: `ω_λ = ∏_j ω_{e_j}^{μ_j} ∈ L` for `λ = Σ μ_j e_j ∈ 𝓜ₙ`, and at every place `w` of `L`,
+  * 5d3 ✅ (`Matveev/HalfField.lean`: `HalfData`, `halfField`, `finrank_halfField_le`, `exists_half`, `log_half`): `ω_λ = ∏_j ω_{e_j}^{μ_j} ∈ L` for `λ = Σ μ_j e_j ∈ 𝓜ₙ`, and at every place `w` of `L`,
     `ln w(ω_λ) = ½ Σ_i λ_i ln w(α_i)` (from `ω_λ² = σ(ᾱ^λ)`);
-  * 5d4: the element `Φ'_s(x/2, m̃) ∈ L` with `σ'(Φ') = strue s m (x/2)`, its
+  * 5d4 ⬜ (resume here): the element `Φ'_s(x/2, m̃) ∈ L` with `σ'(Φ') = strue s m (x/2)`, its
   coefficients `k_u` (`2^{S−s}x/2 ∈ ℤ` since `s < S`) and the exponential parts.
 * 5e ⬜ **Analysis at `z = x/2`**: `fS_add_delta0_le` with nodes `𝒳_{s,n}` (`δ = 1`), `ρ = R'`,
   `z₀ = |𝒳_{s,n}|/2`, `r = ¼`.
