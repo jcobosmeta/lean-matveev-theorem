@@ -41,9 +41,9 @@ noncomputable def cTerm (A : AuxSetup K ι) : ℝ :=
 lemma cTerm_pos (A : AuxSetup K ι) : 0 < A.cTerm := by unfold cTerm; positivity
 
 /-- **Per term**: `|K_u||Δ^{[m₀]}(2^{S−s}ζ, l₀, H)| ≤ |σp_u| q_u⁻¹ c` for `|ζ| ≤ R_{s,ν}`. -/
-theorem Hyp.norm_Kc_qpol_le (hA : A.Hyp a) {s ν : ℕ} (hs : s ≤ A.P.S) (hν : ν + 1 ≤ A.P.n)
+theorem Hyp.norm_Kc_qpol_le (hA : A.Hyp a) {s : ℕ} {ρ : ℝ} (hρ : A.P.PolyOK s ρ)
     (m : ι → ℕ) (hm : ∑ j, m j ≤ A.P.M0) (u : Fin (A.P.L0 + 1) × {l // l ∈ A.L₀}) (z : ℂ)
-    (hz : ‖z‖ ≤ A.P.R s ν) :
+    (hz : ‖z‖ ≤ ρ) :
     ‖A.Kc s m u‖ * ‖(A.qpol m u).eval ((2 : ℂ) ^ (A.P.S - s) * z)‖ ≤
       ‖A.σ (A.p u)‖ * (A.P.qw u)⁻¹ * A.cTerm := by
   classical
@@ -59,7 +59,7 @@ theorem Hyp.norm_Kc_qpol_le (hA : A.Hyp a) {s ν : ℕ} (hs : s ≤ A.P.S) (hν 
           exact mul_nonneg (by linarith) (by positivity))
     simp only [pow_zero, Nat.factorial_zero, Nat.cast_one, div_one, mul_one] at hB
     -- the polynomial part
-    have hpoly := A.hP.poly_bound_R A.hP.one_le_H hs hν z hz (m A.j₀) u.1
+    have hpoly := A.hP.poly_bound_rho A.hP.one_le_H hρ z hz (m A.j₀) u.1
       (Nat.lt_succ_iff.mp u.1.2)
     have h1 : 1 ≤ (1 + (2 : ℝ) ^ (A.P.S - s)) ^ m A.j₀ := one_le_pow₀ (by
       have : (0 : ℝ) ≤ 2 ^ (A.P.S - s) := by positivity
@@ -104,19 +104,19 @@ lemma fS_eq (A : AuxSetup K ι) (s : ℕ) (m : ι → ℕ) (ζ : ℂ) :
 
 /-- **`f_s` for `|ζ| ≤ R_{s,ν}`**:
 `|f_s(ζ)| ≤ (Σ_u |σp_u| q_u⁻¹) c e^{|ζ|(2^{−s}L/η + (L/a_{j₀})|Λ|)}`. -/
-theorem Hyp.norm_fS_le (hA : A.Hyp a) {s ν : ℕ} (hs : s ≤ A.P.S) (hν : ν + 1 ≤ A.P.n)
-    (m : ι → ℕ) (hm : ∑ j, m j ≤ A.P.M0) (ζ : ℂ) (hζ : ‖ζ‖ ≤ A.P.R s ν) :
+theorem Hyp.norm_fS_le (hA : A.Hyp a) {s : ℕ} {ρ : ℝ} (hρ : A.P.PolyOK s ρ)
+    (m : ι → ℕ) (hm : ∑ j, m j ≤ A.P.M0) (ζ : ℂ) (hζ : ‖ζ‖ ≤ ρ) :
     ‖A.fS s m ζ‖ ≤ (∑ u, ‖A.σ (A.p u)‖ * (A.P.qw u)⁻¹) * A.cTerm *
       exp (‖ζ‖ * (((2 : ℝ) ^ s)⁻¹ * (A.P.L / A.P.eta) + A.P.L / a A.j₀ * ‖A.Lam‖)) := by
-  set ρ := ((2 : ℝ) ^ s)⁻¹ * (A.P.L / A.P.eta) + A.P.L / a A.j₀ * ‖A.Lam‖ with hρ
+  set ρe := ((2 : ℝ) ^ s)⁻¹ * (A.P.L / A.P.eta) + A.P.L / a A.j₀ * ‖A.Lam‖ with hρe
   rw [fS_eq, sum_mul, sum_mul]
   refine (norm_sum_le _ _).trans (sum_le_sum fun u _ ↦ ?_)
-  have hE : ‖Complex.exp (ζ * (A.beta (A.lam s u.2) + A.dot (A.vs s)))‖ ≤ exp (‖ζ‖ * ρ) := by
+  have hE : ‖Complex.exp (ζ * (A.beta (A.lam s u.2) + A.dot (A.vs s)))‖ ≤ exp (‖ζ‖ * ρe) := by
     refine (Complex.norm_exp_le_exp_norm _).trans (exp_le_exp.mpr ?_)
     rw [norm_mul]
     exact mul_le_mul_of_nonneg_left (hA.norm_expo_le s u.2) (norm_nonneg _)
   rw [norm_mul, norm_mul]
-  exact mul_le_mul (hA.norm_Kc_qpol_le hs hν m hm u ζ hζ) hE (norm_nonneg _)
+  exact mul_le_mul (hA.norm_Kc_qpol_le hρ m hm u ζ hζ) hE (norm_nonneg _)
     (by have := A.cTerm_pos; have := exp_pos (A.P.C0N * ((A.P.L0 : ℝ) - (u.1 : ℕ)));
         unfold MData.qw; positivity)
 

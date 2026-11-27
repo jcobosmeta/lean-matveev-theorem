@@ -79,11 +79,11 @@ lemma strue_sub_psi (A : AuxSetup K ι) (s : ℕ) (m : ι → ℕ) (z : ℂ) :
 
 /-- **The substitution error at `z`**:
 `|Δ₀(z)| ≤ |e^{z v_s·ℓ}|(Σ_u |σp_u|q_u⁻¹) c errX(z)` for `|z| ≤ R_{s,ν}`. -/
-theorem Hyp.norm_delta0_le (hA : A.Hyp a) {s ν : ℕ} (hs : s ≤ A.P.S) (hν : ν + 1 ≤ A.P.n)
-    (m : ι → ℕ) (hm : ∑ j, m j ≤ A.P.M0) (z : ℝ) (hz : |z| ≤ A.P.R s ν) :
+theorem Hyp.norm_delta0_le (hA : A.Hyp a) {s : ℕ} {ρ : ℝ} (hρ : A.P.PolyOK s ρ)
+    (m : ι → ℕ) (hm : ∑ j, m j ≤ A.P.M0) (z : ℝ) (hz : |z| ≤ ρ) :
     ‖A.delta0 s m z‖ ≤ ‖Complex.exp (A.dot (A.vs s) * z)‖ *
       ((∑ u, ‖A.σ (A.p u)‖ * (A.P.qw u)⁻¹) * A.cTerm * A.errX a s z) := by
-  have hzc : ‖(z : ℂ)‖ ≤ A.P.R s ν := by rw [Complex.norm_real, Real.norm_eq_abs]; exact hz
+  have hzc : ‖(z : ℂ)‖ ≤ ρ := by rw [Complex.norm_real, Real.norm_eq_abs]; exact hz
   unfold delta0
   rw [norm_mul, strue_sub_psi]
   refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
@@ -93,7 +93,7 @@ theorem Hyp.norm_delta0_le (hA : A.Hyp a) {s ν : ℕ} (hs : s ≤ A.P.S) (hν :
   have hD := hA.norm_diff_le s u.2 z
   rw [norm_sub_rev, mul_comm (A.beta _)] at hD
   rw [norm_mul, norm_mul]
-  exact mul_le_mul (hA.norm_Kc_qpol_le hs hν m hm u z hzc) hD (norm_nonneg _)
+  exact mul_le_mul (hA.norm_Kc_qpol_le hρ m hm u z hzc) hD (norm_nonneg _)
     (by have := A.cTerm_pos; have := exp_pos (A.P.C0N * ((A.P.L0 : ℝ) - (u.1 : ℕ)));
         unfold MData.qw; positivity)
 

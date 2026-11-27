@@ -148,7 +148,7 @@ theorem Hyp.phiS_eq_zero_177 (hA : A.Hyp a) {s ν : ℕ} (hs : s ≤ A.P.S) (hν
   have hzR : |(z : ℝ)| ≤ R := by linarith
   have hm : ∑ j, m j ≤ A.P.M0 := by omega
   -- the analytic bound
-  have hY := hA.fS_add_delta0_le hs hν M hM X T hX hδ hδ2 hnodes m hmT hzn hzz hz₀ hz₀lt
+  have hY := hA.fS_add_delta0_le (A.hP.polyOK_R hs hν) M hM X T hX hδ hδ2 hnodes m hmT hzn hzz hz₀ hz₀lt
   set Y₁ := R / (R - z₀) * ((z₀ / R) ^ (X * (T + 1)) * exp (R * (d + k))) with hY₁
   set Y₂ := X * ((T : ℝ) + 1) * (((T : ℝ) + 1) * (exp (z₀ * d) * exp d * A.errX a s z₀) *
     (2 * exp 1 * z₀ / (δ * X)) ^ (X * (T + 1))) with hY₂
@@ -371,7 +371,7 @@ theorem Hyp.phiS_eq_zero_177 (hA : A.Hyp a) {s ν : ℕ} (hs : s ≤ A.P.S) (hν
     linarith
   have hzc : ((z : ℝ) : ℂ) = (z : ℂ) := by push_cast; rfl
   rw [hzc] at hY
-  refine hA.phiS_eq_zero hs hν z hzR m hm hp hLp hY0 hY ?_
+  refine hA.phiS_eq_zero (A.hP.polyOK_R hs hν) z hzR m hm hp hLp hY0 hY ?_
   exact final177 hzL hlogc hlogJ hne1 h4DG hκY hGbig hD1 he1.le
 
 end AuxSetup

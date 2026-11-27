@@ -86,8 +86,8 @@ noncomputable def kapSigma (A : AuxSetup K ι) : ℝ := by
 set_option maxHeartbeats 1000000 in -- the assembly over all places
 /-- **The zero test for `Φ_s(z, m̃)`**: with `|f_s(z)| + |Δ₀(z)| ≤ S_σ c Y`, `ln ‖p‖ ≤ L_p` and
 `n|z|2^{−s}L + D(ln c + ln √J) + L_p + κ_σ ln Y < 0`, we get `Φ_s(z, m̃) = 0`. -/
-theorem Hyp.phiS_eq_zero (hA : A.Hyp a) {s ν : ℕ} (hs : s ≤ A.P.S) (hν : ν + 1 ≤ A.P.n)
-    (z : ℤ) (hz : |(z : ℝ)| ≤ A.P.R s ν) (m : ι → ℕ) (hm : ∑ j, m j ≤ A.P.M0)
+theorem Hyp.phiS_eq_zero (hA : A.Hyp a) {s : ℕ} {ρ : ℝ} (hρ : A.P.PolyOK s ρ)
+    (z : ℤ) (hz : |(z : ℝ)| ≤ ρ) (m : ι → ℕ) (hm : ∑ j, m j ≤ A.P.M0)
     (hp : A.p ≠ 0) {Lp Y : ℝ} (hLp : log (wLen (fun u ↦ (A.P.qw u)⁻¹) A.p) ≤ Lp) (hY0 : 0 < Y)
     (hY : ‖A.fS s m z‖ + ‖A.delta0 s m z‖ ≤
       (∑ u, ‖A.σ (A.p u)‖ * (A.P.qw u)⁻¹) * A.cTerm * Y)
@@ -131,7 +131,7 @@ theorem Hyp.phiS_eq_zero (hA : A.Hyp a) {s ν : ℕ} (hs : s ≤ A.P.S) (hν : �
         log_mul (by positivity) hc.ne', log_mul hsJ.ne' hW.ne'] at h3
       linarith
     · simp only [hvσ, ↓reduceIte, add_zero]
-      have h1 := hA.abv_phiS_arch_le hs hν z hz m hm hv
+      have h1 := hA.abv_phiS_arch_le hρ z hz m hm hv
       have h3 := log_le_log (hvΦ v) h1
       rw [log_mul (by positivity) (by positivity), log_mul hc.ne' (exp_pos _).ne', log_exp,
         log_mul hsJ.ne' hW.ne'] at h3

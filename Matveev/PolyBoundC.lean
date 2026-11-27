@@ -83,20 +83,44 @@ theorem Valid.poly_bound_C (hP : P.Valid) (hH : 1 ≤ P.H) (c z : ℂ)
     _ = 1.6 * exp (P.H / exp 1) * (Q ^ l₀ * exp (P.C0N * ((P.L0 : ℝ) - l₀))) := by ring
     _ ≤ 1.6 * exp (0.4 * (P.e1 * P.G)) * exp P.G := by gcongr
 
-/-- **The polynomial part for `|z| ≤ R_{s,ν}`**, with `c = 2^{S−s}`. -/
-theorem Valid.poly_bound_R (hP : P.Valid) (hH : 1 ≤ P.H) {s ν : ℕ} (hs : s ≤ P.S)
-    (hν : ν + 1 ≤ P.n) (z : ℂ) (hz : ‖z‖ ≤ P.R s ν) (k l₀ : ℕ) (hl₀ : l₀ ≤ P.L0) :
+/-- The radius condition of the polynomial bound: `e(1 + 2^{S−s}(ρ + 1)/H) ≤ e^{C₀}`. -/
+def PolyOK (P : MData) (s : ℕ) (ρ : ℝ) : Prop :=
+  exp 1 * (1 + 2 ^ (P.S - s) * (ρ + 1) / P.H) ≤ exp P.C0N
+
+/-- `R_{s,ν}` satisfies the radius condition for `ν + 1 ≤ n` (`poly_circle_le`). -/
+lemma Valid.polyOK_R (hP : P.Valid) {s ν : ℕ} (hs : s ≤ P.S) (hν : ν + 1 ≤ P.n) :
+    P.PolyOK s (P.R s ν) :=
+  hP.poly_circle_le hs hν
+
+/-- A smaller radius also satisfies the condition. -/
+lemma PolyOK.mono {s : ℕ} {ρ ρ' : ℝ} (h : P.PolyOK s ρ) (hρ : ρ' ≤ ρ) (hH : 1 ≤ P.H) :
+    P.PolyOK s ρ' := by
+  have hH0 : (0 : ℝ) < P.H := by exact_mod_cast hH
+  refine le_trans ?_ h
+  gcongr
+
+/-- **The polynomial part for `|z| ≤ ρ`**, with `c = 2^{S−s}` and `PolyOK s ρ`. -/
+theorem Valid.poly_bound_rho (hP : P.Valid) (hH : 1 ≤ P.H) {s : ℕ} {ρ : ℝ}
+    (hρ : P.PolyOK s ρ) (z : ℂ) (hz : ‖z‖ ≤ ρ) (k l₀ : ℕ) (hl₀ : l₀ ≤ P.L0) :
     (1 + 2 ^ (P.S - s)) ^ k *
         ‖(hasseDeriv k (genBinom ℂ P.H l₀)).eval ((2 : ℂ) ^ (P.S - s) * z)‖ *
         exp (P.C0N * ((P.L0 : ℝ) - l₀)) ≤ 1.6 * exp (0.4 * (P.e1 * P.G)) * exp P.G := by
   have hc : ‖(2 : ℂ) ^ (P.S - s)‖ = 2 ^ (P.S - s) := by rw [norm_pow]; simp
   have hH0 : (0 : ℝ) < P.H := by exact_mod_cast hH
   have hQ : exp 1 * (1 + ‖(2 : ℂ) ^ (P.S - s)‖ * (‖z‖ + 1) / P.H) ≤ exp P.C0N := by
-    refine le_trans ?_ (hP.poly_circle_le hs hν)
+    refine le_trans ?_ hρ
     rw [hc]
     gcongr
   have h := hP.poly_bound_C hH ((2 : ℂ) ^ (P.S - s)) z hQ k l₀ hl₀
   rwa [hc] at h
+
+/-- **The polynomial part for `|z| ≤ R_{s,ν}`**, with `c = 2^{S−s}`. -/
+theorem Valid.poly_bound_R (hP : P.Valid) (hH : 1 ≤ P.H) {s ν : ℕ} (hs : s ≤ P.S)
+    (hν : ν + 1 ≤ P.n) (z : ℂ) (hz : ‖z‖ ≤ P.R s ν) (k l₀ : ℕ) (hl₀ : l₀ ≤ P.L0) :
+    (1 + 2 ^ (P.S - s)) ^ k *
+        ‖(hasseDeriv k (genBinom ℂ P.H l₀)).eval ((2 : ℂ) ^ (P.S - s) * z)‖ *
+        exp (P.C0N * ((P.L0 : ℝ) - l₀)) ≤ 1.6 * exp (0.4 * (P.e1 * P.G)) * exp P.G :=
+  hP.poly_bound_rho hH (hP.polyOK_R hs hν) z hz k l₀ hl₀
 
 end MData
 

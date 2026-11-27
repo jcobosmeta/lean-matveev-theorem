@@ -34,9 +34,9 @@ variable {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι] [Decida
 variable {A : AuxSetup K ι} {a : ι → ℝ}
 
 /-- `c^i|Δ^{[i]}q_u(cz)| ≤ q_u⁻¹ · 1.6e^{0.4ε₁G}e^G` for `|z| ≤ R_{s,ν}`, `c = 2^{S−s}`. -/
-theorem Hyp.norm_hasse_qpol_le (_hA : A.Hyp a) {s ν : ℕ} (hs : s ≤ A.P.S)
-    (hν : ν + 1 ≤ A.P.n) (m : ι → ℕ) (u : Fin (A.P.L0 + 1) × {l // l ∈ A.L₀}) (i : ℕ) (z : ℂ)
-    (hz : ‖z‖ ≤ A.P.R s ν) :
+theorem Hyp.norm_hasse_qpol_le (_hA : A.Hyp a) {s : ℕ} {ρ : ℝ}
+    (hρ : A.P.PolyOK s ρ) (m : ι → ℕ) (u : Fin (A.P.L0 + 1) × {l // l ∈ A.L₀}) (i : ℕ) (z : ℂ)
+    (hz : ‖z‖ ≤ ρ) :
     ‖((2 : ℂ) ^ (A.P.S - s)) ^ i *
         (Polynomial.hasseDeriv i (A.qpol m u)).eval ((2 : ℂ) ^ (A.P.S - s) * z)‖ ≤
       (A.P.qw u)⁻¹ * (1.6 * exp (0.4 * (A.P.e1 * A.P.G)) * exp A.P.G) := by
@@ -45,7 +45,7 @@ theorem Hyp.norm_hasse_qpol_le (_hA : A.Hyp a) {s ν : ℕ} (hs : s ≤ A.P.S)
   have hc0 : (0 : ℝ) ≤ 2 ^ (A.P.S - s) := by positivity
   rw [A.qpol_hasse m i u, Polynomial.eval_smul, smul_eq_mul, norm_mul, norm_mul, norm_pow, hc,
     Complex.norm_natCast]
-  have hpoly := A.hP.poly_bound_R A.hP.one_le_H hs hν z hz (m A.j₀ + i) u.1
+  have hpoly := A.hP.poly_bound_rho A.hP.one_le_H hρ z hz (m A.j₀ + i) u.1
     (Nat.lt_succ_iff.mp u.1.2)
   have hq : A.qpol (Function.update m A.j₀ (m A.j₀ + i)) u =
       Polynomial.hasseDeriv (m A.j₀ + i) (genBinom ℂ A.P.H u.1) := by
@@ -106,8 +106,8 @@ lemma Hyp.norm_diff_le (hA : A.Hyp a) (s : ℕ) (u : {l // l ∈ A.L₀}) (x : �
 /-- **The jets of `Ψ_s` at a node** (the `Δ₂` input): if `Φ_s(x, m̃') = 0` for `‖m̃'‖ ≤ M ≤ M₀`,
 `‖m̃‖ + τ ≤ M` and `|x| ≤ R_{s,ν}`, then
 `|(1/τ!)Ψ_s^{(τ)}(x)| ≤ (τ + 1)(Σ_u |σp_u|q_u⁻¹) c errX`. -/
-theorem Hyp.norm_jet_psi_le (hA : A.Hyp a) {s ν : ℕ} (hs : s ≤ A.P.S) (hν : ν + 1 ≤ A.P.n)
-    (x : ℤ) (hx : ‖((x : ℝ) : ℂ)‖ ≤ A.P.R s ν) (M : ℕ) (hM : M ≤ A.P.M0)
+theorem Hyp.norm_jet_psi_le (hA : A.Hyp a) {s : ℕ} {ρ : ℝ} (hρ : A.P.PolyOK s ρ)
+    (x : ℤ) (hx : ‖((x : ℝ) : ℂ)‖ ≤ ρ) (M : ℕ) (hM : M ≤ A.P.M0)
     (hΦ : ∀ m' : ι → ℕ, ∑ j, m' j ≤ M → A.phiS s x m' = 0) (m : ι → ℕ) (τ : ℕ)
     (hmτ : ∑ j, m j + τ ≤ M) :
     ‖iteratedDeriv τ (A.psi s m) x / τ.factorial‖ ≤
@@ -137,7 +137,7 @@ theorem Hyp.norm_jet_psi_le (hA : A.Hyp a) {s ν : ℕ} (hs : s ≤ A.P.S) (hν 
     · simp only [h, ↓reduceDIte]
       have hβ := hA.norm_beta_le s u.2
       have hB := hA.binom_jet s m (τ - i) (by omega) u.2 h (norm_nonneg _) hβ
-      have hH := hA.norm_hasse_qpol_le hs hν m u i ((x : ℝ) : ℂ) hx
+      have hH := hA.norm_hasse_qpol_le hρ m u i ((x : ℝ) : ℂ) hx
       have hD := hA.norm_diff_le s u.2 x
       rw [norm_mul, norm_mul, norm_mul, norm_mul, Complex.norm_natCast,
         Complex.norm_ratCast, norm_div, norm_pow, Complex.norm_natCast]

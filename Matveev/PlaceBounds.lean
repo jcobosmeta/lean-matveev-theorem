@@ -50,8 +50,8 @@ lemma ratPart_isInt (A : AuxSetup K ι) (s : ℕ) (z : ℤ) (m : ι → ℕ)
   exact ⟨k₁ * k₂, by rw [ratPart, hk₁, hk₂]; push_cast; ring⟩
 
 /-- **The coefficients at an integer point**: `|k_u| q_u ≤ c` for `|z| ≤ R_{s,ν}`. -/
-theorem Hyp.ratPart_le (hA : A.Hyp a) {s ν : ℕ} (hs : s ≤ A.P.S) (hν : ν + 1 ≤ A.P.n)
-    (z : ℤ) (hz : |(z : ℝ)| ≤ A.P.R s ν) (m : ι → ℕ) (hm : ∑ j, m j ≤ A.P.M0)
+theorem Hyp.ratPart_le (hA : A.Hyp a) {s : ℕ} {ρ : ℝ} (hρ : A.P.PolyOK s ρ)
+    (z : ℤ) (hz : |(z : ℝ)| ≤ ρ) (m : ι → ℕ) (hm : ∑ j, m j ≤ A.P.M0)
     (u : Fin (A.P.L0 + 1) × {l // l ∈ A.L₀}) (h : A.inLs s u.2) :
     |(A.ratPart s z m u h : ℝ)| * A.P.qw u ≤ A.cTerm := by
   have hq0 : 0 < A.P.qw u := exp_pos _
@@ -61,8 +61,8 @@ theorem Hyp.ratPart_le (hA : A.Hyp a) {s ν : ℕ} (hs : s ≤ A.P.S) (hν : ν 
         exact mul_nonneg (by linarith) (by positivity))
   simp only [pow_zero, Nat.factorial_zero, Nat.cast_one, div_one, mul_one] at hB
   -- the polynomial part, through `ℂ`
-  have hzc : ‖(z : ℂ)‖ ≤ A.P.R s ν := by rw [Complex.norm_intCast]; exact hz
-  have hpoly := A.hP.poly_bound_R A.hP.one_le_H hs hν (z : ℂ) hzc (m A.j₀) u.1
+  have hzc : ‖(z : ℂ)‖ ≤ ρ := by rw [Complex.norm_intCast]; exact hz
+  have hpoly := A.hP.poly_bound_rho A.hP.one_le_H hρ (z : ℂ) hzc (m A.j₀) u.1
     (Nat.lt_succ_iff.mp u.1.2)
   have h1 : 1 ≤ (1 + (2 : ℝ) ^ (A.P.S - s)) ^ m A.j₀ := one_le_pow₀ (by
     have : (0 : ℝ) ≤ 2 ^ (A.P.S - s) := by positivity
@@ -184,8 +184,8 @@ lemma Hyp.abv_expPart_le (hA : A.Hyp a) (s : ℕ) (z : ℤ) (u : {l // l ∈ A.L
   exact exp_le_exp.mpr (hA.log_expPart_le s z u h v)
 
 /-- At an archimedean place: `v(coeffS_u) q_u ≤ c e^{expB v}`. -/
-lemma Hyp.coeffS_arch_le (hA : A.Hyp a) {s ν : ℕ} (hs : s ≤ A.P.S) (hν : ν + 1 ≤ A.P.n)
-    (z : ℤ) (hz : |(z : ℝ)| ≤ A.P.R s ν) (m : ι → ℕ) (hm : ∑ j, m j ≤ A.P.M0)
+lemma Hyp.coeffS_arch_le (hA : A.Hyp a) {s : ℕ} {ρ : ℝ} (hρ : A.P.PolyOK s ρ)
+    (z : ℤ) (hz : |(z : ℝ)| ≤ ρ) (m : ι → ℕ) (hm : ∑ j, m j ≤ A.P.M0)
     (u : Fin (A.P.L0 + 1) × {l // l ∈ A.L₀}) {v : AbsoluteValue K ℝ}
     (hv : v ∈ archAbsVal (K := K)) :
     v (A.coeffS s z m u) * A.P.qw u ≤ A.cTerm * exp (A.expB a s z v) := by
@@ -193,7 +193,7 @@ lemma Hyp.coeffS_arch_le (hA : A.Hyp a) {s ν : ℕ} (hs : s ≤ A.P.S) (hν : �
   by_cases h : A.inLs s u.2
   · rw [A.coeffS_eq s z m u h, map_mul]
     obtain ⟨k, hk⟩ := A.ratPart_isInt s z m u h
-    have hr := hA.ratPart_le hs hν z hz m hm u h
+    have hr := hA.ratPart_le hρ z hz m hm u h
     rw [hk] at hr ⊢
     have hkK : algebraMap ℚ K (k : ℚ) = (k : K) := by simp
     rw [hkK, arch_intCast hv]
@@ -226,8 +226,8 @@ lemma Hyp.coeffS_nonarch_le (hA : A.Hyp a) (s : ℕ) (z : ℤ) (m : ι → ℕ)
     positivity
 
 /-- **`Φ_s(z, m̃)` at an archimedean place**: `v(Φ) ≤ c e^{expB v} √J wArch(q⁻¹, v, p)`. -/
-theorem Hyp.abv_phiS_arch_le (hA : A.Hyp a) {s ν : ℕ} (hs : s ≤ A.P.S) (hν : ν + 1 ≤ A.P.n)
-    (z : ℤ) (hz : |(z : ℝ)| ≤ A.P.R s ν) (m : ι → ℕ) (hm : ∑ j, m j ≤ A.P.M0)
+theorem Hyp.abv_phiS_arch_le (hA : A.Hyp a) {s : ℕ} {ρ : ℝ} (hρ : A.P.PolyOK s ρ)
+    (z : ℤ) (hz : |(z : ℝ)| ≤ ρ) (m : ι → ℕ) (hm : ∑ j, m j ≤ A.P.M0)
     {v : AbsoluteValue K ℝ} (hv : v ∈ archAbsVal (K := K)) :
     v (A.phiS s z m) ≤ A.cTerm * exp (A.expB a s z v) *
       (√(Fintype.card (Fin (A.P.L0 + 1) × {l // l ∈ A.L₀}) : ℝ) *
@@ -238,7 +238,7 @@ theorem Hyp.abv_phiS_arch_le (hA : A.Hyp a) {s ν : ℕ} (hs : s ≤ A.P.S) (hν
       A.cTerm * exp (A.expB a s z v) * (v (A.p u) * (A.P.qw u)⁻¹) := by
     intro u
     have hq0 : 0 < A.P.qw u := exp_pos _
-    have h := hA.coeffS_arch_le hs hν z hz m hm u hv
+    have h := hA.coeffS_arch_le hρ z hz m hm u hv
     rw [map_mul]
     calc v (A.coeffS s z m u) * v (A.p u)
         = (v (A.coeffS s z m u) * A.P.qw u) * (v (A.p u) * (A.P.qw u)⁻¹) := by

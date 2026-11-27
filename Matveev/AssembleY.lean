@@ -50,16 +50,16 @@ lemma Hyp.norm_exp_dot_vs_le (hA : A.Hyp a) (s : ℕ) (x : ℝ) :
 
 set_option maxHeartbeats 1000000 in -- a long assembly of the three terms
 /-- **`|f_s(z)| + |Δ₀(z)| ≤ S_σ c (Y₁ + Y₂ + Y₃)`** (see the module docstring). -/
-theorem Hyp.fS_add_delta0_le (hA : A.Hyp a) {s ν : ℕ} (hs : s ≤ A.P.S) (hν : ν + 1 ≤ A.P.n)
+theorem Hyp.fS_add_delta0_le (hA : A.Hyp a) {s : ℕ} {ρ : ℝ} (hρ : A.P.PolyOK s ρ)
     (M : ℕ) (hM : M ≤ A.P.M0) (X T : ℕ) (hX : 1 ≤ X) {δ : ℝ} (hδ : 0 < δ) (hδ2 : δ ≤ 2)
     (hnodes : ∀ k < X, ∃ x : ℤ, (x : ℝ) = apPt X δ k ∧
       ∀ m' : ι → ℕ, ∑ j, m' j ≤ M → A.phiS s x m' = 0)
     (m : ι → ℕ) (hmT : ∑ j, m j + T ≤ M) {z z₀ : ℝ} (hzn : ∀ k < X, z ≠ apPt X δ k)
-    (hzz : |z| ≤ z₀) (hz₀ : (X : ℝ) / 2 * δ ≤ z₀) (hR : z₀ < A.P.R s ν) :
+    (hzz : |z| ≤ z₀) (hz₀ : (X : ℝ) / 2 * δ ≤ z₀) (hR : z₀ < ρ) :
     ‖A.fS s m z‖ + ‖A.delta0 s m z‖ ≤
       (∑ u, ‖A.σ (A.p u)‖ * (A.P.qw u)⁻¹) * A.cTerm *
-        (A.P.R s ν / (A.P.R s ν - z₀) * ((z₀ / A.P.R s ν) ^ (X * (T + 1)) *
-            exp (A.P.R s ν * (((2 : ℝ) ^ s)⁻¹ * (A.P.L / A.P.eta) +
+        (ρ / (ρ - z₀) * ((z₀ / ρ) ^ (X * (T + 1)) *
+            exp (ρ * (((2 : ℝ) ^ s)⁻¹ * (A.P.L / A.P.eta) +
               A.P.L / a A.j₀ * ‖A.Lam‖))) +
           X * (T + 1) * ((T + 1) * (exp (z₀ * (((2 : ℝ) ^ s)⁻¹ * (A.P.L / A.P.eta))) *
             exp (((2 : ℝ) ^ s)⁻¹ * (A.P.L / A.P.eta)) * A.errX a s z₀) *
@@ -67,8 +67,8 @@ theorem Hyp.fS_add_delta0_le (hA : A.Hyp a) {s ν : ℕ} (hs : s ≤ A.P.S) (hν
           exp (z₀ * (((2 : ℝ) ^ s)⁻¹ * (A.P.L / A.P.eta))) * A.errX a s z₀) := by
   set S := ∑ u, ‖A.σ (A.p u)‖ * (A.P.qw u)⁻¹ with hS
   set d := ((2 : ℝ) ^ s)⁻¹ * (A.P.L / A.P.eta) with hd
-  set ρ := d + A.P.L / a A.j₀ * ‖A.Lam‖ with hρ
-  set R := A.P.R s ν with hRdef
+  set ρe := d + A.P.L / a A.j₀ * ‖A.Lam‖ with hρe
+  set R := ρ with hRdef
   have hS0 : 0 ≤ S := sum_nonneg fun u _ ↦ by
     have := exp_pos (A.P.C0N * ((A.P.L0 : ℝ) - (u.1 : ℕ))); unfold MData.qw; positivity
   have hc := A.cTerm_pos
@@ -81,9 +81,9 @@ theorem Hyp.fS_add_delta0_le (hA : A.Hyp a) {s ν : ℕ} (hs : s ≤ A.P.S) (hν
   have hE0 : 0 ≤ A.errX a s z₀ := by
     have := A.hP.L_nonneg; have := hA.ha A.j₀; unfold errX; positivity
   -- the circle
-  have hB : ∀ ζ : ℂ, ‖ζ‖ = R → ‖A.fS s m ζ‖ ≤ S * A.cTerm * exp (R * ρ) := by
+  have hB : ∀ ζ : ℂ, ‖ζ‖ = R → ‖A.fS s m ζ‖ ≤ S * A.cTerm * exp (R * ρe) := by
     intro ζ hζ
-    have h := hA.norm_fS_le hs hν m hm ζ hζ.le
+    have h := hA.norm_fS_le hρ m hm ζ hζ.le
     rwa [hζ] at h
   -- the jets at the nodes
   have hjet : ∀ k < X, ∀ τ ≤ T, ‖iteratedDeriv τ (A.fS s m) (apPt X δ k : ℂ)‖ /
@@ -100,7 +100,7 @@ theorem Hyp.fS_add_delta0_le (hA : A.Hyp a) {s ν : ℕ} (hs : s ≤ A.P.S) (hν
     have hpsi : ∀ i ≤ τ, ‖iteratedDeriv i (A.psi s m) ((x : ℝ) : ℂ)‖ / i.factorial ≤
         (T + 1) * (S * A.cTerm * A.errX a s z₀) := by
       intro i hi
-      have h := hA.norm_jet_psi_le hs hν x hxR M hM hΦ m i (by omega)
+      have h := hA.norm_jet_psi_le hρ x hxR M hM hΦ m i (by omega)
       have hxc : ((x : ℂ)) = ((x : ℝ) : ℂ) := by push_cast; rfl
       rw [hxc, norm_div, Complex.norm_natCast] at h
       refine h.trans ?_
@@ -128,7 +128,7 @@ theorem Hyp.fS_add_delta0_le (hA : A.Hyp a) {s ν : ℕ} (hs : s ≤ A.P.S) (hν
   have hf := extrap_bound (A.differentiable_fS s m) X T hX hδ hδ2 hzn hzz hz₀ hR hB hjet
   -- the substitution error at `z`
   have hzR : |z| ≤ R := by linarith
-  have hD := hA.norm_delta0_le hs hν m hm z hzR
+  have hD := hA.norm_delta0_le hρ m hm z hzR
   have hD' : ‖A.delta0 s m z‖ ≤ S * A.cTerm * (exp (z₀ * d) * A.errX a s z₀) := by
     refine hD.trans ?_
     have h1 : ‖Complex.exp (A.dot (A.vs s) * z)‖ ≤ exp (z₀ * d) :=
@@ -139,10 +139,10 @@ theorem Hyp.fS_add_delta0_le (hA : A.Hyp a) {s ν : ℕ} (hs : s ≤ A.P.S) (hν
     calc ‖Complex.exp (A.dot (A.vs s) * z)‖ * (S * A.cTerm * A.errX a s z)
         ≤ exp (z₀ * d) * (S * A.cTerm * A.errX a s z₀) := by gcongr
       _ = S * A.cTerm * (exp (z₀ * d) * A.errX a s z₀) := by ring
-  have e : S * A.cTerm * (R / (R - z₀) * ((z₀ / R) ^ (X * (T + 1)) * exp (R * ρ)) +
+  have e : S * A.cTerm * (R / (R - z₀) * ((z₀ / R) ^ (X * (T + 1)) * exp (R * ρe)) +
       X * (T + 1) * ((T + 1) * (exp (z₀ * d) * exp d * A.errX a s z₀) *
         (2 * exp 1 * z₀ / (δ * X)) ^ (X * (T + 1))) + exp (z₀ * d) * A.errX a s z₀) =
-      R / (R - z₀) * ((z₀ / R) ^ (X * (T + 1)) * (S * A.cTerm * exp (R * ρ))) +
+      R / (R - z₀) * ((z₀ / R) ^ (X * (T + 1)) * (S * A.cTerm * exp (R * ρe))) +
         X * (T + 1) * (S * A.cTerm * ((T + 1) * (exp (z₀ * d) * exp d * A.errX a s z₀)) *
           (2 * exp 1 * z₀ / (δ * X)) ^ (X * (T + 1))) +
         S * A.cTerm * (exp (z₀ * d) * A.errX a s z₀) := by ring

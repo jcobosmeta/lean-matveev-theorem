@@ -533,7 +533,7 @@ basis change of Lemma 3.1.
   neither.
 
 Sub-plan:
-* 5a ⬜ **Refactor the radius.** Replace `(ν, hν : ν + 1 ≤ n)` in the §17 analytic chain
+* 5a ✅ (`PolyOK`, `polyOK_R`, `PolyOK.mono`, `poly_bound_rho` in `PolyBoundC.lean`; the chain now takes `hρ`) **Refactor the radius.** Replace `(ν, hν : ν + 1 ≤ n)` in the §17 analytic chain
   (`poly_bound_R`, `norm_Kc_qpol_le`, `norm_fS_le`, `norm_hasse_qpol_le`, `norm_jet_psi_le`,
   `ratPart_le`, `norm_delta0_le`, `fS_add_delta0_le`, …) by a radius `ρ` with
   `PolyOK s ρ : e(1 + 2^{S−s}(ρ + 1)/H) ≤ e^{C₀}`. Show `PolyOK s (R s ν)` (`ν + 1 ≤ n`) and
