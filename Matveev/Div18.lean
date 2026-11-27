@@ -97,6 +97,18 @@ lemma Valid.abs_lt_card_half (hP : P.Valid) (s : ℕ) {x : ℤ} (hx : x ∈ P.Xs
     constructor <;> nlinarith
   exact_mod_cast hb
 
+
+/-- `|x| ≤ 4X_s` for `x ∈ 𝒳_{s+1,0}`. -/
+lemma Valid.abs_le_four_X (hP : P.Valid) (s : ℕ) {x : ℤ} (hx : x ∈ P.Xset (s + 1) 0) :
+    |(x : ℝ)| ≤ 4 * P.X s := by
+  simp only [Xset, ↓reduceIte, Nat.add_one_ne_zero, mem_image, mem_Icc] at hx
+  obtain ⟨k, ⟨hk1, hk2⟩, rfl⟩ := hx
+  have hX := hP.X_succ_le s
+  have h3 : ((P.X (s + 1) : ℕ) : ℤ) ≤ 2 * (P.X s : ℤ) := by exact_mod_cast hX
+  have hb : |2 * k + 1| ≤ 4 * (P.X s : ℤ) := by
+    rw [abs_le]; constructor <;> linarith
+  exact_mod_cast hb
+
 end MData
 
 end Matveev

@@ -134,4 +134,20 @@ theorem zero_test_gen {L : Type*} [Field L] [NumberField L] {U : Type*} [Fintype
   unfold placeSum at hEt
   linarith
 
+
+/-- `‖p‖_w > 0` for `p ≠ 0`. -/
+lemma wLen_pos {L : Type*} [Field L] [NumberField L] {U : Type*} [Fintype U] (w : U → ℝ)
+    (hw : ∀ j, 0 < w j) {p : U → L} (hp : p ≠ 0) : 0 < wLen w p := by
+  obtain ⟨j₀, hj₀⟩ := Function.ne_iff.mp hp
+  have : Nonempty U := ⟨j₀⟩
+  have hsup : ∀ v : AbsoluteValue L ℝ, 0 < ⨆ u, v (p u) := fun v ↦
+    lt_of_lt_of_le (v.pos hj₀) (Finite.le_ciSup_of_le j₀ le_rfl)
+  unfold wLen
+  refine mul_pos (Multiset.prod_pos fun x hx ↦ ?_) ?_
+  · obtain ⟨v, -, rfl⟩ := Multiset.mem_map.mp hx
+    exact wArch_pos w hw v hp
+  · have hm := hasFiniteMulSupport_iSup (x := p) hp
+    rw [finprod_eq_prod _ hm]
+    exact prod_pos fun v _ ↦ hsup v.val
+
 end Matveev
