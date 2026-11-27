@@ -702,7 +702,27 @@ contradiction with `¬Reducible`. Steps:
   then `p(·, v₀) ≠ 0` (distinct `λ` give distinct monomials, and the `Δ(x, l₀, H)` have
   distinct degrees).
 * 7e ⬜ **Prop. 19.2 applied**: `zeroVal` from `Φ_S` (Lemma 3.1 powers ↔ binomials, the node shift),
-  and the numerics (19.1), (19.4)–(19.6).
+  and the numerics (19.1), (19.4)–(19.6). Plan (2026-11-27), following [M] §20:
+  * **Data.** `θ_j = ℓ_j/N`, `ϑ_j = e^{θ_j}` (algebraic, not in `K`: `ϑ_j^N = σα_j`; `θ`
+    independent). `L'₀ = L₀`, `L'_j = ⌊2^{−S}NL/A_j⌋`; `X' = |𝒳_{S,n}| − 1 = 2^{n+1}X_S`,
+    `M' = M_{S,n}`, `X'_ν = ⌊X'/(n + 1)⌋`, `M'_ν = ⌊M'/(n + 1)⌋`.
+  * **The exponents.** For `2^{−S}l ∈ L_S`, `k(l) = N(2^{−S}l − w_S) = Nλ + r` with
+    `r = [N2^{−S}v₀] ∈ ℤⁿ` fixed (`kInt`). `k_j(l)` lies in a real interval of length
+    `2^{−S}NL/A_j`, so `K(l) = k(l) − c` (`c_j = ⌈left end⌉`) is in the box `[0, L'_j]`.
+    `σ(ᾱ^{xλ}) = ∏ϑ_j^{xNλ_j} = ϑ^{xK}·ϑ^{x(c − r)}` (a common factor for fixed `x`).
+  * **7e1 ⬜ (19.2) from `Van S n`** (`Transfer20.lean`). For `x ∈ 𝒳_{S,n}` and `m₀ + ‖m̃‖ ≤ M'`:
+    apply `σ` to `Φ_S`, divide by `ϑ^{x(c−r)}` and `d₀(m₀)`; then `lemma31_vanish_prod` on the
+    indices `j ≠ j₀` (shift `d_j = b_{j₀}c_j − b_jc_{j₀}`, `r_j = X^{μ_j}`) turns the binomials
+    `Δ(b_{j₀}k_j − b_jk_{j₀}, m_j)` into `(b_{j₀}K_j − b_jK_{j₀})^{μ_j}`; `m₀!·hasse_{m₀} = ∂^{m₀}`
+    on `Q_K(Y₀) = Σ_{l₀} p(l₀, l)Δ(Y₀, l₀, H)`. The node shift `x = x' − 2^nX_S` (Taylor shift
+    of `Q_K` and the factor `ϑ^{−2^nX_S K}`) gives `x' ∈ [0, X']`. The coefficients `c_k` of
+    `P = Σ_K ϑ^{−2^nX_S K} Q_K(Y₀ − 2^nX_S) Y^K` are not all zero (`hpv`: `K(v₀)` carries
+    `p(·, v₀) ≠ 0`, and distinct `l` give distinct `K`).
+  * **7e2 ⬜ (19.1)**: for `ν < n`, [M] reduces it to a function concave in `ν`, checked at
+    `ν = 0, n − 1` (audit margin `f ≥ 5.2`); for `ν = n`, `2n²(6n³/e)ⁿ/(e⁵(n+1)²) ≥ γ/N`.
+  * **7e3 ⬜ (19.4)–(19.6)**: `|Σ b_jθ_j| = |Λ|/N < 2π/(X' + 1)` (from `ln|Λ| ≤ −T`),
+    `L'_j < M'₀ + 1` (20.2), `M'_n + n < n(n + 1)L₀`.
+  * **7e4 ⬜** `matveev_prop192` gives `ν < n`, `Z`, and (19.7) or (19.8).
 * 7f ⬜ **(20.3)** with `g(ν) ≤ ½(4e²)^{n−ν}`, so the form is `Reducible`: a contradiction.
 
 ## 2. Citations (📌) at the end of M6c
