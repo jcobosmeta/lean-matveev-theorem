@@ -393,7 +393,174 @@ lemma Hyp.zeroVal_eq (hA : A.Hyp a) (μ₀ : ℕ) (μ : ι → ℕ) (x' : ℕ) :
   rw [← hexp]
   ring
 
+/-- `(hasse_μ Q_l)(x) = Σ_{l₀} σ(p(l₀, l))(hasse_μ Δ(·, l₀, H))(x)`. -/
+lemma eval_hasse_Qp (l : A.Lcls) (μ : ℕ) (x : ℂ) :
+    (hasseDeriv μ (A.Qp l)).eval x = ∑ l₀ : Fin (A.P.L0 + 1),
+      A.σ (A.p (l₀, l.1)) * (hasseDeriv μ (genBinom ℂ A.P.H l₀)).eval x := by
+  unfold Qp
+  rw [map_sum, eval_finsetSum]
+  refine sum_congr rfl fun l₀ _ ↦ ?_
+  rw [← smul_eq_C_mul, map_smul, eval_smul, smul_eq_mul]
+
+/-- **The sum of Lemma 3.1 at level `S`**, over the class `L_S`. -/
+lemma coefT_sum_S (x : ℤ) (m : ι → ℕ) (r : A.Jdx → ℂ[X]) :
+    ∑ u, A.coefT A.P.S m x u * ∏ j : A.Jdx, (r j).eval (A.yv A.P.S u j) =
+      (d0 A.P.H A.hP.one_le_H (m A.j₀) A.P.L0 : ℂ) * ∑ l : A.Lcls,
+        Complex.exp ((x : ℂ) * A.dot (A.lam A.P.S l.1)) *
+        (hasseDeriv (m A.j₀) (A.Qp l)).eval (x : ℂ) *
+        ∏ j : A.Jdx, (r j).eval ((A.chiT (A.lam A.P.S l.1) j : ℝ) : ℂ) := by
+  classical
+  rw [Fintype.sum_prod_type, sum_comm, mul_sum]
+  set g : {l // l ∈ A.L₀} → ℂ := fun l ↦ ∑ l₀ : Fin (A.P.L0 + 1),
+    A.coefT A.P.S m x (l₀, l) * ∏ j : A.Jdx, (r j).eval (A.yv A.P.S (l₀, l) j) with hg
+  rw [← Fintype.sum_subtype_add_sum_subtype (fun l ↦ A.inLs A.P.S l) g]
+  have h0 : ∑ l : {l // ¬ A.inLs A.P.S l}, g l = 0 := by
+    refine sum_eq_zero fun l _ ↦ sum_eq_zero fun l₀ _ ↦ ?_
+    unfold coefT
+    rw [if_neg l.2, zero_mul]
+  rw [h0, add_zero]
+  refine sum_congr rfl fun l _ ↦ ?_
+  simp only [hg]
+  rw [eval_hasse_Qp (A := A) (l := l), mul_sum, sum_mul, mul_sum]
+  refine sum_congr rfl fun l₀ _ ↦ ?_
+  unfold coefT qpol yv
+  rw [if_pos l.2]
+  simp only [Nat.sub_self, pow_zero, one_mul]
+  ring
+
+/-- **(19.2) from (17.1) at `(S, n)`** ([M] §20): the values of the derivatives of
+`P = Σ_l ϑ^{−t₀K(l)} Q_l(Y₀ − t₀) Y^{K(l)}` at `(x', ϑ^{x'})` vanish for `x' ≤ 2t₀` and
+`μ₀ + ‖μ‖ ≤ M_{S,n}`, `μ_{j₀} = 0`. -/
+theorem Hyp.zeroVal_vanish (hA : A.Hyp a) (hS : A.Van A.P.S A.P.n) (x' : ℕ) (hx' : x' ≤ 2 * A.t0)
+    (μ₀ : ℕ) (μ : ι → ℕ) (hμ : μ A.j₀ = 0) (hM : ((μ₀ + ∑ j, μ j : ℕ) : ℤ) ≤ A.P.Mnu A.P.S A.P.n) :
+    zeroVal A.b A.j₀ A.vth (A.Lp a) (famCoeff (A.ES a) (A.Qsh a)) μ₀ μ x' = 0 := by
+  classical
+  have hP := A.hP
+  set x : ℤ := (x' : ℤ) - A.t0 with hxdef
+  set M : ℕ := (A.P.Mnu A.P.S A.P.n).toNat with hMdef
+  have hM0 : 0 ≤ A.P.Mnu A.P.S A.P.n := le_trans (by positivity) hM
+  have hMcast : (M : ℤ) = A.P.Mnu A.P.S A.P.n := Int.toNat_of_nonneg hM0
+  -- the point `x ∈ 𝒳_{S,n}`
+  have hx : x ∈ A.P.Xset A.P.S A.P.n := by
+    have hn0 : A.P.n ≠ 0 := by have := hP.hn; omega
+    unfold MData.Xset
+    rw [if_neg hn0, mem_Icc]
+    have ht : ((A.t0 : ℕ) : ℤ) = 2 ^ A.P.n * (A.P.X A.P.S : ℤ) := by unfold t0; push_cast; ring
+    have hx'' : (x' : ℤ) ≤ 2 * (A.t0 : ℤ) := by exact_mod_cast hx'
+    rw [ht] at hx''
+    rw [hxdef, ht]
+    have : (0 : ℤ) ≤ x' := Nat.cast_nonneg _
+    constructor <;> linarith
+  have hΦ : ∀ m' : ι → ℕ, ∑ j, m' j ≤ M → A.phiS A.P.S x m' = 0 := by
+    intro m' hm'
+    exact hS x hx m' (by rw [← hMcast]; exact_mod_cast hm')
+  -- Lemma 3.1 with `r_j = (N Y − χ̃_j(lo − r))^{μ_j}`
+  set N : ℂ := ((intLattice ι).relIndex A.lat : ℂ) with hNdef
+  set cst : ι → ℂ := fun j ↦
+    ((A.b A.j₀ * (A.loS a j - A.rS j) - A.b j * (A.loS a A.j₀ - A.rS A.j₀) : ℤ) : ℂ) with hcst
+  set r : A.Jdx → ℂ[X] := fun j ↦ (C N * X - C (cst j)) ^ μ j with hr
+  have hrdeg : ∀ j, (r j).natDegree ≤ μ j := by
+    intro j
+    refine natDegree_pow_le.trans ?_
+    have : (C N * X - C (cst j)).natDegree ≤ 1 := by
+      refine (natDegree_sub_le _ _).trans ?_
+      simp only [natDegree_C, max_le_iff]
+      exact ⟨(natDegree_C_mul_le _ _).trans (by simp), zero_le_one⟩
+    nlinarith
+  set m : ι → ℕ := Pi.single A.j₀ μ₀ with hm
+  have hmj : m A.j₀ = μ₀ := by simp [hm]
+  have hsumμ : ∑ j, μ j = ∑ j : A.Jdx, μ j := by
+    have := A.sum_eq_j₀_add μ; rw [hμ, zero_add] at this; exact this
+  have hd : m A.j₀ + ∑ j : A.Jdx, μ j ≤ M := by
+    rw [hmj, ← hsumμ]
+    have : ((μ₀ + ∑ j, μ j : ℕ) : ℤ) ≤ (M : ℤ) := by rw [hMcast]; exact hM
+    exact_mod_cast this
+  have hv := A.power_vanish A.P.S x M hΦ m r (fun j ↦ μ j) hrdeg hd
+  rw [coefT_sum_S, hmj] at hv
+  have hd0 : (d0 A.P.H A.hP.one_le_H μ₀ A.P.L0 : ℂ) ≠ 0 := by
+    exact_mod_cast (d0_pos _ _ _ _).ne'
+  have hv' := (mul_eq_zero.mp hv).resolve_left hd0
+  -- the common factor `e^{xΣ(lo − r)θ}`
+  set F : ℂ := Complex.exp ((x : ℂ) * ∑ j, ((A.loS a j - A.rS j : ℤ) : ℂ) * A.theta j) with hF
+  have hF0 : F ≠ 0 := Complex.exp_ne_zero _
+  have hterm : ∀ l : A.Lcls,
+      Complex.exp ((x : ℂ) * A.dot (A.lam A.P.S l.1)) * (hasseDeriv μ₀ (A.Qp l)).eval (x : ℂ) *
+        ∏ j : A.Jdx, (r j).eval ((A.chiT (A.lam A.P.S l.1) j : ℝ) : ℂ) =
+      F * (Complex.exp ((x : ℂ) * ∑ j, (A.KS a l j : ℂ) * A.theta j) *
+        (hasseDeriv μ₀ (A.Qp l)).eval (x : ℂ) *
+        ∏ j ∈ univ.erase A.j₀,
+          (((A.b A.j₀ * A.KS a l j - A.b j * A.KS a l A.j₀ : ℤ)) : ℂ) ^ μ j) := by
+    intro l
+    have hexp : Complex.exp ((x : ℂ) * A.dot (A.lam A.P.S l.1)) =
+        F * Complex.exp ((x : ℂ) * ∑ j, (A.KS a l j : ℂ) * A.theta j) := by
+      rw [hF, ← Complex.exp_add, dot_lam_eq]
+      congr 1
+      rw [← mul_add, ← sum_add_distrib]
+      congr 1
+      refine sum_congr rfl fun j _ ↦ ?_
+      unfold KS; push_cast; ring
+    have hprod : ∏ j : A.Jdx, (r j).eval ((A.chiT (A.lam A.P.S l.1) j : ℝ) : ℂ) =
+        ∏ j ∈ univ.erase A.j₀,
+          (((A.b A.j₀ * A.KS a l j - A.b j * A.KS a l A.j₀ : ℤ)) : ℂ) ^ μ j := by
+      rw [← prod_coe_sort (univ.erase A.j₀)]
+      refine prod_congr rfl fun j _ ↦ ?_
+      simp only [hr, eval_pow, eval_sub, eval_mul, eval_C, eval_X]
+      congr 1
+      have h1 := A.kS_eq l j
+      have h2 := A.kS_eq l A.j₀
+      unfold chiT KS
+      simp only [hcst, hNdef]
+      push_cast
+      have hN0 : ((intLattice ι).relIndex A.lat : ℂ) ≠ 0 := by exact_mod_cast A.hN
+      have e1 : ((intLattice ι).relIndex A.lat : ℂ) * (A.lam A.P.S l.1 j : ℂ) =
+          (A.kS l j : ℂ) - A.rS j := by
+        have : ((intLattice ι).relIndex A.lat : ℝ) * A.lam A.P.S l.1 j =
+            (A.kS l j : ℝ) - A.rS j := by linarith
+        exact_mod_cast this
+      have e2 : ((intLattice ι).relIndex A.lat : ℂ) * (A.lam A.P.S l.1 A.j₀ : ℂ) =
+          (A.kS l A.j₀ : ℂ) - A.rS A.j₀ := by
+        have : ((intLattice ι).relIndex A.lat : ℝ) * A.lam A.P.S l.1 A.j₀ =
+            (A.kS l A.j₀ : ℝ) - A.rS A.j₀ := by linarith
+        exact_mod_cast this
+      linear_combination (A.b A.j₀ : ℂ) * e1 - (A.b j : ℂ) * e2
+    rw [hexp, hprod]; ring
+  simp_rw [hterm] at hv'
+  rw [← mul_sum] at hv'
+  have hsum := (mul_eq_zero.mp hv').resolve_left hF0
+  rw [hA.zeroVal_eq]
+  have hxc : ((x' : ℂ) - A.t0) = (x : ℂ) := by rw [hxdef]; push_cast; ring
+  rw [hxc, hsum, mul_zero]
+
+/-- **`P ≠ 0`**: the class of `v₀` carries `p(·, v₀) ≠ 0`. -/
+theorem Hyp.famCoeff_nonzero (hA : A.Hyp a)
+    (hpv : ∃ u : Fin (A.P.L0 + 1) × {l // l ∈ A.L₀}, u.2.1 = A.v₀ ∧ A.p u ≠ 0) :
+    ∃ k ∈ expBox (A.Lp a), famCoeff (A.ES a) (A.Qsh a) k ≠ 0 := by
+  classical
+  set v : {l // l ∈ A.L₀} := ⟨A.v₀, hA.hv₀⟩ with hvdef
+  have hin : A.inLs A.P.S v := by
+    rw [inLs, show A.lam A.P.S v = 0 by simp [lam, hvdef]]; exact zero_mem _
+  set l₁ : A.Lcls := ⟨v, hin⟩
+  refine famCoeff_ne_zero (A.Lp a) (A.ES a) hA.ES_injective (A.Qsh a)
+    (fun l ↦ natDegree_Qsh_le l) (fun l j ↦ hA.ES_le l j) ⟨l₁, ?_⟩
+  have hQp : A.Qp l₁ ≠ 0 := by
+    obtain ⟨u, hu1, hu2⟩ := hpv
+    have hu : u = (u.1, v) := Prod.ext rfl (Subtype.ext hu1)
+    have h := sum_genBinom_ne_zero (K := ℂ) A.P.H A.P.L0 (fun l₀ ↦ A.σ (A.p (l₀, v)))
+      ⟨u.1, by rw [hu] at hu2; exact (map_ne_zero A.σ).mpr hu2⟩
+    unfold Qp
+    simpa [map_genBinom] using h
+  unfold Qsh
+  refine mul_ne_zero (C_ne_zero.mpr (Complex.exp_ne_zero _)) ?_
+  intro h
+  apply hQp
+  apply Polynomial.funext
+  intro y
+  have := congrArg (fun F : ℂ[X] ↦ F.eval (y + A.t0)) h
+  simpa [eval_comp] using this
+
 end AuxSetup
+
+
 
 
 

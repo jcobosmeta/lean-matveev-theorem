@@ -710,7 +710,7 @@ contradiction with `¬Reducible`. Steps:
     `r = [N2^{−S}v₀] ∈ ℤⁿ` fixed (`kInt`). `k_j(l)` lies in a real interval of length
     `2^{−S}NL/A_j`, so `K(l) = k(l) − c` (`c_j = ⌈left end⌉`) is in the box `[0, L'_j]`.
     `σ(ᾱ^{xλ}) = ∏ϑ_j^{xNλ_j} = ϑ^{xK}·ϑ^{x(c − r)}` (a common factor for fixed `x`).
-  * **7e1 ⬜ (19.2) from `Van S n`** (`Transfer20.lean`). For `x ∈ 𝒳_{S,n}` and `m₀ + ‖m̃‖ ≤ M'`:
+  * **7e1 ✅ (19.2) from `Van S n`** (`Transfer20.lean`, `Hyp.zeroVal_vanish`, `Hyp.famCoeff_nonzero`). For `x ∈ 𝒳_{S,n}` and `m₀ + ‖m̃‖ ≤ M'`:
     apply `σ` to `Φ_S`, divide by `ϑ^{x(c−r)}` and `d₀(m₀)`; then `lemma31_vanish_prod` on the
     indices `j ≠ j₀` (shift `d_j = b_{j₀}c_j − b_jc_{j₀}`, `r_j = X^{μ_j}`) turns the binomials
     `Δ(b_{j₀}k_j − b_jk_{j₀}, m_j)` into `(b_{j₀}K_j − b_jK_{j₀})^{μ_j}`; `m₀!·hasse_{m₀} = ∂^{m₀}`
