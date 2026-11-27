@@ -419,7 +419,8 @@ Sub-steps:
   * at `z`, `|e^{z v_s·ℓ}| = e^{z Σ_j v_{s,j} ln|σα_j|}` cancels against the `−v_s` part of the
     exponential bounds at the other places, by the product formula `Σ_v ln|α_j|_v = 0` (valid
     for real exponents: it is a real-linear combination of the `ln|α_j|_v`).
-  3. ⬜ **Setup data for the bounds.** Extend `AuxSetup` (or a `Bounds` structure on top) with
+  3. ✅ (`Matveev/AuxHyp.lean`: `AuxSetup.Hyp`, with `kInt_le` and `binom_jet` for every `s`)
+     **Setup data for the bounds.** Extend `AuxSetup` (or a `Bounds` structure on top) with
      the facts the estimates use: `𝓛₀ ⊆ 𝒲₀` ((10.2), (10.3): `|l_j| ≤ L/(2A_j)`,
      `|l·ℓ| ≤ η^{−1}L`), the bound `‖p‖ ≤ e^{nε₁G}` and the field `σ` real or complex (`κ`).
   4. ⬜ **Values on the circle** `|ζ| = R_{s,ν}`: Lemma 15.1 for complex `z` and general `s`,
