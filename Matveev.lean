@@ -108,6 +108,7 @@ import Matveev.ZeroTestS
 import Matveev.AssembleY
 import Matveev.Eq177
 import Matveev.Nodes
+import Matveev.LamSmall
 import Matveev.JetCalc
 import Matveev.Thm22Indep
 import Matveev.LiouvilleForm
