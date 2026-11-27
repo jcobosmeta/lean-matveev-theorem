@@ -101,6 +101,7 @@ import Matveev.PolyBoundC
 import Matveev.AuxHyp
 import Matveev.ExpBounds
 import Matveev.CircleBound
+import Matveev.JetNodes
 import Matveev.JetCalc
 import Matveev.Thm22Indep
 import Matveev.LiouvilleForm

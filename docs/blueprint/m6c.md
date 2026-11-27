@@ -443,7 +443,7 @@ Sub-steps:
        `‖Kc s m u‖‖qpol(cζ)‖ ≤ ‖σp_u‖ qw_u⁻¹ · 0.01e^G · 1.6e^{0.4ε₁G}e^G` (`binom_jet` with `t = 0`,
        `poly_bound_R` with `k = m₀`), then `‖f_s(ζ)‖ ≤ Σ_u ‖σp_u‖qw_u⁻¹ · C · e^{‖ζ‖ρ}` with `ρ` from
        `norm_expo_le`, and `Σ_u ‖σp_u‖qw_u⁻¹ ≤ √J · wArch` at `σ` (Cauchy–Schwarz).
-  5. ⬜ **Jets at the nodes**: `jet_psi_eq_diff`, (17.4) and Lemma 8.3 (`d₀Σ… ≤ 0.01e^G`) give
+  5. ✅ (`Matveev/JetNodes.lean`: `norm_jet_psi_le`, with `errX` = `e^{2|x|2^{−s}L/η}We^W`, `W = |x|(L/a_{j₀})|Λ|`; the jets of `f_s` then follow by `norm_jet_fS_le`) **Jets at the nodes**: `jet_psi_eq_diff`, (17.4) and Lemma 8.3 (`d₀Σ… ≤ 0.01e^G`) give
      `E ≤ e^{c·ε₁G}|Λ|` times the polynomial-part bound.
   6. ⬜ **Places `σ > κ`** for general `s`: (13.3), Lemma 15.1 for integer `z`, `‖p‖`.
   7. ⬜ **(17.7) and `Δ₂`** numerics: `ln(8|J₁|) < 0` and the `Δ₂` term small by the negation of
