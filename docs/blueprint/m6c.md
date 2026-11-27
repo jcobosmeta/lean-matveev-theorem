@@ -685,6 +685,15 @@ contradiction with `¬Reducible`. Steps:
   `ln|Λ| ≤ −C(n)C₀W₀D²Ω` gives (12.1) by `Valid.lam_bound`, then `Van s n` for all `s ≤ S`, and
   the planned `sorry` becomes `matveev_irreducible_contra` (7d–7f: these give `False`).
 * 7d ⬜ **The small-`ω` case** (20.1).
+  **Open point (found 2026-11-27): `P_S ≠ 0`.** Prop. 19.2 (and the small-`ω` argument) needs the
+  level-`S` polynomial to be nonzero (`hc`). Its coefficients are the `p(l₀, l)` with
+  `2^{−S}(l − v₀) ∈ 𝓜ₙ` (the classes kept by `kummer_split` all contain `v_s = 2^{−s}v₀`), and
+  `p ≠ 0` does not give that. Planned fix: choose `v₀` *after* `p`, as some `l* ∈ 𝓛₀` with
+  `p(·, l*) ≠ 0` (same coset `Λ + v₀`, so `𝓛₀` and `hL₀` do not change). The system (9.9) depends
+  on `v₀` only through the shift `w` of the binomial part, and for all `‖m‖ ≤ M₀` the vanishing
+  does not depend on the shift (Lemma 3.1, `lemma31_vanish_prod`, as in the Kummer step). Then the
+  coefficient of `λ = 0` at level `S` is `p(·, v₀) ≠ 0` (distinct `λ` give distinct monomials, and
+  the `Δ(x, l₀, H)` have distinct degrees). [verify] against [M] §§9, 20 how [M] states this.
 * 7e ⬜ **Prop. 19.2 applied**: `zeroVal` from `Φ_S` (Lemma 3.1 powers ↔ binomials, the node shift),
   and the numerics (19.1), (19.4)–(19.6).
 * 7f ⬜ **(20.3)** with `g(ν) ≤ ½(4e²)^{n−ν}`, so the form is `Reducible`: a contradiction.
