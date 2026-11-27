@@ -606,7 +606,7 @@ Minkowski II and the Binet–Cauchy step. Statement:
 
 All formulas are transcribed in `pdf-transcriptions.md` §19.
 
-### M6c7 — assembly (§20) ⬜
+### M6c7 — assembly (§20) ✅
 
 * The small-`Ω` case (`C₀ < e^{−3} n² c₁/3`): `F_S` is a polynomial in `Y₀` with more than `L₀`
   zeros.
@@ -739,7 +739,7 @@ contradiction with `¬Reducible`. Steps:
   * **7e4 ✅** `matveev_prop192` gives `ν < n`, `Z`, and (19.7) or (19.8).
     - 7e4a ✅ (`Apply192.lean`): sums of `⌊X'/(n+1)⌋`, `⌊M'/(n+1)⌋`; `Hyp.h192`; `theta_linInd`.
     - 7e4b ✅: `vth_alg` (`vth^N = σ(α_j)`) and `Hyp.prop192_apply`.
-* 7f ⬜ **(20.3)** with `g(ν) ≤ ½(4e²)^{n−ν}`, so the form is `Reducible`: a contradiction.
+* 7f ✅ **(20.3)** with `g(ν) ≤ ½(4e²)^{n−ν}`, so the form is `Reducible`: a contradiction.
   Our plan (2026-11-27), with `X = ⌊X'/(n+1)⌋`, `M = ⌊M'/(n+1)⌋`, `Aᵢ = Σ_j a_j|Z_ij|`:
   * 7f1 ✅ (`Reduce203.lean`: `le_of_197`, `reducible_of_bound`) (19.7) ⇒ the (19.8) form `(X+1)C(M+ν,ν)∏Aᵢ ≤ C(ν)(ν+1)L₀∏_S a_jL'_j`, via
     `(M+ν)C(M+ν−1,ν−1) = νC(M+ν,ν)` and `M + ν ≤ ν(ν+1)L₀` (`M ≤ μ/3 < 2W₀ξω/3`, `L₀ > W₀ξω − 1`).
@@ -750,7 +750,7 @@ contradiction with `¬Reducible`. Steps:
   * 7f3 ✅ (`Num203.lean`: `C192_sq_le`, `g203_le`) numerics: `C(ν)² ≤ (8n/π)^ν(ν!)³C(n,ν)` (log-convexity `Γ(ν/2+1)² ≤ ν!`), then squared:
     `25e⁶/64·2^{−n}(8e⁶/27)^ν n^{−4ν−2} ≤ ¼(16e⁴)^{n−ν}` (`n ≥ 4`: base `≤ 1`; `n = 2, 3` by hand;
     margin ≈ 3 at `n = 2`, `ν = 1`).
-  * 7f4 ⬜ assemble: `Reducible b a`, contradicting `hirr`; `matveev_irreducible_large` done.
+  * 7f4 ✅ (`Core.lean`) assemble: `Reducible b a`, contradicting `hirr`; `matveev_irreducible_large` done.
 
 ## 2. Citations (📌) at the end of M6c
 

@@ -23,8 +23,8 @@ The proof is by strong induction on `n` (`thm21_step`):
   `cramer_coeffs` gives `c₀ b = Σ c_i Z_i` with small `c`. Then `c₀ Λ = Σ c_i ln β_i` with
   `β_i = α^{Z_i}`, `A'_i = ‖Z_i‖_A`, `r` independent logarithms, so Theorem 2.1 for `r` applies,
   with the constants in `lemma71_numeric`.
-* **Irreducible forms**: `matveev_irreducible` (`Matveev/ReduceField.lean`), from the planned
-  `sorry` `matveev_irreducible_large` (`Matveev/Core.lean`), over `ℚ(α)` or `ℚ(α, i)` (M6c7).
+* **Irreducible forms**: `matveev_irreducible` (`Matveev/ReduceField.lean`), from
+  `matveev_irreducible_core` (`Matveev/Core.lean`, [M] §§8–20), over `ℚ(α)` or `ℚ(α, i)` (M6c7).
 
 Cited: (5.2) (`matveev_prop51`, from [M] Prop. 5.1 = [5] Thm 6.2).
 -/

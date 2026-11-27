@@ -197,7 +197,7 @@ Each milestone ends with sorry-free Lean code merged on `main`.
   change of heights cited). It needs `ln|Λ| < −1.14·2^{n+1}((2n+1)/κ + 2)DG`, from (12.1) in M6c7.
   ✅ **M6c6 done (2026-11-27):** §19, the zero estimate: [M] Prop. 19.2 cited
   (`Matveev/Cited/MatveevProp192.lean`, `matveev_prop192`).
-  🔶 **M6c7 in progress:** the reductions before §§8–20 are done (`Assembly20`, `W0Numerics`,
+  ✅ **M6c7 done (2026-11-28):** the reductions before §§8–20 are done (`Assembly20`, `W0Numerics`,
   `Eq6263`, `ReduceField`, `Setup20`, `DiscBound`, `MixedField`). [M] §3 has a gap for real `σ`
   (the `ln|α_j|` can be `ℤ`-dependent although the `ln α_j` are not). It is avoided, not filled
   (M6c7b6, `m6c.md`): the internal Theorems 2.1, 2.2 and Cor. 2.3 assume real logarithms when
@@ -205,9 +205,10 @@ Each milestone ends with sorry-free Lean code merged on `main`.
   real contract (`matveev_of_cor23_real_sigma`), and the case `σ(K) ⊄ ℝ`, `σ(ℚ(α)) ⊆ ℝ` is
   handled over `ℚ(α, i)`. The core now takes Masser's bound (`DiscBound`) instead of `K = ℚ(α)`.
   The setup of §§10–15 is assembled (`Setup7b.exists_setup`, with (5.3) cited as `matveev_53`);
-  the chain (17.1) up to `(S, n)` is assembled (`Chain20.lean`, M6c7c); the remaining planned
-  `sorry` of the irreducible case is `matveev_irreducible_large` (`Matveev/Core.lean`, M6c7e–f;
-  the small-`ω` case M6c7d is done, `SmallOmega.lean`).
+  the chain (17.1) up to `(S, n)` is assembled (`Chain20.lean`, M6c7c); the small-`ω` case
+  (`SmallOmega.lean`, M6c7d); Prop. 19.2 applied (`Apply192.lean`, M6c7e) and (20.3)
+  (`Bound198.lean`, `Num203.lean`, M6c7f) give `matveev_irreducible_large`. The irreducible case
+  has no planned `sorry` left; only the cited 📌 results (`Matveev/Cited/`) remain.
   Proof map of that
   paper:
   §4 lattices (geometry of numbers), §5 heights, §6 Liouville inequalities (and the cases
