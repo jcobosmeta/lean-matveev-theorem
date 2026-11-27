@@ -447,6 +447,7 @@ Sub-steps:
      `E ≤ e^{c·ε₁G}|Λ|` times the polynomial-part bound.
   6. ⬜ **Places `σ > κ`** for general `s`: (13.3), Lemma 15.1 for integer `z`, `‖p‖`.
      Plan (2026-11-27). Write `coeffS s z m u = k_u δ_u`, with `k_u ∈ ℤ` and `δ_u = ᾱ^{zλ_u}`.
+     * ✅ (`Matveev/PlaceBounds.lean`: `ratPart_le`, `abv_phiS_arch_le`, `abv_phiS_nonarch_le`, `log_expPart_le`, `placeSum_expB_le`) 6a–6c done.
      * 6a: `|k_u|q_u ≤ c` for `|z| ≤ R_{s,ν}` (the integer-point form of `norm_Kc_qpol_le`).
      * 6b: per place `v`: arch `v(Φ) ≤ max_u v(δ_u) · c · √J · wArch(q⁻¹, v, p)`
        (`sum_le_sqrt_card_mul`); nonarch `v(Φ) ≤ max_u v(δ_u) · max_u v(p_u)` (`v(k_u) ≤ 1`).

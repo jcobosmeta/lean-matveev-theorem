@@ -9,7 +9,7 @@ of `coeffS s z m u`, `d₀Δ^{[m₀]}(2^{S−s}z, l₀, H)·Δ(Nχ̃(λ − w), 
 `|k_u| q_u ≤ c = 0.01e^G · 1.6e^{0.4ε₁G}e^G` (`Hyp.ratPart_le`).
 -/
 
-open Real Finset Height
+open Real Finset Height AdmissibleAbsValues NumberField
 
 namespace Matveev
 
@@ -171,6 +171,97 @@ theorem Hyp.placeSum_expB_le (hA : A.Hyp a) (s : ℕ) (z : ℤ) :
   calc |(z : ℝ)| * (((2 : ℝ) ^ s)⁻¹ * (A.P.L / (2 * a j))) * (2 * logHeight₁ (A.α j))
       ≤ |(z : ℝ)| * (((2 : ℝ) ^ s)⁻¹ * (A.P.L / (2 * a j))) * (2 * a j) := by gcongr
     _ = 1 * (|(z : ℝ)| * (((2 : ℝ) ^ s)⁻¹ * A.P.L)) := by field_simp
+
+
+/-! ### `Φ_s(z, m̃)` place by place ((13.3)) -/
+
+lemma Hyp.abv_expPart_le (hA : A.Hyp a) (s : ℕ) (z : ℤ) (u : {l // l ∈ A.L₀})
+    (h : A.inLs s u) (v : AbsoluteValue K ℝ) :
+    v (expPart A.σ A.α A.ℓ (AddSubgroup.zsmul_mem _ h z)) ≤ exp (A.expB a s z v) := by
+  have h0 : 0 < v (expPart A.σ A.α A.ℓ (AddSubgroup.zsmul_mem _ h z)) :=
+    v.pos (expPart_ne_zero _)
+  rw [← exp_log h0]
+  exact exp_le_exp.mpr (hA.log_expPart_le s z u h v)
+
+/-- At an archimedean place: `v(coeffS_u) q_u ≤ c e^{expB v}`. -/
+lemma Hyp.coeffS_arch_le (hA : A.Hyp a) {s ν : ℕ} (hs : s ≤ A.P.S) (hν : ν + 1 ≤ A.P.n)
+    (z : ℤ) (hz : |(z : ℝ)| ≤ A.P.R s ν) (m : ι → ℕ) (hm : ∑ j, m j ≤ A.P.M0)
+    (u : Fin (A.P.L0 + 1) × {l // l ∈ A.L₀}) {v : AbsoluteValue K ℝ}
+    (hv : v ∈ archAbsVal (K := K)) :
+    v (A.coeffS s z m u) * A.P.qw u ≤ A.cTerm * exp (A.expB a s z v) := by
+  have hc := A.cTerm_pos
+  by_cases h : A.inLs s u.2
+  · rw [A.coeffS_eq s z m u h, map_mul]
+    obtain ⟨k, hk⟩ := A.ratPart_isInt s z m u h
+    have hr := hA.ratPart_le hs hν z hz m hm u h
+    rw [hk] at hr ⊢
+    have hkK : algebraMap ℚ K (k : ℚ) = (k : K) := by simp
+    rw [hkK, arch_intCast hv]
+    have he := hA.abv_expPart_le s z u.2 h v
+    push_cast at hr
+    calc |(k : ℝ)| * v (expPart A.σ A.α A.ℓ (AddSubgroup.zsmul_mem _ h z)) * A.P.qw u
+        = |(k : ℝ)| * A.P.qw u * v (expPart A.σ A.α A.ℓ (AddSubgroup.zsmul_mem _ h z)) := by
+          ring
+      _ ≤ A.cTerm * exp (A.expB a s z v) := mul_le_mul hr he (v.nonneg _) hc.le
+  · rw [A.coeffS_of_not s z m u h, map_zero, zero_mul]
+    positivity
+
+/-- At a finite place: `v(coeffS_u) ≤ e^{expB v}`. -/
+lemma Hyp.coeffS_nonarch_le (hA : A.Hyp a) (s : ℕ) (z : ℤ) (m : ι → ℕ)
+    (u : Fin (A.P.L0 + 1) × {l // l ∈ A.L₀}) {v : AbsoluteValue K ℝ}
+    (hv : v ∈ nonarchAbsVal (K := K)) :
+    v (A.coeffS s z m u) ≤ exp (A.expB a s z v) := by
+  by_cases h : A.inLs s u.2
+  · rw [A.coeffS_eq s z m u h, map_mul]
+    obtain ⟨k, hk⟩ := A.ratPart_isInt s z m u h
+    rw [hk]
+    have hkK : algebraMap ℚ K (k : ℚ) = (k : K) := by simp
+    rw [hkK]
+    have h1 := nonarch_intCast_le_one hv k
+    have he := hA.abv_expPart_le s z u.2 h v
+    calc v (k : K) * v (expPart A.σ A.α A.ℓ (AddSubgroup.zsmul_mem _ h z))
+        ≤ 1 * exp (A.expB a s z v) := mul_le_mul h1 he (v.nonneg _) zero_le_one
+      _ = exp (A.expB a s z v) := one_mul _
+  · rw [A.coeffS_of_not s z m u h, map_zero]
+    positivity
+
+/-- **`Φ_s(z, m̃)` at an archimedean place**: `v(Φ) ≤ c e^{expB v} √J wArch(q⁻¹, v, p)`. -/
+theorem Hyp.abv_phiS_arch_le (hA : A.Hyp a) {s ν : ℕ} (hs : s ≤ A.P.S) (hν : ν + 1 ≤ A.P.n)
+    (z : ℤ) (hz : |(z : ℝ)| ≤ A.P.R s ν) (m : ι → ℕ) (hm : ∑ j, m j ≤ A.P.M0)
+    {v : AbsoluteValue K ℝ} (hv : v ∈ archAbsVal (K := K)) :
+    v (A.phiS s z m) ≤ A.cTerm * exp (A.expB a s z v) *
+      (√(Fintype.card (Fin (A.P.L0 + 1) × {l // l ∈ A.L₀}) : ℝ) *
+        wArch (fun u ↦ (A.P.qw u)⁻¹) v A.p) := by
+  unfold phiS
+  refine (v.sum_le _ _).trans ?_
+  have hterm : ∀ u, v (A.coeffS s z m u * A.p u) ≤
+      A.cTerm * exp (A.expB a s z v) * (v (A.p u) * (A.P.qw u)⁻¹) := by
+    intro u
+    have hq0 : 0 < A.P.qw u := exp_pos _
+    have h := hA.coeffS_arch_le hs hν z hz m hm u hv
+    rw [map_mul]
+    calc v (A.coeffS s z m u) * v (A.p u)
+        = (v (A.coeffS s z m u) * A.P.qw u) * (v (A.p u) * (A.P.qw u)⁻¹) := by
+          field_simp
+      _ ≤ A.cTerm * exp (A.expB a s z v) * (v (A.p u) * (A.P.qw u)⁻¹) :=
+          mul_le_mul_of_nonneg_right h (by positivity)
+  refine (sum_le_sum fun u _ ↦ hterm u).trans ?_
+  rw [← mul_sum]
+  have hc : 0 ≤ A.cTerm * exp (A.expB a s z v) := by have := A.cTerm_pos; positivity
+  refine mul_le_mul_of_nonneg_left ?_ hc
+  unfold wArch
+  exact sum_le_sqrt_card_mul _
+
+/-- **`Φ_s(z, m̃)` at a finite place**: `v(Φ) ≤ e^{expB v} max_u v(p_u)`. -/
+theorem Hyp.abv_phiS_nonarch_le (hA : A.Hyp a) (s : ℕ) (z : ℤ) (m : ι → ℕ)
+    {v : AbsoluteValue K ℝ} (hv : v ∈ nonarchAbsVal (K := K)) :
+    v (A.phiS s z m) ≤ exp (A.expB a s z v) * ⨆ u, v (A.p u) := by
+  unfold phiS
+  refine (abv_dot_le_iSup (isNonarchimedean v hv) _ _).trans ?_
+  refine mul_le_mul_of_nonneg_right ?_ (Real.iSup_nonneg_of_nonnegHomClass v _)
+  have : Nonempty (Fin (A.P.L0 + 1) × {l // l ∈ A.L₀}) :=
+    ⟨(0, ⟨A.v₀, hA.hv₀⟩)⟩
+  exact ciSup_le fun u ↦ hA.coeffS_nonarch_le s z m u hv
 
 end AuxSetup
 
