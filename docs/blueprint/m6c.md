@@ -492,16 +492,16 @@ Sub-steps:
          `X = 2X₀+1, δ = 1`; `ν = 0, s > 0`: `X = 2X_s, δ = 2`), and `z ∈ 𝒳_{s,ν+1} ∖ 𝒳_{s,ν}` off the nodes.
   7. ⬜ **(17.7) and `Δ₂`** numerics: `ln(8|J₁|) < 0` and the `Δ₂` term small by the negation of
      (2.3) (`delta2_numeric`). Output: `∏_σ |Φ_s(z, m̃')|_σ < 1`, input to M6c4f.
-* ⬜ **M6c4f — the induction step** `(s, ν) → (s, ν + 1)`, (17.1). Sub-plan (2026-11-27):
+* ✅ **M6c4f — the induction step** (`Matveev/Induction17.lean`: `Hyp.vanish_succ`, `Hyp.vanish_all`, `vanish_zero_base`; done 2026-11-27) `(s, ν) → (s, ν + 1)`, (17.1). Sub-plan (2026-11-27):
   1. ✅ **Nodes** (`Matveev/Nodes.lean`: `nodes_mem`, `abs_le_card`, `one_le_card_Xset`): `𝒳_{s,ν}` is `apPt X δ` with `X = |𝒳_{s,ν}|` and
      `δ = 1` (`ν ≥ 1` or `s = 0`), `δ = 2` (`ν = 0`, `s > 0`): each `apPt X δ k` is an element of
      `𝒳_{s,ν}`; also `|z| ≤ X` for `z ∈ 𝒳_{s,ν+1}`, and `X ≥ 1`. Then `z₀ = max(Xδ/2, |z|)`.
   2. ✅ (`Matveev/LamSmall.lean`: `Hyp.lamSmall_of_log`) **`LamSmall` from (12.2)**: `ln|Λ| < −2^{n+1}((2n+1)/κ + 2)DG` implies `LamSmall a s ν` for
      `ν + 1 ≤ n`. Margin `≈ ((n + 0.47)/κ)·2^{n+1}DG` against the `O(ln)` and `O(L)` terms
      (`N ≤ 2^{n−1}(4DG + 3L + 3)`, `L/a_{j₀} ≤ 1.5D ln(eD)L`, `3/η + ln(2e) ≤ 2.003`).
-  3. ⬜ **Indices**: `M = M_{s,ν} ≥ M_{s,n} > 0` (`Mnu_ge`, `Mnu_anti`), `M_{s,ν} ≤ M₀`, and
+  3. ✅ **Indices**: `M = M_{s,ν} ≥ M_{s,n} > 0` (`Mnu_ge`, `Mnu_anti`), `M_{s,ν} ≤ M₀`, and
      `‖m̃‖ ≤ M_{s,ν+1}` ⇒ `‖m̃‖ + T_s ≤ M_{s,ν}`.
-  4. ⬜ **The induction** (`Hyp.vanish_all_nu`): if (17.1) holds for `ν = 0`, it holds for all
+  4. ✅ **The induction** (`Hyp.vanish_all`): if (17.1) holds for `ν = 0`, it holds for all
      `ν ≤ n`. Points of `𝒳_{s,ν+1}` already in `𝒳_{s,ν}` are covered by `M_{s,ν+1} ≤ M_{s,ν}`; the
      others are off the nodes, and `phiS_eq_zero_177` applies. The base `s = 0` is `phiS_zero` +
      `initial_aux`; for `s > 0` it comes from §18 (M6c5).
