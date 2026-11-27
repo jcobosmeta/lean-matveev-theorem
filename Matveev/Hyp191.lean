@@ -394,6 +394,169 @@ lemma Hyp.case_lt (hA : A.Hyp a)
   have := lt_of_mul_lt_mul_right hmain hF0.le
   linarith
 
+/-- The reduced form of (19.1) for `ν = n`:
+`(n+1)!n!(n+1)(T_S + 1)(2^{−S}Nξ)ⁿ < 2^{n+2}DC₀Ω(6n³)ⁿ`. -/
+lemma reduced_eq (A : AuxSetup K ι) :
+    ((A.P.n + 1).factorial : ℝ) * A.P.n.factorial * ((A.P.n : ℝ) + 1) *
+        ((A.P.T A.P.S : ℝ) + 1) * ((A.P.N : ℝ) * A.P.xi / 2 ^ A.P.S) ^ A.P.n <
+      2 ^ (A.P.n + 2) * A.P.D * A.P.C0N * A.P.Ω * (6 * (A.P.n : ℝ) ^ 3) ^ A.P.n := by
+  have hP := A.hP
+  set n : ℝ := (A.P.n : ℝ) with hndef
+  have hn := hP.n_ge
+  have hD := hP.hD
+  have hl := hP.logeD
+  have hN := hP.N_ge
+  have hxi := hP.xi_pos
+  have hC := hP.C0N_pos
+  have hΩ := hP.hΩ
+  set l := log (exp 1 * A.P.D) with hldef
+  set w := (A.P.N : ℝ) * A.P.xi / 2 ^ A.P.S with hw
+  have hw0 : 0 < w := by positivity
+  have hwle : w ≤ 2 * exp 3 / (n ^ 2 * A.P.D * l) := A.Nxi_le
+  have hDl : 1 ≤ A.P.D * l := one_le_mul_of_one_le_of_one_le hD hl
+  have hn0 : 0 < n := by linarith
+  have he0 := exp_pos 3
+  have hf1 : (0 : ℝ) < (A.P.n + 1).factorial := by exact_mod_cast Nat.factorial_pos _
+  have hf2 : (0 : ℝ) < A.P.n.factorial := by exact_mod_cast Nat.factorial_pos _
+  have hsplit : (6 * n ^ 3) ^ A.P.n = 6 ^ A.P.n * n ^ (3 * A.P.n) := by rw [mul_pow, ← pow_mul]
+  rcases Nat.eq_zero_or_pos (A.P.T A.P.S) with hT | hT
+  · -- `T_S = 0`: (5.1) bounds `Ω` from below
+    rw [hT, Nat.cast_zero, zero_add, mul_one]
+    have h51 := hP.h51
+    have hlogD := hP.logD
+    have hL4 : log (exp (4 + n) * A.P.D) ≤ (n + 4) * l := by
+      rw [hldef, log_mul (exp_pos _).ne' (by linarith), log_exp, log_mul (exp_pos _).ne'
+        (by linarith), log_exp]
+      nlinarith
+    have hxi0 := xi0_pos A.P.n A.P.κ hP.hκ
+    have hL40 : 0 ≤ log (exp (4 + n) * A.P.D) := by
+      rw [log_mul (exp_pos _).ne' (by linarith), log_exp]; linarith
+    have hΩlow : 1 < A.P.Ω * xi0 A.P.n A.P.κ * A.P.D * ((n + 4) * l) := by
+      have h1 : A.P.D / A.P.N ≤ A.P.D := div_le_self (by linarith) hN
+      have : A.P.Ω * xi0 A.P.n A.P.κ * (A.P.D / A.P.N) * log (exp (4 + n) * A.P.D) ≤
+          A.P.Ω * xi0 A.P.n A.P.κ * A.P.D * ((n + 4) * l) := by
+        calc A.P.Ω * xi0 A.P.n A.P.κ * (A.P.D / A.P.N) * log (exp (4 + n) * A.P.D)
+            ≤ A.P.Ω * xi0 A.P.n A.P.κ * A.P.D * log (exp (4 + n) * A.P.D) := by gcongr
+          _ ≤ _ := by gcongr
+      linarith
+    have key := num191_eq0 hP.hn hP.hκ (C := A.P.C0N) (by
+      have := hP.C0_ge; have := hP.C0_le; rw [← hndef]; linarith)
+    rw [← hndef] at key
+    -- `wⁿ ≤ (2e³)ⁿ/(n^{2n}·Dl)`
+    have hDln : A.P.D * l ≤ (A.P.D * l) ^ A.P.n := by
+      calc A.P.D * l = (A.P.D * l) ^ 1 := (pow_one _).symm
+        _ ≤ (A.P.D * l) ^ A.P.n := pow_le_pow_right₀ hDl (by have := hP.hn; omega)
+    have hwn : w ^ A.P.n ≤ (2 * exp 3) ^ A.P.n / (n ^ (2 * A.P.n) * (A.P.D * l)) := by
+      have h1 : w ^ A.P.n ≤ (2 * exp 3 / (n ^ 2 * A.P.D * l)) ^ A.P.n :=
+        pow_le_pow_left₀ hw0.le hwle _
+      refine h1.trans ?_
+      rw [div_pow]
+      refine div_le_div_of_nonneg_left (by positivity) (by positivity) ?_
+      rw [mul_assoc, mul_pow, ← pow_mul]
+      gcongr
+    have hpos : 0 < n ^ (2 * A.P.n) * (A.P.D * l) := by positivity
+    have hxD : 0 < xi0 A.P.n A.P.κ * ((n + 4) * l) := by positivity
+    -- the left side, times `n^{2n}·Dl·ξ₀(n+4)l`
+    set Lf := ((A.P.n + 1).factorial : ℝ) * A.P.n.factorial * (n + 1) * (2 * exp 3) ^ A.P.n
+      with hLf
+    have hLf0 : 0 < Lf := by positivity
+    have k2 : Lf * (xi0 A.P.n A.P.κ * ((n + 4) * l)) <
+        2 ^ (A.P.n + 2) * A.P.C0N * 6 ^ A.P.n * n ^ (5 * A.P.n) * l := by
+      have := mul_lt_mul_of_pos_right key (by linarith : (0 : ℝ) < l)
+      rw [hLf]; linarith
+    have e5 : n ^ (5 * A.P.n) = n ^ (3 * A.P.n) * n ^ (2 * A.P.n) := by
+      rw [← pow_add]; ring_nf
+    have hR0 : 0 < 2 ^ (A.P.n + 2) * A.P.C0N * 6 ^ A.P.n * n ^ (5 * A.P.n) * l := by positivity
+    calc ((A.P.n + 1).factorial : ℝ) * A.P.n.factorial * (n + 1) * w ^ A.P.n
+        ≤ ((A.P.n + 1).factorial : ℝ) * A.P.n.factorial * (n + 1) *
+            ((2 * exp 3) ^ A.P.n / (n ^ (2 * A.P.n) * (A.P.D * l))) := by gcongr
+      _ = Lf * (xi0 A.P.n A.P.κ * ((n + 4) * l)) /
+            (n ^ (2 * A.P.n) * (A.P.D * l) * (xi0 A.P.n A.P.κ * ((n + 4) * l))) := by
+          rw [hLf]; field_simp
+      _ < 2 ^ (A.P.n + 2) * A.P.C0N * 6 ^ A.P.n * n ^ (5 * A.P.n) * l *
+            (A.P.Ω * xi0 A.P.n A.P.κ * A.P.D * ((n + 4) * l)) /
+            (n ^ (2 * A.P.n) * (A.P.D * l) * (xi0 A.P.n A.P.κ * ((n + 4) * l))) := by
+          have hden : 0 < n ^ (2 * A.P.n) * (A.P.D * l) * (xi0 A.P.n A.P.κ * ((n + 4) * l)) := by
+            positivity
+          rw [div_lt_div_iff_of_pos_right hden]
+          calc Lf * (xi0 A.P.n A.P.κ * ((n + 4) * l))
+              < 2 ^ (A.P.n + 2) * A.P.C0N * 6 ^ A.P.n * n ^ (5 * A.P.n) * l := k2
+            _ = 2 ^ (A.P.n + 2) * A.P.C0N * 6 ^ A.P.n * n ^ (5 * A.P.n) * l * 1 := by ring
+            _ < _ := mul_lt_mul_of_pos_left hΩlow hR0
+      _ = 2 ^ (A.P.n + 2) * A.P.C0N * A.P.Ω * (6 * n ^ 3) ^ A.P.n := by
+          rw [hsplit, e5]
+          have hl0 : l ≠ 0 := by linarith
+          have hD0 : A.P.D ≠ 0 := by linarith
+          have hx0 : xi0 A.P.n A.P.κ ≠ 0 := hxi0.ne'
+          have hn4 : n + 4 ≠ 0 := by linarith
+          field_simp
+      _ ≤ 2 ^ (A.P.n + 2) * A.P.D * A.P.C0N * A.P.Ω * (6 * n ^ 3) ^ A.P.n := by
+          have : 0 ≤ 2 ^ (A.P.n + 2) * A.P.C0N * A.P.Ω * (6 * n ^ 3) ^ A.P.n := by positivity
+          nlinarith
+  · -- `T_S ≥ 1`: `T_S + 1 ≤ 2·2^{−S}ξu`, `γ ≤ N`, `c₁ ≥ 2(n + 1)`
+    have hT1 : (1 : ℝ) ≤ A.P.T A.P.S := by exact_mod_cast hT
+    have hTle := A.T_S_le
+    have hT2 : (A.P.T A.P.S : ℝ) + 1 ≤ 2 * (A.P.xi * A.uS / 2 ^ A.P.S) := by linarith
+    have hgam := hP.gam_le
+    have hgam1 := hP.one_le_gam
+    have hc1 : 2 * (n + 1) ≤ A.P.c1 := by unfold MData.c1; have := hP.e0_pos; nlinarith
+    have hc10 : 0 < A.P.c1 := by linarith
+    have hN0 : (0 : ℝ) < A.P.N := by linarith
+    have key := num191_eq1 hP.hn
+    rw [← hndef] at key
+    have hw2 : w ≤ 2 * exp 3 / n ^ 2 := by
+      refine hwle.trans ?_
+      rw [div_le_div_iff₀ (by positivity) (by positivity)]
+      have : n ^ 2 ≤ n ^ 2 * A.P.D * l := by nlinarith
+      nlinarith
+    -- `2^{−S}ξu = w·C₀γDΩ/(N²c₁)`
+    have hu : A.P.xi * A.uS / 2 ^ A.P.S =
+        w * (A.P.C0N * A.P.D * A.P.Ω) * (A.P.gam / ((A.P.N : ℝ) * A.P.N) / A.P.c1) := by
+      rw [hw]; unfold uS MData.om; field_simp
+    have hgN : A.P.gam / ((A.P.N : ℝ) * A.P.N) ≤ 1 := by
+      have h1 : (A.P.N : ℝ) ≤ A.P.N * A.P.N := le_mul_of_one_le_left (by linarith) hN
+      rw [div_le_one (mul_pos hN0 hN0)]; linarith
+    have hfac : A.P.gam / ((A.P.N : ℝ) * A.P.N) / A.P.c1 ≤ 1 / (2 * (n + 1)) :=
+      calc A.P.gam / ((A.P.N : ℝ) * A.P.N) / A.P.c1 ≤ 1 / A.P.c1 :=
+            div_le_div_of_nonneg_right hgN hc10.le
+        _ ≤ 1 / (2 * (n + 1)) := one_div_le_one_div_of_le (by positivity) hc1
+    have hpos : 0 < A.P.C0N * A.P.D * A.P.Ω := mul_pos (mul_pos hC (by linarith)) hΩ
+    have hstep : ((A.P.T A.P.S : ℝ) + 1) * w ^ A.P.n ≤
+        w ^ (A.P.n + 1) * (A.P.C0N * A.P.D * A.P.Ω) / (n + 1) := by
+      calc ((A.P.T A.P.S : ℝ) + 1) * w ^ A.P.n ≤ 2 * (A.P.xi * A.uS / 2 ^ A.P.S) * w ^ A.P.n := by
+            gcongr
+        _ = 2 * (w * (A.P.C0N * A.P.D * A.P.Ω) * (A.P.gam / ((A.P.N : ℝ) * A.P.N) / A.P.c1)) *
+              w ^ A.P.n := by rw [hu]
+        _ ≤ 2 * (w * (A.P.C0N * A.P.D * A.P.Ω) * (1 / (2 * (n + 1)))) * w ^ A.P.n := by gcongr
+        _ = w ^ (A.P.n + 1) * (A.P.C0N * A.P.D * A.P.Ω) / (n + 1) := by
+            rw [pow_succ]; field_simp
+    have hwn1 : w ^ (A.P.n + 1) ≤ (2 * exp 3) ^ (A.P.n + 1) / n ^ (2 * A.P.n + 2) := by
+      refine (pow_le_pow_left₀ hw0.le hw2 _).trans (le_of_eq ?_)
+      rw [div_pow, ← pow_mul]; ring_nf
+    have hn2 : 0 < n ^ (2 * A.P.n + 2) := by positivity
+    have k := mul_lt_mul_of_pos_right key (by positivity :
+      (0 : ℝ) < A.P.C0N * A.P.D * A.P.Ω / n ^ (2 * A.P.n + 2))
+    calc ((A.P.n + 1).factorial : ℝ) * A.P.n.factorial * (n + 1) * ((A.P.T A.P.S : ℝ) + 1) *
+          w ^ A.P.n
+        = ((A.P.n + 1).factorial : ℝ) * A.P.n.factorial * (n + 1) *
+            (((A.P.T A.P.S : ℝ) + 1) * w ^ A.P.n) := by ring
+      _ ≤ ((A.P.n + 1).factorial : ℝ) * A.P.n.factorial * (n + 1) *
+            (w ^ (A.P.n + 1) * (A.P.C0N * A.P.D * A.P.Ω) / (n + 1)) := by gcongr
+      _ = ((A.P.n + 1).factorial : ℝ) * A.P.n.factorial * w ^ (A.P.n + 1) *
+            (A.P.C0N * A.P.D * A.P.Ω) := by field_simp
+      _ ≤ ((A.P.n + 1).factorial : ℝ) * A.P.n.factorial *
+            ((2 * exp 3) ^ (A.P.n + 1) / n ^ (2 * A.P.n + 2)) * (A.P.C0N * A.P.D * A.P.Ω) := by
+          gcongr
+      _ = ((A.P.n + 1).factorial : ℝ) * A.P.n.factorial * (2 * exp 3) ^ (A.P.n + 1) *
+            (A.P.C0N * A.P.D * A.P.Ω / n ^ (2 * A.P.n + 2)) := by ring
+      _ < 2 ^ (A.P.n + 2) * 6 ^ A.P.n * n ^ (5 * A.P.n + 2) *
+            (A.P.C0N * A.P.D * A.P.Ω / n ^ (2 * A.P.n + 2)) := k
+      _ = 2 ^ (A.P.n + 2) * A.P.D * A.P.C0N * A.P.Ω * (6 * n ^ 3) ^ A.P.n := by
+          rw [hsplit]
+          have : n ^ (5 * A.P.n + 2) = n ^ (3 * A.P.n) * n ^ (2 * A.P.n + 2) := by
+            rw [← pow_add]; ring_nf
+          rw [this]; field_simp
+
 end AuxSetup
 
 end Matveev
