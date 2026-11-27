@@ -684,7 +684,7 @@ contradiction with `¬Reducible`. Steps:
   same bound without `1.14`). In `Core.lean`, `matveev_irreducible_main` argues by contradiction:
   `ln|Λ| ≤ −C(n)C₀W₀D²Ω` gives (12.1) by `Valid.lam_bound`, then `Van s n` for all `s ≤ S`, and
   the planned `sorry` becomes `matveev_irreducible_contra` (7d–7f: these give `False`).
-* 7d ⬜ **The small-`ω` case** (20.1). Plan (`SmallOmega.lean`): if `C₀(N)ω < e^{−3}n²c₁/3`, then
+* 7d ✅ (`SmallOmega.lean`, `Hyp.small_omega_false`) **The small-`ω` case** (20.1): if `C₀(N)ω < e^{−3}n²c₁/3`, then
   `2^{−S}NL/A_j ≤ 3e³C₀ω/(n²c₁) < 1` ((5.3), `2^S ≥ Sarg`), so `λ = 2^{−S}(l − v₀)` with
   `Nλ ∈ ℤⁿ` and `|λ_j| ≤ 2^{−S}L/A_j` is `0`: only `l = v₀` survives at level `S`. With
   `m = m₀e_{j₀}`, `Φ_S(x, m) = d₀(m₀)·(hasse_{m₀}F)(x)` for `F = Σ_{l₀} p(l₀, v₀)Δ(z, l₀, H)`,

@@ -82,9 +82,10 @@ lemma sum_genBinom_ne_zero {K : Type*} [Field K] [CharZero K] (H L : ℕ) (c : F
 
 /-- **Counting zeros with multiplicity**: a nonzero polynomial of degree `≤ d` whose Hasse
 derivatives of order `≤ M` vanish on `X` has `|X|(M + 1) ≤ d`. -/
-lemma card_mul_le_of_hasse {K : Type*} [Field K] [CharZero K] [DecidableEq K] {F : K[X]}
+lemma card_mul_le_of_hasse {K : Type*} [Field K] [CharZero K] {F : K[X]}
     (hF : F ≠ 0) {d : ℕ} (hd : F.natDegree ≤ d) (X : Finset K) (M : ℕ)
     (h : ∀ x ∈ X, ∀ k ≤ M, (hasseDeriv k F).eval x = 0) : X.card * (M + 1) ≤ d := by
+  classical
   have hmult : ∀ x ∈ X, M + 1 ≤ F.rootMultiplicity x := by
     intro x hx
     refine lt_rootMultiplicity_of_isRoot_iterate_derivative hF fun k hk ↦ ?_
@@ -190,6 +191,130 @@ lemma Hyp.eq_v0_of_small (hA : A.Hyp a)
   have e := congrArg (fun t ↦ (2 : ℝ) ^ A.P.S • t) hlam
   simp only [lam, smul_sub, smul_smul, mul_inv_cancel₀ h2S.ne', one_smul, smul_zero] at e
   exact sub_eq_zero.mp e
+
+/-- `F = Σ_{l₀} p(l₀, v₀) Δ(z, l₀, H)`. -/
+noncomputable def Fpoly (A : AuxSetup K ι) (hv : A.v₀ ∈ A.L₀) : K[X] :=
+  ∑ l₀ : Fin (A.P.L0 + 1), C (A.p (l₀, ⟨A.v₀, hv⟩)) * (genBinom ℚ A.P.H l₀).map (algebraMap ℚ K)
+
+lemma binomPart_single (b : ι → ℤ) (j₀ : ι) (k : ι → ℤ) (t : ℕ) :
+    binomPart b j₀ k (Pi.single j₀ t) = 1 := by
+  unfold binomPart
+  refine prod_eq_one fun j hj ↦ ?_
+  rw [Pi.single_eq_of_ne (ne_of_mem_erase hj)]
+  simp [mBinom]
+
+/-- `(hasse_t F)(x) = Σ_{l₀} p(l₀, v₀)·(hasse_t Δ(·, l₀, H))(x)`. -/
+lemma eval_hasse_Fpoly (A : AuxSetup K ι) (hv : A.v₀ ∈ A.L₀) (t : ℕ) (x : ℤ) :
+    (hasseDeriv t (A.Fpoly hv)).eval (x : K) = ∑ l₀ : Fin (A.P.L0 + 1),
+      A.p (l₀, ⟨A.v₀, hv⟩) *
+        algebraMap ℚ K ((hasseDeriv t (genBinom ℚ A.P.H l₀)).eval ((x : ℤ) : ℚ)) := by
+  unfold Fpoly
+  rw [map_sum, eval_finsetSum]
+  refine sum_congr rfl fun l₀ _ ↦ ?_
+  rw [← smul_eq_C_mul, map_smul, hasseDeriv_map, eval_smul, eval_map, smul_eq_mul]
+  congr 1
+  rw [show (x : K) = algebraMap ℚ K ((x : ℤ) : ℚ) by simp, eval₂_at_apply]
+
+/-- **Small `ω`: `Φ_S(x, t e_{j₀}) = d₀(t)·(hasse_t F)(x)`.** -/
+lemma Hyp.phiS_S_small (hA : A.Hyp a)
+    (hsmall : A.P.C0N * A.P.om < Real.exp (-3) * (A.P.n : ℝ) ^ 2 * A.P.c1 / 3) (x : ℤ) (t : ℕ) :
+    A.phiS A.P.S x (Pi.single A.j₀ t) =
+      algebraMap ℚ K (d0 A.P.H A.hP.one_le_H t A.P.L0) *
+        (hasseDeriv t (A.Fpoly hA.hv₀)).eval (x : K) := by
+  classical
+  set v : {l // l ∈ A.L₀} := ⟨A.v₀, hA.hv₀⟩ with hvdef
+  have hlam : A.lam A.P.S v = 0 := by simp [lam, hvdef]
+  have hin : A.inLs A.P.S v := by rw [inLs, hlam]; exact zero_mem _
+  rw [eval_hasse_Fpoly, mul_sum]
+  unfold phiS
+  rw [Fintype.sum_prod_type]
+  refine sum_congr rfl fun l₀ _ ↦ ?_
+  rw [Finset.sum_eq_single v]
+  · unfold coeffS
+    rw [dif_pos hin, binomPart_single, mul_one,
+      expPart_eq_one _ (by rw [hlam, smul_zero]), mul_one]
+    unfold polyPart
+    simp only [Nat.sub_self, pow_zero, one_mul, map_mul, map_natCast, Pi.single_eq_same]
+    ring
+  · intro l _ hl
+    have hnot : ¬ A.inLs A.P.S l := fun h ↦ hl (Subtype.ext (hA.eq_v0_of_small hsmall l h))
+    unfold coeffS
+    rw [dif_neg hnot, zero_mul]
+  · intro h; exact absurd (mem_univ _) h
+
+/-- `T_S ≤ M_{S,n}`, from `M_{S+1,n} ≥ 0`. -/
+lemma T_le_Mnu (A : AuxSetup K ι) (s : ℕ) : (A.P.T s : ℤ) ≤ A.P.Mnu s A.P.n := by
+  have hP := A.hP
+  have h1 := hP.Mnu_ge (s + 1)
+  have hpos : (0 : ℝ) < A.P.e0 * A.P.mu / (1 + A.P.e0) + A.P.n := by
+    have := hP.e0_pos; have := hP.mu_pos; positivity
+  have h0 : (0 : ℤ) < A.P.Mnu (s + 1) A.P.n := by exact_mod_cast hpos.trans_le h1
+  unfold MData.Mnu at h0 ⊢
+  rw [MData.M_succ] at h0
+  have : (0 : ℤ) ≤ (A.P.n : ℤ) * A.P.T (s + 1) := by positivity
+  nlinarith
+
+/-- **The small-`ω` case is impossible** ([M] §20): see the module docstring. -/
+theorem Hyp.small_omega_false (hA : A.Hyp a)
+    (hpv : ∃ u : Fin (A.P.L0 + 1) × {l // l ∈ A.L₀}, u.2.1 = A.v₀ ∧ A.p u ≠ 0)
+    (hS : A.Van A.P.S A.P.n)
+    (hsmall : A.P.C0N * A.P.om < Real.exp (-3) * (A.P.n : ℝ) ^ 2 * A.P.c1 / 3) : False := by
+  classical
+  have hP := A.hP
+  -- `F ≠ 0`, `deg F ≤ L₀`
+  have hF : A.Fpoly hA.hv₀ ≠ 0 := by
+    obtain ⟨u, hu1, hu2⟩ := hpv
+    unfold Fpoly
+    refine sum_genBinom_ne_zero _ _ _ ⟨u.1, ?_⟩
+    have : u = (u.1, ⟨A.v₀, hA.hv₀⟩) := Prod.ext rfl (Subtype.ext hu1)
+    rw [this] at hu2; exact hu2
+  have hdeg : (A.Fpoly hA.hv₀).natDegree ≤ A.P.L0 := by
+    unfold Fpoly
+    refine natDegree_sum_le_of_forall_le _ _ fun l₀ _ ↦ ?_
+    refine (natDegree_C_mul_le _ _).trans ?_
+    rw [natDegree_map, natDegree_genBinom]
+    exact Nat.lt_succ_iff.mp l₀.2
+  -- the zeros
+  set X : Finset K := (A.P.Xset A.P.S A.P.n).image (fun z : ℤ ↦ (z : K)) with hX
+  have hXcard : X.card = (A.P.Xset A.P.S A.P.n).card :=
+    card_image_of_injective _ Int.cast_injective
+  have hTM := A.T_le_Mnu A.P.S
+  have hz : ∀ x ∈ X, ∀ k ≤ A.P.T A.P.S, (hasseDeriv k (A.Fpoly hA.hv₀)).eval x = 0 := by
+    intro x hx k hk
+    obtain ⟨z, hz, rfl⟩ := mem_image.mp hx
+    have hsum : ∑ j, (Pi.single A.j₀ k : ι → ℕ) j = k := by simp
+    have h := hS z hz (Pi.single A.j₀ k) (by rw [hsum]; omega)
+    rw [hA.phiS_S_small hsmall z k] at h
+    have hd : algebraMap ℚ K (d0 A.P.H A.hP.one_le_H k A.P.L0) ≠ 0 := by
+      rw [map_natCast]; exact_mod_cast (d0_pos _ _ _ _).ne'
+    exact (mul_eq_zero.mp h).resolve_left hd
+  have hcount := card_mul_le_of_hasse hF hdeg X (A.P.T A.P.S) hz
+  -- (11.5) and `L₀ < 2^{n+2}DG`
+  have h115 := (hP.eq115 A.P.S A.P.n).1
+  have hL0 : (A.P.L0 : ℝ) < 2 ^ (A.P.n + 2) * A.P.D * A.P.G := by
+    have hW := hP.W0N_pos
+    have hxi := hP.xi_pos
+    have hom := hP.om_pos
+    have hfl : (A.P.L0 : ℝ) ≤ A.P.W0N * A.P.xi * A.P.om := Nat.floor_le (by positivity)
+    have hC : 1 ≤ A.P.C0N := by
+      have h1 := hP.C0_ge; have h2 := hP.C0_le; have := hP.n_ge
+      have := Real.log_nonneg hP.hD; linarith
+    have h4 : (4 : ℝ) ≤ 2 ^ (A.P.n + 2) := by
+      calc (4 : ℝ) = 2 ^ 2 := by norm_num
+        _ ≤ 2 ^ (A.P.n + 2) := pow_le_pow_right₀ (by norm_num) (by omega)
+    have hD := hP.hD
+    have hpos : 0 < A.P.W0N * A.P.xi * A.P.om := by positivity
+    have e : A.P.G = A.P.C0N * (A.P.W0N * A.P.xi * A.P.om) := by unfold MData.G; ring
+    rw [e]
+    have : A.P.W0N * A.P.xi * A.P.om < 4 * 1 * (1 * (A.P.W0N * A.P.xi * A.P.om)) := by linarith
+    calc (A.P.L0 : ℝ) ≤ A.P.W0N * A.P.xi * A.P.om := hfl
+      _ < 4 * 1 * (1 * (A.P.W0N * A.P.xi * A.P.om)) := this
+      _ ≤ 2 ^ (A.P.n + 2) * A.P.D * (A.P.C0N * (A.P.W0N * A.P.xi * A.P.om)) := by
+          gcongr
+  have hc : ((X.card * (A.P.T A.P.S + 1) : ℕ) : ℝ) ≤ A.P.L0 := by exact_mod_cast hcount
+  push_cast at hc
+  rw [hXcard] at hc
+  linarith
 
 end AuxSetup
 

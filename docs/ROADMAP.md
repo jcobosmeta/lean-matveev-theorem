@@ -206,7 +206,8 @@ Each milestone ends with sorry-free Lean code merged on `main`.
   handled over `ℚ(α, i)`. The core now takes Masser's bound (`DiscBound`) instead of `K = ℚ(α)`.
   The setup of §§10–15 is assembled (`Setup7b.exists_setup`, with (5.3) cited as `matveev_53`);
   the chain (17.1) up to `(S, n)` is assembled (`Chain20.lean`, M6c7c); the remaining planned
-  `sorry` of the irreducible case is `matveev_irreducible_contra` (`Matveev/Core.lean`, M6c7d–f).
+  `sorry` of the irreducible case is `matveev_irreducible_large` (`Matveev/Core.lean`, M6c7e–f;
+  the small-`ω` case M6c7d is done, `SmallOmega.lean`).
   Proof map of that
   paper:
   §4 lattices (geometry of numbers), §5 heights, §6 Liouville inequalities (and the cases
