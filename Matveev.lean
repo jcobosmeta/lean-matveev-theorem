@@ -146,5 +146,6 @@ import Matveev.Eq6263
 import Matveev.ReduceField
 import Matveev.Setup20
 import Matveev.Setup7b
+import Matveev.Chain20
 import Matveev.Core
 import Matveev.ConstMono

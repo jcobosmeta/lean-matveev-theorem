@@ -678,8 +678,12 @@ contradiction with `¬Reducible`. Steps:
   planned `sorry` `matveev_irreducible_main` (stated for `S`, `A`; it is 7c–7f).
 * 7b ✅ **The setup** = 7b0–7b9. What is left of the core is the planned `sorry`
   `matveev_irreducible_main` (`Core.lean`), stated for `S : AuxSetup K ι` with `S.Hyp A`.
-* 7c ⬜ **The chain**: `Van 0 0` (`vanish_zero_base`), then `vanish_all` and `van_succ_zero`
-  alternately up to `Van S n`.
+* 7c ✅ (`Chain20.lean`, `Core.lean`) **The chain**: `Van 0 0` (`vanish_zero_base`), then `vanish_all` and `van_succ_zero`
+  alternately up to `Van S n`. Plan: `Hyp.van_chain` (`Chain20.lean`), by induction on `s ≤ S`,
+  with (12.1) `ln|Λ| < −1.14·2^{n+1}((2n+1)/κ + 2)DG` (`van_succ_zero`; `vanish_all` needs the
+  same bound without `1.14`). In `Core.lean`, `matveev_irreducible_main` argues by contradiction:
+  `ln|Λ| ≤ −C(n)C₀W₀D²Ω` gives (12.1) by `Valid.lam_bound`, then `Van s n` for all `s ≤ S`, and
+  the planned `sorry` becomes `matveev_irreducible_contra` (7d–7f: these give `False`).
 * 7d ⬜ **The small-`ω` case** (20.1).
 * 7e ⬜ **Prop. 19.2 applied**: `zeroVal` from `Φ_S` (Lemma 3.1 powers ↔ binomials, the node shift),
   and the numerics (19.1), (19.4)–(19.6).

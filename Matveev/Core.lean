@@ -1,4 +1,6 @@
 import Matveev.Setup7b
+import Matveev.Chain20
+import Matveev.Assembly20
 
 /-!
 # Theorem 2.1 in the irreducible case ([M] §§8–20)
@@ -7,18 +9,33 @@ Blueprint M6c7b9. `matveev_irreducible_core` follows from the setup (`exists_set
 `S : AuxSetup K ι`, `S.Hyp A`, `p ≠ 0`, `‖p‖_𝒬 ≤ e^{nε₁G}`, `|𝓛₀| ≤ X + 1`, `κ_σ = χ`, and
 (17.1) at `(0, 0)`) and `matveev_irreducible_main`.
 
-🔶 `matveev_irreducible_main` is **the planned `sorry`** of M6c7c–f: assume
-`ln|Λ| ≤ −C(n)C₀W₀D²Ω`. Then (12.1) holds (`Valid.lam_bound`), so (17.1) propagates to `Van S n`
-(`vanish_all`, `van_succ_zero`). The small-`ω` case (20.1) is excluded, Prop. 19.2 applies, and
-(20.3) with `g(ν) ≤ ½(4e²)^{n−ν}` contradicts irreducibility.
+`matveev_irreducible_main` argues by contradiction: if `ln|Λ| ≤ −C(n)C₀W₀D²Ω`, then (12.1)
+holds (`Valid.lam_bound`), so (17.1) holds at `(s, n)` for every `s ≤ S` (`Hyp.van_chain`).
+
+🔶 `matveev_irreducible_contra` is **the planned `sorry`** of M6c7d–f: from there, the small-`ω`
+case (20.1) is excluded, Prop. 19.2 applies, and (20.3) with `g(ν) ≤ ½(4e²)^{n−ν}` contradicts
+irreducibility.
 -/
 
 open NumberField Height Real Finset
 
 namespace Matveev
 
-/-- 🔶 **The irreducible case from the setup** (planned `sorry`, M6c7c–f; see the module
-docstring). -/
+/-- 🔶 **The contradiction** (planned `sorry`, M6c7d–f; see the module docstring). -/
+theorem matveev_irreducible_contra {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι]
+    [DecidableEq ι] (S : AuxSetup K ι) (A : ι → ℝ) (hS : S.Hyp A) (hp : S.p ≠ 0)
+    (hLp : log (wLen (fun u ↦ (S.P.qw u)⁻¹) S.p) ≤ S.P.D * (S.P.n * S.P.e1 * S.P.G))
+    (hL₀c : (S.L₀.card : ℝ) ≤ S.P.Xc + 1) (hκ : S.kapSigma = S.P.κ)
+    (hind : LinearIndependent ℤ S.ℓ) (hreal : S.P.κ = 1 → ∀ j, (S.ℓ j).im = 0)
+    (hΩ : S.P.Ω = ∏ j, A j)
+    (hL : 0.99 * (Cn S.P.n S.P.κ * C0 S.P.n S.P.D * W0 S.P.B S.P.D * S.P.D ^ 2 * S.P.Ω) ≤
+      S.P.n * (S.P.B * A S.j₀))
+    (hirr : ¬ Reducible S.b A)
+    (hΛ : log ‖S.Lam‖ ≤ -(Cn S.P.n S.P.κ * C0 S.P.n S.P.D * W0 S.P.B S.P.D * S.P.D ^ 2 * S.P.Ω))
+    (hchain : ∀ s ≤ S.P.S, S.Van s S.P.n) : False := by
+  sorry
+
+/-- **The irreducible case from the setup**, by contradiction (see the module docstring). -/
 theorem matveev_irreducible_main {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι]
     [DecidableEq ι] (S : AuxSetup K ι) (A : ι → ℝ) (hS : S.Hyp A) (hp : S.p ≠ 0)
     (hLp : log (wLen (fun u ↦ (S.P.qw u)⁻¹) S.p) ≤ S.P.D * (S.P.n * S.P.e1 * S.P.G))
@@ -29,7 +46,11 @@ theorem matveev_irreducible_main {K : Type*} [Field K] [NumberField K] {ι : Typ
       S.P.n * (S.P.B * A S.j₀))
     (hirr : ¬ Reducible S.b A) :
     -(Cn S.P.n S.P.κ * C0 S.P.n S.P.D * W0 S.P.B S.P.D * S.P.D ^ 2 * S.P.Ω) < log ‖S.Lam‖ := by
-  sorry
+  by_contra hcon
+  push Not at hcon
+  have h121 := S.hP.lam_bound hcon
+  have hchain := hS.van_chain hp hLp hL₀c hκ h121 h00
+  exact matveev_irreducible_contra S A hS hp hLp hL₀c hκ hind hreal hΩ hL hirr hcon hchain
 
 /-- **Theorem 2.1 in the irreducible case** for `K` with Masser's discriminant bound (for example
 `K = ℚ(α)`), from `exists_setup` and `matveev_irreducible_main`. The general case is
