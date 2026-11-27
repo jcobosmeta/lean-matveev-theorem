@@ -636,6 +636,8 @@ contradiction with `¬Reducible`. Steps:
   `matveev_irreducible_core` (the planned `sorry`, now with `hK : ℚ(α) = K`) over `E = ℚ(α)`.
   Heights drop by `[E:ℚ]/[K:ℚ]` (cited base change), `χ` can only drop
   (`C(n, 1) ≤ C(n, 2)`), and `C₀, W₀, D²` grow with `D`.
+* 7b4 ✅ (`Setup20.lean`, `exists_valid`) **`MData.Valid`** for `P = (n, χ, D, N, B, A₁⋯Aₙ)`:
+  (5.1) cited, (6.2)–(6.3) by `eq62_63` with (5.2) on `univ.erase j₀`.
 * 7b ⬜ **The setup.** From the hypotheses of `matveev_irreducible`: WLOG `K = ℚ(α)` (check
   where `Thm21.lean` stands on this), `P = (n, κ_σ, D, N, B, Ω)` with `MData.Valid` ((5.1) cited,
   (6.2), (6.3) from the Liouville reduction), `κ_σ = kapSigma` (for `P.κ = chi σ`), `𝓛₀` from
