@@ -718,8 +718,17 @@ contradiction with `¬Reducible`. Steps:
     of `Q_K` and the factor `ϑ^{−2^nX_S K}`) gives `x' ∈ [0, X']`. The coefficients `c_k` of
     `P = Σ_K ϑ^{−2^nX_S K} Q_K(Y₀ − 2^nX_S) Y^K` are not all zero (`hpv`: `K(v₀)` carries
     `p(·, v₀) ≠ 0`, and distinct `l` give distinct `K`).
-  * **7e2 ⬜ (19.1)**: for `ν < n`, [M] reduces it to a function concave in `ν`, checked at
-    `ν = 0, n − 1` (audit margin `f ≥ 5.2`); for `ν = n`, `2n²(6n³/e)ⁿ/(e⁵(n+1)²) ≥ γ/N`.
+  * **7e2 ⬜ (19.1)** (`Num191.lean`). Our reduction (2026-11-27), with `u = C₀ω/c₁`,
+    `X'_ν + 1 ≥ X'/(n+1)`, `X' ≥ 2^{n+2}DG/(T_S + 1)`, `M'_ν + 1 ≥ M'/(n+1) ≥ 6n³u`,
+    `binom(M + k, k) ≥ (M + 1)^k/k!`, `L'_j ≤ 3e³u/n²` (as in 7d) and `L'₀ ≤ W₀ξω`:
+    * `ν < n`: `T_S + 1 ≤ 5e³u/n²` (from (20.1) and `2^S ≥ Sarg`), so (19.1) follows from
+      `((ν+1)!)²(3e³)^ν·5e³(n+1) < 2^{n+2}DC₀·6^{ν+1}n^{5ν+5}` (crude: `(ν+1)! ≤ n^{ν+1}`).
+    * `ν = n`: `∏ L'_j ≤ (2^{−S}NL)ⁿ/Ω`, and (19.1) follows from
+      `(n+1)!n!(n+1)(T_S+1)(2^{−S}Nξ)ⁿ < 2^{n+2}DC₀Ω6ⁿn^{3n}`, with `2^{−S}Nξ ≤ 2e³/(n²D ln(eD))`.
+      If `T_S = 0`: use (5.1), `Ω > N/(ξ₀(n)D ln(e^{n+4}D))`; then
+      `(n+1)!n!(n+1)(n+4)(2e³)ⁿξ₀(n) < 2^{n+2}C₀6ⁿn^{5n}` (margin 1.39 at `n = 2`).
+      If `T_S ≥ 1`: `T_S + 1 ≤ 2·2^{−S}ξu` and `γ ≤ N`, `c₁ ≥ 2(n+1)`; then
+      `(n+1)!n!(2e³)^{n+1} < 2^{n+2}6ⁿn^{5n+2}` (margin 3 at `n = 2`).
   * **7e3 ⬜ (19.4)–(19.6)**: `|Σ b_jθ_j| = |Λ|/N < 2π/(X' + 1)` (from `ln|Λ| ≤ −T`),
     `L'_j < M'₀ + 1` (20.2), `M'_n + n < n(n + 1)L₀`.
   * **7e4 ⬜** `matveev_prop192` gives `ν < n`, `Z`, and (19.7) or (19.8).
