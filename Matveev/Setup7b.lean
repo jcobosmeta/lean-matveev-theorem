@@ -4,6 +4,7 @@ import Matveev.InitialAux
 import Matveev.Induction17
 import Matveev.ZeroTestS
 import Matveev.Cited.MatveevProp52
+import Matveev.Rebase
 
 /-!
 # The setup of the irreducible case ([M] §§10–15)
@@ -16,6 +17,8 @@ data `S : AuxSetup K ι` of §§9–20 and the inputs of the chain of §§17–1
 * `𝓛₀ ⊆ 𝒲₀` with `X ≤ |𝓛₀| ≤ X + 1` (`exists_L0`, `Λ = 𝓜ₙ`, `η ≥ 9`);
 * `p ≠ 0` with `‖p‖_𝒬 ≤ e^{nε₁G}` (`initial_aux`), hence (17.1) at `(0, 0)`
   (`vanish_zero_base`);
+* as in [M] (end of §15), the base point `v₀` is then re-chosen in `𝓛₀` with `p(l₀, v₀) ≠ 0` for
+  some `l₀`; the equations do not change (`coeff_rebase_sum`);
 * `κ_σ = χ`: the multiplicity of the place of `σ` is `1` iff `σ` is real (`kapSigma_eq_chi`).
 -/
 
@@ -69,7 +72,8 @@ theorem exists_setup {K : Type*} [Field K] [NumberField K] (σ : K →+* ℂ)
       S.P.n = Fintype.card ι ∧ S.P.κ = chi σ ∧ S.P.D = Module.finrank ℚ K ∧ S.P.B = B ∧
       S.P.Ω = ∏ j, A j ∧ S.p ≠ 0 ∧
       log (wLen (fun u ↦ (S.P.qw u)⁻¹) S.p) ≤ S.P.D * (S.P.n * S.P.e1 * S.P.G) ∧
-      (S.L₀.card : ℝ) ≤ S.P.Xc + 1 ∧ S.kapSigma = S.P.κ ∧ S.Van 0 0 := by
+      (S.L₀.card : ℝ) ≤ S.P.Xc + 1 ∧ S.kapSigma = S.P.κ ∧ S.Van 0 0 ∧
+      ∃ u : Fin (S.P.L0 + 1) × {l // l ∈ S.L₀}, u.2.1 = S.v₀ ∧ S.p u ≠ 0 := by
   obtain ⟨P, hP, hPn, hPκ, hPD, hPN, hPB, hPΩ⟩ :=
     exists_valid σ α ℓ hℓ hind A hA j₀ B hB1 hn hL
   have hNne := (matveev_prop51_index σ α ℓ hℓ hind A hA).1
@@ -130,7 +134,23 @@ theorem exists_setup {K : Type*} [Field K] [NumberField K] (σ : K →+* ℂ)
   obtain ⟨p, hp0, hpeq, hpb⟩ := hP.initial_aux hdisc hPD hPn hNne hPN hα hA0
     (fun j ↦ (hA j).1) hA53 hA600 ha₀ hAup le_rfl hb h𝓛 ⟨v₀, hv₀⟩ hbox
     (by rw [hXc]; exact hX1) (by rw [hXc]; exact hX2)
-  set S : AuxSetup K ι := ⟨P, hP, σ, α, ℓ, hℓ, hNne, b, j₀, hbj₀, v₀, L₀, h𝓛, p⟩ with hS
+  -- the new base point `v₁` with `p(·, v₁) ≠ 0` ([M] end of §15)
+  obtain ⟨u₁, hu₁⟩ : ∃ u, p u ≠ 0 := by
+    by_contra h
+    push Not at h
+    exact hp0 (funext h)
+  set v₁ := u₁.2.1 with hv₁
+  have hv₁L : v₁ ∈ L₀ := u₁.2.2
+  have h𝓛₁ : ∀ l ∈ L₀, l - v₁ ∈ fracMult σ α ℓ := fun l hl ↦ by
+    have := sub_mem (h𝓛 l hl) (h𝓛 v₁ hv₁L)
+    rwa [sub_sub_sub_cancel_right] at this
+  have hv01 : v₀ - v₁ ∈ fracMult σ α ℓ := by
+    have := neg_mem (h𝓛 v₁ hv₁L); rwa [neg_sub] at this
+  have hpeq₁ : ∀ x ∈ P.Xset 0 0, ∀ m : ι → ℕ, ∑ j, m j ≤ P.M0 →
+      ∑ u, coeff P.H hP.one_le_H P.L0 P.S b j₀ v₁ L₀ h𝓛₁ hNne x m u * p u = 0 :=
+    fun x hx m hm ↦ coeff_rebase_sum P.H hP.one_le_H P.L0 P.S b j₀ L₀ h𝓛 h𝓛₁ hv01 hNne x m p
+      (hpeq x hx m hm)
+  set S : AuxSetup K ι := ⟨P, hP, σ, α, ℓ, hℓ, hNne, b, j₀, hbj₀, v₁, L₀, h𝓛₁, p⟩ with hS
   have hHyp : S.Hyp A :=
     { hD := hPD
       hn := hPn
@@ -144,7 +164,7 @@ theorem exists_setup {K : Type*} [Field K] [NumberField K] (σ : K →+* ℂ)
       hbB := hb
       hbox := hbox
       hW0 := fun l hl ↦ (hL₀ l hl).1.2
-      hv₀ := hv₀ }
+      hv₀ := hv₁L }
   -- `ln ‖p‖ ≤ D nε₁G`
   have hLp : log (wLen (fun u ↦ (P.qw u)⁻¹) p) ≤ P.D * (P.n * P.e1 * P.G) := by
     have hD0 : 0 < P.D := by linarith [hP.hD]
@@ -159,7 +179,7 @@ theorem exists_setup {K : Type*} [Field K] [NumberField K] (σ : K →+* ℂ)
       rw [this]
       exact mul_le_mul_of_nonneg_left h1 hD0.le
   refine ⟨S, hHyp, rfl, rfl, rfl, rfl, rfl, hPn, hPκ, hPD, hPB, hPΩ, hp0, hLp,
-    by rw [hXc]; exact hX2, ?_, AuxSetup.vanish_zero_base S hpeq⟩
+    by rw [hXc]; exact hX2, ?_, AuxSetup.vanish_zero_base S hpeq₁, u₁, rfl, hu₁⟩
   rw [AuxSetup.kapSigma_eq_chi S, hPκ]
 
 end Matveev

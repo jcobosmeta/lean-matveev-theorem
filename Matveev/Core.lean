@@ -31,6 +31,7 @@ theorem matveev_irreducible_contra {K : Type*} [Field K] [NumberField K] {ι : T
     (hL : 0.99 * (Cn S.P.n S.P.κ * C0 S.P.n S.P.D * W0 S.P.B S.P.D * S.P.D ^ 2 * S.P.Ω) ≤
       S.P.n * (S.P.B * A S.j₀))
     (hirr : ¬ Reducible S.b A)
+    (hpv : ∃ u : Fin (S.P.L0 + 1) × {l // l ∈ S.L₀}, u.2.1 = S.v₀ ∧ S.p u ≠ 0)
     (hΛ : log ‖S.Lam‖ ≤ -(Cn S.P.n S.P.κ * C0 S.P.n S.P.D * W0 S.P.B S.P.D * S.P.D ^ 2 * S.P.Ω))
     (hchain : ∀ s ≤ S.P.S, S.Van s S.P.n) : False := by
   sorry
@@ -44,13 +45,15 @@ theorem matveev_irreducible_main {K : Type*} [Field K] [NumberField K] {ι : Typ
     (hΩ : S.P.Ω = ∏ j, A j)
     (hL : 0.99 * (Cn S.P.n S.P.κ * C0 S.P.n S.P.D * W0 S.P.B S.P.D * S.P.D ^ 2 * S.P.Ω) ≤
       S.P.n * (S.P.B * A S.j₀))
-    (hirr : ¬ Reducible S.b A) :
+    (hirr : ¬ Reducible S.b A)
+    (hpv : ∃ u : Fin (S.P.L0 + 1) × {l // l ∈ S.L₀}, u.2.1 = S.v₀ ∧ S.p u ≠ 0) :
     -(Cn S.P.n S.P.κ * C0 S.P.n S.P.D * W0 S.P.B S.P.D * S.P.D ^ 2 * S.P.Ω) < log ‖S.Lam‖ := by
   by_contra hcon
   push Not at hcon
   have h121 := S.hP.lam_bound hcon
   have hchain := hS.van_chain hp hLp hL₀c hκ h121 h00
-  exact matveev_irreducible_contra S A hS hp hLp hL₀c hκ hind hreal hΩ hL hirr hcon hchain
+  exact matveev_irreducible_contra S A hS hp hLp hL₀c hκ hind hreal hΩ hL hirr hpv hcon
+    hchain
 
 /-- **Theorem 2.1 in the irreducible case** for `K` with Masser's discriminant bound (for example
 `K = ℚ(α)`), from `exists_setup` and `matveev_irreducible_main`. The general case is
@@ -70,13 +73,13 @@ theorem matveev_irreducible_core {K : Type*} [Field K] [NumberField K] (σ : K �
         W0 B (Module.finrank ℚ K) * (Module.finrank ℚ K : ℝ) ^ 2 * ∏ j, A j)
       < log ‖∑ j, (b j : ℂ) * ℓ j‖ := by
   classical
-  obtain ⟨S, hS, hσ, hα, hℓS, hb, hj₀, hPn, hPκ, hPD, hPB, hPΩ, hp, hLp, hL₀c, hκ, h00⟩ :=
+  obtain ⟨S, hS, hσ, hα, hℓS, hb, hj₀, hPn, hPκ, hPD, hPB, hPΩ, hp, hLp, hL₀c, hκ, h00, hpv⟩ :=
     exists_setup σ α hdisc ℓ hℓ hind hreal b A hA j₀ hbj₀ B hB1 hBw hn hL
   have hL' : 0.99 * (Cn S.P.n S.P.κ * C0 S.P.n S.P.D * W0 S.P.B S.P.D * S.P.D ^ 2 * S.P.Ω) ≤
       S.P.n * (S.P.B * A S.j₀) := by
     rw [hPn, hPκ, hPD, hPB, hPΩ, hj₀]; exact hL
   have h := matveev_irreducible_main S A hS hp hLp hL₀c hκ h00 (by rw [hℓS]; exact hind)
-    (by rw [hPκ, hℓS]; exact hreal) hPΩ hL' (by rw [hb]; exact hirr)
+    (by rw [hPκ, hℓS]; exact hreal) hPΩ hL' (by rw [hb]; exact hirr) hpv
   have hLam : S.Lam = ∑ j, (b j : ℂ) * ℓ j := by
     unfold AuxSetup.Lam; rw [hb, hℓS]
   rw [hLam, hPn, hPκ, hPD, hPB, hPΩ] at h
