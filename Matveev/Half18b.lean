@@ -14,7 +14,7 @@ Blueprint M6c5d4b. For `x = 2y + 1`, `s < S`, `|x/2| ≤ ρ` with `PolyOK s ρ`:
   by the product formula in `K_n` and the cited base change of heights.
 -/
 
-open Real Finset Height
+open Real Finset Height AdmissibleAbsValues
 
 namespace Matveev
 
@@ -247,6 +247,32 @@ theorem Hyp.norm_phiHalf_le (hA : A.Hyp a) {s : ℕ} (hs : s < A.P.S) (y : ℤ) 
   rw [e, norm_mul]
   exact mul_le_mul (hA.norm_exp_neg_half_le B s y) (norm_add_le _ _) (norm_nonneg _)
     (exp_pos _).le
+
+
+/-- The multiplicity of the place of `σ'` is at least that of `σ`: if `σ'` is real, so is
+`σ = σ' ∘ ι_L`. -/
+lemma kapSigma_le (B : HalfData A.σ A.α A.ℓ) :
+    A.kapSigma ≤ (by classical exact
+      ((archAbsVal (K := B.halfField)).count (NumberField.place (σL B)) : ℝ)) := by
+  classical
+  unfold kapSigma
+  have h1 := NumberField.count_multisetInfinitePlace_eq_mult (NumberField.InfinitePlace.mk A.σ)
+  have h2 := NumberField.count_multisetInfinitePlace_eq_mult
+    (NumberField.InfinitePlace.mk (σL B))
+  change (((NumberField.multisetInfinitePlace K).count (NumberField.InfinitePlace.mk A.σ).val :
+      ℕ) : ℝ) ≤ (((NumberField.multisetInfinitePlace B.halfField).count
+        (NumberField.InfinitePlace.mk (σL B)).val : ℕ) : ℝ)
+  rw [h1, h2]
+  unfold NumberField.InfinitePlace.mult
+  have hcomp : (σL B).comp (A.ιL B) = A.σ := by ext x; rfl
+  by_cases hr : NumberField.InfinitePlace.IsReal (NumberField.InfinitePlace.mk (σL B))
+  · have hr' : NumberField.InfinitePlace.IsReal (NumberField.InfinitePlace.mk A.σ) := by
+      rw [NumberField.InfinitePlace.isReal_mk_iff] at hr ⊢
+      rw [← hcomp]; exact NumberField.ComplexEmbedding.IsReal.comp _ hr
+    simp only [hr', ↓reduceIte]
+    split_ifs <;> norm_num
+  · simp only [hr, ↓reduceIte]
+    split_ifs <;> norm_num
 
 end AuxSetup
 
