@@ -153,5 +153,6 @@ import Matveev.Transfer20
 import Matveev.Num191
 import Matveev.Hyp191
 import Matveev.Hyp194
+import Matveev.Apply192
 import Matveev.Core
 import Matveev.ConstMono

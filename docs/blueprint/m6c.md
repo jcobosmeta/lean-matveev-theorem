@@ -737,6 +737,8 @@ contradiction with `¬Reducible`. Steps:
     - (19.6): `M' ≤ M₀ ≤ μ = C₀ξω < 2W₀ξω` (`half_C0N_lt`), `L₀ > W₀ξω − 1`, `μ ≥ 10⁴`, so
       `⌊M'/(n+1)⌋ + n ≤ μ/3 + n < 3n(μ/2 − 1) ≤ n(n+1)L₀`.
   * **7e4 ⬜** `matveev_prop192` gives `ν < n`, `Z`, and (19.7) or (19.8).
+    - 7e4a ✅ (`Apply192.lean`): sums of `⌊X'/(n+1)⌋`, `⌊M'/(n+1)⌋`; `Hyp.h192`; `theta_linInd`.
+    - 7e4b ⬜: `vth j` algebraic (`vth^N = σ(α_j)`), then the application of `matveev_prop192`.
 * 7f ⬜ **(20.3)** with `g(ν) ≤ ½(4e²)^{n−ν}`, so the form is `Reducible`: a contradiction.
 
 ## 2. Citations (📌) at the end of M6c
