@@ -744,7 +744,7 @@ contradiction with `¬Reducible`. Steps:
   * 7f1 ✅ (`Reduce203.lean`: `le_of_197`, `reducible_of_bound`) (19.7) ⇒ the (19.8) form `(X+1)C(M+ν,ν)∏Aᵢ ≤ C(ν)(ν+1)L₀∏_S a_jL'_j`, via
     `(M+ν)C(M+ν−1,ν−1) = νC(M+ν,ν)` and `M + ν ≤ ν(ν+1)L₀` (`M ≤ μ/3 < 2W₀ξω/3`, `L₀ > W₀ξω − 1`).
     Clearing denominators of `q` (`IsLocalization.exist_integer_multiples_of_finset`) gives `m₀ b = Σ mᵢZᵢ`.
-  * 7f2 ⬜ the (19.8) form ⇒ `∏Aᵢ ≤ Ω·C(ν)(ν+1)!·5e³(e³/(3n⁵))^ν/(2^{n+3}n²)`, from
+  * 7f2 ✅ (`Bound198.lean`: `Hyp.bound_198`, `key_203`) the (19.8) form ⇒ `∏Aᵢ ≤ Ω·C(ν)(ν+1)!·5e³(e³/(3n⁵))^ν/(2^{n+3}n²)`, from
     `a_jL'_j ≤ 2^{−S}NξU ≤ 2e³u/(n²D ln(eD))`, `L₀ ≤ W₀ξω`, `X+1 ≥ 2^{n+2}DG/((n+1)(T_S+1))`,
     `C(M+ν,ν) ≥ (6n³u)^ν/ν!`, `T_S + 1 ≤ 5e³u/n²`, `u = C₀ω/c₁`, `γ ≤ N`, `c₁ ≥ 2(n+1)`, `D, ln(eD) ≥ 1`.
   * 7f3 ⬜ numerics: `C(ν)² ≤ (8n/π)^ν(ν!)³C(n,ν)` (log-convexity `Γ(ν/2+1)² ≤ ν!`), then squared:
