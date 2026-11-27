@@ -397,7 +397,8 @@ Sub-steps:
      `interp_bound`.
 * ✅ **M6c4d — (17.2)** (`Matveev/ZeroTest.lean`, `eq_zero_of_le`): `γ ∈ K` with `∏_v |γ|_v < 1` is `0` (product formula, `placeSum_log`).
   The bound at `σ > κ` is (13.3), (15.5) and Lemma 15.2.
-* ⬜ **M6c4e — the bounds of §17 and (17.7).** Sub-plan (2026-11-27):
+* ✅ **M6c4e — the bounds of §17 and (17.7).** Done 2026-11-27: `Matveev/Eq177.lean`, `Hyp.phiS_eq_zero_177`
+  (the extrapolation step: nodes of `𝒳_{s,ν}` ⇒ `Φ_s(z, m̃) = 0`, under `LamSmall`, `κ_σ = κ`, `‖p‖ ≤ e^{Dnε₁G}`). Sub-plan (2026-11-27):
   1. ✅ **(17.4)**, `Matveev/SubstError.lean` (`norm_exp_beta_sub_le`, `_of_small`): `‖e^w − 1‖ ≤ ‖w‖e^{‖w‖}` (Mathlib
      `norm_exp_sub_sum_le_norm_mul_exp`), so `≤ 1.1‖w‖` for `‖w‖ ≤ 0.09`. Then
      `|e^{xβ(λ)} − e^{xλ·ℓ}| ≤ |e^{xλ·ℓ}|·‖xλ_{j₀}Λ/b‖e^{‖xλ_{j₀}Λ/b‖}`.
