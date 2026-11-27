@@ -545,7 +545,15 @@ Sub-plan:
   `ϑ_{j+1}` is a square only if `ϑ_{j+1} = ∏_{i≤j} ϑ_i^{r_i}γ²`, `γ ∈ K`), and prove: the `2ⁿ`
   products `∏ ω_j^{δ_j}` are `K`-linearly independent. A relation `∏ϑ_i^{r_i} = γ²` would put
   `½Σ r_i e_i ∈ 𝓜ₙ`, contradicting that `e` is a basis.
-* 5d ⬜ **The field `L` and the element** `Φ'_s(x/2, m̃) ∈ L` with `σ'(Φ') = strue s m (x/2)`, its
+* 5d ⬜ **The field `L` and the element**. The numerics need `[L:ℚ] ≤ 2ⁿD`; `finrank_rootField_le`
+  (`≤ D(2D)ⁿ`) is too weak. So:
+  * 5d1: a `ℤ`-basis `e₁, …, e_{n'}` (`n' ≤ n`) of `𝓜ₙ` (`ℤⁿ ⊆ 𝓜ₙ ⊆ N⁻¹ℤⁿ`, so `𝓜ₙ` is a subgroup of a
+    free module of rank `n`; Mathlib `Submodule.basisOfPid`);
+  * 5d2: `L = σ(K)(ω_{e₁}, …, ω_{e_{n'}})`, `ω_e = halfRoot ℓ e`, with `[L:ℚ] ≤ 2^{n'}D` (each root of
+    `X² − σ(ϑ_j)` at most doubles the degree);
+  * 5d3: `ω_λ = ∏_j ω_{e_j}^{μ_j} ∈ L` for `λ = Σ μ_j e_j ∈ 𝓜ₙ`, and at every place `w` of `L`,
+    `ln w(ω_λ) = ½ Σ_i λ_i ln w(α_i)` (from `ω_λ² = σ(ᾱ^λ)`);
+  * 5d4: the element `Φ'_s(x/2, m̃) ∈ L` with `σ'(Φ') = strue s m (x/2)`, its
   coefficients `k_u` (`2^{S−s}x/2 ∈ ℤ` since `s < S`) and the exponential parts.
 * 5e ⬜ **Analysis at `z = x/2`**: `fS_add_delta0_le` with nodes `𝒳_{s,n}` (`δ = 1`), `ρ = R'`,
   `z₀ = |𝒳_{s,n}|/2`, `r = ¼`.
