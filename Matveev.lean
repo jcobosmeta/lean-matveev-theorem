@@ -112,6 +112,8 @@ import Matveev.LamSmall
 import Matveev.Induction17
 import Matveev.Div18
 import Matveev.ZeroTestGen
+import Matveev.Cited.Kummer
+import Matveev.Kummer18
 import Matveev.JetCalc
 import Matveev.Thm22Indep
 import Matveev.LiouvilleForm

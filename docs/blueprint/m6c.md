@@ -541,7 +541,7 @@ Sub-plan:
 * 5b ✅ (`Matveev/ZeroTestGen.lean`, `zero_test_gen`) **Generic zero test over a number field `L`**: `γ = Σ_u k_u δ_u p_u` with `k_u ∈ ℤ`,
   `|k_u|q_u ≤ c`, `ln w(δ_u) ≤ E(w)`, the bound at `σ'`, `ln‖p‖_L ≤ L_p` ⇒ `γ = 0` if
   `Σ E + [L:ℚ](ln c + ln√J) + L_p + κ_{σ'} ln Y < 0`. (`ZeroTestS` stays as it is; it is the case `L = K`.) Also done: `polyOK_half` (`Div18.lean`).
-* 5c ⬜ **Kummer**, Lemma 18.1 with `p = 2`. 📌 Cite [15] Lemma 3 (in `K_j = K(√ϑ₁, …, √ϑ_j)`,
+* 5c ✅ (`Matveev/Cited/Kummer.lean` 📌 `kummer_sqrt_indep`; `Matveev/Kummer18.lean`: `halfRoot`, `half_mem_of_ratio`) **Kummer**, Lemma 18.1 with `p = 2`. 📌 Cite [15] Lemma 3 (in `K_j = K(√ϑ₁, …, √ϑ_j)`,
   `ϑ_{j+1}` is a square only if `ϑ_{j+1} = ∏_{i≤j} ϑ_i^{r_i}γ²`, `γ ∈ K`), and prove: the `2ⁿ`
   products `∏ ω_j^{δ_j}` are `K`-linearly independent. A relation `∏ϑ_i^{r_i} = γ²` would put
   `½Σ r_i e_i ∈ 𝓜ₙ`, contradicting that `e` is a basis.
@@ -584,7 +584,9 @@ All formulas are transcribed in `pdf-transcriptions.md` §19.
 | Blichfeldt, counting form (`blichfeldt_count`) | [7] Cassels Ch. 3 Thm 1 (classical; candidate to prove) | §10 |
 | Lemma 13.1 (Siegel's lemma) | [8] Matveev 1993, Thm 3 | §15 (`matveev_lemma131`) |
 | Lemma 14.1 (discriminant) | [1] Lemma 6.2 / Masser | §14 (`masser_discr`) |
-| [15] Lemma 3 (Kummer step) | [15] | §18 |
+| Kummer: square roots in distinct classes are independent (`kummer_sqrt_indep`) | [15] Lemma 3 / Lang, *Algebra* VI §8 | §18 (Lemma 18.1) |
+| (16.1) interpolation bound (`interp_bound`), (16.3) (`lemma161_small_circle`) | classical residue formula; [1] Lemma 9.1 | §§17–18 |
+| Height base change (`logHeight₁`, `wLen` under `K → L`) — planned | classical | §18 |
 | Prop. 19.2 (zero estimate) | [M] from Wüstholz [19] Thm 1.1 | §20 |
 | (21.5) small relations (already cited) | [M] §21 | Theorem 2.2 |
 
