@@ -195,6 +195,8 @@ Each milestone ends with sorry-free Lean code merged on `main`.
   `Hyp.van_succ_zero`: (17.1) at `(s, n)` implies (17.1) at `(s + 1, 0)`, via (18.1) over
   `K_n = K(ϑ^{1/2})`, the Kummer splitting and Lemma 3.1; Kummer theory [15] Lemma 3 and the base
   change of heights cited). It needs `ln|Λ| < −1.14·2^{n+1}((2n+1)/κ + 2)DG`, from (12.1) in M6c7.
+  ✅ **M6c6 done (2026-11-27):** §19, the zero estimate: [M] Prop. 19.2 cited
+  (`Matveev/Cited/MatveevProp192.lean`, `matveev_prop192`).
   Proof map of that
   paper:
   §4 lattices (geometry of numbers), §5 heights, §6 Liouville inequalities (and the cases

@@ -583,7 +583,18 @@ Sub-plan:
     `y_u = χ̃(λ'_u)`, `w = w_s/2` (since `χ̃(λ_u) = 2χ̃(λ'_u)`), `r_j = Δ(N(X − w_{s+1,j}), m_j)`:
     `phiMix = 0` for all `‖m‖ ≤ M` ⇒ `Φ_{s+1}(x, m) = 0`. So `Van s n ⇒ Van (s+1) 0`.
 
-### M6c6 — the zero estimate (§19) ⬜
+### M6c6 — the zero estimate (§19) ✅
+
+✅ (2026-11-27) `Matveev/Cited/MatveevProp192.lean`: 📌 `matveev_prop192`, with `C192` (19.9).
+Checked against the PDF text: the `A_j` are arbitrary positive numbers, and the `ln ϑ_j` are fixed
+and `ℤ`-independent. Modelling choices:
+* `P = Σ_{k ∈ box} c_k Y₀^{k₀}∏_j Y_j^{k_j}` with `deg_{Y_i} P ≤ L'_i`, and (19.2) is written out on
+  monomials (`zeroVal`): `∂_j Y^k = (b_{j₀}k_j − b_jk_{j₀})Y^k`,
+  `∂₀^{μ₀}Y₀^{k₀} = k₀(k₀ − 1)⋯(k₀ − μ₀ + 1)Y₀^{k₀−μ₀}`. This is a rewriting, not part of the
+  citation. M6c7 relates it to `Φ_S` through Lemma 3.1 (powers ↔ binomials) and the shift
+  `x ↦ x + 2ⁿX_S` of the nodes (it changes `P` but not its degrees).
+* "max over `‖m‖ = ν`" is "for some `S ⊆ ι`, `|S| = ν`"; `(ν/2)! = Γ(ν/2 + 1)`; `n ≥ 2` assumed.
+
 
 📌 Cite Prop. 19.2 directly (decided 2026-11-24, `wuestholz.md`). This avoids algebraic groups,
 Minkowski II and the Binet–Cauchy step. Statement:
@@ -616,7 +627,7 @@ All formulas are transcribed in `pdf-transcriptions.md` §19.
 | Kummer: square roots in distinct classes are independent (`kummer_sqrt_indep`) | [15] Lemma 3 / Lang, *Algebra* VI §8 | §18 (Lemma 18.1) |
 | (16.1) interpolation bound (`interp_bound`), (16.3) (`lemma161_small_circle`) | classical residue formula; [1] Lemma 9.1 | §§17–18 |
 | Height base change (`logHeight₁_ringHom`, `wLen_ringHom`) | Bombieri–Gubler Prop. 1.5.13 | §18 |
-| Prop. 19.2 (zero estimate) | [M] from Wüstholz [19] Thm 1.1 | §20 |
+| Prop. 19.2 (zero estimate, `matveev_prop192`) | [M] from Wüstholz [19] Thm 1.1 | §20 |
 | (21.5) small relations (already cited) | [M] §21 | Theorem 2.2 |
 
 Possibly also: Lemma 6.1 = [1] Lemma 13.1 (if the factor `2^{1−D}` matters); Lemma 5.4 =
