@@ -684,7 +684,13 @@ contradiction with `¬Reducible`. Steps:
   same bound without `1.14`). In `Core.lean`, `matveev_irreducible_main` argues by contradiction:
   `ln|Λ| ≤ −C(n)C₀W₀D²Ω` gives (12.1) by `Valid.lam_bound`, then `Van s n` for all `s ≤ S`, and
   the planned `sorry` becomes `matveev_irreducible_contra` (7d–7f: these give `False`).
-* 7d ⬜ **The small-`ω` case** (20.1).
+* 7d ⬜ **The small-`ω` case** (20.1). Plan (`SmallOmega.lean`): if `C₀(N)ω < e^{−3}n²c₁/3`, then
+  `2^{−S}NL/A_j ≤ 3e³C₀ω/(n²c₁) < 1` ((5.3), `2^S ≥ Sarg`), so `λ = 2^{−S}(l − v₀)` with
+  `Nλ ∈ ℤⁿ` and `|λ_j| ≤ 2^{−S}L/A_j` is `0`: only `l = v₀` survives at level `S`. With
+  `m = m₀e_{j₀}`, `Φ_S(x, m) = d₀(m₀)·(hasse_{m₀}F)(x)` for `F = Σ_{l₀} p(l₀, v₀)Δ(z, l₀, H)`,
+  `F ≠ 0` (`hpv`, `deg Δ(·, l₀, H) = l₀`), `deg F ≤ L₀`. `Van S n` gives zeros of order
+  `> M_{S,n} ≥ T_S` at all `x ∈ 𝒳_{S,n}` (`T_S ≤ M_{S,n}` from `M_{S+1,n} ≥ 0`), and
+  `|𝒳_{S,n}|(T_S + 1) ≥ 2^{n+2}DG > L₀` (11.5): a contradiction. The case left for 7e is (20.1).
   **`P_S ≠ 0` (found and resolved 2026-11-27).** Prop. 19.2 (and the small-`ω` argument) needs the
   level-`S` polynomial to be nonzero (`hc`). Its coefficients are the `p(l₀, l)` with
   `2^{−S}(l − v₀) ∈ 𝓜ₙ` (the classes kept by `kummer_split` all contain `v_s = 2^{−s}v₀`), so

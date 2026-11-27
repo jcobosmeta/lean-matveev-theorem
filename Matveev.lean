@@ -148,5 +148,6 @@ import Matveev.Setup20
 import Matveev.Rebase
 import Matveev.Setup7b
 import Matveev.Chain20
+import Matveev.SmallOmega
 import Matveev.Core
 import Matveev.ConstMono
