@@ -474,7 +474,21 @@ Sub-steps:
        enters multiplied by `κ_σ`. With `κ_σ = 1`, `P.κ = 2` the gain is only `−N(n+0.53)/2`, which does not
        beat `N(n + 0.525)`. So M6c7 must use `P.κ = κ_σ` (1 for real `σ`, also when some `σα_j < 0`). The
        κ = 1 requirement is weaker than the κ = 2 constant for `n ≥ 2`, so this is harmless.
-     * 7c: the numerics (17.7) and `Δ₂` below.
+     * 7c: the numerics (17.7) and `Δ₂` below. Plan (2026-11-27), with `N = |𝒳_{s,ν}|(T_s+1)`:
+       * `Y = Y₁ + Y₂ + Y₃` from `extrap_bound`: `Y₁ = R/(R−z₀)(z₀/R)^N e^{Rρ}` (circle, `norm_fS_le`),
+         `Y₂ = N(T+1)·(jet factors)·errX·(2ez₀/(δX))^N` (nodes, `norm_jet_psi_le` + `norm_jet_fS_le`),
+         `Y₃ = |e^{z v_s·ℓ}| errX(z)` (`norm_delta0_le`).
+       * `R·2^{−s}L/η = N` exactly, `z₀ ≤ |𝒳_{s,ν}|` and `2^s(T_s+1) > L` give `z₀/R ≤ 1/η`, so
+         `ln Y₁ ≤ ln 2 − N(n+0.53)/κ + R(L/a)|Λ|`.
+       * **Evaluate the error terms with `|x| ≤ z₀ ≤ R/η`, not `|x| ≤ R`** (found 2026-11-27):
+         with `|x| ≤ R` the factor `e^{2|x|2^{−s}L/η} = e^{2N}` makes the `Δ₂` condition fail (n = 2, κ = 1:
+         `7.22 > 7` in units of `2^{n+1}DG`). With `|x| ≤ R/η` the requirement is
+         `ln|Λ| < −N(2 + (n+0.53)/κ) − O(ln N)`, implied by (12.2)
+         `ln|Λ| < −2^{n+1}((2n+1)/κ + 2 + 1/η + nε₁)DG` with margin `≈ (n+0.47)/κ·2^{n+1}DG`.
+       * The total: `n|z|2^{−s}L ≤ nN`, `D(ln c + ½ln J + nε₁G) ≤ 2.1DG ≤ 0.525N`, against
+         `κ ln Y ≤ −N(n+0.53) + O(1)`. Margin `0.005N − O(1)`, with `N ≥ 4DG`.
+       * Also needed: the node sets as `apPt X δ` (`ν ≥ 1`: `X = 2^{ν+1}X_s+1, δ = 1`; `(0,0)`:
+         `X = 2X₀+1, δ = 1`; `ν = 0, s > 0`: `X = 2X_s, δ = 2`), and `z ∈ 𝒳_{s,ν+1} ∖ 𝒳_{s,ν}` off the nodes.
   7. ⬜ **(17.7) and `Δ₂`** numerics: `ln(8|J₁|) < 0` and the `Δ₂` term small by the negation of
      (2.3) (`delta2_numeric`). Output: `∏_σ |Φ_s(z, m̃')|_σ < 1`, input to M6c4f.
 * ⬜ **M6c4f — the induction step** `(s, ν) → (s, ν + 1)`, (17.1).
