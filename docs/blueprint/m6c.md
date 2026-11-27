@@ -538,9 +538,9 @@ Sub-plan:
   `ratPart_le`, `norm_delta0_le`, `fS_add_delta0_le`, …) by a radius `ρ` with
   `PolyOK s ρ : e(1 + 2^{S−s}(ρ + 1)/H) ≤ e^{C₀}`. Show `PolyOK s (R s ν)` (`ν + 1 ≤ n`) and
   `PolyOK s (R s n / 2)`.
-* 5b ⬜ **Generic zero test over a number field `L`**: `γ = Σ_u k_u δ_u p_u` with `k_u ∈ ℤ`,
+* 5b ✅ (`Matveev/ZeroTestGen.lean`, `zero_test_gen`) **Generic zero test over a number field `L`**: `γ = Σ_u k_u δ_u p_u` with `k_u ∈ ℤ`,
   `|k_u|q_u ≤ c`, `ln w(δ_u) ≤ E(w)`, the bound at `σ'`, `ln‖p‖_L ≤ L_p` ⇒ `γ = 0` if
-  `Σ E + [L:ℚ](ln c + ln√J) + L_p + κ_{σ'} ln Y < 0`. `ZeroTestS` becomes the case `L = K`.
+  `Σ E + [L:ℚ](ln c + ln√J) + L_p + κ_{σ'} ln Y < 0`. (`ZeroTestS` stays as it is; it is the case `L = K`.) Also done: `polyOK_half` (`Div18.lean`).
 * 5c ⬜ **Kummer**, Lemma 18.1 with `p = 2`. 📌 Cite [15] Lemma 3 (in `K_j = K(√ϑ₁, …, √ϑ_j)`,
   `ϑ_{j+1}` is a square only if `ϑ_{j+1} = ∏_{i≤j} ϑ_i^{r_i}γ²`, `γ ∈ K`), and prove: the `2ⁿ`
   products `∏ ω_j^{δ_j}` are `K`-linearly independent. A relation `∏ϑ_i^{r_i} = γ²` would put
