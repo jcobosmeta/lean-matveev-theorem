@@ -103,6 +103,7 @@ import Matveev.ExpBounds
 import Matveev.CircleBound
 import Matveev.JetNodes
 import Matveev.PlaceBounds
+import Matveev.SigmaPlace
 import Matveev.JetCalc
 import Matveev.Thm22Indep
 import Matveev.LiouvilleForm
