@@ -29,6 +29,7 @@ set_option maxHeartbeats 1000000 in
 theorem matveev_cor23 (σ : K →+* ℂ)
     {ι : Type*} [Fintype ι] (α : ι → K) (ℓ : ι → ℂ)
     (hℓ : ∀ j, Complex.exp (ℓ j) = σ (α j)) (hℓ0 : ∀ j, ℓ j ≠ 0)
+    (hreal : chi σ = 1 → ∀ j, (ℓ j).im = 0)
     (b : ι → ℤ) (A : ι → ℝ)
     (hA : ∀ j, logHeight₁ (α j) ≤ A j ∧ ‖ℓ j‖ ≤ A j ∧ 0.16 ≤ A j)
     (B : ℝ) (hB : ∀ j, (|b j| : ℝ) ≤ B) (hΛ : ∑ j, (b j : ℂ) * ℓ j ≠ 0) :
@@ -167,7 +168,7 @@ theorem matveev_cor23 (σ : K →+* ℂ)
       obtain ⟨j₀, -, hj₀⟩ := exists_max_image univ A univ_nonempty
       have hBw : ∀ j, (|b j| : ℝ) * A j ≤ B * A j₀ := fun j ↦
         mul_le_mul (hB j) (hj₀ j (mem_univ j)) (hA0 j).le hB0.le
-      have h22 := matveev_thm22 σ α ℓ hℓ hℓ0 b A hA j₀ B hB1 hBw hΛ
+      have h22 := matveev_thm22 σ α ℓ hℓ hℓ0 hreal b A hA j₀ B hB1 hBw hΛ
       rw [← hD, ← hm, ← hΩ] at h22
       have hW := W0_le hB1 hD1 hsmall
       rw [← hLB] at hW

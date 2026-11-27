@@ -37,7 +37,7 @@ variable {K : Type*} [Field K] [NumberField K]
 /-- Theorem 2.1 for `n` logarithms indexed by `Fin n`. -/
 def Thm21Fin (σ : K →+* ℂ) (n : ℕ) : Prop :=
   ∀ (α : Fin n → K) (ℓ : Fin n → ℂ), (∀ j, Complex.exp (ℓ j) = σ (α j)) →
-    LinearIndependent ℤ ℓ →
+    LinearIndependent ℤ ℓ → (chi σ = 1 → ∀ j, (ℓ j).im = 0) →
     ∀ (b : Fin n → ℤ) (A : Fin n → ℝ), (∀ j, logHeight₁ (α j) ≤ A j ∧ ‖ℓ j‖ ≤ A j) →
     ∀ (j₀ : Fin n), b j₀ ≠ 0 → ∀ (B : ℝ), 1 ≤ B → (∀ j, (|b j| : ℝ) * A j ≤ B * A j₀) →
     -(Cn n (chi σ) * C0 n (finrank ℚ K) * W0 B (finrank ℚ K) *
@@ -54,8 +54,8 @@ set_option maxHeartbeats 400000 in
 /-- **[M] Lemma 7.1**: a reducible form, from Theorem 2.1 for fewer logarithms. -/
 theorem lemma71 (σ : K →+* ℂ) {ι : Type*} [Fintype ι] [DecidableEq ι]
     (α : ι → K) (ℓ : ι → ℂ) (hℓ : ∀ j, Complex.exp (ℓ j) = σ (α j))
-    (hind : LinearIndependent ℤ ℓ) (b : ι → ℤ) (A : ι → ℝ)
-    (hA : ∀ j, logHeight₁ (α j) ≤ A j ∧ ‖ℓ j‖ ≤ A j)
+    (hind : LinearIndependent ℤ ℓ) (hreal : chi σ = 1 → ∀ j, (ℓ j).im = 0) (b : ι → ℤ)
+    (A : ι → ℝ) (hA : ∀ j, logHeight₁ (α j) ≤ A j ∧ ‖ℓ j‖ ≤ A j)
     (j₀ : ι) (hbj₀ : b j₀ ≠ 0) (B : ℝ) (hB1 : 1 ≤ B) (hBw : ∀ j, (|b j| : ℝ) * A j ≤ B * A j₀)
     (hL : Cn (Fintype.card ι) (chi σ) * C0 (Fintype.card ι) (finrank ℚ K) *
         W0 B (finrank ℚ K) * (finrank ℚ K : ℝ) ^ 2 * ∏ j, A j ≤
@@ -154,7 +154,9 @@ theorem lemma71 (σ : K →+* ℂ) {ι : Type*} [Fintype ι] [DecidableEq ι]
       _ ≤ r * B * P / (A j₀ * ΩJ) * A j₀ := h4
       _ ≤ B' * X i₀ := mul_le_mul (le_max_right _ _) hXi₀ (hA0 j₀).le (by linarith)
   -- Theorem 2.1 for the `r` numbers `β_i`
-  have hIH := IH r hrn β ℓβ hℓβ hindβ c X hAβ i₀ hci₀ B' hB'1 hBw'
+  have hrealβ : chi σ = 1 → ∀ i, (ℓβ i).im = 0 := fun h i ↦ by
+    simp [hℓβdef, Complex.im_sum, Complex.mul_im, hreal h]
+  have hIH := IH r hrn β ℓβ hℓβ hindβ hrealβ c X hAβ i₀ hci₀ B' hB'1 hBw'
   rw [← hD] at hIH
   have hsum : ∑ i, (c i : ℂ) * ℓβ i = c₀ * ∑ j, (b j : ℂ) * ℓ j := by
     simp only [hℓβdef, mul_sum]
@@ -181,8 +183,8 @@ set_option maxHeartbeats 400000 in
 /-- The inductive step of Theorem 2.1 (see the module docstring). -/
 theorem thm21_step (σ : K →+* ℂ) {ι : Type*} [Fintype ι]
     (α : ι → K) (ℓ : ι → ℂ) (hℓ : ∀ j, Complex.exp (ℓ j) = σ (α j))
-    (hind : LinearIndependent ℤ ℓ) (b : ι → ℤ) (A : ι → ℝ)
-    (hA : ∀ j, logHeight₁ (α j) ≤ A j ∧ ‖ℓ j‖ ≤ A j)
+    (hind : LinearIndependent ℤ ℓ) (hreal : chi σ = 1 → ∀ j, (ℓ j).im = 0) (b : ι → ℤ)
+    (A : ι → ℝ) (hA : ∀ j, logHeight₁ (α j) ≤ A j ∧ ‖ℓ j‖ ≤ A j)
     (j₀ : ι) (hbj₀ : b j₀ ≠ 0) (B : ℝ) (hB1 : 1 ≤ B) (hBw : ∀ j, (|b j| : ℝ) * A j ≤ B * A j₀)
     (IH : ∀ r < Fintype.card ι, Thm21Fin σ r) :
     -(Cn (Fintype.card ι) (chi σ) * C0 (Fintype.card ι) (finrank ℚ K) *
@@ -241,15 +243,15 @@ theorem thm21_step (σ : K →+* ℂ) {ι : Type*} [Fintype ι]
   have hL : Cn (Fintype.card ι) (chi σ) * C0 (Fintype.card ι) D * W0 B D * D ^ 2 * ∏ j, A j ≤
       2 * Fintype.card ι * (B * A j₀) := by linarith
   by_cases hred : Reducible b A
-  · exact lemma71 σ α ℓ hℓ hind b A hA j₀ hbj₀ B hB1 hBw hL hred IH
-  · exact matveev_irreducible σ α ℓ hℓ hind b A hA j₀ hbj₀ B hB1 hBw hn2 hL99 hred
+  · exact lemma71 σ α ℓ hℓ hind hreal b A hA j₀ hbj₀ B hB1 hBw hL hred IH
+  · exact matveev_irreducible σ α ℓ hℓ hind hreal b A hA j₀ hbj₀ B hB1 hBw hn2 hL99 hred
 
 /-- Theorem 2.1 for every `n` (indexed by `Fin n`), by strong induction. -/
 theorem thm21_fin (σ : K →+* ℂ) (n : ℕ) : Thm21Fin σ n := by
   induction n using Nat.strong_induction_on with
   | _ n ih =>
-  intro α ℓ hℓ hind b A hA j₀ hbj₀ B hB1 hBw
-  have := thm21_step σ α ℓ hℓ hind b A hA j₀ hbj₀ B hB1 hBw
+  intro α ℓ hℓ hind hreal b A hA j₀ hbj₀ B hB1 hBw
+  have := thm21_step σ α ℓ hℓ hind hreal b A hA j₀ hbj₀ B hB1 hBw
     (fun r hr ↦ ih r (by simpa using hr))
   simpa using this
 
@@ -261,6 +263,7 @@ logarithms `ln α_j` linearly independent over `ℤ`, `A_j ≥ max{D h(α_j), |l
 theorem matveev_thm21 (σ : K →+* ℂ)
     {ι : Type*} [Fintype ι] (α : ι → K) (ℓ : ι → ℂ)
     (hℓ : ∀ j, Complex.exp (ℓ j) = σ (α j)) (hind : LinearIndependent ℤ ℓ)
+    (hreal : chi σ = 1 → ∀ j, (ℓ j).im = 0)
     (b : ι → ℤ) (A : ι → ℝ) (hA : ∀ j, logHeight₁ (α j) ≤ A j ∧ ‖ℓ j‖ ≤ A j)
     (j₀ : ι) (hbj₀ : b j₀ ≠ 0) (B : ℝ) (hB1 : 1 ≤ B) (hBw : ∀ j, (|b j| : ℝ) * A j ≤ B * A j₀) :
     -(Cn (Fintype.card ι) (chi σ) * C0 (Fintype.card ι) (Module.finrank ℚ K) *
@@ -269,7 +272,8 @@ theorem matveev_thm21 (σ : K →+* ℂ)
   classical
   let e := Fintype.equivFin ι
   have h := thm21_fin σ (Fintype.card ι) (fun k ↦ α (e.symm k)) (fun k ↦ ℓ (e.symm k))
-    (fun k ↦ hℓ _) (hind.comp e.symm e.symm.injective) (fun k ↦ b (e.symm k))
+    (fun k ↦ hℓ _) (hind.comp e.symm e.symm.injective) (fun h k ↦ hreal h _)
+    (fun k ↦ b (e.symm k))
     (fun k ↦ A (e.symm k)) (fun k ↦ hA _) (e j₀) (by simpa using hbj₀) B hB1
     (fun k ↦ by simpa using hBw (e.symm k))
   rw [Equiv.prod_comp e.symm A, Equiv.sum_comp e.symm (fun j ↦ (b j : ℂ) * ℓ j)] at h

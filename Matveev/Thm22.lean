@@ -158,6 +158,7 @@ theorem matveev_thm22_of_rank_one (σ : K →+* ℂ)
 theorem matveev_thm22_of_ne_zero (σ : K →+* ℂ)
     {ι : Type*} [Fintype ι] (α : ι → K) (ℓ : ι → ℂ)
     (hℓ : ∀ j, Complex.exp (ℓ j) = σ (α j)) (hℓ0 : ∀ j, ℓ j ≠ 0)
+    (hreal : chi σ = 1 → ∀ j, (ℓ j).im = 0)
     (b : ι → ℤ) (A : ι → ℝ)
     (hA : ∀ j, logHeight₁ (α j) ≤ A j ∧ ‖ℓ j‖ ≤ A j ∧ 0.16 ≤ A j)
     (j₀ : ι) (B : ℝ) (hB1 : 1 ≤ B) (hBw : ∀ j, (|b j| : ℝ) * A j ≤ B * A j₀)
@@ -175,10 +176,10 @@ theorem matveev_thm22_of_ne_zero (σ : K →+* ℂ)
   rcases eq_or_lt_of_le hle with hn | hn
   · have hindQ : LinearIndependent ℚ ℓ := linearIndependent_iff_card_eq_finrank_span.mpr hn.symm
     have hind : LinearIndependent ℤ ℓ := (LinearIndependent.iff_fractionRing ℤ ℚ).mpr hindQ
-    exact matveev_thm22_of_indep σ α ℓ hℓ hind b A hA j₀ B hB1 hBw hΛ
+    exact matveev_thm22_of_indep σ α ℓ hℓ hind hreal b A hA j₀ B hB1 hBw hΛ
   · rcases eq_or_lt_of_le (Nat.one_le_iff_ne_zero.mpr hpos.ne' : 1 ≤ finrank ℚ V) with h1 | h1
     · exact matveev_thm22_of_rank_one σ α ℓ hℓ hℓ0 b A hA j₀ B hB1 hΛ h1.symm
-    · exact matveev_thm22_mid σ α ℓ hℓ hℓ0 b A hA j₀ B hB1 hBw hΛ hb0 h1 hn
+    · exact matveev_thm22_mid σ α ℓ hℓ hℓ0 hreal b A hA j₀ B hB1 hBw hΛ hb0 h1 hn
 
 /-- Dropping a term: the constant for `k` terms and `B' ≤ 6.25 A₀ B` is at most the constant
 for `k + 1` terms and `B`, with `Ω = A₀ Ω'`. -/
@@ -234,6 +235,7 @@ universe u in
 theorem matveev_thm22_aux (σ : K →+* ℂ) (n : ℕ) :
     ∀ {ι : Type u} [Fintype ι] (α : ι → K) (ℓ : ι → ℂ),
       (∀ j, Complex.exp (ℓ j) = σ (α j)) → (∀ j, ℓ j ≠ 0) →
+      (chi σ = 1 → ∀ j, (ℓ j).im = 0) →
       ∀ (b : ι → ℤ) (A : ι → ℝ), (∀ j, logHeight₁ (α j) ≤ A j ∧ ‖ℓ j‖ ≤ A j ∧ 0.16 ≤ A j) →
       ∀ (j₀ : ι) (B : ℝ), 1 ≤ B → (∀ j, (|b j| : ℝ) * A j ≤ B * A j₀) →
       ∑ j, (b j : ℂ) * ℓ j ≠ 0 → Fintype.card ι = n →
@@ -243,10 +245,10 @@ theorem matveev_thm22_aux (σ : K →+* ℂ) (n : ℕ) :
         < log ‖∑ j, (b j : ℂ) * ℓ j‖ := by
   induction n using Nat.strong_induction_on with
   | _ n ih =>
-  intro ι _ α ℓ hℓ hℓ0 b A hA j₀ B hB1 hBw hΛ hn
+  intro ι _ α ℓ hℓ hℓ0 hreal b A hA j₀ B hB1 hBw hΛ hn
   classical
   rcases ne_or_eq (b j₀) 0 with hb0 | hb0
-  · exact matveev_thm22_of_ne_zero σ α ℓ hℓ hℓ0 b A hA j₀ B hB1 hBw hΛ hb0
+  · exact matveev_thm22_of_ne_zero σ α ℓ hℓ hℓ0 hreal b A hA j₀ B hB1 hBw hΛ hb0
   -- `b_{j₀} = 0`: drop the term `j₀`
   set D : ℝ := (Module.finrank ℚ K : ℝ) with hD
   have hD1 : (1 : ℝ) ≤ D := by rw [hD]; exact_mod_cast Module.finrank_pos
@@ -277,7 +279,8 @@ theorem matveev_thm22_aux (σ : K →+* ℂ) (n : ℕ) :
       _ ≤ B' * A j₁ := mul_le_mul_of_nonneg_right (le_max_right _ _) (hA0 j₁).le
   have hΛ' : ∑ j : {j // j ≠ j₀}, (b j : ℂ) * ℓ j ≠ 0 := by rwa [hsum]
   have h := ih (Fintype.card {j // j ≠ j₀}) (by omega) (fun j : {j // j ≠ j₀} ↦ α j)
-    (fun j ↦ ℓ j) (fun j ↦ hℓ j) (fun j ↦ hℓ0 j) (fun j ↦ b j) (fun j ↦ A j) (fun j ↦ hA j)
+    (fun j ↦ ℓ j) (fun j ↦ hℓ j) (fun j ↦ hℓ0 j) (fun h j ↦ hreal h j)
+    (fun j ↦ b j) (fun j ↦ A j) (fun j ↦ hA j)
     ⟨j₁, hj₁₀⟩ B' (le_max_left _ _) hBw' hΛ' rfl
   rw [hsum] at h
   -- the constants
@@ -302,6 +305,7 @@ theorem matveev_thm22_aux (σ : K →+* ℂ) (n : ℕ) :
 theorem matveev_thm22 (σ : K →+* ℂ)
     {ι : Type*} [Fintype ι] (α : ι → K) (ℓ : ι → ℂ)
     (hℓ : ∀ j, Complex.exp (ℓ j) = σ (α j)) (hℓ0 : ∀ j, ℓ j ≠ 0)
+    (hreal : chi σ = 1 → ∀ j, (ℓ j).im = 0)
     (b : ι → ℤ) (A : ι → ℝ)
     (hA : ∀ j, logHeight₁ (α j) ≤ A j ∧ ‖ℓ j‖ ≤ A j ∧ 0.16 ≤ A j)
     (j₀ : ι) (B : ℝ) (hB1 : 1 ≤ B) (hBw : ∀ j, (|b j| : ℝ) * A j ≤ B * A j₀)
@@ -310,6 +314,6 @@ theorem matveev_thm22 (σ : K →+* ℂ)
         C0 (Fintype.card ι) (Module.finrank ℚ K) * W0 B (Module.finrank ℚ K) *
         (Module.finrank ℚ K : ℝ) ^ 2 * ∏ j, A j)
       < log ‖∑ j, (b j : ℂ) * ℓ j‖ :=
-  matveev_thm22_aux σ _ α ℓ hℓ hℓ0 b A hA j₀ B hB1 hBw hΛ rfl
+  matveev_thm22_aux σ _ α ℓ hℓ hℓ0 hreal b A hA j₀ B hB1 hBw hΛ rfl
 
 end Matveev

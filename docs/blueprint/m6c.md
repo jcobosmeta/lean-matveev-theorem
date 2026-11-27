@@ -667,7 +667,7 @@ contradiction with `¬Reducible`. Steps:
   * 7b6a ✅ (`DiscBound.lean`) the core takes a discriminant bound `hdisc` (Lemma 14.1 for the given `a`) in place of
     `hK : ℚ(α) = K` (only `lemma142` uses `hK`, through `masser_discr`); `hdisc` from a generating
     family whose extra members have height `0`.
-  * 7b6b ⬜ `hreal` in `Thm21Fin`, `matveev_thm21`, Theorems 2.2 and Cor. 2.3, and the complex
+  * 7b6b ✅ (`matveev_of_cor23_real_sigma`) `hreal` in `Thm21Fin`, `matveev_thm21`, Theorems 2.2 and Cor. 2.3, and the complex
     contract for real `σ` from the real contract.
   * 7b6c ⬜ the mixed case over `F`; delete `RealLogs.lean` and `matveev_real_dependent`.
 * 7b ⬜ **The setup.** From the hypotheses of `matveev_irreducible`: WLOG `K = ℚ(α)` (check

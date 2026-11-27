@@ -24,6 +24,7 @@ set_option maxHeartbeats 1000000 in
 theorem matveev_thm22_of_indep {K : Type*} [Field K] [NumberField K] (σ : K →+* ℂ)
     {ι : Type*} [Fintype ι] (α : ι → K) (ℓ : ι → ℂ)
     (hℓ : ∀ j, Complex.exp (ℓ j) = σ (α j)) (hind : LinearIndependent ℤ ℓ)
+    (hreal : chi σ = 1 → ∀ j, (ℓ j).im = 0)
     (b : ι → ℤ) (A : ι → ℝ)
     (hA : ∀ j, logHeight₁ (α j) ≤ A j ∧ ‖ℓ j‖ ≤ A j ∧ 0.16 ≤ A j)
     (j₀ : ι) (B : ℝ) (hB1 : 1 ≤ B) (hBw : ∀ j, (|b j| : ℝ) * A j ≤ B * A j₀)
@@ -58,7 +59,8 @@ theorem matveev_thm22_of_indep {K : Type*} [Field K] [NumberField K] (σ : K →
       _ = _ := by ring
   rcases ne_or_eq (b j₀) 0 with hb | hb
   · -- `b_{j₀} ≠ 0`: Theorem 2.1
-    have h21 := matveev_thm21 σ α ℓ hℓ hind b A (fun j ↦ ⟨(hA j).1, (hA j).2.1⟩) j₀ hb B hB1 hBw
+    have h21 := matveev_thm21 σ α ℓ hℓ hind hreal b A (fun j ↦ ⟨(hA j).1, (hA j).2.1⟩) j₀ hb B hB1
+      hBw
     rw [← hD, ← hm] at h21
     linarith
   · -- `b_{j₀} = 0`: drop the term `j₀`
@@ -76,7 +78,8 @@ theorem matveev_thm22_of_indep {K : Type*} [Field K] [NumberField K] (σ : K →
         _ = B * A j₀ / A j₁ * A j₁ := by field_simp [(hA0 j₁).ne']
         _ ≤ B' * A j₁ := mul_le_mul_of_nonneg_right (le_max_right _ _) (hA0 j₁).le
     have h21 := matveev_thm21 σ (ι := ι') (fun j ↦ α j) (fun j ↦ ℓ j) (fun j ↦ hℓ j) hind'
-      (fun j ↦ b j) (fun j ↦ A j) (fun j ↦ ⟨(hA j).1, (hA j).2.1⟩) ⟨j₁, hj₁₀⟩ hj₁ B'
+      (fun h j ↦ hreal h j) (fun j ↦ b j) (fun j ↦ A j) (fun j ↦ ⟨(hA j).1, (hA j).2.1⟩) ⟨j₁, hj₁₀⟩
+      hj₁ B'
       (le_max_left _ _) hBw'
     rw [← hD] at h21
     -- the sums and products over `ι'`

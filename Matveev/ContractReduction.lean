@@ -103,8 +103,8 @@ lemma final_step {X Λ' C1v T Q Cn P : ℝ} {n d : ℕ} (hX : 0 < X) (hΛ' : 0 <
 
 set_option maxHeartbeats 1000000 in
 -- one assembly of explicit facts
-/-- **The contract, complex case, from Corollary 2.3** ([BMS], Theorem 9.4). -/
-theorem matveev_of_cor23 (σ : K →+* ℂ)
+/-- **The contract, complex case, from Corollary 2.3** ([BMS], Theorem 9.4), for `σ(K) ⊄ ℝ`. -/
+theorem matveev_of_cor23_nonreal (σ : K →+* ℂ) (hχ : chi σ ≠ 1)
     {n : ℕ} (hn : 0 < n) (α : Fin n → K) (hα : ∀ i, α i ≠ 0) (b : Fin n → ℤ)
     (A : Fin n → ℝ)
     (hA : ∀ i, logHeight₁ (α i) ≤ A i ∧ ‖Complex.log (σ (α i))‖ ≤ A i ∧ 0.16 ≤ A i)
@@ -260,6 +260,7 @@ theorem matveev_of_cor23 (σ : K →+* ℂ)
       have hB0 : 0 ≤ B := by linarith
       exact (hB i).trans (le_mul_of_one_le_left hB0 hn1)
   have hcor := matveev_cor23 σ (ι := κ) (fun j ↦ α' j) (fun j ↦ ℓ' j) hexp (fun j ↦ j.2)
+    (fun h ↦ absurd h hχ)
     (fun j ↦ b' j) (fun j ↦ A' j) hAκ (n * B) hBκ (by rw [hsumκ]; exact hlogu0)
   rw [hsumκ, log_exp_one_mul (by linarith), log_exp_one_mul (by linarith)] at hcor
   -- cardinalities
@@ -384,6 +385,7 @@ theorem matveev_real_of_cor23 (σ : K →+* ℝ)
     simp only [hℓdef, Complex.norm_real, Real.norm_eq_abs]
     exact (hA j).2.1
   have hcor := matveev_cor23 σc (ι := κ) (fun j ↦ α j) (fun j ↦ ℓ j) hexp (fun j ↦ j.2)
+    (fun _ j ↦ by simp [hℓdef])
     (fun j ↦ b j) (fun j ↦ A j) hAκ B (fun j ↦ hB j)
     (by rw [hsumκ]; exact_mod_cast hz0)
   rw [hsumκ, hchi, log_exp_one_mul (by linarith), log_exp_one_mul (by linarith),
@@ -411,5 +413,150 @@ theorem matveev_real_of_cor23 (σ : K →+* ℝ)
         C1 (Fintype.card κ) 1 * D ^ 2 * (1 + log D) * (1 + log B) * ∏ j : κ, A j := by ring
     rw [e]; exact hcor
   exact final_step hX0 (abs_pos.mpr hz0) hzX hcor' (C1_nonneg _ _) hT hQ hP hnum
+
+set_option maxHeartbeats 400000 in
+-- one assembly of explicit facts
+/-- **The contract, complex case, for `σ(K) ⊆ ℝ`**, from the real case. Here `σ(∏ α_i^{b_i})` is
+real. With `α'_i = ±α_i` and `σα'_i > 0`, `σ(∏ α'^b) = |σ(∏ α^b)|`, and `ln σα'_i` is the real
+part of `Log σα_i`. If `σ(∏ α^b) < 0`, then `|Λ| > 1`. Otherwise `Λ` is the same, and the real
+constant is the smaller one. -/
+theorem matveev_of_cor23_real_sigma (σ : K →+* ℂ) (hσr : ∀ x, (σ x).im = 0)
+    {n : ℕ} (hn : 0 < n) (α : Fin n → K) (hα : ∀ i, α i ≠ 0) (b : Fin n → ℤ)
+    (A : Fin n → ℝ)
+    (hA : ∀ i, logHeight₁ (α i) ≤ A i ∧ ‖Complex.log (σ (α i))‖ ≤ A i ∧ 0.16 ≤ A i)
+    (B : ℝ) (hB : ∀ i, (|b i| : ℝ) ≤ B)
+    (hΛ : ∏ i, α i ^ b i ≠ 1) :
+    -(3 * 30 ^ (n + 4) * ((n : ℝ) + 1) ^ (5.5 : ℝ) * (Module.finrank ℚ K : ℝ) ^ 2 *
+        (1 + log (Module.finrank ℚ K : ℝ)) * (1 + log (n * B)) * ∏ i, A i)
+      < log ‖σ (∏ i, α i ^ b i) - 1‖ := by
+  classical
+  set D : ℝ := (Module.finrank ℚ K : ℝ) with hD
+  have hD1 : (1 : ℝ) ≤ D := by rw [hD]; exact_mod_cast Module.finrank_pos
+  set P := ∏ i, A i with hPdef
+  have hP0 : 0 ≤ P := prod_nonneg fun i _ ↦ (by norm_num : (0 : ℝ) ≤ 0.16).trans (hA i).2.2
+  obtain ⟨i₀, hi₀⟩ : ∃ i, b i ≠ 0 := by
+    by_contra h
+    push Not at h
+    exact hΛ (by simp [h])
+  have hB1 : (1 : ℝ) ≤ B := (by exact_mod_cast Int.one_le_abs hi₀ : (1 : ℝ) ≤ |(b i₀ : ℝ)|).trans
+    (hB i₀)
+  have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
+  -- the real embedding
+  let σR : K →+* ℝ :=
+    { toFun := fun x ↦ (σ x).re
+      map_one' := by simp
+      map_mul' := fun x y ↦ by simp [Complex.mul_re, hσr]
+      map_zero' := by simp
+      map_add' := fun x y ↦ by simp }
+  have hσ : ∀ x, σ x = ((σR x : ℝ) : ℂ) := fun x ↦ Complex.ext (by simp [σR]) (by simp [σR, hσr])
+  have hσR0 : ∀ i, σR (α i) ≠ 0 := fun i h ↦ hα i (σ.injective (by rw [hσ, h, map_zero]; simp))
+  set α' : Fin n → K := fun i ↦ if 0 < σR (α i) then α i else -α i with hα'def
+  have hα'pos : ∀ i, 0 < σR (α' i) := by
+    intro i
+    simp only [hα'def]
+    split_ifs with h
+    · exact h
+    · rw [map_neg]; exact neg_pos.mpr (lt_of_le_of_ne (not_lt.mp h) (hσR0 i))
+  have hlog' : ∀ i, Real.log (σR (α' i)) = (Complex.log (σ (α i))).re := by
+    intro i
+    rw [Complex.log_re, hσ, Complex.norm_real, Real.norm_eq_abs, Real.log_abs]
+    simp only [hα'def]
+    split_ifs
+    · rfl
+    · rw [map_neg, Real.log_neg_eq_log]
+  have hA' : ∀ i, logHeight₁ (α' i) ≤ A i ∧ |Real.log (σR (α' i))| ≤ A i ∧ 0.16 ≤ A i := by
+    intro i
+    refine ⟨?_, ?_, (hA i).2.2⟩
+    · simp only [hα'def]
+      split_ifs
+      · exact (hA i).1
+      · rw [logHeight₁_neg]; exact (hA i).1
+    · rw [hlog']; exact (Complex.abs_re_le_norm _).trans (hA i).2.1
+  have habs : ∀ i, |σR (α' i)| = |σR (α i)| := by
+    intro i
+    simp only [hα'def]
+    split_ifs <;> simp
+  set y := σR (∏ i, α i ^ b i) with hy
+  set y' := σR (∏ i, α' i ^ b i) with hy'
+  have hy'pos : 0 < y' := by
+    rw [hy', map_prod]
+    exact prod_pos fun i _ ↦ by rw [map_zpow₀]; exact zpow_pos (hα'pos i) _
+  have hyy : |y| = y' := by
+    have : |y| = |y'| := by
+      rw [hy, hy', map_prod, map_prod, abs_prod, abs_prod]
+      refine prod_congr rfl fun i _ ↦ ?_
+      rw [map_zpow₀, map_zpow₀, abs_zpow, abs_zpow, habs]
+    rw [this, abs_of_pos hy'pos]
+  have hnorm : ‖σ (∏ i, α i ^ b i) - 1‖ = |y - 1| := by
+    rw [hσ, ← Complex.ofReal_one, ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs]
+  have hLD : 0 ≤ 1 + log D := by have := log_nonneg hD1; linarith
+  have hLB : 0 ≤ 1 + log B := by have := log_nonneg hB1; linarith
+  have hT0 : 0 ≤ 3 * 30 ^ (n + 4) * ((n : ℝ) + 1) ^ (5.5 : ℝ) * D ^ 2 * (1 + log D) *
+      (1 + log (n * B)) * P := by
+    have : 0 ≤ 1 + log (n * B) := by
+      have := log_nonneg (one_le_mul_of_one_le_of_one_le hn1 hB1); linarith
+    positivity
+  rw [hnorm]
+  rcases abs_cases y with ⟨hya, -⟩ | ⟨hya, hyneg⟩
+  · -- `σ(∏ α^b) > 0`: the real case for `α'`
+    have hyeq : y = y' := by rw [← hyy, hya]
+    have hΛ' : ∏ i, α' i ^ b i ≠ 1 := by
+      intro h
+      apply hΛ
+      apply σR.injective
+      rw [map_one, ← hy, hyeq, hy', h, map_one]
+    have hreal := matveev_real_of_cor23 σR hn α' hα'pos b A hA' B hB hΛ'
+    rw [← hy', ← hyeq, ← hD] at hreal
+    refine lt_of_le_of_lt (neg_le_neg ?_) hreal
+    have h1 : 1.4 * 30 ^ (n + 3) * (n : ℝ) ^ (4.5 : ℝ) ≤
+        3 * 30 ^ (n + 4) * ((n : ℝ) + 1) ^ (5.5 : ℝ) := by
+      have hr : (n : ℝ) ^ (4.5 : ℝ) ≤ ((n : ℝ) + 1) ^ (5.5 : ℝ) :=
+        (rpow_le_rpow (by positivity) (by linarith) (by norm_num)).trans
+          (rpow_le_rpow_of_exponent_le (by linarith) (by norm_num))
+      have h30 : (0 : ℝ) < 30 ^ (n + 3) := by positivity
+      have h0 : (0 : ℝ) ≤ (n : ℝ) ^ (4.5 : ℝ) := by positivity
+      calc 1.4 * 30 ^ (n + 3) * (n : ℝ) ^ (4.5 : ℝ)
+          ≤ 90 * 30 ^ (n + 3) * (n : ℝ) ^ (4.5 : ℝ) := by nlinarith
+        _ ≤ 90 * 30 ^ (n + 3) * ((n : ℝ) + 1) ^ (5.5 : ℝ) :=
+            mul_le_mul_of_nonneg_left hr (by positivity)
+        _ = 3 * 30 ^ (n + 4) * ((n : ℝ) + 1) ^ (5.5 : ℝ) := by ring
+    have h2 : 1 + log B ≤ 1 + log (n * B) := by
+      have := log_le_log (by linarith : (0 : ℝ) < B)
+        (le_mul_of_one_le_left (by linarith : (0 : ℝ) ≤ B) hn1)
+      linarith
+    have hXP : 0 ≤ D ^ 2 * (1 + log D) * P := by positivity
+    have key := mul_le_mul_of_nonneg_right (mul_le_mul h1 h2 hLB (by positivity)) hXP
+    calc 1.4 * 30 ^ (n + 3) * (n : ℝ) ^ (4.5 : ℝ) * D ^ 2 * (1 + log D) * (1 + log B) * P
+        = 1.4 * 30 ^ (n + 3) * (n : ℝ) ^ (4.5 : ℝ) * (1 + log B) * (D ^ 2 * (1 + log D) * P) := by
+          ring
+      _ ≤ 3 * 30 ^ (n + 4) * ((n : ℝ) + 1) ^ (5.5 : ℝ) * (1 + log (n * B)) *
+          (D ^ 2 * (1 + log D) * P) := key
+      _ = _ := by ring
+  · -- `σ(∏ α^b) < 0`: `|Λ| > 1`
+    have hy1 : 1 < |y - 1| := by
+      rw [abs_of_neg (by linarith)]
+      have : y = -y' := by rw [← hyy, hya, neg_neg]
+      linarith
+    have := log_pos hy1
+    linarith
+
+/-- **The contract, complex case** ([BMS], Theorem 9.4): from Corollary 2.3 if `σ(K) ⊄ ℝ`
+(`matveev_of_cor23_nonreal`), and from the real case if `σ(K) ⊆ ℝ`
+(`matveev_of_cor23_real_sigma`). -/
+theorem matveev_of_cor23 (σ : K →+* ℂ)
+    {n : ℕ} (hn : 0 < n) (α : Fin n → K) (hα : ∀ i, α i ≠ 0) (b : Fin n → ℤ)
+    (A : Fin n → ℝ)
+    (hA : ∀ i, logHeight₁ (α i) ≤ A i ∧ ‖Complex.log (σ (α i))‖ ≤ A i ∧ 0.16 ≤ A i)
+    (B : ℝ) (hB : ∀ i, (|b i| : ℝ) ≤ B)
+    (hΛ : ∏ i, α i ^ b i ≠ 1) :
+    -(3 * 30 ^ (n + 4) * ((n : ℝ) + 1) ^ (5.5 : ℝ) * (Module.finrank ℚ K : ℝ) ^ 2 *
+        (1 + log (Module.finrank ℚ K : ℝ)) * (1 + log (n * B)) * ∏ i, A i)
+      < log ‖σ (∏ i, α i ^ b i) - 1‖ := by
+  by_cases hχ : chi σ = 1
+  · have hσr : ∀ x, (σ x).im = 0 := by
+      unfold chi at hχ
+      split_ifs at hχ with h <;> first | exact h | omega
+    exact matveev_of_cor23_real_sigma σ hσr hn α hα b A hA B hB hΛ
+  · exact matveev_of_cor23_nonreal σ hχ hn α hα b A hA B hB hΛ
 
 end Matveev

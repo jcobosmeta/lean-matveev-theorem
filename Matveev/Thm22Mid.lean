@@ -38,6 +38,7 @@ set_option maxHeartbeats 400000 in
 constants. -/
 theorem mid_finish (σ : K →+* ℂ) {ι : Type*} [Fintype ι] [DecidableEq ι]
     (α : ι → K) (ℓ : ι → ℂ) (hℓ : ∀ j, Complex.exp (ℓ j) = σ (α j))
+    (hreal : chi σ = 1 → ∀ j, (ℓ j).im = 0)
     (b : ι → ℤ) (A : ι → ℝ) (hA : ∀ j, logHeight₁ (α j) ≤ A j ∧ ‖ℓ j‖ ≤ A j ∧ 0.16 ≤ A j)
     (j₀ : ι) (B : ℝ) (hB1 : 1 ≤ B) (hΛ : ∑ j, (b j : ℂ) * ℓ j ≠ 0)
     (S : Finset ι) (hSind : LinearIndependent ℤ (fun j : S ↦ ℓ j)) {r k : ℕ}
@@ -63,7 +64,8 @@ theorem mid_finish (σ : K →+* ℂ) {ι : Type*} [Fintype ι] [DecidableEq ι]
   have hA0 : ∀ j, 0 < A j := fun j ↦ (by norm_num : (0 : ℝ) < 0.16).trans_le (hA16 j)
   -- Theorem 2.1 for the `r` independent logarithms
   have h21 := matveev_thm21 σ (ι := S) (fun j ↦ α j) (fun j ↦ ℓ j) (fun j ↦ hℓ j) hSind
-    (fun j ↦ b' j) (fun j ↦ A j) (fun j ↦ ⟨(hA j).1, (hA j).2.1⟩) ⟨j₀', hj₀'⟩ hb'j₀' B' hB'1
+    (fun h j ↦ hreal h j) (fun j ↦ b' j) (fun j ↦ A j) (fun j ↦ ⟨(hA j).1, (hA j).2.1⟩) ⟨j₀', hj₀'⟩
+    hb'j₀' B' hB'1
     (fun j ↦ hBw' j)
   rw [← hD, Fintype.card_coe, hS, prod_coe_sort S A] at h21
   have hsumS : ∑ j : S, (b' j : ℂ) * ℓ j = ∑ j, (b' j : ℂ) * ℓ j := by
@@ -104,6 +106,7 @@ set_option maxHeartbeats 400000 in
 /-- **Case A** (`j₀ ∉ S`): the small relations for all `n` logarithms. -/
 theorem mid_caseA (σ : K →+* ℂ) {ι : Type*} [Fintype ι] [DecidableEq ι]
     (α : ι → K) (ℓ : ι → ℂ) (hℓ : ∀ j, Complex.exp (ℓ j) = σ (α j)) (hℓ0 : ∀ j, ℓ j ≠ 0)
+    (hreal : chi σ = 1 → ∀ j, (ℓ j).im = 0)
     (b : ι → ℤ) (A : ι → ℝ) (hA : ∀ j, logHeight₁ (α j) ≤ A j ∧ ‖ℓ j‖ ≤ A j ∧ 0.16 ≤ A j)
     (j₀ : ι) (B : ℝ) (hB1 : 1 ≤ B) (hBw : ∀ j, (|b j| : ℝ) * A j ≤ B * A j₀)
     (hΛ : ∑ j, (b j : ℂ) * ℓ j ≠ 0)
@@ -227,7 +230,7 @@ theorem mid_caseA (σ : K →+* ℂ) {ι : Type*} [Fintype ι] [DecidableEq ι]
           ring
       _ ≤ _ := e3
       _ = _ := by ring
-  exact mid_finish σ α ℓ hℓ b A hA j₀ B hB1 hΛ S hSindZ hS hn hr hk Δ b' hΔ0 hb'S hsum j₀'
+  exact mid_finish σ α ℓ hℓ hreal b A hA j₀ B hB1 hΛ S hSindZ hS hn hr hk Δ b' hΔ0 hb'S hsum j₀'
     hj₀'S hj₀' B' hB'1 hBw' hΔB' (A j₀) (log (6.25 * A j₀)) (hA0 j₀) hlμ hlam0 h2 h3 hL
 
 set_option maxHeartbeats 400000 in
@@ -236,6 +239,7 @@ set_option maxHeartbeats 400000 in
 other than `j₀`. -/
 theorem mid_caseB (σ : K →+* ℂ) {ι : Type*} [Fintype ι] [DecidableEq ι]
     (α : ι → K) (ℓ : ι → ℂ) (hℓ : ∀ j, Complex.exp (ℓ j) = σ (α j)) (hℓ0 : ∀ j, ℓ j ≠ 0)
+    (hreal : chi σ = 1 → ∀ j, (ℓ j).im = 0)
     (b : ι → ℤ) (A : ι → ℝ) (hA : ∀ j, logHeight₁ (α j) ≤ A j ∧ ‖ℓ j‖ ≤ A j ∧ 0.16 ≤ A j)
     (j₀ : ι) (B : ℝ) (hB1 : 1 ≤ B) (hBw : ∀ j, (|b j| : ℝ) * A j ≤ B * A j₀)
     (hΛ : ∑ j, (b j : ℂ) * ℓ j ≠ 0) (hb0 : b j₀ ≠ 0)
@@ -363,7 +367,7 @@ theorem mid_caseB (σ : K →+* ℂ) {ι : Type*} [Fintype ι] [DecidableEq ι]
       _ = _ := by ring
   have h2 : (∏ j ∈ S, A j) * 0 ≤ 6.25 ^ k * ∏ j, A j := by
     rw [mul_zero]; exact mul_nonneg (by positivity) (prod_nonneg fun j _ ↦ (hA0 j).le)
-  exact mid_finish σ α ℓ hℓ b A hA j₀ B hB1 hΛ S hSindZ hS hn hr hk Δ b' hΔ0 hb'S hsum j₀
+  exact mid_finish σ α ℓ hℓ hreal b A hA j₀ B hB1 hΛ S hSindZ hS hn hr hk Δ b' hΔ0 hb'S hsum j₀
     hj₀S hb'j₀ B' hB'1 hBw' hΔB' 1 0 one_pos (by simp) le_rfl h2 h3 hL
 
 /-- **Theorem 2.2 in the mixed case `1 < r < n`** (with `b_{j₀} ≠ 0`; the case `b_{j₀} = 0` is
@@ -371,6 +375,7 @@ reduced to fewer terms in `matveev_thm22`). See the module docstring. -/
 theorem matveev_thm22_mid (σ : K →+* ℂ)
     {ι : Type*} [Fintype ι] (α : ι → K) (ℓ : ι → ℂ)
     (hℓ : ∀ j, Complex.exp (ℓ j) = σ (α j)) (hℓ0 : ∀ j, ℓ j ≠ 0)
+    (hreal : chi σ = 1 → ∀ j, (ℓ j).im = 0)
     (b : ι → ℤ) (A : ι → ℝ)
     (hA : ∀ j, logHeight₁ (α j) ≤ A j ∧ ‖ℓ j‖ ≤ A j ∧ 0.16 ≤ A j)
     (j₀ : ι) (B : ℝ) (hB1 : 1 ≤ B) (hBw : ∀ j, (|b j| : ℝ) * A j ≤ B * A j₀)
@@ -429,7 +434,7 @@ theorem matveev_thm22_mid (σ : K →+* ℂ)
       · subst hj; exact hess
       · exact hspan₀ j hj
     have hS : S₀.card = r := by rw [← hfin S₀ hind₀', hS₀, heq]
-    exact mid_caseA σ α ℓ hℓ hℓ0 b A hA j₀ B hB1 hBw hΛ S₀ hj₀S₀ hind₀' rfl hS hk
+    exact mid_caseA σ α ℓ hℓ hℓ0 hreal b A hA j₀ B hB1 hBw hΛ S₀ hj₀S₀ hind₀' rfl hS hk
       (by omega) (by omega) hL
   · -- Case B
     have hindS : LinearIndepOn ℚ ℓ (insert j₀ b₀) := (linearIndepOn_insert hj₀b₀).mpr ⟨hind₀, hess⟩
@@ -455,7 +460,7 @@ theorem matveev_thm22_mid (σ : K →+* ℂ)
           exact ⟨⟨j, Set.mem_compl_singleton_iff.mp (hb₀t hj)⟩, rfl⟩
       rw [this, ← hS₀, hfin S₀ hind₀']
       omega
-    exact mid_caseB σ α ℓ hℓ hℓ0 b A hA j₀ B hB1 hBw hΛ hb0 S (mem_insert_self j₀ S₀) hindS'
+    exact mid_caseB σ α ℓ hℓ hℓ0 hreal b A hA j₀ B hB1 hBw hΛ hb0 S (mem_insert_self j₀ S₀) hindS'
       hrank' hS hk (by omega) (by omega) hL
 
 end Matveev
