@@ -665,6 +665,17 @@ contradiction with `¬Reducible`. Steps:
     and Cor. 2.3, and the complex contract for real `σ` from the real contract.
   * 7b6c ✅ (`MixedField.lean`, `exists_imag_ext`; `ReduceField.lean`) the mixed case over
     `F = E[X]/(X² + 1)`; `RealLogs.lean` and `matveev_real_dependent` deleted.
+* 7b7 ✅ **(5.3)** cited (`Cited/MatveevProp52.lean`): `1/max{D h(α), |ln α|} ≤ 1.5D ln(eD)`
+  for `ln α ≠ 0`. [M] derives it from Prop. 5.2 (= [11] Cor. 4, `deg α > 1`), and for `deg α = 1`
+  from `|ln(±1)| ≥ π` and `h(p/q) ≥ ln 2`.
+* 7b8 ✅ **`exists_setup`** (`Setup7b.lean`): from the hypotheses of the core, an
+  `S : AuxSetup K ι` with `S.Hyp A`, `S.σ = σ`, `S.α = α`, `S.ℓ = ℓ`, `S.b = b`, `S.j₀ = j₀`,
+  `S.P = (n, χ, D, N, B, Ω)`, and the inputs of the chain: `p ≠ 0`, `ln‖p‖ ≤ D·nε₁G`,
+  `|𝓛₀| ≤ X + 1`, `κ_σ = χ` (`kapSigma_eq_chi`, the multiplicity of the place), `Van 0 0`.
+  Pieces: `exists_valid`; `NL_ge` with `A_j ≤ Ωξ₀(n−1)D ln(e^{n+3}D)` ((5.2) on `univ.erase j`);
+  `exists_L0` with `Λ = 𝓜ₙ`, `η = P.η ≥ 9 ≥ 2/n`, `L = μ/c₁ > 0`; `initial_aux`; `vanish_zero_base`.
+* 7b9 ⬜ **The core from the setup**: `matveev_irreducible_core` from `exists_setup` and the
+  planned `sorry` `matveev_irreducible_main` (stated for `S`, `A`; it is 7c–7f).
 * 7b ⬜ **The setup.** From the hypotheses of `matveev_irreducible`: WLOG `K = ℚ(α)` (check
   where `Thm21.lean` stands on this), `P = (n, κ_σ, D, N, B, Ω)` with `MData.Valid` ((5.1) cited,
   (6.2), (6.3) from the Liouville reduction), `κ_σ = kapSigma` (for `P.κ = chi σ`), `𝓛₀` from

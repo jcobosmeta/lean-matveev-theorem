@@ -61,6 +61,7 @@ import Matveev.MatveevConstants
 import Matveev.Cor23Numerics
 import Matveev.Cor23
 import Matveev.Cited.MatveevProp51
+import Matveev.Cited.MatveevProp52
 import Matveev.Thm21Irreducible
 import Matveev.CramerCoeffs
 import Matveev.Thm21Numerics
@@ -144,4 +145,5 @@ import Matveev.W0Numerics
 import Matveev.Eq6263
 import Matveev.ReduceField
 import Matveev.Setup20
+import Matveev.Setup7b
 import Matveev.ConstMono
