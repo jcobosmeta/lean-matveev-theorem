@@ -8,7 +8,8 @@ import Matveev.LiouvilleForm
 # Matveev's Theorem 2.1, by induction on `n` ([M] §§6–7)
 
 Blueprint M6c1 (`docs/blueprint/m6c.md`). `K ⊂ ℂ` of degree `D`, `ln α_j` linearly independent
-over `ℤ`, `A_j ≥ max{D h(α_j), |ln α_j|}`, `b_{j₀} ≠ 0`, `B ≥ 1` with `|b_j| A_j ≤ B A_{j₀}`.
+over `ℤ`, `A_j ≥ max{D h(α_j), |ln α_j|}`, `b_{j₀} ≠ 0`, `B ≥ 1` with `|b_j| A_j ≤ B A_{j₀}`,
+and real `ln α_j` if `χ = 1` (`hreal`; [M] §3 assumes this, see `m6c.md` M6c7b6).
 Then `ln |Λ| > −C(n) C₀ W₀ D² Ω` (`matveev_thm21`).
 
 The proof is by strong induction on `n` (`thm21_step`):
@@ -23,7 +24,7 @@ The proof is by strong induction on `n` (`thm21_step`):
   `β_i = α^{Z_i}`, `A'_i = ‖Z_i‖_A`, `r` independent logarithms, so Theorem 2.1 for `r` applies,
   with the constants in `lemma71_numeric`.
 * **Irreducible forms**: `matveev_irreducible` (`Matveev/ReduceField.lean`), from the planned
-  `sorry` `matveev_irreducible_core` for `K = ℚ(α)` (M6c2–M6c7).
+  `sorry` `matveev_irreducible_core` over `ℚ(α)` or `ℚ(α, i)` (M6c2–M6c7).
 
 Cited: (5.2) (`matveev_prop51`, from [M] Prop. 5.1 = [5] Thm 6.2).
 -/
@@ -258,7 +259,8 @@ theorem thm21_fin (σ : K →+* ℂ) (n : ℕ) : Thm21Fin σ n := by
 /-- **Matveev 2000, Theorem 2.1** (p. 1219). `K ⊂ ℂ` of degree `D`, `α_j ∈ K` with fixed
 logarithms `ln α_j` linearly independent over `ℤ`, `A_j ≥ max{D h(α_j), |ln α_j|}` (2.1),
 `b_{j₀} ≠ 0`, and `B ≥ 1` with `|b_j| A_j ≤ B A_{j₀}` ((1.3); `j₀` plays the role of [M]'s
-`n`). Then `ln |Λ| > −C(n) C₀ W₀ D² Ω` (2.3), with the constants (2.2). Proved from
+`n`). If `σ(K) ⊆ ℝ` (`χ = 1`), the `ln α_j` are real (as [M] §3 assumes). Then
+`ln |Λ| > −C(n) C₀ W₀ D² Ω` (2.3), with the constants (2.2). Proved from
 `matveev_irreducible` (planned) and (5.2) (cited). -/
 theorem matveev_thm21 (σ : K →+* ℂ)
     {ι : Type*} [Fintype ι] (α : ι → K) (ℓ : ι → ℂ)
