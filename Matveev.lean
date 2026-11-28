@@ -160,5 +160,7 @@ import Matveev.Num203
 import Matveev.Core
 import Matveev.ConstMono
 import Matveev.BlichfeldtProof
+import Matveev.SmallCircleIneq
+import Matveev.SmallCircle
 import Matveev.HeightBaseChange
 import Matveev.WLenBaseChange

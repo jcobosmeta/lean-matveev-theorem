@@ -764,7 +764,7 @@ contradiction with `¬Reducible`. Steps:
 | Lemma 13.1 (Siegel's lemma) | [8] Matveev 1993, Thm 3 | §15 (`matveev_lemma131`) |
 | Lemma 14.1 (discriminant) | [1] Lemma 6.2 / Masser | §14 (`masser_discr`) |
 | Kummer: square roots in distinct classes are independent (`kummer_sqrt_indep`) | [15] Lemma 3 / Lang, *Algebra* VI §8 | §18 (Lemma 18.1) |
-| (16.1) interpolation bound (`interp_bound`), (16.3) (`lemma161_small_circle`) | classical residue formula; [1] Lemma 9.1 | §§17–18 |
+| (16.1) interpolation bound (`interp_bound`), (16.3) (`lemma161_small_circle`, ✅ proved 2026-11-28) | classical residue formula; [1] Lemma 9.1 | §§17–18 |
 | Height base change (`logHeight₁_ringHom`, `wLen_ringHom`) | Bombieri–Gubler Prop. 1.5.13 (✅ proved 2026-11-28) | §18 |
 | Prop. 19.2 (zero estimate, `matveev_prop192`) | [M] from Wüstholz [19] Thm 1.1 | §20 |
 | (21.5) small relations (already cited) | [M] §21 | Theorem 2.2 |

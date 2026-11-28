@@ -1,11 +1,13 @@
 import Matveev.Lemma161
+import Matveev.SmallCircle
 import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Mathlib.Analysis.SpecialFunctions.Exp
 
 /-!
-# Cited: the interpolation formula (16.1) and [M] Lemma 16.1 (16.3)
+# Cited: the interpolation formula (16.1); [M] Lemma 16.1 (16.3) (proved)
 
-📌 **Cited, not proved.** E. M. Matveev, Izv. Math. 64:6 (2000) ([M]), §16 (p. 1250).
+📌 **(16.1) cited, not proved.** (16.3) is ✅ **proved** (`Matveev/SmallCircle.lean`, 2026-11-28).
+E. M. Matveev, Izv. Math. 64:6 (2000) ([M]), §16 (p. 1250).
 
 **(16.1)**, the classical Hermite interpolation formula (Cauchy's residue theorem). Let
 `Q(z) = ∏_{x∈𝒳}(z − x)^{T+1}` and let `f` be analytic on a large enough disc. Then
@@ -30,7 +32,9 @@ progression `c_k = (k − (X − 1)/2)δ`, `z ∈ ℝ ∖ 𝒳`, `z₀ = max(|z|
 Transcription notes.
 * (16.3) was checked numerically for `X ≤ 15`, `δ ∈ {0.7, 1, 2}` and a grid of `z` (worst
   ratio `0.74`).
-* Both are external, classical results, and candidates to prove later. The route would be the
+* (16.3) is now proved; [M] gives no proof, and the proof in `Matveev/SmallCircle.lean` is ours
+  (blueprint `docs/blueprint/small-circle.md`).
+* (16.1) is an external, classical result, and a candidate to prove later. The route would be the
   Hermite polynomial of `Matveev/ApproxSchwarz.lean` with Cauchy estimates on the small circles,
   plus `norm_le_of_exact_zeros` (`Matveev/ExactInterp.lean`).
 -/
@@ -53,13 +57,13 @@ theorem interp_bound {f : ℂ → ℂ} (hf : Differentiable ℂ f) (X T : ℕ) {
         ‖iteratedDeriv τ f (apPt X δ k : ℂ)‖ / τ.factorial * r ^ τ * B₂ := by
   sorry
 
-/-- 📌 **[M] Lemma 16.1, (16.3)** (= [1] Lemma 9.1; cited, see the module docstring). -/
+/-- **[M] Lemma 16.1, (16.3)** (= [1] Lemma 9.1; proved in `Matveev/SmallCircle.lean`). -/
 theorem lemma161_small_circle (X : ℕ) (hX : 1 ≤ X) {δ : ℝ} (hδ : 0 < δ) {z : ℝ}
     (hz : ∀ k < X, z ≠ apPt X δ k) (k : ℕ) (hk : k < X) {ξ : ℂ}
     (hξ : ‖ξ - (apPt X δ k : ℂ)‖ =
       1 / 2 * min δ ((range X).inf' (nonempty_range_iff.mpr (by omega)) fun j ↦ |z - apPt X δ j|)) :
     ‖apPc X δ (z : ℂ)‖ ≤
-      (2 * Real.exp 1 * max |z| ((X : ℝ) / 2 * δ) / (δ * X)) ^ X * ‖apPc X δ ξ‖ := by
-  sorry
+      (2 * Real.exp 1 * max |z| ((X : ℝ) / 2 * δ) / (δ * X)) ^ X * ‖apPc X δ ξ‖ :=
+  SmallCircle.small_circle X hX hδ hz k hk hξ
 
 end Matveev

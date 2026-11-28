@@ -210,7 +210,8 @@ Each milestone ends with sorry-free Lean code merged on `main`.
   (`Bound198.lean`, `Num203.lean`, M6c7f) give `matveev_irreducible_large`. The irreducible case
   has no planned `sorry` left; only the cited 📌 results (`Matveev/Cited/`) remain.
   Audit of the 14 cited statements: `docs/blueprint/cited-audit.md` (2026-11-28; none found false).
-  Since then proved (2026-11-28): the height base change (2) and Blichfeldt (1); 11 remain.
+  Since then proved (2026-11-28): the height base change (2), Blichfeldt (1) and (16.3) (1);
+  10 remain.
   Proof map of that
   paper:
   §4 lattices (geometry of numbers), §5 heights, §6 Liouville inequalities (and the cases
