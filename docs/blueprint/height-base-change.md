@@ -18,6 +18,6 @@ Steps (`Matveev/HeightBaseChange/…`, each with `lake build` green):
   `prod_infinitePlace_comap`: `∏_w g(w.comap)^{mult w} = (∏_v g(v)^{mult v})^{[L:K]}`.
 * H2 ✅ `mulHeight₁_algebraMap`: `mulHeight₁ (algebraMap K L x) = mulHeight₁ x ^ [L:K]`.
 * H3 ✅ (`logHeight₁_ringHom'`; the cited `sorry` is discharged) `logHeight₁_ringHom` from H2 and `[L:ℚ] = [L:K][K:ℚ]`.
-* W1 ⬜ `wLen (c • p) = wLen p` for `c ≠ 0` (product formula), to reduce to integral `p`.
-* W2 ⬜ `wLen_ringHom`: the infinite part by H1, the finite part by the ideal norm as in H2;
+* W1 ✅ (`Matveev/WLenBaseChange.lean`, `wLen_smul`) `wLen (c • p) = wLen p` for `c ≠ 0` (product formula), to reduce to integral `p`.
+* W2 ✅ (`wLen_algebraMap_int`, `wLen_ringHom'`; the cited `sorry` is discharged) `wLen_ringHom`: the infinite part by H1, the finite part by the ideal norm as in H2;
   `p = 0` separately.

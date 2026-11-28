@@ -1,11 +1,13 @@
 import Matveev.WeightedLength
 import Matveev.HeightBaseChange
+import Matveev.WLenBaseChange
 
 /-!
-# Cited: heights under a finite extension of number fields
+# Heights under a finite extension of number fields (formerly cited, now proved)
 
-✅ `logHeight₁_ringHom` is **proved** (2026-11-28, `Matveev/HeightBaseChange.lean`, via ideal norms;
-plan `docs/blueprint/height-base-change.md`). 📌 `wLen_ringHom` is still **cited, not proved**.
+✅ Both statements are **proved** (2026-11-28): `logHeight₁_ringHom` in
+`Matveev/HeightBaseChange.lean` and `wLen_ringHom` in `Matveev/WLenBaseChange.lean`, via ideal
+norms (plan `docs/blueprint/height-base-change.md`). The file keeps its place and its statements.
 
 For an embedding `f : K →+* L` of number fields, the places of `L` above
 a place `v` of `K` have local degrees summing to `[L : K]`, and `|f x|_w = |x|_v^{[L_w:K_v]}` in
@@ -31,10 +33,11 @@ theorem logHeight₁_ringHom {K L : Type*} [Field K] [NumberField K] [Field L] [
     (Module.finrank ℚ K : ℝ) * logHeight₁ (f x) = Module.finrank ℚ L * logHeight₁ x := by
   exact HeightBaseChange.logHeight₁_ringHom' f x
 
-/-- 📌 **Base change of the weighted length**: `‖f ∘ p‖_w^{[K:ℚ]} = ‖p‖_w^{[L:ℚ]}`. -/
+/-- **Base change of the weighted length**: `‖f ∘ p‖_w^{[K:ℚ]} = ‖p‖_w^{[L:ℚ]}`
+(`HeightBaseChange.wLen_ringHom'`). -/
 theorem wLen_ringHom {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L]
     (f : K →+* L) {U : Type*} [Fintype U] (w : U → ℝ) (p : U → K) :
     wLen w (fun u ↦ f (p u)) ^ Module.finrank ℚ K = wLen w p ^ Module.finrank ℚ L := by
-  sorry
+  exact HeightBaseChange.wLen_ringHom' f w p
 
 end Matveev
