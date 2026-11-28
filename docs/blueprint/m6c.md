@@ -162,8 +162,9 @@ Split into three sub-steps:
   * `intLattice ≤ fracMult`, and `N = (intLattice ι).relIndex (fracMult σ α ℓ)`.
   * The citation of (5.2) is replaced by **(5.1)**, including `N < ∞` (`matveev_prop51_index`);
     (5.2) is now derived from it (`matveev_prop51`).
-  * 📌 Blichfeldt, counting form (`blichfeldt_count`, `Matveev/Cited/Blichfeldt.lean`): a
-    classical result and a candidate to prove later from Mathlib's `ZSpan` fundamental domain.
+  * Blichfeldt, counting form (`blichfeldt_count`, `Matveev/Cited/Blichfeldt.lean`): first
+    cited, **proved 2026-11-28** in `Matveev/BlichfeldtProof.lean` from Mathlib's `ZSpan`
+    fundamental domain and `ZLattice.covolume_div_covolume_eq_relIndex`.
   * 📌 [1] Lemma 5.1 (`matveev1_lemma51`): `Vol 𝒲₀ ≥ (½nη)^{−κ}Lⁿ/Ω`, with the hypothesis
     "real logarithms if `κ = 1`".
   * `exists_L0` gives (10.4) with `|L₀| = ⌈X⌉` instead of `[X] + 1`; both satisfy
@@ -759,12 +760,12 @@ contradiction with `¬Reducible`. Steps:
 | Prop. 5.1 ((5.1), (5.2)) | [5] Matveev 1999, Thm 6.2 | §§6, 7, 12, 14 |
 | Lemma 8.1 (`d₀(m₀) ≤ e^{1.03883 H m₀}`) | [13] | §15 |
 | [1] Lemma 5.1 (volume of `W₀`) | [1] Matveev 1998 (Brunn–Minkowski) | §10 |
-| Blichfeldt, counting form (`blichfeldt_count`) | [7] Cassels Ch. 3 Thm 1 (classical; candidate to prove) | §10 |
+| Blichfeldt, counting form (`blichfeldt_count`) | [7] Cassels Ch. 3 Thm 1 (✅ proved 2026-11-28) | §10 |
 | Lemma 13.1 (Siegel's lemma) | [8] Matveev 1993, Thm 3 | §15 (`matveev_lemma131`) |
 | Lemma 14.1 (discriminant) | [1] Lemma 6.2 / Masser | §14 (`masser_discr`) |
 | Kummer: square roots in distinct classes are independent (`kummer_sqrt_indep`) | [15] Lemma 3 / Lang, *Algebra* VI §8 | §18 (Lemma 18.1) |
 | (16.1) interpolation bound (`interp_bound`), (16.3) (`lemma161_small_circle`) | classical residue formula; [1] Lemma 9.1 | §§17–18 |
-| Height base change (`logHeight₁_ringHom`, `wLen_ringHom`) | Bombieri–Gubler Prop. 1.5.13 | §18 |
+| Height base change (`logHeight₁_ringHom`, `wLen_ringHom`) | Bombieri–Gubler Prop. 1.5.13 (✅ proved 2026-11-28) | §18 |
 | Prop. 19.2 (zero estimate, `matveev_prop192`) | [M] from Wüstholz [19] Thm 1.1 | §20 |
 | (21.5) small relations (already cited) | [M] §21 | Theorem 2.2 |
 
