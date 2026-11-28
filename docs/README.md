@@ -1,0 +1,38 @@
+# Documentation map
+
+Start with the top-level [`README.md`](../README.md). The files below are the notes written
+while formalizing, grouped by what they are good for now.
+
+## Reference: checking the statements
+
+| File | Contents |
+|---|---|
+| [`blueprint/release-review.md`](blueprint/release-review.md) | Pre-release review: third-party content, credit, whether the statements match the sources, the §3 missing case in [M] |
+| [`blueprint/cited-audit.md`](blueprint/cited-audit.md) | The 10 cited results one by one: source, why each is believed true, what proving it would take |
+| [`blueprint/pdf-transcriptions.md`](blueprint/pdf-transcriptions.md) | The formulas of Matveev 2000 (§§1–21), transcribed from the page images, for checking Lean statements against the paper |
+
+## Proof notes: how individual parts are proved
+
+| File | Contents |
+|---|---|
+| [`blueprint/baker-ch2.md`](blueprint/baker-ch2.md) | Baker's theorem (*Transcendental Number Theory*, Ch. 2): design decisions and the plan for `Matveev.Baker.baker` |
+| [`blueprint/baker-ch3.md`](blueprint/baker-ch3.md) | Baker's effective Theorem 3.1 (Ch. 3): `Matveev.Baker.baker_effective` |
+| [`blueprint/small-circle.md`](blueprint/small-circle.md) | Our proof of [M] Lemma 16.1 (16.3), which [M] states without proof |
+| [`blueprint/height-base-change.md`](blueprint/height-base-change.md) | Heights and weighted lengths under field extension |
+
+## Working log
+
+| File | Contents |
+|---|---|
+| [`ROADMAP.md`](ROADMAP.md) | The original plan and milestones (M0–M6), what Mathlib provides, prior art |
+| [`blueprint/m6c.md`](blueprint/m6c.md) | The detailed plan and log for [M] §§6–20, the bulk of the proof: every step with its Lean file, the numeric audit of the constants, the risks found (including the §3 gap) |
+| [`blueprint/m6c0_audit.py`](blueprint/m6c0_audit.py), [`blueprint/m6c7_reduction_audit.py`](blueprint/m6c7_reduction_audit.py) | Floating-point checks of [M]'s numerical inequalities, run before the Lean proofs (see `m6c.md`, M6c0 and 7b6). Run from the repository root. |
+
+## Archive
+
+Superseded plans, kept for the record.
+
+| File | Contents |
+|---|---|
+| [`archive/matveev.md`](archive/matveev.md) | The first plan for Matveev's theorem (phases M6a–M6c), replaced by `m6c.md` |
+| [`archive/wuestholz.md`](archive/wuestholz.md) | The decision to cite [M] Prop. 19.2 rather than Wüstholz's zero estimate; the formulas are now in `pdf-transcriptions.md` §19 |

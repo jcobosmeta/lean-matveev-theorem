@@ -79,7 +79,7 @@ Lean checks every proof. What a human reader should check is the *statements*: t
 | **Baker's Theorem 3.1 (M5b)**: `Λ = σβ₀ + Σ σβᵢ ℓᵢ` is `0` or `\|Λ\| > B^{−C}` for coefficients with a common denominator `δ ≤ B` and houses `≤ B` (`Matveev/Baker/Theorem31.lean`, `Matveev.Baker.baker_effective`) | ✅ proved (standard axioms only) |
 
 See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the proof strategy, milestones, and what Mathlib
-already provides.
+already provides, and [`docs/README.md`](docs/README.md) for a map of all the notes.
 
 ## Building
 

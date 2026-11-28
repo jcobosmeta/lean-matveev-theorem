@@ -1,5 +1,7 @@
 # The cited zero estimate (Wüstholz, via Matveev's Proposition 19.1)
 
+> **Archived (2026-11-28).** A historical planning note, kept for the record. It is superseded by `docs/blueprint/m6c.md` and `docs/blueprint/pdf-transcriptions.md`; see `docs/README.md`.
+
 Status: **to be cited** (see the roadmap decision). We transcribe it from Matveev, Izv. Math.
 64:6 (2000), §19, pp. 1256–1257 (Proposition 19.1 = Wüstholz, *A new approach to Baker's
 theorem on linear forms in logarithms III*, Theorem 1.1). Matveev states it in an adapted form

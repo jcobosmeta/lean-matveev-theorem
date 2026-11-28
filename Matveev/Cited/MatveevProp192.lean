@@ -10,7 +10,7 @@ import Mathlib.Data.Fintype.Option
 
 📌 **Cited, not proved.** [M] §19 (pp. 1256–1258) derives Proposition 19.2 from Wüstholz's
 zero estimate ([19] Thm 1.1 = [M] Prop. 19.1) through geometry of numbers. We cite Prop. 19.2
-directly (decided 2026-11-24, see `docs/blueprint/wuestholz.md`), since its conclusion is
+directly (decided 2026-11-24, see `docs/archive/wuestholz.md`), since its conclusion is
 purely arithmetic. The transcription is `docs/blueprint/pdf-transcriptions.md` §19.
 
 Notation. The variables are `Y₀` and `Y_j`, `j ∈ ι` (`n = |ι|`); [M]'s `Yₙ` is `Y_{j₀}`,

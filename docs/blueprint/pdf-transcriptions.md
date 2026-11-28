@@ -337,7 +337,7 @@ E. M. Matveev, Izv. Math. 64:6 (2000), 1217–1269 ([M]). These are read from th
   `g(ν) = e^{11/2}(ν + 1)ν^{5/4}/(2^{n+3/2}n²) · (4e²ν⁴/(9πn⁸))^{ν/2}` (20.3).
   Finally `g(ν) ≤ ½(4e²)^{n−ν}` (`1 ≤ ν ≤ n`) gives (7.3), contradicting irreducibility.
 
-## §19 — zero estimate (pp. 1256–1259), resolving the [verify] marks of `wuestholz.md`
+## §19 — zero estimate (pp. 1256–1259), resolving the [verify] marks of `docs/archive/wuestholz.md`
 
 * Subgroups `H = H_a × H_m ⊆ G_a × G_mⁿ`; `H_m` connected of rank `ν` defined by `Y^l = 1`, `l ∈ M`,
   `M = ⟨v₁, …, v_ν⟩_ℤ ⊆ ℤⁿ` of rank `ν`; `r = rank H = ν + ε` (`ε ∈ {0, 1}` from `H_a`);

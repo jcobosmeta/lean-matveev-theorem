@@ -92,7 +92,6 @@ import Matveev.InitialAux
 import Matveev.Lemma161
 import Matveev.ExactInterp
 import Matveev.Cited.Interpolation
-import Matveev.ZeroTest
 import Matveev.Lemma31
 import Matveev.AuxFunctions
 import Matveev.SubstError

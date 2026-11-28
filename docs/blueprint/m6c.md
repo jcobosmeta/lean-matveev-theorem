@@ -396,7 +396,7 @@ Sub-steps:
      Lemma 8.3 goes with M6c4e) **Small jets.** If `Φ_s(x, m̃') = 0` for `x ∈ 𝒳_{s,ν}`, `‖m̃'‖ ≤ M_{s,ν}`, then the jets of
      `Ψ_s` at `x` up to order `T_s` are at most the `Δ₂` errors (∝ `|Λ|`). This is the input to
      `interp_bound`.
-* ✅ **M6c4d — (17.2)** (`Matveev/ZeroTest.lean`, `eq_zero_of_le`): `γ ∈ K` with `∏_v |γ|_v < 1` is `0` (product formula, `placeSum_log`).
+* ✅ **M6c4d — (17.2)** `γ ∈ K` with `∏_v |γ|_v < 1` is `0` (product formula, `placeSum_log`). (First proved in `ZeroTest.lean`, since removed; superseded by `ZeroTestS.lean` and `ZeroTestGen.lean`.)
   The bound at `σ > κ` is (13.3), (15.5) and Lemma 15.2.
 * ✅ **M6c4e — the bounds of §17 and (17.7).** Done 2026-11-27: `Matveev/Eq177.lean`, `Hyp.phiS_eq_zero_177`
   (the extrapolation step: nodes of `𝒳_{s,ν}` ⇒ `Φ_s(z, m̃) = 0`, under `LamSmall`, `κ_σ = κ`, `‖p‖ ≤ e^{Dnε₁G}`). Sub-plan (2026-11-27):
@@ -597,7 +597,7 @@ and `ℤ`-independent. Modelling choices:
 * "max over `‖m‖ = ν`" is "for some `S ⊆ ι`, `|S| = ν`"; `(ν/2)! = Γ(ν/2 + 1)`; `n ≥ 2` assumed.
 
 
-📌 Cite Prop. 19.2 directly (decided 2026-11-24, `wuestholz.md`). This avoids algebraic groups,
+📌 Cite Prop. 19.2 directly (decided 2026-11-24, `docs/archive/wuestholz.md`). This avoids algebraic groups,
 Minkowski II and the Binet–Cauchy step. Statement:
 
 * data: the operators `∂_j` (3.1), and degrees `L_j`, zeros `X_τ`, multiplicities `M_τ`;

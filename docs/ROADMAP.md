@@ -1,5 +1,11 @@
 # Roadmap: formalizing Matveev's theorem
 
+> **Status (2026-11-28).** All milestones are done. `matveev` and `matveev_real` are proved from
+> 10 cited results (`Matveev/Cited/`, audited in `docs/blueprint/cited-audit.md`), and Baker's
+> Theorems 2.1 and 3.1 are proved with no `sorry`. This file is the original plan and keeps its
+> dated progress notes; for the current picture see `README.md`, and for a map of `docs/` see
+> `docs/README.md`. The remaining work is proving the cited results.
+
 ## 1. The target
 
 **Matveev's theorem** (E. M. Matveev, *An explicit lower bound for a homogeneous rational
@@ -172,7 +178,7 @@ Each milestone ends with sorry-free Lean code merged on `main`.
   and induction on `n`. Most of these have direct counterparts in Matveev §7–§18; the
   blueprint orders the work so that the shared pieces come first.
 - **M6 — Matveev's refinements.** Close `matveev` and `matveev_real` in `Matveev/Statement.lean`
-  by following Matveev 2000. 🔶 **Plan (2026-11-26):** `docs/blueprint/matveev.md` (phases M6a
+  by following Matveev 2000. 🔶 **Plan (2026-11-26):** `docs/archive/matveev.md` (phases M6a
   contract ⇐ Corollary 2.3, M6b Corollary 2.3 ⇐ Theorem 2.1, M6c Theorem 2.1; list of cited inputs).
   ✅ **M6a done (2026-11-26):** `matveev` and `matveev_real` are proved from Matveev's Corollary 2.3,
   first cited as `matveev_cor23` (its constant (2.6) later verified against the PDF). ✅ **M6b1 done (2026-11-26):** Corollary 2.3 is proved from Theorem 2.2

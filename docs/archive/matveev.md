@@ -1,5 +1,7 @@
 # Blueprint M6: Matveev's theorem
 
+> **Archived (2026-11-28).** A historical planning note, kept for the record. It is superseded by `docs/blueprint/m6c.md` and `docs/blueprint/pdf-transcriptions.md`; see `docs/README.md`.
+
 Goal: close `matveev` and `matveev_real` in `Matveev/Statement.lean` (the contract), following
 E. M. Matveev, *An explicit lower bound for a homogeneous rational linear form in the
 logarithms of algebraic numbers. II*, Izv. Math. 64:6 (2000) 1217–1269 (below: [M]), and the
@@ -173,7 +175,7 @@ then §§8–20. The table below is the earlier overview.
 ## 2. Inputs from other papers (decision needed)
 
 Already decided (2026-11-24): the Wüstholz multiplicity estimate is cited 📌
-(`docs/blueprint/wuestholz.md`). [M] also relies on these external results:
+(`docs/archive/wuestholz.md`). [M] also relies on these external results:
 
 | Input | Where used | Difficulty to prove | Recommendation |
 |---|---|---|---|
