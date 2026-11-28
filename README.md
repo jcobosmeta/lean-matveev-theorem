@@ -118,3 +118,9 @@ a file says the argument is our own. No code was copied from other projects.
   arXiv:2603.24823 (2026). We studied its architecture (see `docs/ROADMAP.md` §4); no code was taken.
 * Built on [Mathlib](https://github.com/leanprover-community/mathlib4), whose height, number field,
   lattice and complex-analysis libraries do much of the work.
+
+## License
+
+Copyright 2026 Javiercobos. Released under the [Apache License 2.0](LICENSE), the same license as
+Mathlib: you may use, modify and redistribute this work, including commercially, provided you
+keep the copyright and license notice and mark the files you changed.
