@@ -102,3 +102,37 @@ the normalizations. Brief reasons follow; details are in `cited-audit.md`.
 2. `matveev_small_relations` for `r = 1` and for `K = ℚ`.
 3. `matveev_lemma131` and `matveev_prop51_index` against Matveev's earlier papers [8] and [5].
 4. The contract, `Matveev/Statement.lean`, against BMS Theorem 9.4.
+
+## 4. The missing case in [M] §3 (checked 2026-11-28)
+
+**What [M] says** (§3, p. 1221, re-read from the paper): if `κ = 1` (`K ⊆ ℝ`), put
+`α'_j = |α_j|` and take the real `ln α'_j`. Then `A'_j = A_j` works and
+`|Λ| ≥ |Λ'| = |b₁ ln α'₁ + ⋯ + bₙ ln α'ₙ|`, "hence we can assume that `α_j > 0` and
+`ln α_j ∈ ℝ`". [M] treats `α_j = −1` (where `ln α'_j = 0`) separately, by dropping that term.
+
+**What is missing.** Theorem 2.1 assumes that the `ln α_j` are linearly independent over `ℤ`.
+The `ln α'_j = ln|α_j|` can be dependent even when the `ln α_j` are not. For example, `α₁ = 2`
+and `α₂ = −2`, with `ln 2` and `ln 2 + iπ`, are independent, but `ln|α₁| = ln|α₂|`. Then
+Theorem 2.1 does not apply to `Λ'`, and the text does not treat this case.
+
+**What it affects.** Only Theorem 2.1 itself, for real `K` with some `α_j < 0`, with its exact
+constant `C(n)`:
+* If `Λ' = 0` while `Λ ≠ 0`, then `Λ ∈ iπℤ ∖ 0`, so `|Λ| ≥ π` and there is nothing to prove.
+* Corollary 2.3 allows dependent logarithms, and its hypothesis (2.4) holds for `|α_j|` whenever
+  it holds for `α_j`. Applying it directly to the positive numbers `|α_j|` gives the bound for
+  `Λ'`, and so for `Λ`, with no gap. (For positive numbers, the §3 reduction is not needed.) So
+  Corollary 2.3 and the BMS form (Theorem 9.4) are unaffected. Theorem 2.2 with negative `α_j`
+  may need the same care as Theorem 2.1, because its hypotheses on the first `r` logarithms do
+  not automatically carry over to `|α_j|`. In the literature the real-case
+  constant `1.4·30^{n+3}n^{4.5}` is usually stated for positive real `α_j` anyway.
+* For Theorem 2.1 itself the case is very likely true. The relations among the `ln|α_j|` come
+  from `∏α_j^{m_j} = ±1` and form a rank-1 lattice, so one elimination step should do it. But
+  this was not carried out with [M]'s exact constant: a crude elimination loses too much for
+  very large `n` (`m6c.md` 7b6).
+
+**What the Lean proof does.** It never needs the case. The real contract assumes `σα_i > 0`.
+The complex contract with a real `σ` reduces to the real one by `α'_i = ±α_i`. The remaining
+mixed case is handled over `ℚ(α, i)` (`m6c.md` 7b6, `Matveev/ReduceField.lean`).
+
+**Is it known?** A web search (2026-11-28) found no erratum and no discussion of it. Experts may
+regard it as routine. This is worth asking about, not announcing as an error.

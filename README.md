@@ -25,8 +25,9 @@ equations like perfect powers in the Fibonacci sequence.
   `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`.
 * Two of the cited results are now proved: Blichfeldt's theorem in counting form and [M] Lemma 16.1
   (16.3). The proof of (16.3) is our own, since [M] gives none.
-* Formalizing exposed a gap in [M] §3 (real logarithms that are dependent although the complex
-  ones are not); the Lean proof avoids it (`docs/blueprint/m6c.md`, step 7b6).
+* Formalizing turned up a missing case in a reduction step of [M] §3, for real fields with
+  negative `α_j`. It does not affect Corollary 2.3 or the BMS form, and the Lean proof avoids it.
+  See [`docs/blueprint/release-review.md`](docs/blueprint/release-review.md) §4.
 * The statements were reviewed against the sources; see
   [`docs/blueprint/release-review.md`](docs/blueprint/release-review.md). Independent review is
   very welcome.
