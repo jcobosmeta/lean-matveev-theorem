@@ -20,8 +20,11 @@ equations like perfect powers in the Fibonacci sequence.
   [`docs/blueprint/cited-audit.md`](docs/blueprint/cited-audit.md). There is no other `sorry`.
   `#print axioms Matveev.matveev` shows `sorryAx` for exactly this reason.
 * **Baker's theorem** (`Matveev.Baker.baker`: `1, log α₁, …, log αₙ` are linearly independent over
-  the algebraic numbers when the logarithms are over `ℚ`) and **Baker's effective Theorem 3.1**
-  (`Matveev.Baker.baker_effective`: `|Λ| > B^{−C}` unless `Λ = 0`) are proved **completely**.
+  the algebraic numbers when the logarithms are over `ℚ`) and a **fixed-field form of Baker's
+  Theorem 3.1** (`Matveev.Baker.baker_effective`: `|Λ| > B^{−C}` unless `Λ = 0`) are proved
+  **completely**. The second is weaker than Baker's Theorem 3.1. `C` exists for each fixed number
+  field and fixed `αᵢ`, but it is not uniform over coefficients of bounded degree, and it is not
+  computed explicitly.
   `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`.
 * Two of the cited results are now proved: Blichfeldt's theorem in counting form and [M] Lemma 16.1
   (16.3). The proof of (16.3) is our own, since [M] gives none.
@@ -41,7 +44,7 @@ Lean checks every proof. What a human reader should check is the *statements*: t
 
 | | |
 |---|---|
-| Main statements (`Matveev/Statement.lean`) | ✅ proved from the 10 cited results (📌 `sorry`, all in `Matveev/Cited/`; listed in `docs/blueprint/cited-audit.md`); the irreducible case of Theorem 2.1 (`matveev_irreducible`, M6c2–M6c7) has no `sorry`; Theorem 2.1 by induction in `Matveev/Thm21.lean`, Theorem 2.2 in `Matveev/Thm22.lean` and `Matveev/Thm22Mid.lean`, Corollary 2.3 in `Matveev/Cor23.lean`, the contract in `Matveev/ContractReduction.lean` |
+| Main statements (`Matveev/Statement.lean`) | ✅ proved from the 10 cited results (📌 `sorry`, all in `Matveev/Cited/`; listed in `docs/blueprint/cited-audit.md`); the irreducible case of Theorem 2.1 (`matveev_irreducible`, M6c2–M6c7) has no `sorry`; [M]'s Theorems 2.1, 2.2 and Corollary 2.3 are proved in the forms the contract needs (slightly weaker than printed: see `docs/blueprint/release-review.md` §5): Theorem 2.1 by induction in `Matveev/Thm21.lean`, Theorem 2.2 in `Matveev/Thm22.lean` and `Matveev/Thm22Mid.lean`, Corollary 2.3 in `Matveev/Cor23.lean`, the contract in `Matveev/ContractReduction.lean` |
 | Liouville inequality, trivial lower bound (`Matveev/Liouville.lean`) | ✅ proved |
 | Height of polynomial values, Liouville for them (`Matveev/PolynomialHeight.lean`) | ✅ proved |
 | Size bounds `\|σ x\| ≤ H(x)`, `house x ≤ H(x)` (`Matveev/Size.lean`) | ✅ proved |
@@ -76,7 +79,7 @@ Lean checks every proof. What a human reader should check is the *statements*: t
 | Baker Ch. 3 (M5b), C11b: the parameters `m = 4D+5`, `J = a(m−1)`, `Y_c = (L+1)^{N+1}(L+2)` satisfy the numerical conditions of Lemma 7 and of the integer relation for all large `a` (`Matveev/Baker/Params.lean`, `params_ok`) | ✅ proved |
 | Baker Ch. 3 (M5b), C11c: the main step: if `\|Λ'\| ≤ B^{−C₁}` for `Λ' = σβ₀ + Σ σβ_r ℓ_r − ℓₙ` with sized `β`'s, the logarithms satisfy an integer relation with bounded coefficients (`Matveev/Baker/MainStep.lean`, `main_step`) | ✅ proved |
 | Baker Ch. 3 (M5b), C11d: normalization (divide by a nonzero coefficient), Liouville for sized numbers, and elimination of one logarithm via an integer relation (`Matveev/Baker/Elimination.lean`) | ✅ proved |
-| **Baker's Theorem 3.1 (M5b)**: `Λ = σβ₀ + Σ σβᵢ ℓᵢ` is `0` or `\|Λ\| > B^{−C}` for coefficients with a common denominator `δ ≤ B` and houses `≤ B` (`Matveev/Baker/Theorem31.lean`, `Matveev.Baker.baker_effective`) | ✅ proved (standard axioms only) |
+| **Baker's Theorem 3.1 (M5b), fixed-field form**: `Λ = σβ₀ + Σ σβᵢ ℓᵢ` is `0` or `\|Λ\| > B^{−C}` for coefficients in a fixed number field `K` with a common denominator `δ ≤ B` and houses `≤ B`; `C` exists for each `K, α, ℓ` (not uniform over coefficients of bounded degree, not explicit) (`Matveev/Baker/Theorem31.lean`, `Matveev.Baker.baker_effective`) | ✅ proved (standard axioms only) |
 
 See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the proof strategy, milestones, and what Mathlib
 already provides, and [`docs/README.md`](docs/README.md) for a map of all the notes.

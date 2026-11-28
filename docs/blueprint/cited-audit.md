@@ -1,7 +1,10 @@
 # Audit of the cited results (2026-11-28)
 
-After M6c7, the only `sorry`s in the repository are the 14 cited 📌 theorems in `Matveev/Cited/`.
-All 14 are used on the path to `Matveev/Statement.lean`. A false cited statement would make the
+> **Now 10.** Four of the 14 below have since been proved (rows 1, 2, 3, 5). The independent
+> review of 2026-11-28 (`release-review.md` §5) also closed the open notes on row 13.
+
+After M6c7, the only `sorry`s in the repository were the 14 cited 📌 theorems in `Matveev/Cited/`.
+All 14 were used on the path to `Matveev/Statement.lean`. A false cited statement would make the
 proof vacuous, so each Lean statement was read against its source and checked for edge cases
 where the Lean form could say more than the source (empty index sets, `0⁻¹ = 0`, `finprod`
 conventions, real versus rational exponents).

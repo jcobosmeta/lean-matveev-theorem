@@ -71,10 +71,14 @@ documented ways.
 
 * `baker` is Baker, *TNT*, Theorem 2.1: `α_i` algebraic, `exp ℓ_i = α_i`, the `ℓ_i` linearly
   independent over `ℚ`, and `β₀ + Σβ_iℓ_i = 0` with algebraic `β` imply that all `β = 0`. ✅
-* `baker_effective` is *TNT* Theorem 3.1 in a fixed number field `K`. The size of the `β` is
-  measured by a common denominator `δ ≤ B` and houses `|δβ| ≤ B` instead of heights. This is
-  equivalent up to changing `C`, since height ≤ `log B` gives `δ, house ≤ B^{O(D)}` and
-  conversely. `C` depends only on `K, σ, α, ℓ`. ✅
+* `baker_effective` is a **weaker, fixed-field form** of *TNT* Theorem 3.1. ⚠ Corrected after
+  the independent review (§5). The size convention (common denominator `δ ≤ B`, houses
+  `|δβ| ≤ B`, instead of heights) changes `C` only by a factor. But the Lean `C` exists for each
+  fixed `K, σ, α, ℓ`. Baker's `C` is uniform over all `β` of degree at most `d` (and all `α` of
+  bounded degree and height), and it is effectively computable. The Lean statement gives
+  neither. For example, `β = √p` for all primes `p` needs a different field, and so possibly a
+  different `C`, for each `p`. An honest name is "a fixed-field lower bound of the shape
+  `B^{−C}`".
 
 ### The 10 cited results
 
@@ -136,3 +140,44 @@ mixed case is handled over `ℚ(α, i)` (`m6c.md` 7b6, `Matveev/ReduceField.lean
 
 **Is it known?** A web search (2026-11-28) found no erratum and no discussion of it. Experts may
 regard it as routine. This is worth asking about, not announcing as an error.
+
+## 5. Independent review (2026-11-28)
+
+A different AI model reviewed the statements at commit `4fd1ff0` (report received 2026-11-28).
+Each of its claims was checked against the code before being recorded here.
+
+**It agrees on the main points.** `matveev` matches BMS Theorem 9.4. Mathlib's height
+normalization is `D·h`. None of the ten cited results is false or stronger than its source. It
+checked the encoding details of Prop. 19.2 independently: the falling factorial for `∂₀`, the
+multipliers `b_{j₀}k_j − b_jk_{j₀}`, `μ_{j₀} = 0`, the Kronecker shift at `ν = n`, and the
+indices in (19.7) and (19.8). It also identified `fracMult` with [M]'s `𝓜ₙ`.
+
+**It corrected one claim of ours.** `baker_effective` is a fixed-field, non-explicit form of
+Baker's Theorem 3.1, not Theorem 3.1 itself (§3 and the README are now corrected).
+
+**It closed the two [verify] notes on `matveev_small_relations`.**
+* *Rank 1.* Let `λ` generate the `ℤ`-span of the `ℓ_j`, so `ℓ_j = t_jλ` with `gcd(t_j) = 1`.
+  With the norm `|t|·H(λ)`, `H(λ) = max(Dh(e^λ), |λ|)`, each `t_j` has norm
+  `H(ℓ_j) ≤ A_j`, since `h(x^t) = |t|h(x)`. In (4.1), `B(‖·‖, 1)/Vol₁ M = 1/H(λ)`, and
+  `1/H(λ) ≤ 1.5D ln(eD)` by (5.3). So the product is at most `1.5√n D ln(eD) Ω`, which is
+  below `4√n(nR)^{1/2}Ω`. (We re-derived this step by step.)
+* *`D = 1`.* Lemma 5.3 gives `B(‖·‖, r) ≤ 3^{r/2}` and (5.6) gives `Vol_r M ≥ P₁⋯P_r`. With
+  `binom(n, r) ≤ n^r/r!`, the factor is `u_r = 3^{r/2}/(√(r!)P₁⋯P_r) ≤ 4` (`u₁, u₂ < 4`, and
+  `u_{r+1}/u_r < 1` for `r ≥ 2`), so the bound is at most `4n^{r/2}Ω`.
+
+**It noted scope differences in the intermediate theorems.** These do not affect the contract,
+but the names should not suggest more than the code proves:
+* `matveev_thm21`, `matveev_thm22` and `matveev_cor23` assume real logarithms when
+  `chi σ = 1` (`hreal`; see §4).
+* `matveev_thm22` puts the `0.16` floor on every `A_j`. [M] exempts the independent block.
+* `matveev_cor23` uses `B ≥ max|b_j|` rather than [M]'s weighted `B`, and only the first branch
+  of [M]'s `C₁ = min{…, 2^{6n+20}}`. Both choices make the statement weaker.
+
+So these are [M]'s Theorems 2.1 and 2.2 and Corollary 2.3 *in the forms the contract needs*.
+
+**It suggested an addition.** The real contract assumes `σα_i > 0`, but the sharp real constant
+also holds for any nonzero real `σα_i`. If `y = ∏σ(α_i)^{b_i} < 0`, then `|y − 1| > 1`.
+Otherwise replace `α_i` by `±α_i > 0`, which changes neither `y` nor the heights, and
+`|log|σα_i|| ≤ |Log σα_i|`. `ContractReduction.lean` already does this when it derives the
+complex contract for a real `σ`. A public corollary for signed real inputs would be a small
+addition.
