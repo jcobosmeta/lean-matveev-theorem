@@ -4,7 +4,10 @@ message: >-
   Matveev's paper, on which it is based.
 title: "Matveev's theorem in Lean 4: a formalization of Matveev's lower bound for linear forms in logarithms"
 type: software
+# Authors in alphabetical order of family name; see CONTRIBUTING.md.
 authors:
+  - family-names: Cobos
+    given-names: Javier
   - name: "The lean-matveev-theorem contributors"
 repository-code: "https://github.com/jcobosmeta/lean-matveev-theorem"
 license: Apache-2.0

@@ -30,5 +30,10 @@ lake build
 
 CI runs the same build on every push to `main` and on every pull request.
 
+## Credit
+
+Contributors who want to be named are added to the authors in [`CITATION.cff`](CITATION.cff),
+in alphabetical order of family name, so nobody is listed above anyone else. Say so in your PR.
+
 By contributing you agree that your contribution is licensed under the
 [Apache License 2.0](LICENSE).
