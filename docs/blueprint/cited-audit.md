@@ -59,3 +59,47 @@ Assessed after that (2026-11-28), with Mathlib v4.36:
 * `matveev_lemma81`: the constant `1.03883` is a Rosser–Schoenfeld bound for `ψ(x)`, which needs
   explicit analytic number theory. `matveev1_lemma51`: needs Brunn–Minkowski. The Matveev-specific results (5.1), (5.3), (21.5), Lemma 13.1, Lemma 14.1
 and Prop. 19.2 are deep and stay cited.
+
+## Order of attack for the 10 remaining citations (2026-11-28)
+
+From easiest to hardest. The estimates are rough. Each entry names the Mathlib v4.36 support
+it would build on.
+
+1. **`kummer_sqrt_indep`**: medium, about 1–2 sessions. Take `E = f(K)(β_c : c ∈ S)`. It is
+   Galois over `f(K)`: the splitting field of `∏(X² − a_c)`, in characteristic 0. Each `β_c` is
+   an eigenvector, `gβ_c = χ_c(g)β_c` with `χ_c(g) = ±1`. `hdist` plus `IsGalois` (the fixed field
+   is the base) makes the `χ_c` distinct. Apply each `g` to the relation, then use Artin's
+   independence of characters (`linearIndependent_monoidHom`, in
+   `LinearAlgebra/LinearIndependent/Basic.lean`). Everything needed is in Mathlib.
+2. **`interp_bound`**: medium–large, about 2–4 sessions. Mathlib has no residue theorem. The
+   route is to build one for finitely many poles of finite order inside a circle (principal
+   parts, `circleIntegral.integral_sub_zpow_*`, removable singularities), or to use the Hermite
+   interpolant of `ApproxSchwarz.lean` with `ExactInterp.lean`. A residue theorem would be worth
+   upstreaming to Mathlib in its own right.
+3. **`matveev_lemma81`, in two steps.** (a) *Algebra*, medium: `d = lcm(1..H)^{m₀}` clears all the
+   Hasse derivatives of `Δ(z, l, H)` at integers. (b) *Analysis*, large: `log lcm(1..H) = ψ(H) ≤
+   1.03883 H` (Rosser–Schoenfeld). Mathlib only has `θ(x) ≤ log 4 · x`
+   (`NumberTheory/Chebyshev.lean`). The proof cannot use a weaker constant: (15.4) needs
+   `c · 0.96 ≤ 1`, that is `c ≤ 1.0417`, and elementary bounds give at least `log 3 ≈ 1.099`. Doing
+   (a) alone would already shrink the citation to one famous, well-checked inequality.
+4. **`matveev1_lemma51`**: large. It needs Brunn–Minkowski (not in Mathlib) or a direct argument.
+   The sections of a box by a linear map to `ℝ` or `ℂ` have symmetric quasi-concave volume, and the
+   1-dimensional case (`χ = 1`) is a unimodality fact about convolutions of uniform densities. The
+   case `χ = 2` is harder.
+5. **`masser_discr`**: large. Discriminant against heights for several generators. For one
+   generator it is `|disc| ≤ D^D M(α)^{2D−2}`. The general case is Masser's argument.
+6. **`matveev_lemma131`** (Siegel lemma with weights): large. A Bombieri–Vaaler-type statement
+   over all places, with the discriminant factor. Mathlib's house version of Siegel's lemma does
+   not give this normalization.
+7. **`matveev_53`** ([M] Prop. 5.2): very large. An explicit Dobrowolski-type lower bound for
+   heights.
+8. **`matveev_small_relations`** ([M] (21.5)): very large. Lemma 4.3 (Minkowski's second
+   theorem, Mahler's basis lemma) plus the volume bounds of Lemma 5.3, which themselves use
+   Prop. 5.2.
+9. **`matveev_prop51_index`** ([M] (5.1) = Matveev 1999): very large. Successive minima of the
+   extended logarithmic height.
+10. **`matveev_prop192`** (the zero estimate): the largest. Wüstholz's multiplicity estimate on
+    `𝔾ₐ × 𝔾ₘⁿ` plus [M] §19.
+
+Steps 1–3(a) are within reach and give reusable Mathlib material. From step 4 on, each item is
+a project of its own, and items 7–10 are research-level formalizations.
