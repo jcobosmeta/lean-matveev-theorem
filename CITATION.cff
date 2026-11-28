@@ -6,7 +6,7 @@ title: "Matveev's theorem in Lean 4: a formalization of Matveev's lower bound fo
 type: software
 # Authors in alphabetical order of family name; see CONTRIBUTING.md.
 authors:
-  - family-names: Cobos
+  - family-names: "Cobos del Álamo"
     given-names: Javier
   - name: "The lean-matveev-theorem contributors"
 repository-code: "https://github.com/jcobosmeta/lean-matveev-theorem"
