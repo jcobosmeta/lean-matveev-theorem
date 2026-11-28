@@ -121,6 +121,6 @@ a file says the argument is our own. No code was copied from other projects.
 
 ## License
 
-Copyright 2026 Javiercobos. Released under the [Apache License 2.0](LICENSE), the same license as
+Released under the [Apache License 2.0](LICENSE), the same license as
 Mathlib: you may use, modify and redistribute this work, including commercially, provided you
 keep the copyright and license notice and mark the files you changed.
