@@ -57,6 +57,7 @@ import Matveev.Schwarz
 import Matveev.Siegel
 import Matveev.Size
 import Matveev.Statement
+import Matveev.StatementSigned
 import Matveev.MatveevConstants
 import Matveev.Cor23Numerics
 import Matveev.Cor23

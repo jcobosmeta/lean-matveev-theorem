@@ -179,5 +179,5 @@ So these are [M]'s Theorems 2.1 and 2.2 and Corollary 2.3 *in the forms the cont
 also holds for any nonzero real `σα_i`. If `y = ∏σ(α_i)^{b_i} < 0`, then `|y − 1| > 1`.
 Otherwise replace `α_i` by `±α_i > 0`, which changes neither `y` nor the heights, and
 `|log|σα_i|| ≤ |Log σα_i|`. `ContractReduction.lean` already does this when it derives the
-complex contract for a real `σ`. A public corollary for signed real inputs would be a small
-addition.
+complex contract for a real `σ`. ✅ Added as `Matveev.matveev_real_signed`
+(`Matveev/StatementSigned.lean`, 2026-11-28). Its axioms are the same as those of `matveev_real`.

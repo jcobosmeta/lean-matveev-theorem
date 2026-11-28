@@ -14,7 +14,8 @@ equations like perfect powers in the Fibonacci sequence.
 ## At a glance
 
 * **Matveev's theorem** (`Matveev.matveev`, `Matveev.matveev_real` in
-  [`Matveev/Statement.lean`](Matveev/Statement.lean)) is proved **conditionally on 10 cited
+  [`Matveev/Statement.lean`](Matveev/Statement.lean), and `Matveev.matveev_real_signed` for real
+  inputs of either sign in [`Matveev/StatementSigned.lean`](Matveev/StatementSigned.lean)) is proved **conditionally on 10 cited
   results** from the literature. They are stated as `sorry`-ed theorems in
   [`Matveev/Cited/`](Matveev/Cited/), each with its source and transcription notes, and listed in
   [`docs/blueprint/cited-audit.md`](docs/blueprint/cited-audit.md). There is no other `sorry`.

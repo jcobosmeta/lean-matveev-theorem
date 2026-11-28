@@ -32,8 +32,9 @@ principal branch. Differences from BMS, all making our statements consequences o
 * We allow any `B ≥ max |bⱼ|`. The bound only gets weaker as `B` grows, and `max |bⱼ| ≥ 1`
   because `Λ ≠ 0`.
 * In the real case we also assume `σ αⱼ > 0`. BMS's proof uses `b₀ = 0` (no `log(−1)` term)
-  "if L is real", which is clean exactly for positive `αⱼ`. Generalizing to negative `αⱼ`
-  is possible later, but is not part of the contract.
+  "if L is real", which is clean exactly for positive `αⱼ`. The signed version, for any nonzero
+  real `σ αⱼ`, is `matveev_real_signed` (`Matveev/StatementSigned.lean`); it is not part of the
+  contract.
 
 BMS deduce both forms from Matveev's Corollary 2.3 (the additive form), which was checked
 against the English text of Matveev's paper (Izv. Math. 64:6 (2000)) on 2026-11-24; see
