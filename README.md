@@ -120,6 +120,17 @@ a file says the argument is our own. No code was copied from other projects.
 * Built on [Mathlib](https://github.com/leanprover-community/mathlib4), whose height, number field,
   lattice and complex-analysis libraries do much of the work.
 
+## Citing
+
+See [CITATION.cff](CITATION.cff) (GitHub's "Cite this repository" button). Please also cite
+Matveev's paper and the original authors of the cited results.
+
+## Contact and contributing
+
+Found a mistake in a statement, or prior work we missed? Please
+[open an issue](https://github.com/jcobosmeta/lean-matveev-theorem/issues). PRs that prove the
+cited results are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License
 
 Released under the [Apache License 2.0](LICENSE), the same license as
