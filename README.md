@@ -11,11 +11,36 @@ in logarithms of algebraic numbers** (E. M. Matveev, *Izv. Math.* 64 (2000)):
 This is the workhorse of effective Diophantine analysis (Baker's method), used to solve
 equations like perfect powers in the Fibonacci sequence.
 
+## At a glance
+
+* **Matveev's theorem** (`Matveev.matveev`, `Matveev.matveev_real` in
+  [`Matveev/Statement.lean`](Matveev/Statement.lean)) is proved **conditionally on 10 cited
+  results** from the literature. They are stated as `sorry`-ed theorems in
+  [`Matveev/Cited/`](Matveev/Cited/), each with its source and transcription notes, and listed in
+  [`docs/blueprint/cited-audit.md`](docs/blueprint/cited-audit.md). There is no other `sorry`.
+  `#print axioms Matveev.matveev` shows `sorryAx` for exactly this reason.
+* **Baker's theorem** (`Matveev.Baker.baker`: `1, log α₁, …, log αₙ` are linearly independent over
+  the algebraic numbers when the logarithms are over `ℚ`) and **Baker's effective Theorem 3.1**
+  (`Matveev.Baker.baker_effective`: `|Λ| > B^{−C}` unless `Λ = 0`) are proved **completely**.
+  `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`.
+* Two of the cited results are now proved: Blichfeldt's theorem in counting form and [M] Lemma 16.1
+  (16.3). The proof of (16.3) is our own, since [M] gives none.
+* Formalizing exposed a gap in [M] §3 (real logarithms that are dependent although the complex
+  ones are not); the Lean proof avoids it (`docs/blueprint/m6c.md`, step 7b6).
+* The statements were reviewed against the sources; see
+  [`docs/blueprint/release-review.md`](docs/blueprint/release-review.md). Independent review is
+  very welcome.
+
+**How this was made.** The Lean code and the notes in `docs/` were written by an AI model
+(Anthropic's Claude) working under the direction of the repository owner, session by session.
+Lean checks every proof. What a human reader should check is the *statements*: the contract in
+`Matveev/Statement.lean` and the 10 cited results in `Matveev/Cited/`.
+
 ## Status
 
 | | |
 |---|---|
-| Main statements (`Matveev/Statement.lean`) | ✅ proved from the planned irreducible case of Theorem 2.1 (`matveev_irreducible`, `sorry`, M6c2–M6c7) and cited results (📌 `sorry`, all in `Matveev/Cited/`; listed in `docs/blueprint/m6c.md`); Theorem 2.1 by induction in `Matveev/Thm21.lean`, Theorem 2.2 in `Matveev/Thm22.lean` and `Matveev/Thm22Mid.lean`, Corollary 2.3 in `Matveev/Cor23.lean`, the contract in `Matveev/ContractReduction.lean` |
+| Main statements (`Matveev/Statement.lean`) | ✅ proved from the 10 cited results (📌 `sorry`, all in `Matveev/Cited/`; listed in `docs/blueprint/cited-audit.md`); the irreducible case of Theorem 2.1 (`matveev_irreducible`, M6c2–M6c7) has no `sorry`; Theorem 2.1 by induction in `Matveev/Thm21.lean`, Theorem 2.2 in `Matveev/Thm22.lean` and `Matveev/Thm22Mid.lean`, Corollary 2.3 in `Matveev/Cor23.lean`, the contract in `Matveev/ContractReduction.lean` |
 | Liouville inequality, trivial lower bound (`Matveev/Liouville.lean`) | ✅ proved |
 | Height of polynomial values, Liouville for them (`Matveev/PolynomialHeight.lean`) | ✅ proved |
 | Size bounds `\|σ x\| ≤ H(x)`, `house x ≤ H(x)` (`Matveev/Size.lean`) | ✅ proved |
@@ -69,3 +94,27 @@ Count remaining sorries:
 ```sh
 grep -rn "sorry" Matveev/
 ```
+
+## Sources and credits
+
+The mathematics is from the literature below. The Lean proofs follow these sources, except where
+a file says the argument is our own. No code was copied from other projects.
+
+* E. M. Matveev, *An explicit lower bound for a homogeneous rational linear form in the logarithms
+  of algebraic numbers. II*, Izv. Math. **64**:6 (2000), 1217–1269 ([M]), and part I, Izv. Math.
+  **62** (1998), 723–772.
+* Y. Bugeaud, M. Mignotte, S. Siksek, *Classical and modular approaches to exponential Diophantine
+  equations I*, Ann. of Math. **163** (2006), Theorem 9.4: the multiplicative form used in
+  `Matveev/Statement.lean`.
+* A. Baker, *Transcendental Number Theory*, Cambridge University Press (1975), Chapters 2–3.
+* G. Wüstholz, *A new approach to Baker's theorem on linear forms in logarithms III* (1988): the
+  zero estimate behind [M] Prop. 19.2.
+* The cited results in `Matveev/Cited/` name their own sources: Masser (via [M] Lemma 14.1),
+  Matveev's earlier papers, Rosser–Schoenfeld (the constant in [M] (8.2)), Cassels and Blichfeldt,
+  Lang's *Algebra* (Kummer theory).
+* H. Robbins, *A remark on Stirling's formula*, Amer. Math. Monthly **62** (1955): the bound used
+  in `Matveev/SmallCircleIneq.lean`.
+* Related work: E. Karatarakis and F. Wiedijk, *A formalization of the Gelfond–Schneider theorem*,
+  arXiv:2603.24823 (2026). We studied its architecture (see `docs/ROADMAP.md` §4); no code was taken.
+* Built on [Mathlib](https://github.com/leanprover-community/mathlib4), whose height, number field,
+  lattice and complex-analysis libraries do much of the work.
