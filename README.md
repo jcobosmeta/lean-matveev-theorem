@@ -15,13 +15,11 @@ equations like perfect powers in the Fibonacci sequence.
 
 * **Matveev's theorem** (`Matveev.matveev`, `Matveev.matveev_real` in
   [`Matveev/Statement.lean`](Matveev/Statement.lean), and `Matveev.matveev_real_signed` for real
-  inputs of either sign in [`Matveev/StatementSigned.lean`](Matveev/StatementSigned.lean)) is proved **conditionally on 5 cited
+  inputs of either sign in [`Matveev/StatementSigned.lean`](Matveev/StatementSigned.lean)) is proved **conditionally on 4 cited
   results** from the literature. They are stated as `sorry`-ed theorems in
   [`Matveev/Cited/`](Matveev/Cited/), each with its source and transcription notes, and listed in
   [`docs/blueprint/cited-audit.md`](docs/blueprint/cited-audit.md). There is no other `sorry`.
-  `#print axioms Matveev.matveev` shows `sorryAx` for exactly this reason. The five are:
-  * `matveev_lemma131`: a Siegel lemma with weights (a plan is in
-    [`siegel-131.md`](docs/blueprint/siegel-131.md));
+  `#print axioms Matveev.matveev` shows `sorryAx` for exactly this reason. The four are:
   * `matveev_53`: an explicit lower bound for the height of one algebraic number;
   * `matveev_small_relations`: small integer relations among dependent logarithms;
   * `matveev_prop51_index`: a lower bound for a product of heights of independent logarithms;
@@ -33,13 +31,14 @@ equations like perfect powers in the Fibonacci sequence.
   field and fixed `αᵢ`, but it is not uniform over coefficients of bounded degree, and it is not
   computed explicitly.
   `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`.
-* Nine formerly cited results are now proved: the two height base changes, Blichfeldt's theorem in
+* Ten formerly cited results are now proved: the two height base changes, Blichfeldt's theorem in
   counting form, [M] Lemma 16.1 (16.3) (our own proof, since [M] gives none), the independence
   of square roots in distinct classes (Kummer theory), the interpolation bound from (16.1), by a
   residue theorem for an entire function over a product of linear factors, [M] Lemma 8.1 (8.2),
   the volume bound of [M] §10 ([1] Lemma 5.1; by integrating out one coordinate of the box at
-  a time, without Brunn–Minkowski), and the discriminant bound [M] Lemma 14.1 (Masser; our own
-  proof, since [M] gives none). The proof of Lemma 8.1 includes a proof of the Rosser–Schoenfeld bound `ψ(n) ≤ 1.03883 n` by kernel
+  a time, without Brunn–Minkowski), the discriminant bound [M] Lemma 14.1 (Masser; our own
+  proof, since [M] gives none), and the Siegel lemma with weights [M] Lemma 13.1 (of Bombieri–Vaaler
+  type; our own proof, from Minkowski's theorem on linear forms). The proof of Lemma 8.1 includes a proof of the Rosser–Schoenfeld bound `ψ(n) ≤ 1.03883 n` by kernel
   computation, with weights from teorth/IEANTN, where the bound was already proved.
 * Formalizing turned up a missing case in a reduction step of [M] §3, for real fields with
   negative `α_j`. It does not affect Corollary 2.3 or the BMS form, and the Lean proof avoids it.
@@ -53,13 +52,13 @@ equations like perfect powers in the Fibonacci sequence.
 **How this was made.** The Lean code and the notes in `docs/` were written by an AI model
 (Anthropic's Claude) working under the direction of the repository owner, session by session.
 Lean checks every proof. What a human reader should check is the *statements*: the contract in
-`Matveev/Statement.lean` and the 5 cited results in `Matveev/Cited/`.
+`Matveev/Statement.lean` and the 4 cited results in `Matveev/Cited/`.
 
 ## Status
 
 | | |
 |---|---|
-| Main statements (`Matveev/Statement.lean`) | ✅ proved from the 5 cited results (📌 `sorry`, all in `Matveev/Cited/`; listed in `docs/blueprint/cited-audit.md`); the irreducible case of Theorem 2.1 (`matveev_irreducible`, M6c2–M6c7) has no `sorry`; [M]'s Theorems 2.1, 2.2 and Corollary 2.3 are proved in the forms the contract needs (slightly weaker than printed: see `docs/blueprint/release-review.md` §5): Theorem 2.1 by induction in `Matveev/Thm21.lean`, Theorem 2.2 in `Matveev/Thm22.lean` and `Matveev/Thm22Mid.lean`, Corollary 2.3 in `Matveev/Cor23.lean`, the contract in `Matveev/ContractReduction.lean` |
+| Main statements (`Matveev/Statement.lean`) | ✅ proved from the 4 cited results (📌 `sorry`, all in `Matveev/Cited/`; listed in `docs/blueprint/cited-audit.md`); the irreducible case of Theorem 2.1 (`matveev_irreducible`, M6c2–M6c7) has no `sorry`; [M]'s Theorems 2.1, 2.2 and Corollary 2.3 are proved in the forms the contract needs (slightly weaker than printed: see `docs/blueprint/release-review.md` §5): Theorem 2.1 by induction in `Matveev/Thm21.lean`, Theorem 2.2 in `Matveev/Thm22.lean` and `Matveev/Thm22Mid.lean`, Corollary 2.3 in `Matveev/Cor23.lean`, the contract in `Matveev/ContractReduction.lean` |
 | Liouville inequality, trivial lower bound (`Matveev/Liouville.lean`) | ✅ proved |
 | Height of polynomial values, Liouville for them (`Matveev/PolynomialHeight.lean`) | ✅ proved |
 | Size bounds `\|σ x\| ≤ H(x)`, `house x ≤ H(x)` (`Matveev/Size.lean`) | ✅ proved |
@@ -139,6 +138,8 @@ copied from other projects.
 * The weights in `Matveev/RS12Weights.lean` (for the Rosser–Schoenfeld bound) are taken from
   [teorth/IEANTN](https://github.com/teorth/IEANTN) (Akula and PNT+ contributors, Apache-2.0); the file
   has the notice. The strategy of that proof is theirs too (`docs/blueprint/rosser-schoenfeld.md`).
+* E. Bombieri, J. Vaaler, *On Siegel's lemma*, Invent. Math. **73** (1983): the type of result that
+  [M] Lemma 13.1 is. Our proof (`docs/blueprint/siegel-131.md`) was written without consulting it.
 * H. Robbins, *A remark on Stirling's formula*, Amer. Math. Monthly **62** (1955): the bound used
   in `Matveev/SmallCircleIneq.lean`.
 * Related work: M. Karatarakis and F. Wiedijk, *A formalization of the Gelfond–Schneider theorem*,

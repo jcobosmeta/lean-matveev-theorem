@@ -3,7 +3,7 @@
 Done before making the repository public. It has three parts: does the repository contain
 material owned by others, is everything we used credited, and do the Lean statements say what the
 human-language sources say? It complements `cited-audit.md`, which covers the 10 cited results
-one by one. This review read them again independently and reached the same verdicts. Five of those ten have
+one by one. This review read them again independently and reached the same verdicts. Six of those ten have
 been proved since (§5), so the number 10 below is historical. Since 2026-11-30 `MatveevAudit.lean`
 checks the `sorry`s and the axioms on every build.
 
@@ -47,7 +47,8 @@ independent reader (a human, or a different model) should repeat part 3 in parti
 * Every cited `sorry` names its source in its docstring (`Matveev/Cited/*.lean`).
 * Proofs that are our own, rather than from a source, are marked as such: (16.3)
   (`small-circle.md`), since 2026-11-30 the volume bound of §10 (`SectionVolume.lean`, a case of
-  Anderson's inequality) and Lemma 14.1 (`DiscHeight.lean`; no novelty claimed), and the way around the §3 gap (`m6c.md` 7b6). Lemma 7 of Baker's Chapter 2
+  Anderson's inequality), Lemma 14.1 (`DiscHeight.lean`) and Lemma 13.1 (`siegel-131.md`), for which
+  no novelty is claimed, and the way around the §3 gap (`m6c.md` 7b6). Lemma 7 of Baker's Chapter 2
   is replaced by coefficient extraction (`Matveev/Baker/Extraction.lean`).
 * The README says that the code was written by an AI model under the owner's direction.
 
@@ -169,8 +170,8 @@ its comparisons of the cited results with the published papers, including Prop. 
 we do not have. Those rest on the reviewer.
 
 *Update 2026-11-30:* `kummer_sqrt_indep` and `interp_bound` are proved, and `matveev_lemma81` is
-proved, including the Rosser–Schoenfeld bound it needs. Later the same day `matveev1_lemma51` and
-`masser_discr` were proved too. So 5 cited results remain.
+proved, including the Rosser–Schoenfeld bound it needs. Later the same day `matveev1_lemma51`,
+`masser_discr` and `matveev_lemma131` were proved too. So 4 cited results remain.
 
 **It agrees on the main points.** `matveev` matches BMS Theorem 9.4. Mathlib's height
 normalization is `D·h`. None of the ten cited results is false or stronger than its source. It

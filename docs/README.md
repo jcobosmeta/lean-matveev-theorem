@@ -11,7 +11,7 @@ their own.
 | File | Contents |
 |---|---|
 | [`blueprint/release-review.md`](blueprint/release-review.md) | Pre-release review: third-party content, credit, whether the statements match the sources, the §3 missing case in [M] |
-| [`blueprint/cited-audit.md`](blueprint/cited-audit.md) | The cited results one by one (5 of the original 14 remain): source, why each is believed true, what proving it would take |
+| [`blueprint/cited-audit.md`](blueprint/cited-audit.md) | The cited results one by one (4 of the original 14 remain): source, why each is believed true, what proving it would take |
 | [`blueprint/pdf-transcriptions.md`](blueprint/pdf-transcriptions.md) | The formulas of Matveev 2000 (§§1–21), transcribed from the page images, for checking Lean statements against the paper |
 
 ## Proof notes: how individual parts are proved
@@ -22,7 +22,7 @@ their own.
 | [`blueprint/baker-ch3.md`](blueprint/baker-ch3.md) | A fixed-field form of Baker's Theorem 3.1 (Ch. 3): `Matveev.Baker.baker_effective` |
 | [`blueprint/small-circle.md`](blueprint/small-circle.md) | Our proof of [M] Lemma 16.1 (16.3), which [M] states without proof |
 | [`blueprint/rosser-schoenfeld.md`](blueprint/rosser-schoenfeld.md) | How the Rosser–Schoenfeld bound `ψ(n) ≤ 1.03883 n` is proved, what came from others, what failed |
-| [`blueprint/siegel-131.md`](blueprint/siegel-131.md) | Plan (not formalized) for the Siegel lemma, [M] Lemma 13.1 |
+| [`blueprint/siegel-131.md`](blueprint/siegel-131.md) | Our proof of the Siegel lemma with weights, [M] Lemma 13.1 |
 | [`blueprint/height-base-change.md`](blueprint/height-base-change.md) | Heights and weighted lengths under field extension |
 
 ## Working log

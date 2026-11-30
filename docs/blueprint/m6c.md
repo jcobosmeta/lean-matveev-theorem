@@ -762,7 +762,7 @@ contradiction with `¬Reducible`. Steps:
 | Lemma 8.1 (`d₀(m₀) ≤ e^{1.03883 H m₀}`) | [13] | §15 |
 | [1] Lemma 5.1 (volume of `W₀`; ✅ proved 2026-11-30, `SectionVolume.lean`) | [1] Matveev 1998 (Brunn–Minkowski) | §10 |
 | Blichfeldt, counting form (`blichfeldt_count`) | [7] Cassels Ch. 3 Thm 1 (✅ proved 2026-11-28) | §10 |
-| Lemma 13.1 (Siegel's lemma) | [8] Matveev 1993, Thm 3 | §15 (`matveev_lemma131`) |
+| Lemma 13.1 (Siegel's lemma; ✅ proved 2026-11-30, `SiegelWeighted.lean`) | [8] Matveev 1993, Thm 3 | §15 (`matveev_lemma131`) |
 | Lemma 14.1 (discriminant; ✅ proved 2026-11-30, `DiscHeight.lean`) | [1] Lemma 6.2 / Masser | §14 (`masser_discr`) |
 | ✅ now proved (`KummerProof.lean`): square roots in distinct classes are independent (`kummer_sqrt_indep`) | [15] Lemma 3 / Lang, *Algebra* VI §8 | §18 (Lemma 18.1) |
 | (16.1) interpolation bound (`interp_bound`, ✅ proved 2026-11-30, `InterpFormula.lean`), (16.3) (`lemma161_small_circle`, ✅ proved 2026-11-28) | classical residue formula; [1] Lemma 9.1 | §§17–18 |

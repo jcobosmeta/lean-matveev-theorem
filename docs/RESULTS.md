@@ -27,6 +27,7 @@ Heights are Mathlib's `Height.logHeight₁`, that is `D·h`, and `Height.mulHeig
 | `wLen_ringHom` | The same for weighted Euclidean lengths of vectors | `Matveev/Cited/HeightBaseChange.lean` |
 | `logHeight₁_aeval_le` | Height of a polynomial value: `D h(P(x)) ≤ D log L(P) + Σ deg_i(P) D h(x_i)`, `P` over `ℤ` in several variables | `Matveev/PolynomialHeight.lean` |
 | `kummer_sqrt_indep` | **Square roots in distinct classes** of `K^×/K^{×2}` are linearly independent over `K` (characteristic `0`) | `Matveev/Cited/Kummer.lean` |
+| `matveev_lemma131`, `SiegelBV.siegel_indep` | **Siegel lemma of Bombieri–Vaaler type** over a number field, with weights and the discriminant: `‖p‖ ≤ √J \|Δ_K\|^{1/(2D)} (∏ q_j^{−1} ∏ max(q, ‖a_i‖))^{1/(J−I)}`, Euclidean lengths | `Matveev/Cited/MatveevSiegel.lean`, `Matveev/SiegelWeighted.lean` |
 | `exists_ne_zero_int_vec_sum_eq_zero` | Siegel's lemma: integer unknowns, coefficients in `𝓞 K`, bounds by houses | `Matveev/Siegel.lean` |
 
 ## Analysis, geometry of numbers, elementary number theory
@@ -39,7 +40,9 @@ Heights are Mathlib's `Height.logHeight₁`, that is `D·h`, and `Height.mulHeig
 | `SectionVolume.volume_mono_ray` | **Anderson's inequality for a box**: for `S` closed, convex, symmetric and `T` linear, `vol{w ∈ box : x − T w ∈ S}` does not decrease when `x` moves towards `0`. No Brunn–Minkowski | `Matveev/SectionVolume.lean` |
 | `SectionVolume.volume_small_ge` | If `‖T‖ ≤ R` on a box, the part where `‖T‖ ≤ r` has at least `(r/R)^m` of the volume, `m` the dimension of the target | `Matveev/SectionVolume.lean` |
 | `blichfeldt_count` | **Blichfeldt's theorem, counting form**, for lattices containing `ℤⁿ` | `Matveev/Cited/Blichfeldt.lean` |
-| `DiscHeight.norm_det_sq_le` | **Hadamard's inequality** for a complex matrix with row `i` bounded entrywise by `c_i`: `\|det A\|² ≤ n^n ∏ c_i²` | `Matveev/DiscHeight.lean` |
+| `exists_int_vec_lt` | **Minkowski's theorem on linear forms**: if `0 < \|det A\| < ∏ c_i`, some `x ∈ ℤⁿ ∖ 0` has `\|(Ax)_i\| < c_i` | `Matveev/LinearForms.lean` |
+| `norm_det_le_prod` | **Hadamard's inequality** over `ℝ` or `ℂ`: `\|det A\| ≤ ∏ ‖row i‖` | `Matveev/KernelCompletion.lean` |
+| `DiscHeight.norm_det_sq_le` | The same for row `i` bounded entrywise by `c_i`: `\|det A\|² ≤ n^n ∏ c_i²` | `Matveev/DiscHeight.lean` |
 | `InterpFormula.circle_eq_sum` | Residue theorem for `F/W` on a circle, `F` entire and `W` a product of linear factors, with multiplicities | `Matveev/InterpFormula.lean` |
 | `interp_bound`, `lemma161_small_circle` | [M] (16.1) and (16.3): interpolation bound with multiplicities at points in arithmetic progression | `Matveev/Cited/Interpolation.lean` |
 | `norm_le_of_zeros` | Schwarz lemma with multiplicities: `\|f(c)\| ≤ M (r/R)^{Σ m_z}` | `Matveev/Schwarz.lean` |
@@ -54,7 +57,7 @@ Heights are Mathlib's `Height.logHeight₁`, that is `D·h`, and `Height.mulHeig
 | `matveev_real` | The real case with the sharper constant, `σα_i > 0` | `Matveev/Statement.lean` |
 | `matveev_real_signed` | The same for real `σα_i ≠ 0` of any sign | `Matveev/StatementSigned.lean` |
 
-They depend on the five `sorry`-ed theorems in [`Matveev/Cited/`](../Matveev/Cited/), which are listed
+They depend on the four `sorry`-ed theorems in [`Matveev/Cited/`](../Matveev/Cited/), which are listed
 in [`cited-audit.md`](blueprint/cited-audit.md). Say so if you build on them.
 
 ## Using them

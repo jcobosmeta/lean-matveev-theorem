@@ -78,6 +78,11 @@ import Matveev.Multipowers
 import Matveev.ParamNumerics
 import Matveev.Params
 import Matveev.WeightedLength
+import Matveev.LinearForms
+import Matveev.KernelCompletion
+import Matveev.SiegelPlaces
+import Matveev.SiegelBV
+import Matveev.SiegelWeighted
 import Matveev.Cited.MatveevSiegel
 import Matveev.Cited.RosserSchoenfeld
 import Matveev.DiscHeight
