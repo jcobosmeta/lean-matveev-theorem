@@ -11,7 +11,7 @@ import Mathlib.Algebra.Order.Ring.Abs
 /-!
 # A bitwise check that a floor sum is nonnegative over a whole period
 
-Not used yet. Meant for the cited bound `rosser_schoenfeld_psi` (`docs/blueprint/rosser-schoenfeld.md`).
+Meant for the cited bound `rosser_schoenfeld_psi` (`docs/blueprint/rosser-schoenfeld.md`).
 
 Let `E(n) = Σ a ⌊n/d⌋` over a list of `(d, a)` with `d ∣ M` and `Σ a M/d = 0` ("balanced"). Pack the
 values `E(n) + 2^w − b(n)`, `n < M`, into the digits of one number `X` in base `B = 2^{w+1}`.
@@ -31,7 +31,7 @@ namespace PackedCheck
 /-- `Σ_{n<M} f(n) B^n`. -/
 def pack (B M : ℕ) (f : ℕ → ℕ) : ℕ := ∑ n ∈ range M, f n * B ^ n
 
-lemma pack_lt {B M : ℕ} (hB : 0 < B) {f : ℕ → ℕ} (hf : ∀ n < M, f n < B) : pack B M f < B ^ M := by
+lemma pack_lt {B M : ℕ} (_hB : 0 < B) {f : ℕ → ℕ} (hf : ∀ n < M, f n < B) : pack B M f < B ^ M := by
   induction M with
   | zero => simp [pack]
   | succ M ih =>
@@ -54,7 +54,7 @@ lemma pack_div_mod {B M : ℕ} (hB : 0 < B) {f : ℕ → ℕ} (hf : ∀ n < M, f
     unfold pack
     rw [show n + k + 1 = n + (k + 1) by ring, sum_range_add, sum_range_succ', mul_add, mul_sum,
       mul_sum]
-    simp only [add_zero, pow_zero, mul_one]
+    simp only [add_zero]
     rw [add_comm (∑ i ∈ range k, _), mul_comm (f n)]
     congr 2
     refine sum_congr rfl fun i _ ↦ ?_

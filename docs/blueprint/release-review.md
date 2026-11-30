@@ -10,7 +10,9 @@ independent reader (a human, or a different model) should repeat part 3 in parti
 
 ## 1. Material owned by others
 
-* **No third-party code found.** *Corrected 2026-11-30:* an earlier version said that no source
+* **One third-party item: the list of weights** in `Matveev/RS12Weights.lean`, added 2026-11-30 from
+  teorth/IEANTN (Apache-2.0), with its notice.
+* **No other third-party code found.** *Corrected 2026-11-30:* an earlier version said that no source
   files from other repositories were fetched. That was wrong; it rested on an incomplete search of
   the session transcripts. On 2026-11-24 a session listed the Gelfond–Schneider directory of the
   Karatarakis fork and read the declaration headers (the `theorem`/`lemma`/`def` lines, not the

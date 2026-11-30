@@ -1,6 +1,6 @@
 # Removing the cited Rosser–Schoenfeld bound: options and plan
 
-Feasibility study of 2026-11-30. Only `packed_sound` is proved in Lean so far. Target:
+Feasibility study of 2026-11-30. Proved in Lean so far: the period check (step 3). Target:
 `rosser_schoenfeld_psi`, `ψ(n) ≤ 1.03883 n` (`Matveev/Cited/RosserSchoenfeld.lean`).
 
 ## Existing proof
@@ -48,17 +48,19 @@ Akula, a port of `RS_prime.theorem_12` from hakonlonmo's PNT+ fork). The verific
    * Controls: `n < 61` is rejected, and so are two balanced lists of wrong weights. An **unbalanced**
      wrong list passes the bitwise test, but fails the separate balance check, so both are needed.
    * ✅ The soundness theorem is proved: `Matveev/PackedCheck.lean`, `packed_sound` (standard axioms).
-   * Left: connect the `ℕ` expression that the kernel evaluates with the hypothesis `hX` of
-     `packed_sound` (`Nat.geomSum_eq`), without letting the elaborator unfold the big numbers.
+   * ✅ **Done end to end** (2026-11-30): `Matveev/PeriodCheck.lean` (`check_sound`, `check_nonneg`, for any
+     list) and `Matveev/RS12Weights.lean` (`E_nonneg`, `le_E`). The file with the weights takes 11 s and
+     1.5 GB. Five false controls are rejected through the real theorem: `n < 61`, an unbalanced list,
+     two balanced wrong lists, and a list with a non-divisor.
 
-Left overall: the glue in step 3, all of step 2 in Lean, and step 1 in Lean beyond the timing test.
+Left overall: step 2 and step 1 in Lean.
 
 ## Provenance
 
 * From others: the bound (Rosser–Schoenfeld); the strategy, the weights and the recurrence
   `ψ(x) ≤ 1.021 x + ψ(x/60)` (IEANTN `RosserSchoenfeld1962.v1` by Akula, from hakonlonmo's PNT+ fork; the
-  method goes back to Chebyshev); Mathlib. The weights are not in this repository yet. When they are
-  added, the file must keep the Apache-2.0 notice and credit.
+  method goes back to Chebyshev); Mathlib. The weights are in `Matveev/RS12Weights.lean`, with
+  their notice, source commit and the list of changes.
 * Ours: the packed period check and its soundness proof, the table-free filter for small `n`, and the
   lower starting point of the induction. No search for earlier uses of these ideas was made, and we
   claim no novelty.

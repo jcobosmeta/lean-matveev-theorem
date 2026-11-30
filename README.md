@@ -106,7 +106,8 @@ grep -rn "sorry" Matveev/
 ## Sources and credits
 
 The mathematics is from the literature below. The Lean proofs follow these sources, except where
-a file says the argument is our own. No code was copied from other projects.
+a file says the argument is our own. Apart from one list of numbers (the weights below), no code was
+copied from other projects.
 
 * E. M. Matveev, *An explicit lower bound for a homogeneous rational linear form in the logarithms
   of algebraic numbers. II*, Izv. Math. **64**:6 (2000), 1217–1269 ([M]), and part I, Izv. Math.
@@ -120,6 +121,9 @@ a file says the argument is our own. No code was copied from other projects.
 * The cited results in `Matveev/Cited/` name their own sources: Masser (via [M] Lemma 14.1),
   Matveev's earlier papers, Rosser–Schoenfeld (the constant in [M] (8.2)), Cassels and Blichfeldt,
   Lang's *Algebra* (Kummer theory).
+* The weights in `Matveev/RS12Weights.lean` (towards the Rosser–Schoenfeld bound) are taken from
+  [teorth/IEANTN](https://github.com/teorth/IEANTN) (Akula and PNT+ contributors, Apache-2.0); the file
+  has the notice. The strategy of that proof is theirs too (`docs/blueprint/rosser-schoenfeld.md`).
 * H. Robbins, *A remark on Stirling's formula*, Amer. Math. Monthly **62** (1955): the bound used
   in `Matveev/SmallCircleIneq.lean`.
 * Related work: M. Karatarakis and F. Wiedijk, *A formalization of the Gelfond–Schneider theorem*,
