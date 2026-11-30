@@ -1,12 +1,11 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Algebra.CharZero.Defs
+import Matveev.KummerProof
 
 /-!
-# Cited: linear independence of square roots (Kummer theory)
+# Linear independence of square roots (Kummer theory)
 
-📌 **Cited, not proved.** [M] Lemma 18.1 rests on [15] Lemma 3 (Kummer theory for one radical at
-a time, used inductively). We cite the classical consequence for exponent 2 that is used in
+✅ **Formerly cited, now proved** (`Matveev/KummerProof.lean`, 2026-11-30). [M] Lemma 18.1 rests on
+[15] Lemma 3 (Kummer theory for one radical at a time, used inductively). We need the classical
+consequence for exponent 2 that is used in
 (18.3)–(18.4):
 
 Let `f : K →+* F` be an embedding of fields of characteristic zero, and let `β_c ∈ F` (`c ∈ C`)
@@ -20,13 +19,14 @@ Lang, *Algebra*, Ch. VI §8; for `p = 2` it is [15] Lemma 3 applied inductively.
 
 namespace Matveev
 
-/-- 📌 **Square roots in distinct classes are linearly independent** (Kummer theory). -/
+/-- **Square roots in distinct classes are linearly independent** (Kummer theory; proved in
+`Matveev/KummerProof.lean`). -/
 theorem kummer_sqrt_indep {K F : Type*} [Field K] [Field F] [CharZero F] (f : K →+* F)
     {C : Type*} [DecidableEq C] (β : C → F) (hβ0 : ∀ c, β c ≠ 0)
     (hsq : ∀ c, ∃ a : K, β c ^ 2 = f a)
     (hdist : ∀ c c', c ≠ c' → ∀ a : K, β c ≠ f a * β c')
     (S : Finset C) (a : C → K) (hrel : ∑ c ∈ S, f (a c) * β c = 0) :
-    ∀ c ∈ S, a c = 0 := by
-  sorry
+    ∀ c ∈ S, a c = 0 :=
+  KummerProof.kummer_sqrt_indep' f β hβ0 hsq hdist S a hrel
 
 end Matveev

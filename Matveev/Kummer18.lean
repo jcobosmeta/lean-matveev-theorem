@@ -8,7 +8,7 @@ Blueprint M6c5c. For `λ ∈ 𝓜ₙ` put `ω_λ = e^{½λ·ℓ} ∈ ℂ`, a squ
 `σ(ᾱ^λ) = e^{λ·ℓ}`. If `σ(γ)ω_{λ'} = ω_λ` for some `γ ∈ K`, then `γ² = ᾱ^{λ−λ'}`, so
 `(λ − λ')/2 ∈ 𝓜ₙ`: `γ` is the required element of `K`, and its logarithms at all places
 are half those of `ᾱ^{λ−λ'}` (`half_mem_of_ratio`). So square roots of exponents in distinct
-classes of `𝓜ₙ/2𝓜ₙ` have ratios outside `σ(K)`, and (cited Kummer theory, `kummer_sqrt_indep`)
+classes of `𝓜ₙ/2𝓜ₙ` have ratios outside `σ(K)`, and (Kummer theory, `kummer_sqrt_indep`)
 they are linearly independent over `K`. This is [M] Lemma 18.1, used in (18.3)–(18.4).
 -/
 

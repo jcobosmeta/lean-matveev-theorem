@@ -136,6 +136,7 @@ import Matveev.Thm22Mid
 import Matveev.Thm22
 import Matveev.ContractNumerics
 import Matveev.ContractReduction
+import Matveev.KummerProof
 import Matveev.KummerSplit
 import Matveev.Split18
 import Matveev.Step18
