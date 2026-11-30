@@ -217,7 +217,8 @@ Each milestone ends with sorry-free Lean code merged on `main`.
   has no planned `sorry` left; only the cited 📌 results (`Matveev/Cited/`) remain.
   Audit of the 14 cited statements: `docs/blueprint/cited-audit.md` (2026-11-28; none found false).
   Since then proved (2026-11-28): the height base change (2), Blichfeldt (1) and (16.3) (1);
-  (2026-11-30) Kummer (1) and (16.1) (1). 8 remain.
+  (2026-11-30) Kummer (1) and (16.1) (1); (8.2) reduced to
+  the cited Rosser–Schoenfeld bound. 8 remain.
   Proof map of that
   paper:
   §4 lattices (geometry of numbers), §5 heights, §6 Liouville inequalities (and the cases

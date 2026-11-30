@@ -1,10 +1,14 @@
-import Matveev.GenBinom
+import Matveev.LcmHasse
+import Matveev.Cited.RosserSchoenfeld
 import Mathlib.Analysis.SpecialFunctions.Exp
 
 /-!
-# Cited: denominators of generalized binomial polynomials ([M] Lemma 8.1)
+# Denominators of generalized binomial polynomials ([M] Lemma 8.1)
 
-📌 **Cited, not proved.** E. M. Matveev, Izv. Math. 64:6 (2000) ([M]), Lemma 8.1, inequality
+✅ **Formerly cited, now proved from the Rosser–Schoenfeld bound** `ψ(n) ≤ 1.03883 n`, which is cited
+(📌 `Matveev/Cited/RosserSchoenfeld.lean`): `d = lcm(1, …, H)^{m₀}` clears the derivatives
+(`Matveev/LcmHasse.lean`), and `log lcm(1, …, H) = ψ(H)`.
+E. M. Matveev, Izv. Math. 64:6 (2000) ([M]), Lemma 8.1, inequality
 (8.2) (p. 1233), from [13]: E. M. Matveev, *On the arithmetic properties of the values of
 generalized binomial polynomials*, Math. Notes 54 (1993), 1031–1034.
 
@@ -25,11 +29,21 @@ open Polynomial Real
 
 namespace Matveev
 
-/-- 📌 **[M] Lemma 8.1, (8.2)** (cited; see the module docstring). -/
+/-- **[M] Lemma 8.1, (8.2)** (from the cited Rosser–Schoenfeld bound; see the module docstring). -/
 theorem matveev_lemma81 (H : ℕ) (hH : 1 ≤ H) (m₀ L₀ : ℕ) :
     ∃ d : ℕ, 0 < d ∧ (d : ℝ) ≤ exp (1.03883 * H * m₀) ∧
       ∀ (x : ℤ) (l : ℕ), l ≤ L₀ → ∀ m ≤ m₀,
         ∃ k : ℤ, (d : ℚ) * (hasseDeriv m (genBinom ℚ H l)).eval (x : ℚ) = k := by
-  sorry
+  refine ⟨Nat.lcmUpto H ^ m₀, pow_pos (Nat.lcmUpto_pos H) _, ?_, fun x l _ m hm ↦ ?_⟩
+  · have hL : (0 : ℝ) < Nat.lcmUpto H := Nat.cast_pos.mpr (Nat.lcmUpto_pos H)
+    rw [Nat.cast_pow, ← exp_log (pow_pos hL m₀), log_pow, ← Chebyshev.psi_eq_log_lcmUpto,
+      exp_le_exp, mul_comm (m₀ : ℝ)]
+    exact mul_le_mul_of_nonneg_right (rosser_schoenfeld_psi H) (Nat.cast_nonneg m₀)
+  · obtain ⟨k, hk⟩ := LcmHasse.lcm_pow_mul_hasseDeriv hH l m x
+    refine ⟨(Nat.lcmUpto H : ℤ) ^ (m₀ - m) * k, ?_⟩
+    obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le hm
+    rw [Nat.add_sub_cancel_left, Nat.cast_pow, pow_add, Int.cast_mul, ← hk, Int.cast_pow,
+      Int.cast_natCast]
+    ring
 
 end Matveev

@@ -78,6 +78,7 @@ import Matveev.ParamNumerics
 import Matveev.Params
 import Matveev.WeightedLength
 import Matveev.Cited.MatveevSiegel
+import Matveev.Cited.RosserSchoenfeld
 import Matveev.Cited.Masser
 import Matveev.DiscBound
 import Matveev.MixedField
@@ -118,6 +119,7 @@ import Matveev.ZeroTestGen
 import Matveev.Cited.Kummer
 import Matveev.InterpFormula
 import Matveev.Kummer18
+import Matveev.LcmHasse
 import Matveev.LatBasis
 import Matveev.RootField2
 import Matveev.HalfField

@@ -30,7 +30,8 @@ equations like perfect powers in the Fibonacci sequence.
 * Six formerly cited results are now proved: the two height base changes, Blichfeldt's theorem in
   counting form, [M] Lemma 16.1 (16.3) (our own proof, since [M] gives none), the independence
   of square roots in distinct classes (Kummer theory), and the interpolation bound from (16.1), by a
-  residue theorem for an entire function over a product of linear factors.
+  residue theorem for an entire function over a product of linear factors. [M] Lemma 8.1 (8.2) is
+  reduced to the Rosser–Schoenfeld bound `ψ(n) ≤ 1.03883 n`, which is cited instead.
 * Formalizing turned up a missing case in a reduction step of [M] §3, for real fields with
   negative `α_j`. It does not affect Corollary 2.3 or the BMS form, and the Lean proof avoids it.
   See [`docs/blueprint/release-review.md`](docs/blueprint/release-review.md) §4.
@@ -129,14 +130,14 @@ a file says the argument is our own. No code was copied from other projects.
 
 ## Citing
 
-See [CITATION.cff](CITATION.cff) (GitHub's "Cite this repository" button). Please also cite
-Matveev's paper and the original authors of the cited results.
+Citation data is in [CITATION.cff](CITATION.cff). The theorem is Matveev's, so cite the paper too,
+and the sources of any cited result you rely on.
 
 ## Contact and contributing
 
-Found a mistake in a statement, or prior work we missed? Please
-[open an issue](https://github.com/jcobosmeta/lean-matveev-theorem/issues). PRs that prove the
-cited results are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
+Corrections to the statements, pointers to related formalizations and proofs of the cited results
+are all welcome, through [issues](https://github.com/jcobosmeta/lean-matveev-theorem/issues) or pull
+requests. The rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

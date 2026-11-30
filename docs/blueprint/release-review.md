@@ -19,7 +19,11 @@ independent reader (a human, or a different model) should repeat part 3 in parti
   ideas; its transcript shows that it searched only Mathlib, and the file consists of wrappers
   around Mathlib lemmas. No declaration name is shared with those headers, apart from a one-letter
   `S`. The transcripts were searched for `gh api`, `curl`, `wget`, `git clone` and web fetches.
-  Papers and lecture notes were also fetched (arXiv, mathnet.ru, a copy of Baker's book, Evertse's
+  On 2026-11-30 the statements around `1.03883` in four files of PrimeNumberTheoremAnd were
+  read, to see whether the Rosser–Schoenfeld bound is proved there (it is a `sorry`). The README of
+  `kyleglsn22-spec/open-problems-lab` was read on 2026-11-28; our "Citing" and "Contact" sections
+  followed its wording closely and were rewritten on 2026-11-30. Papers and lecture notes were also
+  fetched (arXiv, mathnet.ru, a copy of Baker's book, Evertse's
   notes). Mathlib is a dependency, not vendored.
 * **No PDFs or scans.** No paper or book files are tracked, now or anywhere in the git history. The PDFs were read locally and never
   committed.
@@ -157,8 +161,8 @@ argument (now a theorem), the axioms of the Baker theorems, and both derivations
 its comparisons of the cited results with the published papers, including Prop. 19.2 and the papers
 we do not have. Those rest on the reviewer.
 
-*Update 2026-11-30:* `kummer_sqrt_indep` and `interp_bound` are proved, so 8 of the 10 cited
-results remain.
+*Update 2026-11-30:* `kummer_sqrt_indep` and `interp_bound` are proved, and `matveev_lemma81` is
+proved from a new cited result, `rosser_schoenfeld_psi`. So 8 cited results remain.
 
 **It agrees on the main points.** `matveev` matches BMS Theorem 9.4. Mathlib's height
 normalization is `D·h`. None of the ten cited results is false or stronger than its source. It

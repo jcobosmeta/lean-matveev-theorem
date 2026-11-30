@@ -1,6 +1,7 @@
 # Audit of the cited results (2026-11-28)
 
-> **Now 8.** Six of the 14 below have since been proved (rows 1–6). The independent
+> **Now 8.** Six of the 14 below have since been proved (rows 1–6), and row 9 is proved from the
+> cited Rosser–Schoenfeld bound `ψ(n) ≤ 1.03883 n` (`rosser_schoenfeld_psi`), which replaces it. The independent
 > review of 2026-11-28 (`release-review.md` §5) also closed the open notes on row 13.
 
 After M6c7, the only `sorry`s in the repository were the 14 cited 📌 theorems in `Matveev/Cited/`.
@@ -22,7 +23,7 @@ carry open verification notes, marked ⚠ below. None of these notes points to a
 | 6 | `kummer_sqrt_indep` (Kummer) | Lang VI §8; [15] Lemma 3 | `Kummer18`, `KummerSplit` | ✅ **now proved** (`Matveev/KummerProof.lean`). The classical fact that square roots in distinct classes `K^×/K^{×2}` are `K`-independent (char ≠ 2). `hdist` with `a = 0` is consistent with `hβ0`. |
 | 7 | `masser_discr` (Masser) | [M] Lemma 14.1 = [1] Lemma 6.2 (Masser) | `DiscBound`, `Lemma142` | ✅ transcribed from p. 1246. `D h = logHeight₁` turns `2D(D−1)h` into `2(D−1)a`. Empty `ι`: `K = ℚ`, `0 ≤ 0`. A multiquadratic example `ℚ(√p₁,…,√p_k)` is consistent. The single-generator case is `\|disc\| ≤ D^D M(α)^{2D−2}`. |
 | 8 | `matveev1_lemma51` (Matveev1Lemma51) | [1] Lemma 5.1; [M] §10 | `Multipowers` | ✅ `sup_𝒲 \|w·ℓ\| ≤ nL/2 = L/η₀`. Symmetric log-concave section densities (Brunn–Minkowski) give the factor `t^ρ`, `t = η₀/η`, `ρ ≤ χ`; `hreal` gives `ρ = 1` for `χ = 1`. Empty `ι`: `0⁻¹ = 0` makes the left side `0`. |
-| 9 | `matveev_lemma81` (MatveevLemma81) | [M] Lemma 8.1 (8.2) = [13] | `AuxSystem` | ✅ checked against p. 1233. `m₀ = 0` forces `d = 1`, consistent: `Δ(x, l, H)` is a product of binomials `C(x+H, H)`, which are integers for every `x ∈ ℤ`. |
+| 9 | `matveev_lemma81` (MatveevLemma81) | [M] Lemma 8.1 (8.2) = [13] | `AuxSystem` | ✅ **now proved from `rosser_schoenfeld_psi`** (`Matveev/LcmHasse.lean`). Checked against p. 1233. `m₀ = 0` forces `d = 1`, consistent: `Δ(x, l, H)` is a product of binomials `C(x+H, H)`, which are integers for every `x ∈ ℤ`. |
 | 10 | `matveev_prop192` (MatveevProp192) | [M] Prop. 19.2 | `Transfer20`, `Apply192` | ✅ transcription in `pdf-transcriptions.md` §19. `zeroVal` rewrites (19.2) via (3.1); `descFactorial` is `0` when `k₀ < μ₀`. "For some `S`" equals [M]'s maximum, which is attained. |
 | 11 | `matveev_prop51_index` (MatveevProp51) | [M] (5.1) = [5] Thm 6.2 | `Setup20`, `Setup7b` | ✅ (5.1) checked against p. 1228. The extra claim `[𝓜ₙ : ℤⁿ] < ∞` holds for `fracMult` (real `l`): off the kernel of `l ↦ Σ l_jΛ(α_j)`, the image lies in the `S`-unit lattice; the kernel is a rational subspace, and on it `l ↦ Σ l_jℓ_j ∈ 2πiℝ` is injective on `ℤ^k`, so `k ≤ 1` and the `l` there are rational with bounded denominators. Hence `𝓜ₙ` is discrete. |
 | 12 | `matveev_53` (MatveevProp52) | [M] Prop. 5.2, (5.3) = [11] Cor. 4 | `Setup7b` | ✅ `d = 1` was handled by hand (`±1`: `\|ℓ\| ≥ π`; otherwise `h ≥ ln 2`). Roots of unity: `\|ℓ\| ≥ 2π/m` against `φ(m) ≤ D`. `ℓ ≠ 0` excludes `x = 1`, `ℓ = 0`. |
@@ -46,7 +47,8 @@ Done (2026-11-28): `logHeight₁_ringHom`, `wLen_ringHom` (via ideal norms) and 
 (averaging the count `#{g ∈ Λ : x − g ∈ S}` over a fundamental domain of `Λ`, whose volume is
 `covolume ℤⁿ / [Λ:ℤⁿ] = 1/N` by `ZLattice.covolume_div_covolume_eq_relIndex`), and
 `lemma161_small_circle` ((16.3); [M] gives no proof, so the proof is ours: `small-circle.md`).
-Then (2026-11-30) `kummer_sqrt_indep` and `interp_bound`. 8 cited `sorry`s remain.
+Then (2026-11-30) `kummer_sqrt_indep` and `interp_bound`, and `matveev_lemma81` from
+the new citation `rosser_schoenfeld_psi`. 8 cited `sorry`s remain.
 
 Assessed after that (2026-11-28), with Mathlib v4.36:
 * `interp_bound`: Mathlib has Cauchy's formula for one circle
@@ -73,15 +75,19 @@ it would build on.
 2. ✅ **`interp_bound`**: done 2026-11-30 (`Matveev/InterpFormula.lean`). It needed a residue theorem
    only for `F/W`, `F` entire and `W` a product of linear factors (`circle_eq_sum`): remove a factor
    with `dslope`, split two different factors by partial fractions, and integrate `(ζ − a)^{−n}`.
-3. **`matveev_lemma81`, in two steps.** (a) *Algebra*, medium: `d = lcm(1..H)^{m₀}` clears all the
-   Hasse derivatives of `Δ(z, l, H)` at integers. (b) *Analysis*, large: `log lcm(1..H) = ψ(H) ≤
-   1.03883 H` (Rosser–Schoenfeld). Mathlib only has `θ(x) ≤ log 4 · x`
-   (`NumberTheory/Chebyshev.lean`). The estimate (15.4) needs
-   `c · 0.96 ≤ 1`, that is `c ≤ 1.0417`, so there is little room for a weaker constant. Chebyshev's
-   original bound gives about `1.1056`, which is too big. (An earlier version of this note said
-   that elementary methods stop at `log 3 ≈ 1.099`. That is false: refined Chebyshev-type arguments
-   get closer to 1. Whether one reaches 1.03883 at a reasonable cost has not been worked out.) Doing
-   (a) alone would already shrink the citation to one famous, well-checked inequality.
+3. **`rosser_schoenfeld_psi`**: `ψ(n) ≤ 1.03883 n`, the analytic half of `matveev_lemma81`. Large.
+   ✅ The algebraic half is done (2026-11-30, `Matveev/LcmHasse.lean`): `lcm(1, …, H)^m` clears the
+   `m`-th Hasse derivative, and Mathlib has `ψ(n) = log lcm(1, …, n)`. Notes on the bound:
+   * (15.4) needs a constant `c` with `c · 0.96 ≤ 1`, that is `c ≤ 1.0417`. So Chebyshev's `1.1056`
+     is too big, and so is the `1.11` proved in PrimeNumberTheoremAnd (`psi_upper_clean`). Mathlib's
+     `psi_le_const_mul_self` is weaker still.
+   * (An earlier version of this note said that elementary methods stop at `log 3 ≈ 1.099`. That is
+     false; refined Chebyshev-type arguments get closer to 1. Whether one reaches `1.0417` or
+     `1.03883` at a reasonable cost has not been worked out.)
+   * PrimeNumberTheoremAnd has the same statement as `RS_prime.theorem_12`, with `sorry`
+     (2026-11-30). It uses the same Lean version and Mathlib commit as this repository, so a proof
+     there could be used here. In the discussion (Zulip, February 2026) Tao expects it to follow more
+     easily from the work of Helfgott and Chirre, once that is formalized.
 4. **`matveev1_lemma51`**: large. It needs Brunn–Minkowski (not in Mathlib) or a direct argument.
    The sections of a box by a linear map to `ℝ` or `ℂ` have symmetric quasi-concave volume, and the
    1-dimensional case (`χ = 1`) is a unimodality fact about convolutions of uniform densities. The
