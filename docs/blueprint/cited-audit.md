@@ -33,6 +33,23 @@ carry open verification notes, marked ⚠ below. None of these notes points to a
 rather than `Σ_j h(α_j)` is the strongest quantitative claim among the general-theory citations.
 It is as stated in [M] and [1], and the examples are consistent with it.
 
+## Checked against [1] (2026-11-30)
+
+[1] (Matveev, part I, Izv. Math. 62:4 (1998), 723–772) was not available when this audit was made. It
+has been read since (the page images of the statements and the proofs of Lemmas 5.1, 6.2 and 9.1).
+
+| Row | [1] | Finding |
+|---|---|---|
+| 8 | Lemma 5.1, p. 738 | Agrees: `Vol(𝒲₀ ∩ ηℰ) ≥ Vol(𝒲₀) min{1, η^ρ}`, for any symmetric convex body. (In the displayed proof the exponent is printed as `−ρ`.) Its proof uses Brunn–Minkowski; ours, for a box, does not. |
+| 7 | Lemma 6.2, p. 741 | Agrees, and there is a proof, essentially ours: monomials, Hadamard, an ideal. [1] takes the exponents `D_j − 1` from the tower of fields `K_j`, which gives the sharper (6.5); we grow the set of monomials greedily. We found ours without seeing it. It is not "due to Masser" in [1]; [M] p. 1246 says that Yu states it with reference to Masser's letter to Wüstholz of 8.12.1990. |
+| 14 | Lemma 6.1, p. 740 | Agrees with [M] (13.1), with the better `γ = \|Δ\|^{1/(2D)} max{1, ½√J}`, quoted from the 1993 paper ([M] [8], Theorem 3). Ours is the weaker (13.2). Remark 6.1 says that [M] [8] has the weights and does not need independent rows, unlike Bombieri–Vaaler. |
+| 9 | Lemma 7.1, p. 742 | Agrees: `d₀ ≤ exp(1.03883 H M₀)`. |
+| 5 | Lemma 9.1, p. 749 | Agrees, and there is a proof, different from ours (`small-circle.md`). |
+
+[1] does not contain the sources of the four results that are still cited. It avoids the zero estimate
+(its Lemma 4.1 is a Vandermonde argument), but it assumes the Kummer condition and its bound has an
+extra factor `ln Ω′` (p. 727), so it cannot replace Prop. 19.2 for the statements proved here.
+
 ## Not covered by this audit
 
 * The proofs in the sources themselves; we cite them.
@@ -45,7 +62,7 @@ It is as stated in [M] and [1], and the examples are consistent with it.
 Done (2026-11-28): `logHeight₁_ringHom`, `wLen_ringHom` (via ideal norms) and `blichfeldt_count`
 (averaging the count `#{g ∈ Λ : x − g ∈ S}` over a fundamental domain of `Λ`, whose volume is
 `covolume ℤⁿ / [Λ:ℤⁿ] = 1/N` by `ZLattice.covolume_div_covolume_eq_relIndex`), and
-`lemma161_small_circle` ((16.3); [M] gives no proof, so the proof is ours: `small-circle.md`).
+`lemma161_small_circle` ((16.3); [M] gives no proof, and ours was found without [1], which has one: `small-circle.md`).
 Then (2026-11-30) `kummer_sqrt_indep` and `interp_bound`, and `matveev_lemma81`
 (with `rosser_schoenfeld_psi`), `matveev1_lemma51`, `masser_discr` and `matveev_lemma131`. 4 cited `sorry`s remain.
 
@@ -91,7 +108,8 @@ it would build on.
    theorem on linear forms. It was rated large: A Bombieri–Vaaler-type statement
    over all places, with the discriminant factor. Mathlib's house version of Siegel's lemma does
    not give this normalization.
-7. **`matveev_53`** ([M] Prop. 5.2): very large. An explicit Dobrowolski-type lower bound for
+7. **`matveev_53`** ([M] Prop. 5.2, from E. M. Matveev, *On algebraic numbers of small logarithmic
+   height*, Moscow Univ. Press, 1996, pp. 90–98, in Russian): very large. An explicit Dobrowolski-type lower bound for
    heights.
 8. **`matveev_small_relations`** ([M] (21.5)): very large. Lemma 4.3 (Minkowski's second
    theorem, Mahler's basis lemma) plus the volume bounds of Lemma 5.3, which themselves use

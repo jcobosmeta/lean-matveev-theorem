@@ -50,6 +50,11 @@ independent reader (a human, or a different model) should repeat part 3 in parti
   Anderson's inequality), Lemma 14.1 (`DiscHeight.lean`) and Lemma 13.1 (`siegel-131.md`), for which
   no novelty is claimed, and the way around the §3 gap (`m6c.md` 7b6). Lemma 7 of Baker's Chapter 2
   is replaced by coefficient extraction (`Matveev/Baker/Extraction.lean`).
+* *Corrected 2026-11-30, after reading [1]* (Matveev's part I, which we did not have before): the
+  README called our proofs of Lemmas 14.1 and 16.1 our own "since [M] gives none". [1] proves both.
+  Our proof of Lemma 14.1 is essentially the one in [1] (Lemma 6.2); that of (16.3) is different. Both
+  were found without it. The attribution of Lemma 14.1 to Masser was also inaccurate. Details are in
+  `cited-audit.md`.
 * The README says that the code was written by an AI model under the owner's direction.
 
 ## 3. Do the statements say the right thing?

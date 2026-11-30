@@ -32,12 +32,12 @@ equations like perfect powers in the Fibonacci sequence.
   computed explicitly.
   `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`.
 * Ten formerly cited results are now proved: the two height base changes, Blichfeldt's theorem in
-  counting form, [M] Lemma 16.1 (16.3) (our own proof, since [M] gives none), the independence
+  counting form, [M] Lemma 16.1 (16.3) (proved in [1], Matveev's part I; our proof is different), the independence
   of square roots in distinct classes (Kummer theory), the interpolation bound from (16.1), by a
   residue theorem for an entire function over a product of linear factors, [M] Lemma 8.1 (8.2),
   the volume bound of [M] §10 ([1] Lemma 5.1; by integrating out one coordinate of the box at
-  a time, without Brunn–Minkowski), the discriminant bound [M] Lemma 14.1 (Masser; our own
-  proof, since [M] gives none), and the Siegel lemma with weights [M] Lemma 13.1 (of Bombieri–Vaaler
+  a time, without Brunn–Minkowski), the discriminant bound [M] Lemma 14.1 (proved in [1];
+  ours, found without seeing it, is essentially the same), and the Siegel lemma with weights [M] Lemma 13.1 (of Bombieri–Vaaler
   type; our own proof, from Minkowski's theorem on linear forms). The proof of Lemma 8.1 includes a proof of the Rosser–Schoenfeld bound `ψ(n) ≤ 1.03883 n` by kernel
   computation, with weights from teorth/IEANTN, where the bound was already proved.
 * Formalizing turned up a missing case in a reduction step of [M] §3, for real fields with
@@ -129,7 +129,8 @@ copied from other projects.
 * A. Baker, *Transcendental Number Theory*, Cambridge University Press (1975), Chapters 2–3.
 * G. Wüstholz, *A new approach to Baker's theorem on linear forms in logarithms III* (1988): the
   zero estimate behind [M] Prop. 19.2.
-* The cited results in `Matveev/Cited/` name their own sources: Masser (via [M] Lemma 14.1),
+* The results in `Matveev/Cited/` name their own sources: part I (Lemmas 5.1, 6.2 and 9.1 there; [M]
+  says that the second is stated by Yu with reference to a letter of Masser),
   Matveev's earlier papers, Rosser–Schoenfeld (the constant in [M] (8.2)), Cassels and Blichfeldt,
   Lang's *Algebra* (Kummer theory).
 * T. W. Anderson, *The integral of a symmetric unimodal function over a symmetric convex set and

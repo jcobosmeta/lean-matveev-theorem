@@ -241,7 +241,7 @@ Split into three sub-steps (2026-11-26):
   * Lemma 13.2 and (13.3): prove. With Mathlib's `mulHeight`, Lemma 13.2 reads
     `‖δε‖ ≤ H(δ)‖ε‖`.
   * Lemma 14.1 (`ln|Δ(K)| ≤ D ln D + 2D(D−1) max h(α_j)` for `K = ℚ(α)`): 📌 cite ([1] Lemma
-    6.2, Masser). ✅ Proved 2026-11-30 (`Matveev/DiscHeight.lean`).
+    6.2). ✅ Proved 2026-11-30 (`Matveev/DiscHeight.lean`).
   * Lemma 14.2: prove, from (5.1) and (5.2) for the `n − 1` other logarithms
     (`A_j ≤ Ωξ₀(n−1)D ln(e^{n+3}D)`). [M]'s split `(0.25 + 0.05)` does not literally cover
     `½ ln D` when `D` is large, but the total `0.3ε₁G` does: in `ln² D` it compares `0.6` with

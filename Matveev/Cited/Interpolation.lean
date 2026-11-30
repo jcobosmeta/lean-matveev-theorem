@@ -34,8 +34,8 @@ progression `c_k = (k − (X − 1)/2)δ`, `z ∈ ℝ ∖ 𝒳`, `z₀ = max(|z|
 Transcription notes.
 * (16.3) was checked numerically for `X ≤ 15`, `δ ∈ {0.7, 1, 2}` and a grid of `z` (worst
   ratio `0.74`).
-* (16.3) is now proved; [M] gives no proof, and the proof in `Matveev/SmallCircle.lean` is ours
-  (blueprint `docs/blueprint/small-circle.md`).
+* (16.3) is now proved; [M] quotes it from [1] Lemma 9.1, which has a proof. The different proof in
+  `Matveev/SmallCircle.lean` was found without [1] (blueprint `docs/blueprint/small-circle.md`).
 * (16.1) is an external, classical result. The proof uses a residue theorem for `F/W`, `F` entire
   and `W` a product of linear factors (`InterpFormula.circle_eq_sum`).
 -/

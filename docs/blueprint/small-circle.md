@@ -1,7 +1,12 @@
 # Proving [M] Lemma 16.1 (16.3) (`lemma161_small_circle`)
 
 Done 2026-11-28. Formerly a cited 📌 `sorry` in `Matveev/Cited/Interpolation.lean`; the statement
-is unchanged. [M] states (16.3) without proof (it cites [1] Lemma 9.1), so this proof is ours.
+is unchanged. [M] states (16.3) without proof (it cites [1] Lemma 9.1). This proof was found without
+access to [1]. *Added 2026-11-30:* [1] Lemma 9.1 (pp. 748–750), read since, proves it for more general
+products. It has the same two cases (`r = |z − x|/2` and `r = δ/2`). In the first it bounds each ratio
+`|z − y|/|ζ − y|` by 2 or 4 (for `X ≥ 3`, `4·2^{X−1} < e^X`), which is simpler than `F_le`. In the second
+it moves the circle to the centre and uses double factorials and Stirling's formula, where we use
+`G_le`. Pairing symmetric nodes occurs in both.
 
 Setting (`δ`-units): nodes `c_j = (j − (X−1)/2)δ`, real `z` off the nodes, `d = min_j |z − c_j|`,
 `r = ½ min(δ, d)`, `|ξ − c_k| = r`, `z₀ = max(|z|, ½δX)`. Claim:

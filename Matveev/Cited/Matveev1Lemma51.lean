@@ -23,7 +23,7 @@ Transcription notes.
 * For `κ = 1`, [M] assumes the logarithms real (§3), so `ρ = 1`. We state this as the hypothesis
   `hreal`. For `κ = 2`, `ρ ≤ 2` always holds.
 * `𝒲₀` is `solidW0` below. `sup{|w · ln α| : w ∈ 𝒲} ≤ L/η₀` holds by `|ln α_j| ≤ A_j`.
-* ✅ Statement checked against the page image, p. 1239 (2026-11-26).
+* ✅ Statement checked against the page images of [M] p. 1239 (2026-11-26) and [1] p. 738 (2026-11-30).
 -/
 
 open MeasureTheory

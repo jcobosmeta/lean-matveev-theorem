@@ -20,7 +20,7 @@ their own.
 |---|---|
 | [`blueprint/baker-ch2.md`](blueprint/baker-ch2.md) | Baker's theorem (*Transcendental Number Theory*, Ch. 2): design decisions and the plan for `Matveev.Baker.baker` |
 | [`blueprint/baker-ch3.md`](blueprint/baker-ch3.md) | A fixed-field form of Baker's Theorem 3.1 (Ch. 3): `Matveev.Baker.baker_effective` |
-| [`blueprint/small-circle.md`](blueprint/small-circle.md) | Our proof of [M] Lemma 16.1 (16.3), which [M] states without proof |
+| [`blueprint/small-circle.md`](blueprint/small-circle.md) | Our proof of [M] Lemma 16.1 (16.3), which [M] quotes from [1] (it is proved there in another way) |
 | [`blueprint/rosser-schoenfeld.md`](blueprint/rosser-schoenfeld.md) | How the Rosser–Schoenfeld bound `ψ(n) ≤ 1.03883 n` is proved, what came from others, what failed |
 | [`blueprint/siegel-131.md`](blueprint/siegel-131.md) | Our proof of the Siegel lemma with weights, [M] Lemma 13.1 |
 | [`blueprint/height-base-change.md`](blueprint/height-base-change.md) | Heights and weighted lengths under field extension |

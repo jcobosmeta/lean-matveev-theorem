@@ -27,8 +27,8 @@ Transcription notes.
   `‖p‖ ≤ γ (∏ max{1, ‖a_i‖})^{1/(J−I)}`.
 * `wLen` is the `D`-th power of [M]'s length, hence the exponents `1/D`.
 * [M] Remark 13.1 drops the factor `0.5` of [8], which is needed only for `J > 68`.
-* [8] (Matveev's earlier paper) is not available to us. The statement above follows [M]'s own
-  wording of Lemma 13.1 (transcribed from the page images,
+* [8] (Matveev's earlier paper) is not available to us. [1] Lemma 6.1 (p. 740) quotes the same theorem
+  with the better `γ = |Δ(K)|^{1/(2D)} max{1, ½√J}`. The statement above follows [M]'s own wording of Lemma 13.1 (transcribed from the page images,
   `docs/blueprint/pdf-transcriptions.md`).
 -/
 

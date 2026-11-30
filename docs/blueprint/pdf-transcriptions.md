@@ -219,7 +219,7 @@ E. M. Matveev, Izv. Math. 64:6 (2000), 1217–1269 ([M]). These are read from th
 
 ## §14 — the discriminant (p. 1246)
 
-* **Lemma 14.1** (= [1] Lemma 6.2, Masser): `K = ℚ(α₁, …, αₙ)` ⇒
+* **Lemma 14.1** (= [1] Lemma 6.2; stated by Yu with reference to a letter of Masser): `K = ℚ(α₁, …, αₙ)` ⇒
   `ln|Δ(K)| ≤ D ln D + 2D(D − 1) max_j h(α_j)`.
 * **Lemma 14.2**: `(1/(2D)) ln|Δ(K)| ≤ 0.3ε₁G`, via
   `0.3ε₁G ≥ (0.25 + 0.05) ½ 3.1ⁿ n^κ (D/κ) Ω C₀ W₀ ≥ ½ ln D + max A_j`.

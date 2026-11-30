@@ -12,9 +12,11 @@ If `K = ℚ(α₁, …, αₙ)` has degree `D`, and `a ≥ D h(α_j)` for all `j
 
 `log |Δ_K| ≤ D log D + 2(D − 1) a`   (`log_discr_le`).
 
-This is [M] Lemma 14.1, which [M] quotes from [1] (Matveev 1998) Lemma 6.2 and attributes to Masser.
-The proof below was worked out here without access to [1] or to Masser's proof, which may well be
-the same; no novelty is claimed. A related inequality between discriminants and heights is in
+This is [M] Lemma 14.1, quoted there from [1] (Matveev 1998), Lemma 6.2. [M] says that Yu states it with
+reference to a letter of Masser to Wüstholz (1990). The proof below was worked out without access to
+[1]. *Added 2026-11-30:* [1], read since, has essentially the same proof (monomials, Hadamard's
+inequality, an ideal), with the exponents `D_j − 1` from the tower of the fields `ℚ(α₁, …, α_j)`. So no
+novelty is claimed. A related inequality between discriminants and heights is in
 J. H. Silverman, *Lower bounds for height functions*, Duke Math. J. **51** (1984), 395–403 (named
 from memory; we did not consult it).
 

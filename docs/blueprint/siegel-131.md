@@ -7,11 +7,13 @@ only. Files: `LinearForms.lean`, `KernelCompletion.lean`, `SiegelPlaces.lean`, `
 ## Where the proof comes from
 
 It is a Siegel lemma of Bombieri–Vaaler type (E. Bombieri and J. Vaaler, *On Siegel's lemma*, Invent.
-Math. **73** (1983)). [8], which [M] cites for it, is not available to us, and we did not consult
+Math. **73** (1983)). [8] (Matveev 1993, Theorem 3), which [M] cites for it, is not available to us, and we did not consult
 Bombieri–Vaaler. The proof below was worked out here. Its ingredients are classical (Minkowski's theorem
 on linear forms, Hadamard's inequality), and no novelty is claimed. Compared with what we know of
 Bombieri–Vaaler, it uses Euclidean lengths at every infinite place, so that cube slicing (Vaaler's
-inequality) is not needed, and only the first minimum.
+inequality) is not needed, and only the first minimum. *Added 2026-11-30:* [1] Lemma 6.1 (p. 740)
+quotes [8] Theorem 3 with the better constant `max{1, ½√J}` in place of `√J`, with the weights, and
+without assuming independent rows (Remark 6.1). It gives no proof.
 
 Only the case that [M] uses is proved, as in the cited statement: weights trivial at the finite
 places and equal at all infinite places.
