@@ -75,19 +75,22 @@ it would build on.
 2. ✅ **`interp_bound`**: done 2026-11-30 (`Matveev/InterpFormula.lean`). It needed a residue theorem
    only for `F/W`, `F` entire and `W` a product of linear factors (`circle_eq_sum`): remove a factor
    with `dslope`, split two different factors by partial fractions, and integrate `(ζ − a)^{−n}`.
-3. **`rosser_schoenfeld_psi`**: `ψ(n) ≤ 1.03883 n`, the analytic half of `matveev_lemma81`. Large.
+3. **`rosser_schoenfeld_psi`**: `ψ(n) ≤ 1.03883 n`, the analytic half of `matveev_lemma81`. **Proved
+   elsewhere; here it is a question of porting.**
    ✅ The algebraic half is done (2026-11-30, `Matveev/LcmHasse.lean`): `lcm(1, …, H)^m` clears the
-   `m`-th Hasse derivative, and Mathlib has `ψ(n) = log lcm(1, …, n)`. Notes on the bound:
-   * (15.4) needs a constant `c` with `c · 0.96 ≤ 1`, that is `c ≤ 1.0417`. So Chebyshev's `1.1056`
-     is too big, and so is the `1.11` proved in PrimeNumberTheoremAnd (`psi_upper_clean`). Mathlib's
-     `psi_le_const_mul_self` is weaker still.
-   * (An earlier version of this note said that elementary methods stop at `log 3 ≈ 1.099`. That is
-     false; refined Chebyshev-type arguments get closer to 1. Whether one reaches `1.0417` or
-     `1.03883` at a reasonable cost has not been worked out.)
-   * PrimeNumberTheoremAnd has the same statement as `RS_prime.theorem_12`, with `sorry`
-     (2026-11-30). It uses the same Lean version and Mathlib commit as this repository, so a proof
-     there could be used here. In the discussion (Zulip, February 2026) Tao expects it to follow more
-     easily from the work of Helfgott and Chirre, once that is formalized.
+   `m`-th Hasse derivative, and Mathlib has `ψ(n) = log lcm(1, …, n)`. About the bound:
+   * *Corrected 2026-11-30.* An earlier version of this note said that the bound is still a `sorry` in
+     PrimeNumberTheoremAnd. That is the old copy. The explicit estimates moved to
+     [teorth/IEANTN](https://github.com/teorth/IEANTN), where `RosserSchoenfeld1962.v1` proves
+     `ψ(x) < 1.03883 x` for all `x > 0` (solution by Akula, a port of `RS_prime.theorem_12` from
+     hakonlonmo's PNT+ fork). It has a verification receipt of 2026-11-02, and its records give only
+     the standard axioms. We read its records and statement; we have not built it.
+   * Its proof is elementary: a kernel-checked certificate for `x ≤ 500000`, then
+     `ψ(x) ≤ 1.021 x + ψ(x/60)` and induction. So the estimate "explicit analytic number theory"
+     above was wrong too.
+   * Using it here: it is Apache-2.0, on Lean v4.34.0-rc2 (we are on v4.36.0), about 5.5 MB of Lean in 52
+     files, memory intensive, and depends on LeanCert. A dependency or a port needs a decision.
+   * (15.4) needs a constant `c` with `c · 0.96 ≤ 1`, that is `c ≤ 1.0417`.
 4. **`matveev1_lemma51`**: large. It needs Brunn–Minkowski (not in Mathlib) or a direct argument.
    The sections of a box by a linear map to `ℝ` or `ℂ` have symmetric quasi-concave volume, and the
    1-dimensional case (`χ = 1`) is a unimodality fact about convolutions of uniform densities. The

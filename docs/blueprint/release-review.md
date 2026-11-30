@@ -20,7 +20,8 @@ independent reader (a human, or a different model) should repeat part 3 in parti
   around Mathlib lemmas. No declaration name is shared with those headers, apart from a one-letter
   `S`. The transcripts were searched for `gh api`, `curl`, `wget`, `git clone` and web fetches.
   On 2026-11-30 the statements around `1.03883` in four files of PrimeNumberTheoremAnd were
-  read, to see whether the Rosser–Schoenfeld bound is proved there (it is a `sorry`). The README of
+  read, to see whether the Rosser–Schoenfeld bound is proved there (it is a `sorry`), and then the
+  statement, metadata and README of its proof in teorth/IEANTN (`RosserSchoenfeld1962.v1`). The README of
   `kyleglsn22-spec/open-problems-lab` was read on 2026-11-28; our "Citing" and "Contact" sections
   followed its wording closely and were rewritten on 2026-11-30. Papers and lecture notes were also
   fetched (arXiv, mathnet.ru, a copy of Baker's book, Evertse's
