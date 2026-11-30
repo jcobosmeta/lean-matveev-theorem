@@ -1,0 +1,72 @@
+# Results that can be used on their own
+
+An index for people looking for one statement rather than for the whole project. The statements
+are paraphrased; the Lean file is authoritative. All names are in the namespace `Matveev` (so
+`Baker.baker` is `Matveev.Baker.baker`). `[M]` is Matveev's 2000 paper.
+
+The results in the first three sections depend only on Lean's standard axioms (`propext`,
+`Classical.choice`, `Quot.sound`), not on any cited result. The theorems in the last section do.
+[`MatveevAudit.lean`](../MatveevAudit.lean) checks both on every build.
+
+## Transcendence
+
+| Name | Statement | File |
+|---|---|---|
+| `Baker.baker` | **Baker's theorem**: if `α_i` are algebraic, `exp ℓ_i = α_i`, and the `ℓ_i` are linearly independent over `ℚ`, then `1, ℓ_1, …, ℓ_n` are linearly independent over the algebraic numbers | `Matveev/Baker/Theorem21.lean` |
+| `Baker.baker_effective` | Fixed-field form of Baker's Theorem 3.1: `Λ = β₀ + Σ β_i ℓ_i` is `0` or `\|Λ\| > B^{−C}`, for `β` in a fixed number field; `C` is not computed | `Matveev/Baker/Theorem31.lean` |
+| `trivial_lower_bound` | Liouville-type bound `log\|∏ α_i^{b_i} − 1\| ≥ −(D log 2 + Σ \|b_i\| D h(α_i))` | `Matveev/Liouville.lean` |
+
+## Number fields and heights
+
+Heights are Mathlib's `Height.logHeight₁`, that is `D·h`, and `Height.mulHeight₁`.
+
+| Name | Statement | File |
+|---|---|---|
+| `masser_discr`, `DiscHeight.exists_discr_le` | **Discriminant and heights of generators**: if `K = ℚ(α₁, …, αₙ)` has degree `D`, then `log\|Δ_K\| ≤ D log D + 2(D − 1) max_j D h(α_j)`; also `\|Δ_K\| ≤ D^D ∏ H(α_j)^{2e_j}` with `Σ e_j ≤ D − 1` | `Matveev/Cited/Masser.lean`, `Matveev/DiscHeight.lean` |
+| `logHeight₁_ringHom`, `HeightBaseChange.mulHeight₁_algebraMap` | Height under a finite extension: `H_L(x) = H_K(x)^{[L:K]}` | `Matveev/Cited/HeightBaseChange.lean`, `Matveev/HeightBaseChange.lean` |
+| `wLen_ringHom` | The same for weighted Euclidean lengths of vectors | `Matveev/Cited/HeightBaseChange.lean` |
+| `logHeight₁_aeval_le` | Height of a polynomial value: `D h(P(x)) ≤ D log L(P) + Σ deg_i(P) D h(x_i)`, `P` over `ℤ` in several variables | `Matveev/PolynomialHeight.lean` |
+| `kummer_sqrt_indep` | **Square roots in distinct classes** of `K^×/K^{×2}` are linearly independent over `K` (characteristic `0`) | `Matveev/Cited/Kummer.lean` |
+| `exists_ne_zero_int_vec_sum_eq_zero` | Siegel's lemma: integer unknowns, coefficients in `𝓞 K`, bounds by houses | `Matveev/Siegel.lean` |
+
+## Analysis, geometry of numbers, elementary number theory
+
+| Name | Statement | File |
+|---|---|---|
+| `rosser_schoenfeld_psi` | **Rosser–Schoenfeld**: `ψ(n) ≤ 1.03883 n` for all `n`, by kernel computation (no `native_decide`). Proved earlier in [teorth/IEANTN](https://github.com/teorth/IEANTN), from which the weights and the strategy come | `Matveev/Cited/RosserSchoenfeld.lean` |
+| `LcmHasse.lcm_pow_mul_hasseDeriv` | `lcm(1, …, H)^m` clears the denominators of the `m`-th Hasse derivative of the generalized binomial polynomials, at integers | `Matveev/LcmHasse.lean` |
+| `matveev_lemma81` | [M] Lemma 8.1: the previous item with the size `e^{1.03883 H m}` | `Matveev/Cited/MatveevLemma81.lean` |
+| `SectionVolume.volume_mono_ray` | **Anderson's inequality for a box**: for `S` closed, convex, symmetric and `T` linear, `vol{w ∈ box : x − T w ∈ S}` does not decrease when `x` moves towards `0`. No Brunn–Minkowski | `Matveev/SectionVolume.lean` |
+| `SectionVolume.volume_small_ge` | If `‖T‖ ≤ R` on a box, the part where `‖T‖ ≤ r` has at least `(r/R)^m` of the volume, `m` the dimension of the target | `Matveev/SectionVolume.lean` |
+| `blichfeldt_count` | **Blichfeldt's theorem, counting form**, for lattices containing `ℤⁿ` | `Matveev/Cited/Blichfeldt.lean` |
+| `DiscHeight.norm_det_sq_le` | **Hadamard's inequality** for a complex matrix with row `i` bounded entrywise by `c_i`: `\|det A\|² ≤ n^n ∏ c_i²` | `Matveev/DiscHeight.lean` |
+| `InterpFormula.circle_eq_sum` | Residue theorem for `F/W` on a circle, `F` entire and `W` a product of linear factors, with multiplicities | `Matveev/InterpFormula.lean` |
+| `interp_bound`, `lemma161_small_circle` | [M] (16.1) and (16.3): interpolation bound with multiplicities at points in arithmetic progression | `Matveev/Cited/Interpolation.lean` |
+| `norm_le_of_zeros` | Schwarz lemma with multiplicities: `\|f(c)\| ≤ M (r/R)^{Σ m_z}` | `Matveev/Schwarz.lean` |
+| `natCast_le_analyticOrderAt_iff_iteratedDeriv` | Order of vanishing through iterated derivatives | `Matveev/OrderOfVanishing.lean` |
+| `PackedCheck.check_sound` | Kernel-friendly check that `Σ a ⌊n/d⌋ ≥ 0`, and `≥ c` for `1 ≤ n < K`, over a whole period, with big-integer bit operations | `Matveev/PeriodCheck.lean`, `Matveev/PackedCheck.lean` |
+
+## Conditional on the cited results
+
+| Name | Statement | File |
+|---|---|---|
+| `matveev` | **Matveev's theorem**, in the form of Bugeaud–Mignotte–Siksek, Theorem 9.4 | `Matveev/Statement.lean` |
+| `matveev_real` | The real case with the sharper constant, `σα_i > 0` | `Matveev/Statement.lean` |
+| `matveev_real_signed` | The same for real `σα_i ≠ 0` of any sign | `Matveev/StatementSigned.lean` |
+
+They depend on the five `sorry`-ed theorems in [`Matveev/Cited/`](../Matveev/Cited/), which are listed
+in [`cited-audit.md`](blueprint/cited-audit.md). Say so if you build on them.
+
+## Using them
+
+Add the repository to your `lakefile.toml`, and import only the file you need:
+
+```toml
+[[require]]
+name = "Matveev"
+git = "https://github.com/jcobosmeta/lean-matveev-theorem"
+rev = "main"
+```
+
+The project is pinned to Lean and Mathlib `v4.36.0`. To copy a single file instead, keep the
+Apache 2.0 notice (see [`LICENSE`](../LICENSE)); `Matveev/RS12Weights.lean` has an additional one.

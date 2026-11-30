@@ -26,7 +26,7 @@ The proof is by strong induction on `n` (`thm21_step`):
 * **Irreducible forms**: `matveev_irreducible` (`Matveev/ReduceField.lean`), from
   `matveev_irreducible_core` (`Matveev/Core.lean`, [M] §§8–20), over `ℚ(α)` or `ℚ(α, i)` (M6c7).
 
-Cited: (5.2) (`matveev_prop51`, from [M] Prop. 5.1 = [5] Thm 6.2).
+(5.2) is `matveev_prop51`, from the cited (5.1) (`matveev_prop51_index`, [M] Prop. 5.1 = [5] Thm 6.2).
 -/
 
 open NumberField Height Real Finset Module
@@ -261,7 +261,7 @@ logarithms `ln α_j` linearly independent over `ℤ`, `A_j ≥ max{D h(α_j), |l
 `b_{j₀} ≠ 0`, and `B ≥ 1` with `|b_j| A_j ≤ B A_{j₀}` ((1.3); `j₀` plays the role of [M]'s
 `n`). If `σ(K) ⊆ ℝ` (`χ = 1`), the `ln α_j` are real (as [M] §3 assumes). Then
 `ln |Λ| > −C(n) C₀ W₀ D² Ω` (2.3), with the constants (2.2). Proved from
-`matveev_irreducible` (planned) and (5.2) (cited). -/
+`matveev_irreducible` and (5.2) (`matveev_prop51`), so it depends on the cited results. -/
 theorem matveev_thm21 (σ : K →+* ℂ)
     {ι : Type*} [Fintype ι] (α : ι → K) (ℓ : ι → ℂ)
     (hℓ : ∀ j, Complex.exp (ℓ j) = σ (α j)) (hind : LinearIndependent ℤ ℓ)

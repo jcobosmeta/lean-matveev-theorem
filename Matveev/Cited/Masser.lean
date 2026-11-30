@@ -6,7 +6,7 @@ import Matveev.DiscHeight
 /-!
 # The discriminant of `ℚ(α₁, …, αₙ)` ([M] Lemma 14.1)
 
-✅ **Proved** (2026-11-30, `Matveev/DiscHeight.lean`; it was cited before). E. M. Matveev, Izv.
+✅ **Formerly cited, now proved** (`Matveev/DiscHeight.lean`, 2026-11-30). E. M. Matveev, Izv.
 Math. 64:6 (2000) ([M]), §14, Lemma 14.1
 (p. 1246). [M] quotes it from [1] (Matveev, Izv. Math. 62 (1998), part I), Lemma 6.2, which is
 due to Masser. If `K = ℚ(α₁, …, αₙ)` has degree `D`, then

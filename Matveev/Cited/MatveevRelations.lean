@@ -24,7 +24,8 @@ Transcription notes.
 * [M] states (21.5) for `1 < r < n`. We also use it for `r = 1` (for the rank `r − 1` of the
   logarithms other than an essential one). There the first inequality of (21.5) gives
   `2.2 · √3 · √n · (9/8) D^{3/2} ln(eD) · Γ(3/2)/√π · Ω ≈ 2.14 √n √R Ω ≤ 4 √n (n R)^{1/2} Ω`.
-* [verify] (5.7) is stated for `K ≠ ℚ`. For `K = ℚ`, [M] uses (5.6),
+* ✅ `K = ℚ` (the derivation below was checked, given (5.6): `docs/blueprint/release-review.md` §5;
+  (4.1), (5.3), (5.6) and Lemma 5.3 themselves are taken from [M]). (5.7) is stated for `K ≠ ℚ`. For `K = ℚ`, [M] uses (5.6),
   `Vol_r M ≥ P₁ ⋯ P_r` (logarithms of primes, with `π` inserted). (21.5) is written without
   distinguishing the two cases, and for `D = 1` (`R = 1`) the bound `4 √n n^{r/2}` follows from
   (5.6) by the same estimate.

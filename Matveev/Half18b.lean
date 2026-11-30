@@ -11,7 +11,7 @@ Blueprint M6c5d4b. For `x = 2y + 1`, `s < S`, `|x/2| ≤ ρ` with `PolyOK s ρ`:
   `expBH w = Σ_j |x/2|2^{−s}L/(2a_j)|ln w(α_j)| − Σ_j (x/2)v_{s,j} ln w(α_j)` (`Hyp.abv_deltaH_le`),
   from `ln w(δ_u) = Σ_j (x/2)λ_{u,j} ln w(α_j)`;
 * over all places of `K_n`: `Σ_w expBH ≤ ([K_n:ℚ]/D)·n|x/2|2^{−s}L` (`Hyp.placeSum_expBH_le`),
-  by the product formula in `K_n` and the cited base change of heights.
+  by the product formula in `K_n` and base change of heights.
 -/
 
 open Real Finset Height AdmissibleAbsValues

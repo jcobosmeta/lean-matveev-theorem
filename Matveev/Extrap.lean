@@ -42,7 +42,7 @@ theorem extrap_bound {f : ℂ → ℂ} (hf : Differentiable ℂ f) (X T : ℕ) (
   have hr1 : r ≤ 1 := by linarith
   have hB0 : 0 ≤ B := (norm_nonneg _).trans (hB R (by simp [abs_of_pos hRpos]))
   have hzn : ‖(z : ℂ)‖ = |z| := Complex.norm_real z
-  -- the two cited ingredients
+  -- the two ingredients, (16.1) and (16.3)
   set B₁ := (z₀ / R) ^ (X * (T + 1)) * B with hB₁def
   set B₂ := (2 * Real.exp 1 * z₀ / (δ * X)) ^ (X * (T + 1)) with hB₂def
   have hB₁ : ∀ ζ : ℂ, ‖ζ‖ = R →

@@ -7,7 +7,7 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 # Matveev's Corollary 2.3 from Theorem 2.2 ([M], §21)
 
 Blueprint M6b1. `matveev_cor23` (the additive form with dependent logarithms, all
-`A_j ≥ max{D h(α_j), |ln α_j|, 0.16}`, `B ≥ max |b_j|`) is deduced from the cited
+`A_j ≥ max{D h(α_j), |ln α_j|, 0.16}`, `B ≥ max |b_j|`) is deduced from
 `matveev_thm22`:
 
 * `n = 1`: `|Λ| ≥ |ln α|` and Liouville (`liouville_form`);

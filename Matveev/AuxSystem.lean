@@ -16,7 +16,7 @@ derivative in `z`, and `m j` (`j ≠ j₀`) is the order of `∂_j`.
 For `x ∈ ℤ` (`s = 0`), the coefficient of `p(l₀, l)` in the equation `(x, m)` is
 `a(x, m)(l₀, l) = d₀(m₀) · hasse_{m₀}(Δ(·, l₀, H))(2^S x) · Δ(Nχ̃(l − w₀), m̃) · ᾱ^{x(l − v₀)}`
 (`coeff`). Here:
-* `d₀(m₀)` is the denominator of the cited Lemma 8.1 (`d0`);
+* `d₀(m₀)` is the denominator of Lemma 8.1 (`d0`);
 * `Nχ̃(l − w₀)_j = b_{j₀}k_j − b_jk_{j₀}` with `k = N(l − w₀) ∈ ℤⁿ` (`kInt`);
 * `Δ(y, m̃) = ∏_{j ≠ j₀} Δ(y_j, m_j)` (`binomPart`).
 
@@ -48,7 +48,7 @@ lemma mBinom_eval_int (k : ℕ) (y : ℤ) :
   rw [← h']
   field_simp
 
-/-- `d₀(m₀)`: the common denominator of the cited Lemma 8.1, for `l ≤ L₀`, `m ≤ m₀`. -/
+/-- `d₀(m₀)`: the common denominator of Lemma 8.1, for `l ≤ L₀`, `m ≤ m₀`. -/
 noncomputable def d0 (H : ℕ) (hH : 1 ≤ H) (m₀ L₀ : ℕ) : ℕ :=
   (matveev_lemma81 H hH m₀ L₀).choose
 

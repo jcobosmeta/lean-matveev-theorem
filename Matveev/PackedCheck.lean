@@ -11,7 +11,7 @@ import Mathlib.Algebra.Order.Ring.Abs
 /-!
 # A bitwise check that a floor sum is nonnegative over a whole period
 
-Meant for the cited bound `rosser_schoenfeld_psi` (`docs/blueprint/rosser-schoenfeld.md`).
+Used for the bound `rosser_schoenfeld_psi` (`docs/blueprint/rosser-schoenfeld.md`).
 
 Let `E(n) = Σ a ⌊n/d⌋` over a list of `(d, a)` with `d ∣ M` and `Σ a M/d = 0` ("balanced"). Pack the
 values `E(n) + 2^w − b(n)`, `n < M`, into the digits of one number `X` in base `B = 2^{w+1}`.

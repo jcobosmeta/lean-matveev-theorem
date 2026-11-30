@@ -6,8 +6,8 @@ import Matveev.SectionVolume
 /-!
 # The volume of the truncated box `𝒲₀` ([M] §10, from [1] Lemma 5.1)
 
-✅ **Proved** (2026-11-30; it was cited before). E. M. Matveev, Izv. Math. 64:6 (2000) ([M]), §10 (p. 1239), quoting
-[1] (Matveev, Izv. Math. 62 (1998), part I), Lemma 5.1. Take weights `A_j ≥ |ln α_j|`, `L > 0`,
+✅ **Formerly cited, now proved** (`Matveev/SectionVolume.lean`, 2026-11-30). E. M. Matveev, Izv.
+Math. 64:6 (2000) ([M]), §10 (p. 1239), quoting [1] (Matveev, Izv. Math. 62 (1998), part I), Lemma 5.1. Take weights `A_j ≥ |ln α_j|`, `L > 0`,
 and `η ≥ η₀ = 2/n`. Let `𝒲` be the box `|w_j| ≤ L/(2A_j)` (10.2), and
 `𝒲₀ = 𝒲 ∩ {|w · ln α| ≤ L/η}` (10.3). Then
 

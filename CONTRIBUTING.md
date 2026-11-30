@@ -16,7 +16,8 @@ Contributions are welcome. The most useful are:
 
 * Do not change the statements in `Matveev/Statement.lean` or weaken a cited statement to make a
   proof go through. If a statement is wrong, open an issue.
-* `lake build` must pass. No new `sorry`s, except a clearly marked cited result with its source.
+* `lake build` must pass. It includes `MatveevAudit.lean`: when you prove a cited result, move it there
+  from `citedResults` to `standardOnly`, and update the counts in the README. No new `sorry`s, except a clearly marked cited result with its source.
 * Import specific Mathlib modules, not `import Mathlib`.
 * Mathlib is pinned to `v4.36.0` (see `lakefile.toml`).
 * AI-assisted contributions are fine. Please say so in the PR, as this repository does.

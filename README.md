@@ -19,7 +19,13 @@ equations like perfect powers in the Fibonacci sequence.
   results** from the literature. They are stated as `sorry`-ed theorems in
   [`Matveev/Cited/`](Matveev/Cited/), each with its source and transcription notes, and listed in
   [`docs/blueprint/cited-audit.md`](docs/blueprint/cited-audit.md). There is no other `sorry`.
-  `#print axioms Matveev.matveev` shows `sorryAx` for exactly this reason.
+  `#print axioms Matveev.matveev` shows `sorryAx` for exactly this reason. The five are:
+  * `matveev_lemma131`: a Siegel lemma with weights (a plan is in
+    [`siegel-131.md`](docs/blueprint/siegel-131.md));
+  * `matveev_53`: an explicit lower bound for the height of one algebraic number;
+  * `matveev_small_relations`: small integer relations among dependent logarithms;
+  * `matveev_prop51_index`: a lower bound for a product of heights of independent logarithms;
+  * `matveev_prop192`: the zero estimate (from Wüstholz).
 * **Baker's theorem** (`Matveev.Baker.baker`: `1, log α₁, …, log αₙ` are linearly independent over
   the algebraic numbers when the logarithms are over `ℚ`) and a **fixed-field form of Baker's
   Theorem 3.1** (`Matveev.Baker.baker_effective`: `|Λ| > B^{−C}` unless `Λ = 0`) are proved
@@ -38,6 +44,8 @@ equations like perfect powers in the Fibonacci sequence.
 * Formalizing turned up a missing case in a reduction step of [M] §3, for real fields with
   negative `α_j`. It does not affect Corollary 2.3 or the BMS form, and the Lean proof avoids it.
   See [`docs/blueprint/release-review.md`](docs/blueprint/release-review.md) §4.
+* Many of these can be used on their own: [`docs/RESULTS.md`](docs/RESULTS.md) lists them, with how
+  to depend on this repository.
 * The statements were reviewed against the sources; see
   [`docs/blueprint/release-review.md`](docs/blueprint/release-review.md). Independent review is
   very welcome.
@@ -100,10 +108,11 @@ lake exe cache get   # download prebuilt Mathlib
 lake build
 ```
 
-Count remaining sorries:
+The build also runs [`MatveevAudit.lean`](MatveevAudit.lean), which fails unless the `sorry`s are exactly
+the ones listed there and the axioms are the ones claimed above. To list the `sorry`s:
 
 ```sh
-grep -rn "sorry" Matveev/
+grep -rnE "^ *sorry" Matveev/
 ```
 
 ## Sources and credits

@@ -8,7 +8,7 @@ import Matveev.Cited.HeightBaseChange
 # Reduction to `K = ℚ(α)` ([M] §12: "WLOG `K = ℚ(α₁, …, αₙ)`")
 
 Blueprint M6c7b3, M6c7b6c. Let `E = ℚ(α) ⊆ K`, `D' = [E:ℚ] ≤ D`. Over `E`:
-* the heights decrease: `logHeight₁^E(α_j) = (D'/D) logHeight₁^K(α_j)` (cited base change,
+* the heights decrease: `logHeight₁^E(α_j) = (D'/D) logHeight₁^K(α_j)` (base change,
   `logHeight₁_ringHom`);
 * `χ` can only decrease (a real embedding of `K` restricts to a real one of `E`), and
   `C(n, 1) ≤ C(n, 2)` (`Cn_one_le_two`);

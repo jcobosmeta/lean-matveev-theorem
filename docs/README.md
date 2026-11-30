@@ -3,6 +3,9 @@
 Start with the top-level [`README.md`](../README.md). The files below are the notes written
 while formalizing, grouped by what they are good for now.
 
+Looking for one particular statement? [`RESULTS.md`](RESULTS.md) lists the results that can be used on
+their own.
+
 ## Reference: checking the statements
 
 | File | Contents |
@@ -16,7 +19,7 @@ while formalizing, grouped by what they are good for now.
 | File | Contents |
 |---|---|
 | [`blueprint/baker-ch2.md`](blueprint/baker-ch2.md) | Baker's theorem (*Transcendental Number Theory*, Ch. 2): design decisions and the plan for `Matveev.Baker.baker` |
-| [`blueprint/baker-ch3.md`](blueprint/baker-ch3.md) | Baker's effective Theorem 3.1 (Ch. 3): `Matveev.Baker.baker_effective` |
+| [`blueprint/baker-ch3.md`](blueprint/baker-ch3.md) | A fixed-field form of Baker's Theorem 3.1 (Ch. 3): `Matveev.Baker.baker_effective` |
 | [`blueprint/small-circle.md`](blueprint/small-circle.md) | Our proof of [M] Lemma 16.1 (16.3), which [M] states without proof |
 | [`blueprint/rosser-schoenfeld.md`](blueprint/rosser-schoenfeld.md) | How the Rosser–Schoenfeld bound `ψ(n) ≤ 1.03883 n` is proved, what came from others, what failed |
 | [`blueprint/siegel-131.md`](blueprint/siegel-131.md) | Plan (not formalized) for the Siegel lemma, [M] Lemma 13.1 |

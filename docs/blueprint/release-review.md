@@ -3,7 +3,9 @@
 Done before making the repository public. It has three parts: does the repository contain
 material owned by others, is everything we used credited, and do the Lean statements say what the
 human-language sources say? It complements `cited-audit.md`, which covers the 10 cited results
-one by one. This review read them again independently and reached the same verdicts.
+one by one. This review read them again independently and reached the same verdicts. Five of those ten have
+been proved since (§5), so the number 10 below is historical. Since 2026-11-30 `MatveevAudit.lean`
+checks the `sorry`s and the axioms on every build.
 
 The review was done by the same AI model that wrote the code. That limits its value. An
 independent reader (a human, or a different model) should repeat part 3 in particular.
@@ -44,7 +46,8 @@ independent reader (a human, or a different model) should repeat part 3 in parti
   the sources of the cited results, Robbins, Karatarakis–Wiedijk (related work) and Mathlib.
 * Every cited `sorry` names its source in its docstring (`Matveev/Cited/*.lean`).
 * Proofs that are our own, rather than from a source, are marked as such: (16.3)
-  (`small-circle.md`) and the way around the §3 gap (`m6c.md` 7b6). Lemma 7 of Baker's Chapter 2
+  (`small-circle.md`), since 2026-11-30 the volume bound of §10 (`SectionVolume.lean`, a case of
+  Anderson's inequality) and Lemma 14.1 (`DiscHeight.lean`; no novelty claimed), and the way around the §3 gap (`m6c.md` 7b6). Lemma 7 of Baker's Chapter 2
   is replaced by coefficient extraction (`Matveev/Baker/Extraction.lean`).
 * The README says that the code was written by an AI model under the owner's direction.
 
