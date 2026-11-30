@@ -117,7 +117,7 @@ the normalizations. Brief reasons follow; details are in `cited-audit.md`.
 | `matveev1_lemma51` | The section densities are symmetric and quasi-concave (Brunn–Minkowski). For a symmetric convex `C` inside a disc of radius `T`, `C ∩ D_s ⊇ (s/T)C`, which gives the factor `(η₀/η)^χ`. | low |
 | `matveev_lemma81` | `d = lcm(1..H)^{m₀}` clears all the Hasse derivatives, and `log lcm(1..H) = ψ(H) < 1.03883 H` (Rosser–Schoenfeld). | low |
 | `matveev_53` | [M] Prop. 5.2 for degree > 1 (`(9/8)d ln(2.2d) ≤ 1.5 D ln(eD)`). For rationals: `±1` has `\|ℓ\| ≥ π`, otherwise `h ≥ ln 2`. | low |
-| `matveev_prop51_index` | (5.1) as on p. 1228. Finite index: `fracMult` fixes all the absolute values of `γ`, so it is discrete. | medium (source [5] not checked) |
+| `matveev_prop51_index` | (5.1) as on p. 1228. Finite index: `fracMult` fixes all the absolute values of `γ`, so it is discrete. | medium (source [5] not checked; *2026-11-30: checked, it agrees, see `remaining.md`*) |
 | `matveev_small_relations` | Lemma 4.3 + (5.7). Spot checks hold with room. | medium: used for `r = 1` and `D = 1`, outside the range [M] states |
 | `matveev_lemma131` (Siegel) | Scale-covariant in `q`, tight for `J = 1`, and consistent with Bombieri–Vaaler. | medium (source [8] not checked) |
 | `matveev_prop192` (zero estimate) | Transcribed from p. 1256–1258. `zeroVal` rewrites (19.2) on monomials. | **highest**: the longest statement, and it can only be checked against the paper |

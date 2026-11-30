@@ -19,7 +19,7 @@ equations like perfect powers in the Fibonacci sequence.
   results** from the literature. They are stated as `sorry`-ed theorems in
   [`Matveev/Cited/`](Matveev/Cited/), each with its source and transcription notes, and listed in
   [`docs/blueprint/cited-audit.md`](docs/blueprint/cited-audit.md). There is no other `sorry`.
-  `#print axioms Matveev.matveev` shows `sorryAx` for exactly this reason. The four are:
+  `#print axioms Matveev.matveev` shows `sorryAx` for exactly this reason. The four are (plans: [`remaining.md`](docs/blueprint/remaining.md)):
   * `matveev_53`: an explicit lower bound for the height of one algebraic number;
   * `matveev_small_relations`: small integer relations among dependent logarithms;
   * `matveev_prop51_index`: a lower bound for a product of heights of independent logarithms;

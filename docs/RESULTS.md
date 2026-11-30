@@ -58,7 +58,7 @@ Heights are Mathlib's `Height.logHeight₁`, that is `D·h`, and `Height.mulHeig
 | `matveev_real_signed` | The same for real `σα_i ≠ 0` of any sign | `Matveev/StatementSigned.lean` |
 
 They depend on the four `sorry`-ed theorems in [`Matveev/Cited/`](../Matveev/Cited/), which are listed
-in [`cited-audit.md`](blueprint/cited-audit.md). Say so if you build on them.
+in [`remaining.md`](blueprint/remaining.md). Say so if you build on them.
 
 ## Using them
 

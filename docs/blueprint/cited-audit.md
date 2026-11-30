@@ -46,6 +46,9 @@ has been read since (the page images of the statements and the proofs of Lemmas 
 | 9 | Lemma 7.1, p. 742 | Agrees: `d₀ ≤ exp(1.03883 H M₀)`. |
 | 5 | Lemma 9.1, p. 749 | Agrees, and there is a proof, different from ours (`small-circle.md`). |
 
+Three more papers were read the same day ([M] [5], [M] [8] and a 1996 note); rows 11 and 13 (Lemma 4.3) agree
+with them. See `remaining.md`, which also has plans for the four results still cited.
+
 [1] does not contain the sources of the four results that are still cited. It avoids the zero estimate
 (its Lemma 4.1 is a Vandermonde argument), but it assumes the Kummer condition and its bound has an
 extra factor `ln Ω′` (p. 727), so it cannot replace Prop. 19.2 for the statements proved here.
@@ -119,5 +122,5 @@ it would build on.
 10. **`matveev_prop192`** (the zero estimate): the largest. Wüstholz's multiplicity estimate on
     `𝔾ₐ × 𝔾ₘⁿ` plus [M] §19.
 
-Steps 1–6 are done. From step 7 on, each item is probably a project of its own, and items 7–10
+For the remaining items, `remaining.md` supersedes this list. Steps 1–6 are done. From step 7 on, each item is probably a project of its own, and items 7–10
 are research-level formalizations. (The estimates for steps 1–6 were all too pessimistic.)

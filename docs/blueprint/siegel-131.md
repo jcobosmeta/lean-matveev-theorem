@@ -7,8 +7,8 @@ only. Files: `LinearForms.lean`, `KernelCompletion.lean`, `SiegelPlaces.lean`, `
 ## Where the proof comes from
 
 It is a Siegel lemma of Bombieri–Vaaler type (E. Bombieri and J. Vaaler, *On Siegel's lemma*, Invent.
-Math. **73** (1983)). [8] (Matveev 1993, Theorem 3), which [M] cites for it, is not available to us, and we did not consult
-Bombieri–Vaaler. The proof below was worked out here. Its ingredients are classical (Minkowski's theorem
+Math. **73** (1983)). [M] cites [8] (Matveev 1993, Theorem 3) for it. When the proof was written we had neither [8] nor
+Bombieri–Vaaler (*[8] has been read since*, see `remaining.md`). The proof below was worked out here. Its ingredients are classical (Minkowski's theorem
 on linear forms, Hadamard's inequality), and no novelty is claimed. Compared with what we know of
 Bombieri–Vaaler, it uses Euclidean lengths at every infinite place, so that cube slicing (Vaaler's
 inequality) is not needed, and only the first minimum. *Added 2026-11-30:* [1] Lemma 6.1 (p. 740)
