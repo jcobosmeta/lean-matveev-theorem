@@ -120,6 +120,7 @@ import Matveev.Cited.Kummer
 import Matveev.InterpFormula
 import Matveev.Kummer18
 import Matveev.LcmHasse
+import Matveev.PackedCheck
 import Matveev.LatBasis
 import Matveev.RootField2
 import Matveev.HalfField

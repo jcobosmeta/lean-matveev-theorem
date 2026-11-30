@@ -1,6 +1,6 @@
 # Removing the cited Rosser–Schoenfeld bound: options and plan
 
-Feasibility study of 2026-11-30. Nothing here is proved in Lean yet. Target:
+Feasibility study of 2026-11-30. Only `packed_sound` is proved in Lean so far. Target:
 `rosser_schoenfeld_psi`, `ψ(n) ≤ 1.03883 n` (`Matveev/Cited/RosserSchoenfeld.lean`).
 
 ## Existing proof
@@ -41,9 +41,24 @@ Akula, a port of `RS_prime.theorem_12` from hakonlonmo's PNT+ fork). The verific
    their weights: `Σ|w| = 169.13`, `−Σ w(d) log d/d = 1.01546`. With the error `log(x/d) + 1` per
    factorial (checked numerically only), the induction closes for `x ≥ 200000`, barely, and with room
    for `x ≥ 300000`. So take `N = 300000`.
-3. **Period check**, `0 ≤ E(n)` for `n < 360360`. Not tested. `E(n) − E(n−1) = Σ_{d ∣ n} w(d)` depends
-   only on `gcd(n, 360360)`, so a running sum with a table over the 192 divisors should do. By
-   symmetry (`E(M−1−n) = −Σw − E(n)`), half a period with `0 ≤ E ≤ −Σw` is enough. A smaller weight
-   function would help; a small search found none better than Chebyshev's (`1.1056`).
+3. **Period check**, `[1 ≤ n < 60] ≤ E(n)` for `n < 360360`. ✅ **Works** (tested 2026-11-30). Pack all
+   `E(n) + 2^29 − b(n)` into one number with 30 bits for each `n` (10.8 Mbit). The geometric sums give it in
+   closed form with one big division per weight, and one `&&&` tests all the signs.
+   * `decide +kernel`: 7 s and 700 MB, no tables. Run outside the project, without Mathlib.
+   * Controls: `n < 61` is rejected, and so are two balanced lists of wrong weights. An **unbalanced**
+     wrong list passes the bitwise test, but fails the separate balance check, so both are needed.
+   * ✅ The soundness theorem is proved: `Matveev/PackedCheck.lean`, `packed_sound` (standard axioms).
+   * Left: connect the `ℕ` expression that the kernel evaluates with the hypothesis `hX` of
+     `packed_sound` (`Nat.geomSum_eq`), without letting the elaborator unfold the big numbers.
 
-The main uncertainty is step 3.
+Left overall: the glue in step 3, all of step 2 in Lean, and step 1 in Lean beyond the timing test.
+
+## Provenance
+
+* From others: the bound (Rosser–Schoenfeld); the strategy, the weights and the recurrence
+  `ψ(x) ≤ 1.021 x + ψ(x/60)` (IEANTN `RosserSchoenfeld1962.v1` by Akula, from hakonlonmo's PNT+ fork; the
+  method goes back to Chebyshev); Mathlib. The weights are not in this repository yet. When they are
+  added, the file must keep the Apache-2.0 notice and credit.
+* Ours: the packed period check and its soundness proof, the table-free filter for small `n`, and the
+  lower starting point of the induction. No search for earlier uses of these ideas was made, and we
+  claim no novelty.
