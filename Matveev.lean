@@ -80,6 +80,7 @@ import Matveev.Params
 import Matveev.WeightedLength
 import Matveev.Cited.MatveevSiegel
 import Matveev.Cited.RosserSchoenfeld
+import Matveev.DiscHeight
 import Matveev.Cited.Masser
 import Matveev.DiscBound
 import Matveev.MixedField

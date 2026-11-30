@@ -241,7 +241,7 @@ Split into three sub-steps (2026-11-26):
   * Lemma 13.2 and (13.3): prove. With Mathlib's `mulHeight`, Lemma 13.2 reads
     `‖δε‖ ≤ H(δ)‖ε‖`.
   * Lemma 14.1 (`ln|Δ(K)| ≤ D ln D + 2D(D−1) max h(α_j)` for `K = ℚ(α)`): 📌 cite ([1] Lemma
-    6.2, Masser).
+    6.2, Masser). ✅ Proved 2026-11-30 (`Matveev/DiscHeight.lean`).
   * Lemma 14.2: prove, from (5.1) and (5.2) for the `n − 1` other logarithms
     (`A_j ≤ Ωξ₀(n−1)D ln(e^{n+3}D)`). [M]'s split `(0.25 + 0.05)` does not literally cover
     `½ ln D` when `D` is large, but the total `0.3ε₁G` does: in `ln² D` it compares `0.6` with
@@ -763,7 +763,7 @@ contradiction with `¬Reducible`. Steps:
 | [1] Lemma 5.1 (volume of `W₀`; ✅ proved 2026-11-30, `SectionVolume.lean`) | [1] Matveev 1998 (Brunn–Minkowski) | §10 |
 | Blichfeldt, counting form (`blichfeldt_count`) | [7] Cassels Ch. 3 Thm 1 (✅ proved 2026-11-28) | §10 |
 | Lemma 13.1 (Siegel's lemma) | [8] Matveev 1993, Thm 3 | §15 (`matveev_lemma131`) |
-| Lemma 14.1 (discriminant) | [1] Lemma 6.2 / Masser | §14 (`masser_discr`) |
+| Lemma 14.1 (discriminant; ✅ proved 2026-11-30, `DiscHeight.lean`) | [1] Lemma 6.2 / Masser | §14 (`masser_discr`) |
 | ✅ now proved (`KummerProof.lean`): square roots in distinct classes are independent (`kummer_sqrt_indep`) | [15] Lemma 3 / Lang, *Algebra* VI §8 | §18 (Lemma 18.1) |
 | (16.1) interpolation bound (`interp_bound`, ✅ proved 2026-11-30, `InterpFormula.lean`), (16.3) (`lemma161_small_circle`, ✅ proved 2026-11-28) | classical residue formula; [1] Lemma 9.1 | §§17–18 |
 | Height base change (`logHeight₁_ringHom`, `wLen_ringHom`) | Bombieri–Gubler Prop. 1.5.13 (✅ proved 2026-11-28) | §18 |

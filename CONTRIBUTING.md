@@ -9,7 +9,7 @@ Contributions are welcome. The most useful are:
 * **Proving the cited results.** Each `sorry` in `Matveev/Cited/` is a result from the literature,
   with its source in the docstring. A PR that proves one is very welcome.
   [`docs/blueprint/cited-audit.md`](docs/blueprint/cited-audit.md) notes what each one needs (for
-  example discriminant bounds or successive minima).
+  example successive minima).
 * **Prior work we missed**, or results here that would fit in Mathlib.
 
 ## Rules for PRs

@@ -6,7 +6,7 @@ import Matveev.DiscBound
 
 Blueprint M6c3a. **Lemma 14.2**: `(1/(2D)) ln|Δ(K)| ≤ 0.3ε₁G`.
 
-By the cited Lemma 14.1 (`masser_discr`), `(1/(2D)) ln|Δ(K)| ≤ ½ ln D + max_j A_j`. So it is
+By Lemma 14.1 (`masser_discr`), `(1/(2D)) ln|Δ(K)| ≤ ½ ln D + max_j A_j`. So it is
 enough to show `½ ln D + a ≤ 0.3ε₁G` for `a ≤ Ωξ₀(n − 1)D ln(e^{n+3}D)`
 (`lemma142_numeric`). That bound on `A_j` is (5.2) for the `n − 1` logarithms other than `ln α_j`.
 

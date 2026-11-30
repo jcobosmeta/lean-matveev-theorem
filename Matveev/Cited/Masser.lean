@@ -1,11 +1,13 @@
 import Mathlib.NumberTheory.Height.NumberField
 import Mathlib.NumberTheory.NumberField.Discriminant.Defs
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
+import Matveev.DiscHeight
 
 /-!
-# Cited: the discriminant of `ℚ(α₁, …, αₙ)` ([M] Lemma 14.1)
+# The discriminant of `ℚ(α₁, …, αₙ)` ([M] Lemma 14.1)
 
-📌 **Cited, not proved.** E. M. Matveev, Izv. Math. 64:6 (2000) ([M]), §14, Lemma 14.1
+✅ **Proved** (2026-11-30, `Matveev/DiscHeight.lean`; it was cited before). E. M. Matveev, Izv.
+Math. 64:6 (2000) ([M]), §14, Lemma 14.1
 (p. 1246). [M] quotes it from [1] (Matveev, Izv. Math. 62 (1998), part I), Lemma 6.2, which is
 due to Masser. If `K = ℚ(α₁, …, αₙ)` has degree `D`, then
 
@@ -23,12 +25,12 @@ open NumberField Real Height
 
 namespace Matveev
 
-/-- 📌 **[M] Lemma 14.1** (cited; see the module docstring). -/
+/-- ✅ **[M] Lemma 14.1** (see the module docstring). -/
 theorem masser_discr {K : Type*} [Field K] [NumberField K] {ι : Type*} [Fintype ι] (α : ι → K)
     (hK : IntermediateField.adjoin ℚ (Set.range α) = ⊤) {a : ℝ}
     (ha : ∀ j, logHeight₁ (α j) ≤ a) :
     log |(discr K : ℝ)| ≤
-      Module.finrank ℚ K * log (Module.finrank ℚ K) + 2 * ((Module.finrank ℚ K : ℝ) - 1) * a := by
-  sorry
+      Module.finrank ℚ K * log (Module.finrank ℚ K) + 2 * ((Module.finrank ℚ K : ℝ) - 1) * a :=
+  DiscHeight.log_discr_le α hK ha
 
 end Matveev

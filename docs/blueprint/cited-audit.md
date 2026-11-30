@@ -1,6 +1,6 @@
 # Audit of the cited results (2026-11-28)
 
-> **Now 6.** Eight of the 14 below have since been proved (rows 1–6, 8 and 9). The independent
+> **Now 5.** Nine of the 14 below have since been proved (rows 1–9). The independent
 > review of 2026-11-28 (`release-review.md` §5) also closed the open notes on row 13.
 
 After M6c7, the only `sorry`s in the repository were the 14 cited 📌 theorems in `Matveev/Cited/`.
@@ -20,7 +20,7 @@ carry open verification notes, marked ⚠ below. None of these notes points to a
 | 4 | `interp_bound` (Interpolation) | [M] (16.1), residue theorem | `Extrap` | ✅ **now proved** (`Matveev/InterpFormula.lean`). Residues at `z` and at the `x_k`; only Taylor terms `τ ≤ T` contribute. Each small circle encloses only its own pole (`r ≤ δ/2`, `|z−x| ≥ 2r`), so disjointness is not needed. `X = 0` is Cauchy's formula. |
 | 5 | `lemma161_small_circle` (Interpolation) | [M] Lemma 16.1 = [1] Lemma 9.1 | `Extrap` | ✅ **now proved** (`Matveev/SmallCircle.lean`, blueprint `small-circle.md`). The `X = 1` case was checked by hand, and the `\|z\| → ∞` asymptotics have a margin of `2^X`. Earlier numerical check: worst ratio 0.74. |
 | 6 | `kummer_sqrt_indep` (Kummer) | Lang VI §8; [15] Lemma 3 | `Kummer18`, `KummerSplit` | ✅ **now proved** (`Matveev/KummerProof.lean`). The classical fact that square roots in distinct classes `K^×/K^{×2}` are `K`-independent (char ≠ 2). `hdist` with `a = 0` is consistent with `hβ0`. |
-| 7 | `masser_discr` (Masser) | [M] Lemma 14.1 = [1] Lemma 6.2 (Masser) | `DiscBound`, `Lemma142` | ✅ transcribed from p. 1246. `D h = logHeight₁` turns `2D(D−1)h` into `2(D−1)a`. Empty `ι`: `K = ℚ`, `0 ≤ 0`. A multiquadratic example `ℚ(√p₁,…,√p_k)` is consistent. The single-generator case is `\|disc\| ≤ D^D M(α)^{2D−2}`. |
+| 7 | `masser_discr` (Masser) | [M] Lemma 14.1 = [1] Lemma 6.2 (Masser) | `DiscBound`, `Lemma142` | ✅ **now proved** (`Matveev/DiscHeight.lean`). Transcribed from p. 1246. `D h = logHeight₁` turns `2D(D−1)h` into `2(D−1)a`. Empty `ι`: `K = ℚ`, `0 ≤ 0`. A multiquadratic example `ℚ(√p₁,…,√p_k)` is consistent. The single-generator case is `\|disc\| ≤ D^D M(α)^{2D−2}`. |
 | 8 | `matveev1_lemma51` (Matveev1Lemma51) | [1] Lemma 5.1; [M] §10 | `Multipowers` | ✅ **now proved** (`Matveev/SectionVolume.lean`). `sup_𝒲 \|w·ℓ\| ≤ nL/2 = L/η₀`. Symmetric log-concave section densities (Brunn–Minkowski) give the factor `t^ρ`, `t = η₀/η`, `ρ ≤ χ`; `hreal` gives `ρ = 1` for `χ = 1`. Empty `ι`: `0⁻¹ = 0` makes the left side `0`. |
 | 9 | `matveev_lemma81` (MatveevLemma81) | [M] Lemma 8.1 (8.2) = [13] | `AuxSystem` | ✅ **now proved** (`Matveev/LcmHasse.lean`, `rosser_schoenfeld_psi`). Checked against p. 1233. `m₀ = 0` forces `d = 1`, consistent: `Δ(x, l, H)` is a product of binomials `C(x+H, H)`, which are integers for every `x ∈ ℤ`. |
 | 10 | `matveev_prop192` (MatveevProp192) | [M] Prop. 19.2 | `Transfer20`, `Apply192` | ✅ transcription in `pdf-transcriptions.md` §19. `zeroVal` rewrites (19.2) via (3.1); `descFactorial` is `0` when `k₀ < μ₀`. "For some `S`" equals [M]'s maximum, which is attained. |
@@ -29,7 +29,7 @@ carry open verification notes, marked ⚠ below. None of these notes points to a
 | 13 | `matveev_small_relations` (MatveevRelations) | [M] (21.5): Lemma 4.3 + (5.7) | `Thm22Mid` | ⚠ **[verify] `D = 1`**: [M] uses (5.6) there instead of (5.7). Spot checks (`ℚ`, `n = 2`, `r = 1`, with `2, 4`, with `−1, 1` and `2πi`, and with `2^a, 2^b`) all hold with room (`≤ 8A₁A₂`). Also used for `r = 1`, beyond [M]'s `1 < r < n`; the file docstring has the estimate. |
 | 14 | `matveev_lemma131` (MatveevSiegel) | [M] Lemma 13.1 + (13.2) = [8] Thm 3 | `Lemma152` | ⚠ **🔍 [8] not available**; follows [M]'s wording. Checks: `K = ℚ`, `I = 0`, `q ≡ 1` gives `p = e₁`; `J = 1`, `I = 0` is an equality; it scales correctly under `q ↦ c q`. It is a special case of [M]'s weights. |
 
-⚠ (7, Masser): no open note in the file, but the multi-generator form with `max_j h(α_j)`
+⚠ (7, Masser; proved since): no open note in the file, but the multi-generator form with `max_j h(α_j)`
 rather than `Σ_j h(α_j)` is the strongest quantitative claim among the general-theory citations.
 It is as stated in [M] and [1], and the examples are consistent with it.
 
@@ -47,7 +47,7 @@ Done (2026-11-28): `logHeight₁_ringHom`, `wLen_ringHom` (via ideal norms) and 
 `covolume ℤⁿ / [Λ:ℤⁿ] = 1/N` by `ZLattice.covolume_div_covolume_eq_relIndex`), and
 `lemma161_small_circle` ((16.3); [M] gives no proof, so the proof is ours: `small-circle.md`).
 Then (2026-11-30) `kummer_sqrt_indep` and `interp_bound`, and `matveev_lemma81`
-(with `rosser_schoenfeld_psi`), and `matveev1_lemma51`. 6 cited `sorry`s remain.
+(with `rosser_schoenfeld_psi`), `matveev1_lemma51` and `masser_discr`. 5 cited `sorry`s remain.
 
 Assessed after that (2026-11-28), with Mathlib v4.36:
 * `interp_bound`: Mathlib has Cauchy's formula for one circle
@@ -62,9 +62,9 @@ Assessed after that (2026-11-28), with Mathlib v4.36:
 * `matveev_lemma81`: the constant `1.03883` is a Rosser–Schoenfeld bound for `ψ(x)`, which needs
   explicit analytic number theory. `matveev1_lemma51`: needs Brunn–Minkowski.
   (Wrong: a box does not need it; proved 2026-11-30.) The Matveev-specific results (5.1), (5.3), (21.5), Lemma 13.1, Lemma 14.1
-and Prop. 19.2 are deep and stay cited.
+and Prop. 19.2 are deep and stay cited. (Lemma 14.1 was proved 2026-11-30.)
 
-## Order of attack for the remaining citations (2026-11-28; items 1–4 done)
+## Order of attack for the remaining citations (2026-11-28; items 1–5 done)
 
 From easiest to hardest. The estimates are rough. Each entry names the Mathlib v4.36 support
 it would build on.
@@ -83,11 +83,13 @@ it would build on.
    gives the length of an interval, and so `G_S = ∫_{s ≥ 0} G_{S'_s} ds` with `S'_s` again closed,
    convex and symmetric. Then `S` is a small ball, and scaling and a limit give the bound.
    (The estimate "large" was wrong.)
-5. **`masser_discr`**: large. Discriminant against heights for several generators. For one
-   generator it is `|disc| ≤ D^D M(α)^{2D−2}`. The general case is Masser's argument.
+5. ✅ **`masser_discr`**: done 2026-11-30 (`Matveev/DiscHeight.lean`). Grow a set of monomials `α^f`,
+   `f ≤ e`, by raising one exponent at a time until they span `K`; then `Σ e_j ≤ D − 1`, which gives
+   `max_j h(α_j)`. Compare discriminants through the integral ideal `∏ (n_j, n_jα_j)^{e_j}`, and use
+   Hadamard's inequality (AM–GM for the eigenvalues of `BB*`). (The estimate "large" was wrong.)
 6. **`matveev_lemma131`** (Siegel lemma with weights): large. A Bombieri–Vaaler-type statement
    over all places, with the discriminant factor. Mathlib's house version of Siegel's lemma does
-   not give this normalization.
+   not give this normalization. A paper sketch of a proof is in `siegel-131.md`.
 7. **`matveev_53`** ([M] Prop. 5.2): very large. An explicit Dobrowolski-type lower bound for
    heights.
 8. **`matveev_small_relations`** ([M] (21.5)): very large. Lemma 4.3 (Minkowski's second
@@ -98,5 +100,5 @@ it would build on.
 10. **`matveev_prop192`** (the zero estimate): the largest. Wüstholz's multiplicity estimate on
     `𝔾ₐ × 𝔾ₘⁿ` plus [M] §19.
 
-Steps 1–4 are done. From step 5 on, each item is probably a project of its own, and items 7–10
-are research-level formalizations. (The estimates for steps 1–4 were all too pessimistic.)
+Steps 1–5 are done. From step 6 on, each item is probably a project of its own, and items 7–10
+are research-level formalizations. (The estimates for steps 1–5 were all too pessimistic.)
