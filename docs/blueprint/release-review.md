@@ -10,12 +10,18 @@ independent reader (a human, or a different model) should repeat part 3 in parti
 
 ## 1. Material owned by others
 
-* **No third-party code.** The past sessions fetched only papers (arXiv, mathnet.ru), the Lean
-  evaluation problem page, a Zulip archive page and Wikipedia. No source files from other
-  repositories were fetched. The Gelfond–Schneider formalization (Karatarakis–Wiedijk) was studied
-  for its architecture only (`ROADMAP.md` §4: "Port ideas, not files"). Mathlib is a dependency,
-  not vendored.
-* **No PDFs or scans.** No paper or book files are tracked. The PDFs were read locally and never
+* **No third-party code found.** *Corrected 2026-11-30:* an earlier version said that no source
+  files from other repositories were fetched. That was wrong; it rested on an incomplete search of
+  the session transcripts. On 2026-11-24 a session listed the Gelfond–Schneider directory of the
+  Karatarakis fork and read the declaration headers (the `theorem`/`lemma`/`def` lines, not the
+  proofs) of `AnalyticPart.lean`, `MainHol.lean` and `MainAnalyticBounds.lean`. A subagent that
+  wrote `Matveev/OrderOfVanishing.lean` was allowed to fetch `AnalyticPart.lean` and adapt its
+  ideas; its transcript shows that it searched only Mathlib, and the file consists of wrappers
+  around Mathlib lemmas. No declaration name is shared with those headers, apart from a one-letter
+  `S`. The transcripts were searched for `gh api`, `curl`, `wget`, `git clone` and web fetches.
+  Papers and lecture notes were also fetched (arXiv, mathnet.ru, a copy of Baker's book, Evertse's
+  notes). Mathlib is a dependency, not vendored.
+* **No PDFs or scans.** No paper or book files are tracked, now or anywhere in the git history. The PDFs were read locally and never
   committed.
 * **Transcriptions.** `pdf-transcriptions.md` and the blueprint notes restate theorem statements
   and formulas from [M], Baker's book and BMS, with our own wording and notation, interleaved with
@@ -144,7 +150,14 @@ regard it as routine. This is worth asking about, not announcing as an error.
 ## 5. Independent review (2026-11-28)
 
 A different AI model reviewed the statements at commit `4fd1ff0` (report received 2026-11-28).
-Each of its claims was checked against the code before being recorded here.
+*Corrected 2026-11-30:* an earlier version said that each of its claims was checked. What we
+checked: the scope differences of Theorems 2.1 and 2.2 and Corollary 2.3, the stale count, the sign
+argument (now a theorem), the axioms of the Baker theorems, and both derivations for
+`matveev_small_relations` (given (4.1), (5.3), (5.6) and Lemma 5.3). What we did **not** recheck:
+its comparisons of the cited results with the published papers, including Prop. 19.2 and the papers
+we do not have. Those rest on the reviewer.
+
+*Update 2026-11-30:* `kummer_sqrt_indep` is proved, so 9 of the 10 cited results remain.
 
 **It agrees on the main points.** `matveev` matches BMS Theorem 9.4. Mathlib's height
 normalization is `D·h`. None of the ten cited results is false or stronger than its source. It

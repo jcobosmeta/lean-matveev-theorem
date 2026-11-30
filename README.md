@@ -15,7 +15,7 @@ equations like perfect powers in the Fibonacci sequence.
 
 * **Matveev's theorem** (`Matveev.matveev`, `Matveev.matveev_real` in
   [`Matveev/Statement.lean`](Matveev/Statement.lean), and `Matveev.matveev_real_signed` for real
-  inputs of either sign in [`Matveev/StatementSigned.lean`](Matveev/StatementSigned.lean)) is proved **conditionally on 10 cited
+  inputs of either sign in [`Matveev/StatementSigned.lean`](Matveev/StatementSigned.lean)) is proved **conditionally on 9 cited
   results** from the literature. They are stated as `sorry`-ed theorems in
   [`Matveev/Cited/`](Matveev/Cited/), each with its source and transcription notes, and listed in
   [`docs/blueprint/cited-audit.md`](docs/blueprint/cited-audit.md). There is no other `sorry`.
@@ -27,8 +27,9 @@ equations like perfect powers in the Fibonacci sequence.
   field and fixed `αᵢ`, but it is not uniform over coefficients of bounded degree, and it is not
   computed explicitly.
   `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`.
-* Two of the cited results are now proved: Blichfeldt's theorem in counting form and [M] Lemma 16.1
-  (16.3). The proof of (16.3) is our own, since [M] gives none.
+* Five formerly cited results are now proved: the two height base changes, Blichfeldt's theorem in
+  counting form, [M] Lemma 16.1 (16.3) (our own proof, since [M] gives none), and the independence
+  of square roots in distinct classes (Kummer theory).
 * Formalizing turned up a missing case in a reduction step of [M] §3, for real fields with
   negative `α_j`. It does not affect Corollary 2.3 or the BMS form, and the Lean proof avoids it.
   See [`docs/blueprint/release-review.md`](docs/blueprint/release-review.md) §4.
@@ -39,13 +40,13 @@ equations like perfect powers in the Fibonacci sequence.
 **How this was made.** The Lean code and the notes in `docs/` were written by an AI model
 (Anthropic's Claude) working under the direction of the repository owner, session by session.
 Lean checks every proof. What a human reader should check is the *statements*: the contract in
-`Matveev/Statement.lean` and the 10 cited results in `Matveev/Cited/`.
+`Matveev/Statement.lean` and the 9 cited results in `Matveev/Cited/`.
 
 ## Status
 
 | | |
 |---|---|
-| Main statements (`Matveev/Statement.lean`) | ✅ proved from the 10 cited results (📌 `sorry`, all in `Matveev/Cited/`; listed in `docs/blueprint/cited-audit.md`); the irreducible case of Theorem 2.1 (`matveev_irreducible`, M6c2–M6c7) has no `sorry`; [M]'s Theorems 2.1, 2.2 and Corollary 2.3 are proved in the forms the contract needs (slightly weaker than printed: see `docs/blueprint/release-review.md` §5): Theorem 2.1 by induction in `Matveev/Thm21.lean`, Theorem 2.2 in `Matveev/Thm22.lean` and `Matveev/Thm22Mid.lean`, Corollary 2.3 in `Matveev/Cor23.lean`, the contract in `Matveev/ContractReduction.lean` |
+| Main statements (`Matveev/Statement.lean`) | ✅ proved from the 9 cited results (📌 `sorry`, all in `Matveev/Cited/`; listed in `docs/blueprint/cited-audit.md`); the irreducible case of Theorem 2.1 (`matveev_irreducible`, M6c2–M6c7) has no `sorry`; [M]'s Theorems 2.1, 2.2 and Corollary 2.3 are proved in the forms the contract needs (slightly weaker than printed: see `docs/blueprint/release-review.md` §5): Theorem 2.1 by induction in `Matveev/Thm21.lean`, Theorem 2.2 in `Matveev/Thm22.lean` and `Matveev/Thm22Mid.lean`, Corollary 2.3 in `Matveev/Cor23.lean`, the contract in `Matveev/ContractReduction.lean` |
 | Liouville inequality, trivial lower bound (`Matveev/Liouville.lean`) | ✅ proved |
 | Height of polynomial values, Liouville for them (`Matveev/PolynomialHeight.lean`) | ✅ proved |
 | Size bounds `\|σ x\| ≤ H(x)`, `house x ≤ H(x)` (`Matveev/Size.lean`) | ✅ proved |
@@ -119,8 +120,9 @@ a file says the argument is our own. No code was copied from other projects.
   Lang's *Algebra* (Kummer theory).
 * H. Robbins, *A remark on Stirling's formula*, Amer. Math. Monthly **62** (1955): the bound used
   in `Matveev/SmallCircleIneq.lean`.
-* Related work: E. Karatarakis and F. Wiedijk, *A formalization of the Gelfond–Schneider theorem*,
-  arXiv:2603.24823 (2026). We studied its architecture (see `docs/ROADMAP.md` §4); no code was taken.
+* Related work: M. Karatarakis and F. Wiedijk, *A formalization of the Gelfond–Schneider theorem*,
+  arXiv:2603.24823 (2026). We read the paper and the
+  declaration headers of three of its files (see `docs/ROADMAP.md` §4); no code was taken.
 * Built on [Mathlib](https://github.com/leanprover-community/mathlib4), whose height, number field,
   lattice and complex-analysis libraries do much of the work.
 
