@@ -166,7 +166,7 @@ Split into three sub-steps:
   * Blichfeldt, counting form (`blichfeldt_count`, `Matveev/Cited/Blichfeldt.lean`): first
     cited, **proved 2026-11-28** in `Matveev/BlichfeldtProof.lean` from Mathlib's `ZSpan`
     fundamental domain and `ZLattice.covolume_div_covolume_eq_relIndex`.
-  * 📌 [1] Lemma 5.1 (`matveev1_lemma51`): `Vol 𝒲₀ ≥ (½nη)^{−κ}Lⁿ/Ω`, with the hypothesis
+  * ✅ (cited, **proved 2026-11-30** in `Matveev/SectionVolume.lean`) [1] Lemma 5.1 (`matveev1_lemma51`): `Vol 𝒲₀ ≥ (½nη)^{−κ}Lⁿ/Ω`, with the hypothesis
     "real logarithms if `κ = 1`".
   * `exists_L0` gives (10.4) with `|L₀| = ⌈X⌉` instead of `[X] + 1`; both satisfy
     `X ≤ |L₀| ≤ X + 1`.
@@ -760,7 +760,7 @@ contradiction with `¬Reducible`. Steps:
 |---|---|---|
 | Prop. 5.1 ((5.1), (5.2)) | [5] Matveev 1999, Thm 6.2 | §§6, 7, 12, 14 |
 | Lemma 8.1 (`d₀(m₀) ≤ e^{1.03883 H m₀}`) | [13] | §15 |
-| [1] Lemma 5.1 (volume of `W₀`) | [1] Matveev 1998 (Brunn–Minkowski) | §10 |
+| [1] Lemma 5.1 (volume of `W₀`; ✅ proved 2026-11-30, `SectionVolume.lean`) | [1] Matveev 1998 (Brunn–Minkowski) | §10 |
 | Blichfeldt, counting form (`blichfeldt_count`) | [7] Cassels Ch. 3 Thm 1 (✅ proved 2026-11-28) | §10 |
 | Lemma 13.1 (Siegel's lemma) | [8] Matveev 1993, Thm 3 | §15 (`matveev_lemma131`) |
 | Lemma 14.1 (discriminant) | [1] Lemma 6.2 / Masser | §14 (`masser_discr`) |

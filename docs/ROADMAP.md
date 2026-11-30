@@ -1,7 +1,7 @@
 # Roadmap: formalizing Matveev's theorem
 
 > **Status (2026-11-30).** All milestones are done. `matveev` and `matveev_real` are proved from
-> 7 cited results (`Matveev/Cited/`, audited in `docs/blueprint/cited-audit.md`), and Baker's
+> 6 cited results (`Matveev/Cited/`, audited in `docs/blueprint/cited-audit.md`), and Baker's
 > Theorem 2.1 and a fixed-field form of Theorem 3.1 are proved with no `sorry`. This file is the original plan and keeps its
 > dated progress notes; for the current picture see `README.md`, and for a map of `docs/` see
 > `docs/README.md`. The remaining work is proving the cited results.
@@ -218,7 +218,7 @@ Each milestone ends with sorry-free Lean code merged on `main`.
   Audit of the 14 cited statements: `docs/blueprint/cited-audit.md` (2026-11-28; none found false).
   Since then proved (2026-11-28): the height base change (2), Blichfeldt (1) and (16.3) (1);
   (2026-11-30) Kummer (1) and (16.1) (1); (8.2) with
-  the Rosser–Schoenfeld bound (1). 7 remain.
+  the Rosser–Schoenfeld bound (1); the volume bound of §10, `matveev1_lemma51` (1). 6 remain.
   Proof map of that
   paper:
   §4 lattices (geometry of numbers), §5 heights, §6 Liouville inequalities (and the cases
