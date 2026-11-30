@@ -1,12 +1,14 @@
 import Matveev.Lemma161
 import Matveev.SmallCircle
+import Matveev.InterpFormula
 import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Mathlib.Analysis.SpecialFunctions.Exp
 
 /-!
-# Cited: the interpolation formula (16.1); [M] Lemma 16.1 (16.3) (proved)
+# The interpolation formula (16.1) and [M] Lemma 16.1 (16.3) (both proved)
 
-📌 **(16.1) cited, not proved.** (16.3) is ✅ **proved** (`Matveev/SmallCircle.lean`, 2026-11-28).
+✅ **Formerly cited, now proved:** (16.1) in `Matveev/InterpFormula.lean` (2026-11-30) and (16.3) in
+`Matveev/SmallCircle.lean` (2026-11-28).
 E. M. Matveev, Izv. Math. 64:6 (2000) ([M]), §16 (p. 1250).
 
 **(16.1)**, the classical Hermite interpolation formula (Cauchy's residue theorem). Let
@@ -15,7 +17,7 @@ E. M. Matveev, Izv. Math. 64:6 (2000) ([M]), §16 (p. 1250).
 `f₁(z) = (1/2πi)∫_{Γ(0,R)} (Q(z)/Q(ζ)) f(ζ) dζ/(ζ − z)` and
 `f₂(z) = Σ_{x∈𝒳} Σ_{τ≤T} (f^{(τ)}(x)/(2πi τ!)) ∫_{Γ(x,r)} (Q(z)/Q(ζ))(ζ − x)^τ dζ/(ζ − z)`.
 
-We cite the bound it gives (`interp_bound`). Suppose:
+We prove the bound it gives (`interp_bound`). Suppose:
 * `|Q(z)/Q(ζ)||f(ζ)| ≤ B₁` on `|ζ| = R`, and `|Q(z)/Q(ξ)| ≤ B₂` on the circles `|ξ − x| = r`;
 * `|z| < R`, the discs `|ξ − x| ≤ r` lie inside `|ξ| < R`, `r ≤ δ/2`, and `|z − x| ≥ 2r`.
 
@@ -34,16 +36,15 @@ Transcription notes.
   ratio `0.74`).
 * (16.3) is now proved; [M] gives no proof, and the proof in `Matveev/SmallCircle.lean` is ours
   (blueprint `docs/blueprint/small-circle.md`).
-* (16.1) is an external, classical result, and a candidate to prove later. The route would be the
-  Hermite polynomial of `Matveev/ApproxSchwarz.lean` with Cauchy estimates on the small circles,
-  plus `norm_le_of_exact_zeros` (`Matveev/ExactInterp.lean`).
+* (16.1) is an external, classical result. The proof uses a residue theorem for `F/W`, `F` entire
+  and `W` a product of linear factors (`InterpFormula.circle_eq_sum`).
 -/
 
 open Finset
 
 namespace Matveev
 
-/-- 📌 **The bound from the interpolation formula (16.1)** (cited; see the module docstring).
+/-- **The bound from the interpolation formula (16.1)** (proved in `Matveev/InterpFormula.lean`).
 Here `Q = (apPc X δ)^{T+1}`. -/
 theorem interp_bound {f : ℂ → ℂ} (hf : Differentiable ℂ f) (X T : ℕ) {δ : ℝ} (hδ : 0 < δ)
     {z : ℂ} {r R B₁ B₂ : ℝ} (hr : 0 < r) (hrδ : r ≤ δ / 2) (hzR : ‖z‖ < R)
@@ -54,8 +55,8 @@ theorem interp_bound {f : ℂ → ℂ} (hf : Differentiable ℂ f) (X T : ℕ) {
       ‖apPc X δ z ^ (T + 1)‖ ≤ B₂ * ‖apPc X δ ξ ^ (T + 1)‖) :
     ‖f z‖ ≤ R / (R - ‖z‖) * B₁ +
       ∑ k ∈ range X, ∑ τ ∈ range (T + 1),
-        ‖iteratedDeriv τ f (apPt X δ k : ℂ)‖ / τ.factorial * r ^ τ * B₂ := by
-  sorry
+        ‖iteratedDeriv τ f (apPt X δ k : ℂ)‖ / τ.factorial * r ^ τ * B₂ :=
+  InterpFormula.interp_bound' hf X T hδ hr hrδ hzR hdisc hz hB₁ hB₂
 
 /-- **[M] Lemma 16.1, (16.3)** (= [1] Lemma 9.1; proved in `Matveev/SmallCircle.lean`). -/
 theorem lemma161_small_circle (X : ℕ) (hX : 1 ≤ X) {δ : ℝ} (hδ : 0 < δ) {z : ℝ}

@@ -116,6 +116,7 @@ import Matveev.Induction17
 import Matveev.Div18
 import Matveev.ZeroTestGen
 import Matveev.Cited.Kummer
+import Matveev.InterpFormula
 import Matveev.Kummer18
 import Matveev.LatBasis
 import Matveev.RootField2

@@ -157,7 +157,8 @@ argument (now a theorem), the axioms of the Baker theorems, and both derivations
 its comparisons of the cited results with the published papers, including Prop. 19.2 and the papers
 we do not have. Those rest on the reviewer.
 
-*Update 2026-11-30:* `kummer_sqrt_indep` is proved, so 9 of the 10 cited results remain.
+*Update 2026-11-30:* `kummer_sqrt_indep` and `interp_bound` are proved, so 8 of the 10 cited
+results remain.
 
 **It agrees on the main points.** `matveev` matches BMS Theorem 9.4. Mathlib's height
 normalization is `D·h`. None of the ten cited results is false or stronger than its source. It
