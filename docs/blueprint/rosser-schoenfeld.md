@@ -1,6 +1,6 @@
 # Removing the cited Rosser–Schoenfeld bound: options and plan
 
-Feasibility study of 2026-11-30. Proved in Lean so far: the period check (step 3). Target:
+Feasibility study of 2026-11-30. Proved in Lean so far: steps 2 and 3. Target:
 `rosser_schoenfeld_psi`, `ψ(n) ≤ 1.03883 n` (`Matveev/Cited/RosserSchoenfeld.lean`).
 
 ## Existing proof
@@ -37,10 +37,11 @@ Akula, a port of `RS_prime.theorem_12` from hakonlonmo's PNT+ fork). The verific
    * ⚠ Keep the lemmas small (`2^12`). One lemma with `2^16` numbers or more did not finish, and one
      with `2^19` reached 10 GB of memory.
    * Stripping whole blocks by `gcd(∏ n, A^k)` does **not** work: `2p` leaves `p`.
-2. **Recurrence.** `ψ(x) − ψ(x/60) ≤ Σ w(d) log⌊x/d⌋!`, with Stirling bounds for the factorials. For
-   their weights: `Σ|w| = 169.13`, `−Σ w(d) log d/d = 1.01546`. With the error `log(x/d) + 1` per
-   factorial (checked numerically only), the induction closes for `x ≥ 200000`, barely, and with room
-   for `x ≥ 300000`. So take `N = 300000`.
+2. **Recurrence.** ✅ **Done** (2026-11-30, `Matveev/PsiRecurrence.lean`). `psi_recurrence`: for
+   `N ≥ 360360`, `ψ(N) ≤ ψ(N/60) + 1.0156 N + 169.2 (log N + 1)`. `psi_le_of_finite`: the bound for
+   `n ≤ 500000` implies it for all `n`. The factorial bounds are Mathlib's (`sum_log_le`, `le_sum_log`),
+   with the uniform error `log N + 1`. That needs the start 500000; the finer error `log(x/d) + 1` would
+   allow about 300000, which is not worth the trouble if step 1 reaches 500000.
 3. **Period check**, `[1 ≤ n < 60] ≤ E(n)` for `n < 360360`. ✅ **Works** (tested 2026-11-30). Pack all
    `E(n) + 2^29 − b(n)` into one number with 30 bits for each `n` (10.8 Mbit). The geometric sums give it in
    closed form with one big division per weight, and one `&&&` tests all the signs.
@@ -53,7 +54,7 @@ Akula, a port of `RS_prime.theorem_12` from hakonlonmo's PNT+ fork). The verific
      1.5 GB. Five false controls are rejected through the real theorem: `n < 61`, an unbalanced list,
      two balanced wrong lists, and a list with a non-divisor.
 
-Left overall: step 2 and step 1 in Lean.
+Left overall: step 1 in Lean, i.e. the hypothesis `hfin` of `psi_le_of_finite`.
 
 ## Provenance
 
@@ -62,5 +63,6 @@ Left overall: step 2 and step 1 in Lean.
   method goes back to Chebyshev); Mathlib. The weights are in `Matveev/RS12Weights.lean`, with
   their notice, source commit and the list of changes.
 * Ours: the packed period check and its soundness proof, the table-free filter for small `n`, and the
-  lower starting point of the induction. No search for earlier uses of these ideas was made, and we
+  Lean proofs of the recurrence and the induction (written without using theirs; the start 500000 is
+  the same as theirs). No search for earlier uses of these ideas was made, and we
   claim no novelty.
