@@ -10,7 +10,8 @@ permissions:
   contents: read
 
 # A new push to the same branch or PR cancels the run still in progress there; only the latest
-# commit is built. Every commit is built locally (`lake build`) before it is pushed.
+# commit is built. Commits are built with `lake build` before they reach `main`: locally, or here on a
+# `ci/...` branch when the rebuild is long.
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
