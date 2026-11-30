@@ -89,7 +89,8 @@ it would build on.
      `ψ(x) ≤ 1.021 x + ψ(x/60)` and induction. So the estimate "explicit analytic number theory"
      above was wrong too.
    * Using it here: it is Apache-2.0, on Lean v4.34.0-rc2 (we are on v4.36.0), about 5.5 MB of Lean in 52
-     files, memory intensive, and depends on LeanCert. A dependency or a port needs a decision.
+     files, memory intensive, and depends on LeanCert. See
+     `rosser-schoenfeld.md` for the options and a plan for a much smaller proof of our own.
    * (15.4) needs a constant `c` with `c · 0.96 ≤ 1`, that is `c ≤ 1.0417`.
 4. **`matveev1_lemma51`**: large. It needs Brunn–Minkowski (not in Mathlib) or a direct argument.
    The sections of a box by a linear map to `ℝ` or `ℂ` have symmetric quasi-concave volume, and the

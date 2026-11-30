@@ -18,6 +18,7 @@ while formalizing, grouped by what they are good for now.
 | [`blueprint/baker-ch2.md`](blueprint/baker-ch2.md) | Baker's theorem (*Transcendental Number Theory*, Ch. 2): design decisions and the plan for `Matveev.Baker.baker` |
 | [`blueprint/baker-ch3.md`](blueprint/baker-ch3.md) | Baker's effective Theorem 3.1 (Ch. 3): `Matveev.Baker.baker_effective` |
 | [`blueprint/small-circle.md`](blueprint/small-circle.md) | Our proof of [M] Lemma 16.1 (16.3), which [M] states without proof |
+| [`blueprint/rosser-schoenfeld.md`](blueprint/rosser-schoenfeld.md) | Feasibility study and plan for proving the cited bound `ψ(n) ≤ 1.03883 n` (not started in Lean) |
 | [`blueprint/height-base-change.md`](blueprint/height-base-change.md) | Heights and weighted lengths under field extension |
 
 ## Working log
