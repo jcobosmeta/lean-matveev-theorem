@@ -24,6 +24,7 @@ Heights are Mathlib's `Height.logHeight₁`, that is `D·h`, and `Height.mulHeig
 |---|---|---|
 | `masser_discr`, `DiscHeight.exists_discr_le` | **Discriminant and heights of generators**: if `K = ℚ(α₁, …, αₙ)` has degree `D`, then `log\|Δ_K\| ≤ D log D + 2(D − 1) max_j D h(α_j)`; also `\|Δ_K\| ≤ D^D ∏ H(α_j)^{2e_j}` with `Σ e_j ≤ D − 1` | `Matveev/Cited/Masser.lean`, `Matveev/DiscHeight.lean` |
 | `logHeight₁_ringHom`, `HeightBaseChange.mulHeight₁_algebraMap` | Height under a finite extension: `H_L(x) = H_K(x)^{[L:K]}` | `Matveev/Cited/HeightBaseChange.lean`, `Matveev/HeightBaseChange.lean` |
+| `InterpDet.interp_det` | **Interpolation determinant** (Matveev 1999, Lemma 7.2, after Laurent): an upper bound for the number of elements of `K` of small height that are close to each other at one place | `Matveev/InterpDet.lean` |
 | `wLen_ringHom` | The same for weighted Euclidean lengths of vectors | `Matveev/Cited/HeightBaseChange.lean` |
 | `logHeight₁_aeval_le` | Height of a polynomial value: `D h(P(x)) ≤ D log L(P) + Σ deg_i(P) D h(x_i)`, `P` over `ℤ` in several variables | `Matveev/PolynomialHeight.lean` |
 | `kummer_sqrt_indep` | **Square roots in distinct classes** of `K^×/K^{×2}` are linearly independent over `K` (characteristic `0`) | `Matveev/Cited/Kummer.lean` |

@@ -37,7 +37,7 @@ def standardOnly : List Name :=
     ``Matveev.trivial_lower_bound, ``Matveev.logHeight₁_aeval_le,
     ``Matveev.SectionVolume.volume_mono_ray, ``Matveev.SectionVolume.volume_small_ge,
     ``Matveev.DiscHeight.norm_det_sq_le, ``Matveev.DiscHeight.exists_discr_le,
-    ``Matveev.exists_int_vec_lt, ``Matveev.norm_det_le_prod, ``Matveev.SiegelBV.siegel_indep,
+    ``Matveev.InterpDet.interp_det, ``Matveev.exists_int_vec_lt, ``Matveev.norm_det_le_prod, ``Matveev.SiegelBV.siegel_indep,
     ``Matveev.DiscHeight.log_discr_le, ``Matveev.HeightBaseChange.mulHeight₁_algebraMap,
     ``Matveev.exists_ne_zero_int_vec_sum_eq_zero, ``Matveev.LcmHasse.lcm_pow_mul_hasseDeriv,
     ``Matveev.InterpFormula.circle_eq_sum, ``Matveev.norm_le_of_zeros,

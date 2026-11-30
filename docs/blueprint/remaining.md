@@ -1,7 +1,7 @@
 # The four results that are still cited: sources and plans
 
-Written 2026-11-30, after reading the sources below. **Nothing in this file is formalized**, unless it
-says so. Numerical claims are floating-point checks, not proofs.
+Written 2026-11-30, after reading the sources below. **Nothing in this file is formalized**, except what is
+marked ✅. Numerical claims are floating-point checks, not proofs.
 
 ## Sources
 
@@ -50,7 +50,7 @@ argument; the bound there is weak (`ln M ≥ 0.20, 0.11, 0.07`, against the true
 
 [5] proves it completely (§§7–9), and the tools are mostly formalized here already.
 
-1. *Lemma 7.2* (interpolation determinant, after Laurent). Let `x_1, …, x_J` be points of the extended
+1. ✅ *Lemma 7.2* (interpolation determinant, after Laurent): `interp_det` in `Matveev/InterpDet.lean`. Let `x_1, …, x_J` be points of the extended
    logarithmic space, congruent modulo the lattice, giving distinct numbers of `K`. With bounds `X, Y` for
    their coordinates outside and at the place(s) `σ`, and `δ = D/κ`:
    `δ ln J/(J − 1) + 1 + XJ/(J − 1) − ln(2(J − 1)/(JY)) ≥ 0`. The proof: the squared determinant of
@@ -77,12 +77,13 @@ constant `4√n (nR)^{r/2}` leaves some room; this has not been examined.
 
 ## `matveev_prop192`: the zero estimate
 
-No progress. [1] avoids a zero estimate, but only under the Kummer condition and with an extra factor
+No progress. Baker and Wüstholz, *Logarithmic Forms and Diophantine Geometry* (Cambridge, 2007), have a chapter on
+multiplicity estimates (Ch. 5; §5.6 on subgroups of the torus). Only its front matter was seen. [1] avoids a zero estimate, but only under the Kummer condition and with an extra factor
 `ln Ω′`. [19] is needed, or another source for the multiplicity estimate on `𝔾ₐ × 𝔾ₘⁿ`.
 
 ## Suggested order
 
-1. Lemma 7.2 of [5] (new, self-contained).
+1. ✅ Lemma 7.2 of [5].
 2. `matveev_53`.
 3. `matveev_prop51_index`, from 1, 2 and what is already proved.
 4. `matveev_small_relations`.
