@@ -15,7 +15,7 @@ equations like perfect powers in the Fibonacci sequence.
 
 * **Matveev's theorem** (`Matveev.matveev`, `Matveev.matveev_real` in
   [`Matveev/Statement.lean`](Matveev/Statement.lean), and `Matveev.matveev_real_signed` for real
-  inputs of either sign in [`Matveev/StatementSigned.lean`](Matveev/StatementSigned.lean)) is proved **conditionally on 8 cited
+  inputs of either sign in [`Matveev/StatementSigned.lean`](Matveev/StatementSigned.lean)) is proved **conditionally on 7 cited
   results** from the literature. They are stated as `sorry`-ed theorems in
   [`Matveev/Cited/`](Matveev/Cited/), each with its source and transcription notes, and listed in
   [`docs/blueprint/cited-audit.md`](docs/blueprint/cited-audit.md). There is no other `sorry`.
@@ -27,11 +27,12 @@ equations like perfect powers in the Fibonacci sequence.
   field and fixed `αᵢ`, but it is not uniform over coefficients of bounded degree, and it is not
   computed explicitly.
   `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`.
-* Six formerly cited results are now proved: the two height base changes, Blichfeldt's theorem in
+* Seven formerly cited results are now proved: the two height base changes, Blichfeldt's theorem in
   counting form, [M] Lemma 16.1 (16.3) (our own proof, since [M] gives none), the independence
-  of square roots in distinct classes (Kummer theory), and the interpolation bound from (16.1), by a
-  residue theorem for an entire function over a product of linear factors. [M] Lemma 8.1 (8.2) is
-  reduced to the Rosser–Schoenfeld bound `ψ(n) ≤ 1.03883 n`, which is cited instead.
+  of square roots in distinct classes (Kummer theory), the interpolation bound from (16.1), by a
+  residue theorem for an entire function over a product of linear factors, and [M] Lemma 8.1 (8.2).
+  The last one includes a proof of the Rosser–Schoenfeld bound `ψ(n) ≤ 1.03883 n` by kernel
+  computation, with weights from teorth/IEANTN, where the bound was already proved.
 * Formalizing turned up a missing case in a reduction step of [M] §3, for real fields with
   negative `α_j`. It does not affect Corollary 2.3 or the BMS form, and the Lean proof avoids it.
   See [`docs/blueprint/release-review.md`](docs/blueprint/release-review.md) §4.
@@ -42,13 +43,13 @@ equations like perfect powers in the Fibonacci sequence.
 **How this was made.** The Lean code and the notes in `docs/` were written by an AI model
 (Anthropic's Claude) working under the direction of the repository owner, session by session.
 Lean checks every proof. What a human reader should check is the *statements*: the contract in
-`Matveev/Statement.lean` and the 8 cited results in `Matveev/Cited/`.
+`Matveev/Statement.lean` and the 7 cited results in `Matveev/Cited/`.
 
 ## Status
 
 | | |
 |---|---|
-| Main statements (`Matveev/Statement.lean`) | ✅ proved from the 8 cited results (📌 `sorry`, all in `Matveev/Cited/`; listed in `docs/blueprint/cited-audit.md`); the irreducible case of Theorem 2.1 (`matveev_irreducible`, M6c2–M6c7) has no `sorry`; [M]'s Theorems 2.1, 2.2 and Corollary 2.3 are proved in the forms the contract needs (slightly weaker than printed: see `docs/blueprint/release-review.md` §5): Theorem 2.1 by induction in `Matveev/Thm21.lean`, Theorem 2.2 in `Matveev/Thm22.lean` and `Matveev/Thm22Mid.lean`, Corollary 2.3 in `Matveev/Cor23.lean`, the contract in `Matveev/ContractReduction.lean` |
+| Main statements (`Matveev/Statement.lean`) | ✅ proved from the 7 cited results (📌 `sorry`, all in `Matveev/Cited/`; listed in `docs/blueprint/cited-audit.md`); the irreducible case of Theorem 2.1 (`matveev_irreducible`, M6c2–M6c7) has no `sorry`; [M]'s Theorems 2.1, 2.2 and Corollary 2.3 are proved in the forms the contract needs (slightly weaker than printed: see `docs/blueprint/release-review.md` §5): Theorem 2.1 by induction in `Matveev/Thm21.lean`, Theorem 2.2 in `Matveev/Thm22.lean` and `Matveev/Thm22Mid.lean`, Corollary 2.3 in `Matveev/Cor23.lean`, the contract in `Matveev/ContractReduction.lean` |
 | Liouville inequality, trivial lower bound (`Matveev/Liouville.lean`) | ✅ proved |
 | Height of polynomial values, Liouville for them (`Matveev/PolynomialHeight.lean`) | ✅ proved |
 | Size bounds `\|σ x\| ≤ H(x)`, `house x ≤ H(x)` (`Matveev/Size.lean`) | ✅ proved |
@@ -121,7 +122,7 @@ copied from other projects.
 * The cited results in `Matveev/Cited/` name their own sources: Masser (via [M] Lemma 14.1),
   Matveev's earlier papers, Rosser–Schoenfeld (the constant in [M] (8.2)), Cassels and Blichfeldt,
   Lang's *Algebra* (Kummer theory).
-* The weights in `Matveev/RS12Weights.lean` (towards the Rosser–Schoenfeld bound) are taken from
+* The weights in `Matveev/RS12Weights.lean` (for the Rosser–Schoenfeld bound) are taken from
   [teorth/IEANTN](https://github.com/teorth/IEANTN) (Akula and PNT+ contributors, Apache-2.0); the file
   has the notice. The strategy of that proof is theirs too (`docs/blueprint/rosser-schoenfeld.md`).
 * H. Robbins, *A remark on Stirling's formula*, Amer. Math. Monthly **62** (1955): the bound used

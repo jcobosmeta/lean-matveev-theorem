@@ -1,7 +1,6 @@
 # Audit of the cited results (2026-11-28)
 
-> **Now 8.** Six of the 14 below have since been proved (rows 1–6), and row 9 is proved from the
-> cited Rosser–Schoenfeld bound `ψ(n) ≤ 1.03883 n` (`rosser_schoenfeld_psi`), which replaces it. The independent
+> **Now 7.** Seven of the 14 below have since been proved (rows 1–6 and 9). The independent
 > review of 2026-11-28 (`release-review.md` §5) also closed the open notes on row 13.
 
 After M6c7, the only `sorry`s in the repository were the 14 cited 📌 theorems in `Matveev/Cited/`.
@@ -23,7 +22,7 @@ carry open verification notes, marked ⚠ below. None of these notes points to a
 | 6 | `kummer_sqrt_indep` (Kummer) | Lang VI §8; [15] Lemma 3 | `Kummer18`, `KummerSplit` | ✅ **now proved** (`Matveev/KummerProof.lean`). The classical fact that square roots in distinct classes `K^×/K^{×2}` are `K`-independent (char ≠ 2). `hdist` with `a = 0` is consistent with `hβ0`. |
 | 7 | `masser_discr` (Masser) | [M] Lemma 14.1 = [1] Lemma 6.2 (Masser) | `DiscBound`, `Lemma142` | ✅ transcribed from p. 1246. `D h = logHeight₁` turns `2D(D−1)h` into `2(D−1)a`. Empty `ι`: `K = ℚ`, `0 ≤ 0`. A multiquadratic example `ℚ(√p₁,…,√p_k)` is consistent. The single-generator case is `\|disc\| ≤ D^D M(α)^{2D−2}`. |
 | 8 | `matveev1_lemma51` (Matveev1Lemma51) | [1] Lemma 5.1; [M] §10 | `Multipowers` | ✅ `sup_𝒲 \|w·ℓ\| ≤ nL/2 = L/η₀`. Symmetric log-concave section densities (Brunn–Minkowski) give the factor `t^ρ`, `t = η₀/η`, `ρ ≤ χ`; `hreal` gives `ρ = 1` for `χ = 1`. Empty `ι`: `0⁻¹ = 0` makes the left side `0`. |
-| 9 | `matveev_lemma81` (MatveevLemma81) | [M] Lemma 8.1 (8.2) = [13] | `AuxSystem` | ✅ **now proved from `rosser_schoenfeld_psi`** (`Matveev/LcmHasse.lean`). Checked against p. 1233. `m₀ = 0` forces `d = 1`, consistent: `Δ(x, l, H)` is a product of binomials `C(x+H, H)`, which are integers for every `x ∈ ℤ`. |
+| 9 | `matveev_lemma81` (MatveevLemma81) | [M] Lemma 8.1 (8.2) = [13] | `AuxSystem` | ✅ **now proved** (`Matveev/LcmHasse.lean`, `rosser_schoenfeld_psi`). Checked against p. 1233. `m₀ = 0` forces `d = 1`, consistent: `Δ(x, l, H)` is a product of binomials `C(x+H, H)`, which are integers for every `x ∈ ℤ`. |
 | 10 | `matveev_prop192` (MatveevProp192) | [M] Prop. 19.2 | `Transfer20`, `Apply192` | ✅ transcription in `pdf-transcriptions.md` §19. `zeroVal` rewrites (19.2) via (3.1); `descFactorial` is `0` when `k₀ < μ₀`. "For some `S`" equals [M]'s maximum, which is attained. |
 | 11 | `matveev_prop51_index` (MatveevProp51) | [M] (5.1) = [5] Thm 6.2 | `Setup20`, `Setup7b` | ✅ (5.1) checked against p. 1228. The extra claim `[𝓜ₙ : ℤⁿ] < ∞` holds for `fracMult` (real `l`): off the kernel of `l ↦ Σ l_jΛ(α_j)`, the image lies in the `S`-unit lattice; the kernel is a rational subspace, and on it `l ↦ Σ l_jℓ_j ∈ 2πiℝ` is injective on `ℤ^k`, so `k ≤ 1` and the `l` there are rational with bounded denominators. Hence `𝓜ₙ` is discrete. |
 | 12 | `matveev_53` (MatveevProp52) | [M] Prop. 5.2, (5.3) = [11] Cor. 4 | `Setup7b` | ✅ `d = 1` was handled by hand (`±1`: `\|ℓ\| ≥ π`; otherwise `h ≥ ln 2`). Roots of unity: `\|ℓ\| ≥ 2π/m` against `φ(m) ≤ D`. `ℓ ≠ 0` excludes `x = 1`, `ℓ = 0`. |
@@ -47,8 +46,8 @@ Done (2026-11-28): `logHeight₁_ringHom`, `wLen_ringHom` (via ideal norms) and 
 (averaging the count `#{g ∈ Λ : x − g ∈ S}` over a fundamental domain of `Λ`, whose volume is
 `covolume ℤⁿ / [Λ:ℤⁿ] = 1/N` by `ZLattice.covolume_div_covolume_eq_relIndex`), and
 `lemma161_small_circle` ((16.3); [M] gives no proof, so the proof is ours: `small-circle.md`).
-Then (2026-11-30) `kummer_sqrt_indep` and `interp_bound`, and `matveev_lemma81` from
-the new citation `rosser_schoenfeld_psi`. 8 cited `sorry`s remain.
+Then (2026-11-30) `kummer_sqrt_indep` and `interp_bound`, and `matveev_lemma81`
+(with `rosser_schoenfeld_psi`). 7 cited `sorry`s remain.
 
 Assessed after that (2026-11-28), with Mathlib v4.36:
 * `interp_bound`: Mathlib has Cauchy's formula for one circle
@@ -75,23 +74,8 @@ it would build on.
 2. ✅ **`interp_bound`**: done 2026-11-30 (`Matveev/InterpFormula.lean`). It needed a residue theorem
    only for `F/W`, `F` entire and `W` a product of linear factors (`circle_eq_sum`): remove a factor
    with `dslope`, split two different factors by partial fractions, and integrate `(ζ − a)^{−n}`.
-3. **`rosser_schoenfeld_psi`**: `ψ(n) ≤ 1.03883 n`, the analytic half of `matveev_lemma81`. **Proved
-   elsewhere; here it is a question of porting.**
-   ✅ The algebraic half is done (2026-11-30, `Matveev/LcmHasse.lean`): `lcm(1, …, H)^m` clears the
-   `m`-th Hasse derivative, and Mathlib has `ψ(n) = log lcm(1, …, n)`. About the bound:
-   * *Corrected 2026-11-30.* An earlier version of this note said that the bound is still a `sorry` in
-     PrimeNumberTheoremAnd. That is the old copy. The explicit estimates moved to
-     [teorth/IEANTN](https://github.com/teorth/IEANTN), where `RosserSchoenfeld1962.v1` proves
-     `ψ(x) < 1.03883 x` for all `x > 0` (solution by Akula, a port of `RS_prime.theorem_12` from
-     hakonlonmo's PNT+ fork). It has a verification receipt of 2026-11-02, and its records give only
-     the standard axioms. We read its records and statement; we have not built it.
-   * Its proof is elementary: a kernel-checked certificate for `x ≤ 500000`, then
-     `ψ(x) ≤ 1.021 x + ψ(x/60)` and induction. So the estimate "explicit analytic number theory"
-     above was wrong too.
-   * Using it here: it is Apache-2.0, on Lean v4.34.0-rc2 (we are on v4.36.0), about 5.5 MB of Lean in 52
-     files, memory intensive, and depends on LeanCert. See
-     `rosser-schoenfeld.md` for the options and a plan for a much smaller proof of our own.
-   * (15.4) needs a constant `c` with `c · 0.96 ≤ 1`, that is `c ≤ 1.0417`.
+3. ✅ **`matveev_lemma81`**, with **`rosser_schoenfeld_psi`**: done 2026-11-30 (`LcmHasse.lean`, and
+   `rosser-schoenfeld.md` for the bound).
 4. **`matveev1_lemma51`**: large. It needs Brunn–Minkowski (not in Mathlib) or a direct argument.
    The sections of a box by a linear map to `ℝ` or `ℂ` have symmetric quasi-concave volume, and the
    1-dimensional case (`χ = 1`) is a unimodality fact about convolutions of uniform densities. The

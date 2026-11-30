@@ -1,7 +1,7 @@
-# Removing the cited Rosser–Schoenfeld bound: options and plan
+# The Rosser–Schoenfeld bound
 
-Feasibility study of 2026-11-30. Proved in Lean so far: steps 2 and 3. Target:
-`rosser_schoenfeld_psi`, `ψ(n) ≤ 1.03883 n` (`Matveev/Cited/RosserSchoenfeld.lean`).
+✅ Proved 2026-11-30: `rosser_schoenfeld_psi`, `ψ(n) ≤ 1.03883 n`
+(`Matveev/Cited/RosserSchoenfeld.lean`), with the standard axioms only.
 
 ## Existing proof
 
@@ -23,19 +23,17 @@ Akula, a port of `RS_prime.theorem_12` from hakonlonmo's PNT+ fork). The verific
 * **B. Vendor a port.** 5.5 MB, of which 5.4 MB are tables, and memory intensive to build.
 * **C. Our own proof, with their weights (credited).** Replace the tables by computation. Recommended.
 
-## Plan for C
+## How C was done
 
-1. **Finite part, `n ≤ N`, without tables.** For a block `(b, b']` and `A = ∏_{p ≤ √N} p`, multiply the
-   `n` with `gcd(n, A) = 1`. Every prime in the block is kept, so this bounds `θ(b') − θ(b)` from
-   above. Mathlib's Costa-Pereira inequality (`psi_sub_theta_le_psi_add_psi_add_psi`) bounds `ψ − θ`.
-   Take the logarithm only of the accumulated product (`log M ≤ (log₂ M + 1) log 2`), so the error is
-   at most `log 2` in total, not per block. Below about 500 check directly.
-   * Tested in Python: with `N = 500000` and starting at 2000, 149 checkpoints are enough, and the
-     filter is exact (compared with a sieve). Starting at 500 works up to 60000.
-   * Tested in Lean: 16 lemmas of 4096 numbers each, by `decide +kernel`, take about 5 s in total.
-     Only the bit length of the product was checked there.
-   * ⚠ Keep the lemmas small (`2^12`). One lemma with `2^16` numbers or more did not finish, and one
-     with `2^19` reached 10 GB of memory.
+1. **Finite part, `n ≤ 524288`.** ✅ **Done** (2026-11-30, `Matveev/PsiFinite.lean`, `PsiTable.lean`).
+   * `n ≤ 1024`: `ψ(n) = log lcm(1, …, n)`, compared as `L^k ≤ 2^u` (`k = 8`, and `k = 512` at `n = 113`).
+   * Above: in a block `(a, a + 2^j]` multiply the `n` with `gcd(n, A) = 1`, `A` the product of the primes
+     `≤ 724`. Every prime is kept, so this bounds `θ`. The state is an integer `U`, `64 θ(a) ≤ U log 2`.
+     Costa-Pereira (Mathlib) bounds `ψ − θ`.
+   * 129 chunks of at most 4096 integers, 768 pairs of small numbers (37 KB); 40 s and 1.8 GB.
+   * Controls: a too small `u`, a wrong root and a truncated list are rejected.
+   * ⚠ **The kernel does not accelerate `Nat.log2`**; it takes one step per bit. That made the first
+     version 30 times slower, and explains a test that reached 10 GB. Compare `Q^64 ≤ 2^u` instead.
    * Stripping whole blocks by `gcd(∏ n, A^k)` does **not** work: `2p` leaves `p`.
 2. **Recurrence.** ✅ **Done** (2026-11-30, `Matveev/PsiRecurrence.lean`). `psi_recurrence`: for
    `N ≥ 360360`, `ψ(N) ≤ ψ(N/60) + 1.0156 N + 169.2 (log N + 1)`. `psi_le_of_finite`: the bound for
@@ -54,7 +52,7 @@ Akula, a port of `RS_prime.theorem_12` from hakonlonmo's PNT+ fork). The verific
      1.5 GB. Five false controls are rejected through the real theorem: `n < 61`, an unbalanced list,
      two balanced wrong lists, and a list with a non-divisor.
 
-Left overall: step 1 in Lean, i.e. the hypothesis `hfin` of `psi_le_of_finite`.
+Nothing is left.
 
 ## Provenance
 

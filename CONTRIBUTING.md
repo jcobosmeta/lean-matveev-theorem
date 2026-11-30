@@ -9,7 +9,7 @@ Contributions are welcome. The most useful are:
 * **Proving the cited results.** Each `sorry` in `Matveev/Cited/` is a result from the literature,
   with its source in the docstring. A PR that proves one is very welcome.
   [`docs/blueprint/cited-audit.md`](docs/blueprint/cited-audit.md) notes what each one needs (for
-  example Brunn–Minkowski or explicit prime bounds).
+  example Brunn–Minkowski).
 * **Prior work we missed**, or results here that would fit in Mathlib.
 
 ## Rules for PRs

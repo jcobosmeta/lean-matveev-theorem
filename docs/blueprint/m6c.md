@@ -149,7 +149,7 @@ Split into three sub-steps:
 * ✅ **M6c2a — §8** (2026-11-26):
   * `mBinom`, `genBinom` (`Δ(z, k)`, `Δ(z, l, H)`) in `Matveev/GenBinom.lean`.
   * Lemma 8.1 (`matveev_lemma81`, `Matveev/Cited/MatveevLemma81.lean`; (8.2) only): cited then, since
-    2026-11-30 proved from the 📌 cited Rosser–Schoenfeld bound (`Matveev/LcmHasse.lean`).
+    2026-11-30 proved (`Matveev/LcmHasse.lean`, and the Rosser–Schoenfeld bound).
   * **Lemma 8.2** is proved: `sum_genBinom_hasse_le`, with the pairs `(m, τ)` merged into
     weights `(1 + |c|)^k`.
   * **Lemma 8.3** is proved: `lemma83_D_le` and `lemma83` in `Matveev/Lemma83.lean`, for every

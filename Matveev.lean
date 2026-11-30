@@ -123,7 +123,9 @@ import Matveev.LcmHasse
 import Matveev.PackedCheck
 import Matveev.PeriodCheck
 import Matveev.RS12Weights
+import Matveev.PsiFinite
 import Matveev.PsiRecurrence
+import Matveev.PsiTable
 import Matveev.LatBasis
 import Matveev.RootField2
 import Matveev.HalfField

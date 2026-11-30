@@ -166,7 +166,7 @@ its comparisons of the cited results with the published papers, including Prop. 
 we do not have. Those rest on the reviewer.
 
 *Update 2026-11-30:* `kummer_sqrt_indep` and `interp_bound` are proved, and `matveev_lemma81` is
-proved from a new cited result, `rosser_schoenfeld_psi`. So 8 cited results remain.
+proved, including the Rosser–Schoenfeld bound it needs. So 7 cited results remain.
 
 **It agrees on the main points.** `matveev` matches BMS Theorem 9.4. Mathlib's height
 normalization is `D·h`. None of the ten cited results is false or stronger than its source. It

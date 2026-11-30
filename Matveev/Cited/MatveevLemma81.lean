@@ -5,8 +5,8 @@ import Mathlib.Analysis.SpecialFunctions.Exp
 /-!
 # Denominators of generalized binomial polynomials ([M] Lemma 8.1)
 
-✅ **Formerly cited, now proved from the Rosser–Schoenfeld bound** `ψ(n) ≤ 1.03883 n`, which is cited
-(📌 `Matveev/Cited/RosserSchoenfeld.lean`): `d = lcm(1, …, H)^{m₀}` clears the derivatives
+✅ **Formerly cited, now proved.** With the Rosser–Schoenfeld bound `ψ(n) ≤ 1.03883 n` (also proved,
+`Matveev/Cited/RosserSchoenfeld.lean`): `d = lcm(1, …, H)^{m₀}` clears the derivatives
 (`Matveev/LcmHasse.lean`), and `log lcm(1, …, H) = ψ(H)`.
 E. M. Matveev, Izv. Math. 64:6 (2000) ([M]), Lemma 8.1, inequality
 (8.2) (p. 1233), from [13]: E. M. Matveev, *On the arithmetic properties of the values of
@@ -29,7 +29,7 @@ open Polynomial Real
 
 namespace Matveev
 
-/-- **[M] Lemma 8.1, (8.2)** (from the cited Rosser–Schoenfeld bound; see the module docstring). -/
+/-- **[M] Lemma 8.1, (8.2)** (proved; see the module docstring). -/
 theorem matveev_lemma81 (H : ℕ) (hH : 1 ≤ H) (m₀ L₀ : ℕ) :
     ∃ d : ℕ, 0 < d ∧ (d : ℝ) ≤ exp (1.03883 * H * m₀) ∧
       ∀ (x : ℤ) (l : ℕ), l ≤ L₀ → ∀ m ≤ m₀,
