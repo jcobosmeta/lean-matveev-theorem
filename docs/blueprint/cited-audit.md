@@ -1,6 +1,6 @@
 # Audit of the cited results (2026-11-28)
 
-> **Now 4.** Ten of the 14 below have since been proved (rows 1–9 and 14). The independent
+> **Now 3.** Eleven of the 14 below have since been proved (rows 1–9, 12 and 14). The independent
 > review of 2026-11-28 (`release-review.md` §5) also closed the open notes on row 13.
 
 After M6c7, the only `sorry`s in the repository were the 14 cited 📌 theorems in `Matveev/Cited/`.
@@ -25,7 +25,7 @@ carry open verification notes, marked ⚠ below. None of these notes points to a
 | 9 | `matveev_lemma81` (MatveevLemma81) | [M] Lemma 8.1 (8.2) = [13] | `AuxSystem` | ✅ **now proved** (`Matveev/LcmHasse.lean`, `rosser_schoenfeld_psi`). Checked against p. 1233. `m₀ = 0` forces `d = 1`, consistent: `Δ(x, l, H)` is a product of binomials `C(x+H, H)`, which are integers for every `x ∈ ℤ`. |
 | 10 | `matveev_prop192` (MatveevProp192) | [M] Prop. 19.2 | `Transfer20`, `Apply192` | ✅ transcription in `pdf-transcriptions.md` §19. `zeroVal` rewrites (19.2) via (3.1); `descFactorial` is `0` when `k₀ < μ₀`. "For some `S`" equals [M]'s maximum, which is attained. |
 | 11 | `matveev_prop51_index` (MatveevProp51) | [M] (5.1) = [5] Thm 6.2 | `Setup20`, `Setup7b` | ✅ (5.1) checked against p. 1228. The extra claim `[𝓜ₙ : ℤⁿ] < ∞` holds for `fracMult` (real `l`): off the kernel of `l ↦ Σ l_jΛ(α_j)`, the image lies in the `S`-unit lattice; the kernel is a rational subspace, and on it `l ↦ Σ l_jℓ_j ∈ 2πiℝ` is injective on `ℤ^k`, so `k ≤ 1` and the `l` there are rational with bounded denominators. Hence `𝓜ₙ` is discrete. |
-| 12 | `matveev_53` (MatveevProp52) | [M] Prop. 5.2, (5.3) = [11] Cor. 4 | `Setup7b` | ✅ `d = 1` was handled by hand (`±1`: `\|ℓ\| ≥ π`; otherwise `h ≥ ln 2`). Roots of unity: `\|ℓ\| ≥ 2π/m` against `φ(m) ≤ D`. `ℓ ≠ 0` excludes `x = 1`, `ℓ = 0`. |
+| 12 | `matveev_53` (MatveevProp52) | [M] Prop. 5.2, (5.3) = [11] Cor. 4 | `Setup7b` | ✅ **now proved** (`Matveev/MahlerBound.lean`). `d = 1` was handled by hand (`±1`: `\|ℓ\| ≥ π`; otherwise `h ≥ ln 2`). Roots of unity: `\|ℓ\| ≥ 2π/m` against `φ(m) ≤ D`. `ℓ ≠ 0` excludes `x = 1`, `ℓ = 0`. |
 | 13 | `matveev_small_relations` (MatveevRelations) | [M] (21.5): Lemma 4.3 + (5.7) | `Thm22Mid` | ⚠ **[verify] `D = 1`**: [M] uses (5.6) there instead of (5.7). Spot checks (`ℚ`, `n = 2`, `r = 1`, with `2, 4`, with `−1, 1` and `2πi`, and with `2^a, 2^b`) all hold with room (`≤ 8A₁A₂`). Also used for `r = 1`, beyond [M]'s `1 < r < n`; the file docstring has the estimate. |
 | 14 | `matveev_lemma131` (MatveevSiegel) | [M] Lemma 13.1 + (13.2) = [8] Thm 3 | `Lemma152` | ✅ **now proved** (`Matveev/SiegelWeighted.lean`). [8] not available; follows [M]'s wording. Checks: `K = ℚ`, `I = 0`, `q ≡ 1` gives `p = e₁`; `J = 1`, `I = 0` is an equality; it scales correctly under `q ↦ c q`. It is a special case of [M]'s weights. |
 
@@ -67,7 +67,7 @@ Done (2026-11-28): `logHeight₁_ringHom`, `wLen_ringHom` (via ideal norms) and 
 `covolume ℤⁿ / [Λ:ℤⁿ] = 1/N` by `ZLattice.covolume_div_covolume_eq_relIndex`), and
 `lemma161_small_circle` ((16.3); [M] gives no proof, and ours was found without [1], which has one: `small-circle.md`).
 Then (2026-11-30) `kummer_sqrt_indep` and `interp_bound`, and `matveev_lemma81`
-(with `rosser_schoenfeld_psi`), `matveev1_lemma51`, `masser_discr` and `matveev_lemma131`. 4 cited `sorry`s remain.
+(with `rosser_schoenfeld_psi`), `matveev1_lemma51`, `masser_discr`, `matveev_lemma131` and `matveev_53`. 3 cited `sorry`s remain.
 
 Assessed after that (2026-11-28), with Mathlib v4.36:
 * `interp_bound`: Mathlib has Cauchy's formula for one circle

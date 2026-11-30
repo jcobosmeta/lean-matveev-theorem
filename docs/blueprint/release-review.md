@@ -3,7 +3,7 @@
 Done before making the repository public. It has three parts: does the repository contain
 material owned by others, is everything we used credited, and do the Lean statements say what the
 human-language sources say? It complements `cited-audit.md`, which covers the 10 cited results
-one by one. This review read them again independently and reached the same verdicts. Six of those ten have
+one by one. This review read them again independently and reached the same verdicts. Seven of those ten have
 been proved since (§5), so the number 10 below is historical. Since 2026-11-30 `MatveevAudit.lean`
 checks the `sorry`s and the axioms on every build.
 
@@ -176,7 +176,7 @@ we do not have. Those rest on the reviewer.
 
 *Update 2026-11-30:* `kummer_sqrt_indep` and `interp_bound` are proved, and `matveev_lemma81` is
 proved, including the Rosser–Schoenfeld bound it needs. Later the same day `matveev1_lemma51`,
-`masser_discr` and `matveev_lemma131` were proved too. So 4 cited results remain.
+`masser_discr`, `matveev_lemma131` and `matveev_53` were proved too. So 3 cited results remain.
 
 **It agrees on the main points.** `matveev` matches BMS Theorem 9.4. Mathlib's height
 normalization is `D·h`. None of the ten cited results is false or stronger than its source. It

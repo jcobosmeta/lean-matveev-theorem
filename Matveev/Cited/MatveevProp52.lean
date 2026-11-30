@@ -1,10 +1,12 @@
 import Mathlib.NumberTheory.Height.NumberField
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
+import Matveev.MahlerBound
 
 /-!
-# Cited: a lower bound for a single logarithm ([M] (5.3))
+# A lower bound for a single logarithm ([M] (5.3))
 
-📌 **Cited, not proved.** E. M. Matveev, Izv. Math. 64:6 (2000) ([M]), §5, Proposition 5.2
+✅ **Formerly cited, now proved** (`Matveev/MahlerBound.lean`, 2026-11-30, by another method: see
+`docs/blueprint/remaining.md`). E. M. Matveev, Izv. Math. 64:6 (2000) ([M]), §5, Proposition 5.2
 (= [11]: Matveev 1996, Corollary 4) and its rewritten form (5.3) (p. 1228). Prop. 5.2: for
 `α ∈ K*` of degree `d > 1`, `max{d h(α), |ln α|} ≥ 8/(9 d ln(2.2 d))`. [M] rewrites it as
 
@@ -26,12 +28,12 @@ open NumberField Height Real
 
 namespace Matveev
 
-/-- 📌 **[M] (5.3)** (cited; see the module docstring): `1/max{D h(α), |ℓ|} ≤ 1.5 D ln(eD)` for a
+/-- ✅ **[M] (5.3)** (see the module docstring): `1/max{D h(α), |ℓ|} ≤ 1.5 D ln(eD)` for a
 nonzero logarithm `ℓ` of `σα`. -/
 theorem matveev_53 {K : Type*} [Field K] [NumberField K] (σ : K →+* ℂ) (x : K) (ℓ : ℂ)
     (hℓ : Complex.exp ℓ = σ x) (hℓ0 : ℓ ≠ 0) :
     1 / max (logHeight₁ x) ‖ℓ‖ ≤
-      1.5 * Module.finrank ℚ K * log (exp 1 * Module.finrank ℚ K) := by
-  sorry
+      1.5 * Module.finrank ℚ K * log (exp 1 * Module.finrank ℚ K) :=
+  MahlerBound.one_div_max_le σ x ℓ hℓ hℓ0
 
 end Matveev

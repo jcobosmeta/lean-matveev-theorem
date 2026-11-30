@@ -62,6 +62,9 @@ import Matveev.MatveevConstants
 import Matveev.Cor23Numerics
 import Matveev.Cor23
 import Matveev.Cited.MatveevProp51
+import Matveev.MahlerDet
+import Matveev.SmallDegree
+import Matveev.MahlerBound
 import Matveev.Cited.MatveevProp52
 import Matveev.Thm21Irreducible
 import Matveev.CramerCoeffs

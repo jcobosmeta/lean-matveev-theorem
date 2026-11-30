@@ -1,4 +1,4 @@
-# The four results that are still cited: sources and plans
+# The results that are still cited: sources and plans
 
 Written 2026-11-30, after reading the sources below. **Nothing in this file is formalized**, except what is
 marked ✅. Numerical claims are floating-point checks, not proofs.
@@ -23,9 +23,10 @@ wrong: a factor, the volume of the unit ball, was overlooked. We use neither.
 (`siegel-131.md`) was found without it and uses the same ideals and Hadamard's inequality, but
 Minkowski's theorem on linear forms instead.
 
-## `matveev_53`: `1/max{D h(α), |ℓ|} ≤ 1.5 D ln(eD)`
+## ✅ `matveev_53`: `1/max{D h(α), |ℓ|} ≤ 1.5 D ln(eD)`
 
-[M] takes it from [11], which we do not have. Plan, with the determinant of [Z] (formula (7), there used for
+**Proved 2026-11-30**: `MahlerDet.lean` (step 3 and 4), `SmallDegree.lean` (degrees 2–4), `MahlerBound.lean` (the
+rest). [M] takes it from [11], which we do not have. The proof, with the determinant of [Z] (formula (7), there used for
 Theorem 2; the method is due to Dobrowolski and Cantor–Straus):
 
 1. *`α` a root of unity* of order `N`: `|ℓ| ≥ 2π/N` and `φ(N) ≤ D`. Since `N/φ(N) ≤ ω(N) + 1`, this is
@@ -42,9 +43,16 @@ Theorem 2; the method is due to Dobrowolski and Cantor–Straus):
    the reduction to the set `Ω` in [Z].
 5. *Discriminant.* Minkowski's bound `Δ ≥ (d^d/d!)² (π/4)^d` is in Mathlib (`NumberField.abs_discr_ge'`).
 
-Numerically, 3–5 give the claim for **every prime in the Bertrand window and every `5 ≤ d ≤ 3000`** (and the
-asymptotic constant is `0.44/d` against `0.67/(d ln(ed))`). They fail for `d = 2, 3, 4`, which need another
-argument; the bound there is weak (`ln M ≥ 0.20, 0.11, 0.07`, against the true minima `0.48, 0.28, 0.32`).
+6. *The determinant.* In the basis `1, …, X^{d−1}, f, X f, …, X^{d−1} f` (`f` the minimal polynomial) the matrix
+   is block triangular, with blocks `σ(x^i)` and `σ(f(x^p) x^{pi})`. Both are bounded below by
+   `discr_mul_absNorm_sq_le` (`DiscHeight.lean`), with the ideals `(1)` and `(p)`, since `p ∣ f(x^p)`.
+7. *Numerics.* For `d ≥ 7` and every `d + 2 ≤ p ≤ 2d + 2` (`numeric`); `p = 11` for `d = 5, 6`.
+8. *`d = 2, 3, 4`.* The determinant method is too weak there (it gives 0.47, 0.71 and 0.86 of the bound).
+   Pad the conjugates with `1`s to four numbers. Their elementary symmetric functions are integers with
+   `|e₁| ≤ 4`, `|e₂| ≤ 6`, `|e₃| ≤ 4`, `e₄ = ±1`, and their power sums satisfy
+   `|t_k − (4 − d)| ≤ d − 1 + M^k`. The kernel checks for each of the 2106 polynomials that either some `t_k`
+   (`k ≤ 8`, or `16` for `d = 2`) violates the bound, or `t_{k+120} = t_k`. In the second case `x^120 = 1` by
+   Vandermonde. (With `k ≤ 6` the check fails, as it should.)
 
 ## `matveev_prop51_index`: (5.1)
 
@@ -84,7 +92,7 @@ multiplicity estimates (Ch. 5; §5.6 on subgroups of the torus). Only its front 
 ## Suggested order
 
 1. ✅ Lemma 7.2 of [5].
-2. `matveev_53`.
+2. ✅ `matveev_53`.
 3. `matveev_prop51_index`, from 1, 2 and what is already proved.
 4. `matveev_small_relations`.
 5. `matveev_prop192`.

@@ -12,7 +12,7 @@ import Matveev.Rebase
 Blueprint M6c7b8. From the hypotheses of `matveev_irreducible_core`, `exists_setup` builds the
 data `S : AuxSetup K ι` of §§9–20 and the inputs of the chain of §§17–18:
 * `P = (n, χ, D, N, B, Ω)` with `MData.Valid` (`exists_valid`);
-* (5.3) `1/A_j ≤ 1.5D ln(eD)` (cited, `matveev_53`) and `NL/A_j ≥ 600` (`NL_ge`, with
+* (5.3) `1/A_j ≤ 1.5D ln(eD)` (`matveev_53`) and `NL/A_j ≥ 600` (`NL_ge`, with
   `A_j ≤ Ωξ₀(n − 1)D ln(e^{n+3}D)` from (5.2) for the logarithms other than `j`);
 * `𝓛₀ ⊆ 𝒲₀` with `X ≤ |𝓛₀| ≤ X + 1` (`exists_L0`, `Λ = 𝓜ₙ`, `η ≥ 9`);
 * `p ≠ 0` with `‖p‖_𝒬 ≤ e^{nε₁G}` (`initial_aux`), hence (17.1) at `(0, 0)`
