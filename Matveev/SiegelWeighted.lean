@@ -95,7 +95,10 @@ lemma exists_right_inverse {I : Type*} [Fintype I] [DecidableEq I] (a : I → J 
     have h : LinearMap.range (Matrix.of a).mulVecLin = ⊤ := by
       refine Submodule.eq_top_of_finrank_eq ?_
       rw [finrank_fintype_fun_eq_card]
-      exact hrank
+      -- `Matrix.rank` is this dimension by definition up to Mathlib v4.36, and by a lemma from v4.37 on
+      first
+        | exact hrank
+        | rw [Matrix.finrank_range_mulVecLin]; exact hrank
     exact LinearMap.range_eq_top.mp h
   obtain ⟨B, hB⟩ := mulVec_surjective_iff_exists_right_inverse.mp hsurj
   refine ⟨B, fun i i' ↦ ?_⟩
