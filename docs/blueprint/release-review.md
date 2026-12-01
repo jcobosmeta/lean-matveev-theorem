@@ -1,5 +1,8 @@
 # Pre-release review (2026-11-28)
 
+> **Written on 2026-11-28, when 10 results were still cited.** None is since 2026-12-01: the theorems depend only on Lean's
+> standard axioms. What is said below about the contract, its sources and the missing case in [M] §3 still applies.
+
 Done before making the repository public. It has three parts: does the repository contain
 material owned by others, is everything we used credited, and do the Lean statements say what the
 human-language sources say? It complements `cited-audit.md`, which covers the 10 cited results

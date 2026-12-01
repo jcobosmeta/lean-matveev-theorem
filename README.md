@@ -109,7 +109,8 @@ lake build
 ```
 
 The build also runs [`MatveevAudit.lean`](MatveevAudit.lean), which fails if any declaration contains
-`sorry` or if the axioms are not the ones claimed above. To look for `sorry`s yourself (there are none):
+`sorry` or if the axioms are not the ones claimed above. The proofs were also rechecked on 2026-12-01 with
+other proof checkers; see [`recheck.md`](docs/blueprint/recheck.md). To look for `sorry`s yourself (there are none):
 
 ```sh
 grep -rnE "^ *sorry" Matveev/

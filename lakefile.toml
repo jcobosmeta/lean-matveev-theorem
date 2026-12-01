@@ -1,6 +1,6 @@
 name = "Matveev"
 version = "0.1.0"
-description = "Matveev's lower bound for linear forms in logarithms, conditional on cited results, and Baker's theorem, complete"
+description = "Matveev's lower bound for linear forms in logarithms, and Baker's theorem, proved completely"
 keywords = ["math", "number theory", "transcendence", "linear forms in logarithms", "Baker's theorem", "heights"]
 license = "Apache-2.0"
 defaultTargets = ["Matveev", "MatveevAudit"]
