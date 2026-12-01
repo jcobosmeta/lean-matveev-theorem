@@ -48,7 +48,7 @@ equations like perfect powers in the Fibonacci sequence.
   to depend on this repository.
 * The statements were reviewed against the sources; see
   [`docs/blueprint/release-review.md`](docs/blueprint/release-review.md). Independent review is
-  very welcome.
+  very welcome: [`statement-review.md`](docs/blueprint/statement-review.md) is a short guide for it.
 
 **How this was made.** The Lean code and the notes in `docs/` were written by an AI model
 (Anthropic's Claude) working under the direction of the repository owner, session by session.

@@ -10,6 +10,8 @@ their own.
 
 | File | Contents |
 |---|---|
+| [`blueprint/statement-review.md`](blueprint/statement-review.md) | **A short guide for checking the main statement against its source**, for number theorists |
+| [`blueprint/recheck.md`](blueprint/recheck.md) | The proofs rechecked with other proof checkers |
 | [`blueprint/release-review.md`](blueprint/release-review.md) | Pre-release review: third-party content, credit, whether the statements match the sources, the §3 missing case in [M] |
 | [`blueprint/cited-audit.md`](blueprint/cited-audit.md) | The results that were cited (all proved now), one by one: source, and why each was believed true |
 | [`blueprint/remaining.md`](blueprint/remaining.md) | How (5.1), (5.3) and (21.5) were proved, and the sources |
