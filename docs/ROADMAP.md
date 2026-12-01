@@ -122,8 +122,10 @@ removable singularities), and the norm inequality.
   `MeromorphicOn.extract_zeros_poles` (factor out zeros: `f = ∏(z − u)^{ord} · g`).
 * `Complex.norm_le_of_forall_mem_frontier_norm_le` (maximum modulus).
 
-No formalization of Baker's theorem or of any linear-forms-in-logs bound was found.
-(The Lean evaluation-problem list includes Baker–Wüstholz as an open target.)
+*Corrected 2026-12-01.* This section used to say that no formalization of Baker's theorem or of any
+bound for linear forms in logarithms was found, and that Baker–Wüstholz was an open problem of the
+Lean evaluation list. Both were wrong: several existed, and Baker–Wüstholz had accepted solutions
+there since 2026-09-21. See [`related-work.md`](related-work.md).
 
 ## 5. Milestones
 

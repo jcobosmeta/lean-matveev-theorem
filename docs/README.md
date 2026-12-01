@@ -10,6 +10,8 @@ their own.
 
 | File | Contents |
 |---|---|
+| [`STATUS.md`](STATUS.md) | What is proved, piece by piece (moved from the README) |
+| [`related-work.md`](related-work.md) | Earlier and related formalizations by other people |
 | [`blueprint/statement-review.md`](blueprint/statement-review.md) | **A short guide for checking the main statement against its source**, for number theorists |
 | [`blueprint/recheck.md`](blueprint/recheck.md) | The proofs rechecked with other proof checkers |
 | [`blueprint/release-review.md`](blueprint/release-review.md) | Pre-release review: third-party content, credit, whether the statements match the sources, the §3 missing case in [M] |

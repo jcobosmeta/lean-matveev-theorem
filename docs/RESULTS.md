@@ -8,12 +8,14 @@ All of them depend only on Lean's standard axioms (`propext`,
 `Classical.choice`, `Quot.sound`), and no result is cited any more.
 [`MatveevAudit.lean`](../MatveevAudit.lean) checks this on every build.
 
+Several of these results had earlier formal proofs by other people; see [`related-work.md`](related-work.md).
+
 ## Transcendence
 
 | Name | Statement | File |
 |---|---|---|
-| `Baker.baker` | **Baker's theorem**: if `α_i` are algebraic, `exp ℓ_i = α_i`, and the `ℓ_i` are linearly independent over `ℚ`, then `1, ℓ_1, …, ℓ_n` are linearly independent over the algebraic numbers | `Matveev/Baker/Theorem21.lean` |
-| `Baker.baker_effective` | Fixed-field form of Baker's Theorem 3.1: `Λ = β₀ + Σ β_i ℓ_i` is `0` or `\|Λ\| > B^{−C}`, for `β` in a fixed number field; `C` is not computed | `Matveev/Baker/Theorem31.lean` |
+| `Baker.baker` | **Baker's theorem**: if `α_i` are algebraic, `exp ℓ_i = α_i`, and the `ℓ_i` are linearly independent over `ℚ`, then `1, ℓ_1, …, ℓ_n` are linearly independent over the algebraic numbers. Proved earlier in Lean by [Carlo Perassi](https://github.com/carlok/diaz-modulus-lean), and in HOL Light | `Matveev/Baker/Theorem21.lean` |
+| `Baker.baker_effective` | Fixed-field form of Baker's Theorem 3.1: `Λ = β₀ + Σ β_i ℓ_i` is `0` or `\|Λ\| > B^{−C}`, for `β` in a fixed number field; `C` is not computed. HOL Light's `BAKER_FELDMAN` is earlier and stronger | `Matveev/Baker/Theorem31.lean` |
 | `trivial_lower_bound` | Liouville-type bound `log\|∏ α_i^{b_i} − 1\| ≥ −(D log 2 + Σ \|b_i\| D h(α_i))` | `Matveev/Liouville.lean` |
 
 ## Number fields and heights

@@ -1,103 +1,112 @@
 # Matveev's theorem in Lean 4
 
-A formalization, in Lean 4 with Mathlib, of **Matveev's explicit lower bound for linear forms
-in logarithms of algebraic numbers** (E. M. Matveev, *Izv. Math.* 64 (2000)):
+A complete, computer-checked proof of **Matveev's theorem**: an explicit lower bound for linear forms in logarithms
+of algebraic numbers (E. M. Matveev, 2000). It is written in [Lean 4](https://lean-lang.org) with
+[Mathlib](https://github.com/leanprover-community/mathlib4). Nothing is assumed beyond Lean's three standard axioms,
+and there is no `sorry`.
 
-> If `α₁, …, αₙ` are nonzero algebraic numbers in a number field of degree `D`,
-> `b₁, …, bₙ ∈ ℤ` with `|bᵢ| ≤ B`, and `Λ = α₁^b₁ ⋯ αₙ^bₙ − 1 ≠ 0`, then
-> `log |Λ| > −C(n) · D² · (1 + log D) · (1 + log nB) · A₁ ⋯ Aₙ`,
-> where `Aᵢ ≥ max {D h(αᵢ), |log αᵢ|, 0.16}` and `C(n) = 3 · 30ⁿ⁺⁴ · (n+1)^5.5`.
+## What the theorem says
 
-This is the workhorse of effective Diophantine analysis (Baker's method), used to solve
-equations like perfect powers in the Fibonacci sequence.
+A power of 2 is never equal to a power of 3 (apart from `2⁰ = 3⁰ = 1`). But how *close* can they get? `2³ = 8` and `3² = 9`
+are close; so are `2⁸ = 256` and `3⁵ = 243`. Is there a limit to how close, as the exponents grow?
 
-## At a glance
+There is, and Matveev's theorem computes one. Compare the two powers by their ratio: `256/243 = 2⁸ · 3⁻⁵` is close to 1, and
+`2⁸ · 3⁻⁵ − 1 = 13/243` measures how close. In general, take integers `m, n ≥ 1` and let `B` be the larger of the two. Then
 
-* **Matveev's theorem** (`Matveev.matveev`, `Matveev.matveev_real` in
-  [`Matveev/Statement.lean`](Matveev/Statement.lean), and `Matveev.matveev_real_signed` for real
-  inputs of either sign in [`Matveev/StatementSigned.lean`](Matveev/StatementSigned.lean)) is proved **completely** since 2026-12-01.
-  There is no `sorry` in the library, and `#print axioms Matveev.matveev` shows only `propext`, `Classical.choice` and `Quot.sound`.
-  Until then the proof used results cited from the literature, as `sorry`-ed theorems in
-  [`Matveev/Cited/`](Matveev/Cited/). All of them are
-  proved now. [`cited-audit.md`](docs/blueprint/cited-audit.md) has their list and sources.
-* **Baker's theorem** (`Matveev.Baker.baker`: `1, log α₁, …, log αₙ` are linearly independent over
-  the algebraic numbers when the logarithms are over `ℚ`) and a **fixed-field form of Baker's
-  Theorem 3.1** (`Matveev.Baker.baker_effective`: `|Λ| > B^{−C}` unless `Λ = 0`) are proved
-  **completely**. The second is weaker than Baker's Theorem 3.1. `C` exists for each fixed number
-  field and fixed `αᵢ`, but it is not uniform over coefficients of bounded degree, and it is not
-  computed explicitly.
-  `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`.
-* The formerly cited results: the two height base changes, Blichfeldt's theorem in
-  counting form, [M] Lemma 16.1 (16.3) (proved in [1], Matveev's part I; our proof is different), the independence
-  of square roots in distinct classes (Kummer theory), the interpolation bound from (16.1), by a
-  residue theorem for an entire function over a product of linear factors, [M] Lemma 8.1 (8.2),
-  the volume bound of [M] §10 ([1] Lemma 5.1; by integrating out one coordinate of the box at
-  a time, without Brunn–Minkowski), the discriminant bound [M] Lemma 14.1 (proved in [1];
-  ours, found without seeing it, is essentially the same), the lower bound for one logarithm (5.3)
-  (by the method of Dobrowolski and Cantor–Straus, following another paper of Matveev), the lower bound (5.1) for a
-  product of heights of independent logarithms (following a paper of Matveev of 1999, by an interpolation
-  determinant in the manner of Laurent), the small integer relations among dependent logarithms (21.5) (not by [M]'s
-  proof: a packing form of Minkowski's second theorem, and Chebyshev's inequality), the zero estimate [M] Prop. 19.2 (Wüstholz; by the method of Masser–Wüstholz and Philippon, worked
-  out for this case without their papers: [`zero-estimate.md`](docs/blueprint/zero-estimate.md)), and the Siegel lemma with weights [M] Lemma 13.1 (of Bombieri–Vaaler
-  type; our own proof, from Minkowski's theorem on linear forms). The proof of Lemma 8.1 includes a proof of the Rosser–Schoenfeld bound `ψ(n) ≤ 1.03883 n` by kernel
-  computation, with weights from teorth/IEANTN, where the bound was already proved.
-* Formalizing turned up a missing case in a reduction step of [M] §3, for real fields with
-  negative `α_j`. It does not affect Corollary 2.3 or the BMS form, and the Lean proof avoids it.
-  See [`docs/blueprint/release-review.md`](docs/blueprint/release-review.md) §4.
-* Many of these can be used on their own: [`docs/RESULTS.md`](docs/RESULTS.md) lists them, with how
-  to depend on this repository.
-* The statements were reviewed against the sources; see
-  [`docs/blueprint/release-review.md`](docs/blueprint/release-review.md). Independent review is
-  very welcome: [`statement-review.md`](docs/blueprint/statement-review.md) is a short guide for it.
+> `|2ᵐ · 3⁻ⁿ − 1| > (e·B)^(−C)`, with `C = 1.4 · 30⁵ · 2^4.5 · log 2 · log 3 ≈ 5.9 · 10⁸`,
 
-**How this was made.** The Lean code and the notes in `docs/` were written by an AI model
-(Anthropic's Claude) working under the direction of the repository owner, session by session.
-Lean checks every proof. What a human reader should check is the *statements*: the contract in
-`Matveev/Statement.lean`.
+or, in terms of the difference, `|2ᵐ − 3ⁿ| > 3ⁿ / (e·B)^C`.
 
-## Status
+This is the case `a = m`, `b = −n` of the Lean theorem [`StatementCheck.two_three`](Matveev/StatementCheck.lean), which allows any
+integers `a` and `b` with `2ᵃ · 3ᵇ ≠ 1`. The number `C` is enormous, but it is a definite number,
+and that is the point. The theorem does the same for any nonzero algebraic numbers `α₁, …, αₙ` in place of 2 and 3:
 
-| | |
+> **Theorem** (Matveev; in this form Bugeaud–Mignotte–Siksek, Theorem 9.4). Let `α₁, …, αₙ` be nonzero elements of a number
+> field of degree `D` inside `ℂ`, and let `b₁, …, bₙ` be integers with `|bᵢ| ≤ B`. If `Λ = α₁^b₁ ⋯ αₙ^bₙ − 1` is not 0, then
+>
+> `log |Λ| > −3 · 30ⁿ⁺⁴ · (n+1)^5.5 · D² · (1 + log D) · (1 + log nB) · A₁ ⋯ Aₙ`,
+>
+> where `Aᵢ ≥ max {D h(αᵢ), |log αᵢ|, 0.16}`, and `h` is the absolute logarithmic height.
+
+For real numbers there is a sharper version, with the constant `1.4 · 30ⁿ⁺³ · n^4.5`.
+
+## Why it matters
+
+Many equations in whole numbers come down to this question: can two products of powers be extremely close without
+being equal? A bound like this one turns "there are finitely many solutions" into "every solution is smaller than *this*
+number", and then a computer can often finish the search. This is **Baker's method**. Together with the modular
+method it is how Bugeaud, Mignotte and Siksek proved that the only perfect powers among the Fibonacci numbers are 0, 1, 8 and 144. Thue equations, S-unit
+equations, Catalan's and Pillai's equations and the Skolem problem for recurrences are attacked in the same way. Matveev's
+bound is widely used, because its constants are explicit and only exponential in `n`.
+
+A formal proof that needs Matveev's bound can import it from here instead of assuming it.
+
+## What is proved here
+
+* **Matveev's theorem**: [`Matveev.matveev`](Matveev/Statement.lean), and `Matveev.matveev_real` with the sharper real constant
+  (`Matveev.matveev_real_signed` allows negative numbers).
+* **Baker's theorem**: if logarithms of algebraic numbers are linearly independent over the rationals, they are
+  linearly independent, together with 1, over the algebraic numbers (`Matveev.Baker.baker`). Also a lower bound `B^(−C)`
+  for a fixed number field, with `C` not computed (`Matveev.Baker.baker_effective`).
+* **The tools behind them**, many of them usable on their own: a zero estimate on `𝔾ₐ × 𝔾ₘⁿ`, a Siegel lemma of
+  Bombieri–Vaaler type, a lower bound for heights, Minkowski's second theorem in a packing form, interpolation determinants,
+  the Rosser–Schoenfeld bound `ψ(n) ≤ 1.03883 n`, and more. [`docs/RESULTS.md`](docs/RESULTS.md) lists them.
+
+Several of these had earlier formal proofs by other people, including six (not public) of the explicit Baker–Wüstholz
+bound. [`docs/related-work.md`](docs/related-work.md) gives them credit. We claim no priority for anything.
+
+## Can you trust it?
+
+* **The proof** is checked by Lean. On 2026-12-01 it was rechecked with five proof checkers; a sixth
+  ran out of memory before giving a verdict ([`recheck.md`](docs/blueprint/recheck.md)). Every build verifies that there is no `sorry`
+  and no extra axiom ([`MatveevAudit.lean`](MatveevAudit.lean)).
+* **The statement** is the part that a person should check: does it say what the literature says? There is a
+  [half-hour guide](docs/blueprint/statement-review.md) for number theorists, and it would be very welcome. So far it has been
+  compared with the sources only by AI models.
+* **How it was made.** The Lean code and the notes were written by an AI model (Anthropic's Claude), under the direction
+  of the repository owner, session by session, following Matveev's papers and the other sources below.
+* **What turned up on the way**: a missing case in a reduction step of Matveev's §3, which does not affect this theorem
+  ([details](docs/blueprint/release-review.md), §4).
+
+## Using it
+
+The project is pinned to Lean and Mathlib `v4.36.0`. Add this to your `lakefile.toml`:
+
+```toml
+[[require]]
+name = "Matveev"
+git = "https://github.com/jcobosmeta/lean-matveev-theorem"
+rev = "main"
+```
+
+and then, in Lean:
+
+```lean
+import Matveev.Statement
+
+open Height
+
+-- The general bound. `logHeight₁ x` is `D · h(x)`.
+example {K : Type*} [Field K] [NumberField K] (σ : K →+* ℂ) {n : ℕ} (hn : 0 < n) (α : Fin n → K)
+    (hα : ∀ i, α i ≠ 0) (b : Fin n → ℤ) (A : Fin n → ℝ)
+    (hA : ∀ i, logHeight₁ (α i) ≤ A i ∧ ‖Complex.log (σ (α i))‖ ≤ A i ∧ 0.16 ≤ A i)
+    (B : ℝ) (hB : ∀ i, (|b i| : ℝ) ≤ B) (hΛ : ∏ i, α i ^ b i ≠ 1) :=
+  Matveev.matveev σ hn α hα b A hA B hB hΛ
+```
+
+[`Matveev/StatementCheck.lean`](Matveev/StatementCheck.lean) has a worked example with 2 and 3, and the theorem in the exact form of
+Bugeaud–Mignotte–Siksek.
+
+## Finding your way around
+
+| If you want | Read |
 |---|---|
-| Main statements (`Matveev/Statement.lean`) | ✅ **proved** (standard axioms only); the irreducible case of Theorem 2.1 (`matveev_irreducible`, M6c2–M6c7) has no `sorry`; [M]'s Theorems 2.1, 2.2 and Corollary 2.3 are proved in the forms the contract needs (slightly weaker than printed: see `docs/blueprint/release-review.md` §5): Theorem 2.1 by induction in `Matveev/Thm21.lean`, Theorem 2.2 in `Matveev/Thm22.lean` and `Matveev/Thm22Mid.lean`, Corollary 2.3 in `Matveev/Cor23.lean`, the contract in `Matveev/ContractReduction.lean` |
-| Liouville inequality, trivial lower bound (`Matveev/Liouville.lean`) | ✅ proved |
-| Height of polynomial values, Liouville for them (`Matveev/PolynomialHeight.lean`) | ✅ proved |
-| Size bounds `\|σ x\| ≤ H(x)`, `house x ≤ H(x)` (`Matveev/Size.lean`) | ✅ proved |
-| Baker's Lemma 6 with explicit constant (`Matveev/IndependentLogs.lean`) | ✅ proved |
-| Schwarz lemma with multiplicities (`Matveev/Schwarz.lean`) | ✅ proved |
-| Exponential polynomials, Cauchy estimates (`Matveev/ExpPoly.lean`) | ✅ proved |
-| Order of vanishing via derivatives (`Matveev/OrderOfVanishing.lean`) | ✅ proved |
-| Siegel's lemma, `ℤ` unknowns, `𝓞 K` coefficients (`Matveev/Siegel.lean`) | ✅ proved |
-| Baker's auxiliary function, diagonal chain rule (`Matveev/Baker/AuxFunction.lean`) | ✅ proved |
-| Baker's Lemma 3: values at integers, height bounds, Liouville (`Matveev/Baker/Values*.lean`) | ✅ proved (explicit form) |
-| Baker's Lemma 3: size of `f` on discs (`Matveev/Baker/UpperBound.lean`); sharp place-wise height of the values (`Matveev/Baker/ValuesPlaces.lean`) | ✅ proved (explicit form) |
-| Baker's Lemma 4: extrapolation with Baker's parameters (`Matveev/Baker/Extrapolation.lean`, `SizeBox`, `LiouvilleBox`, `Lemma4`) | ✅ proved |
-| Baker's Lemma 2: the auxiliary function via Siegel (`Matveev/Baker/IntegralTerms.lean`, `Lemma2`), chained with Lemma 4 (`lemma2_lemma4`) | ✅ proved |
-| Baker's Lemma 5: tiny derivatives of `φ` at 0 (`Matveev/Baker/Lemma5.lean`), chained with Lemmas 2 and 4 (`lemma2_to_lemma5`) | ✅ proved |
-| Baker's Lemma 7, replaced by coefficient extraction (`Matveev/Baker/Extraction.lean`) | ✅ proved |
-| Baker's final contradiction (§5) under explicit hypotheses (`Matveev/Baker/Lemma8.lean`) | ✅ proved |
-| **Baker's theorem** (*Transcendental Number Theory*, Thm 2.1): `1, log α₁, …, log αₙ` are linearly independent over `ℚ̄` when the logs are over `ℚ` (`Matveev/Baker/Theorem21.lean`, `Matveev.Baker.baker`) | ✅ **proved** (standard axioms only) |
-| Baker Ch. 3 (M5b), C1: binomial polynomials `Δ(x;k,l,m)`, integrality with a small denominator (`Matveev/BinomialPoly.lean`, `BinomialLcm.lean`) | ✅ proved |
-| Baker Ch. 3 (M5b), C7: Schwarz lemma with approximate zeros, via a Hermite interpolant (`Matveev/ApproxSchwarz.lean`) | ✅ proved |
-| Baker Ch. 3 (M5b), C4: auxiliary function with polynomial factors, chain rule, small-values derivative bound (`Matveev/Baker/AuxGen.lean`) | ✅ proved |
-| Baker Ch. 3 (M5b), C5: proxies and their error, Baker's factors `Δ(X+λ₋₁;h)^{λ₀+1}`, heights and Liouville, Siegel (`ValuesGen`, `ValuesBaker`, `ValuesBakerPlaces`, `SiegelCh3`) | ✅ proved |
-| Baker Ch. 3 (M5b), C6: size of the Chapter 3 auxiliary function on discs (`Matveev/Baker/SizeBox3.lean`) | ✅ proved |
-| Baker Ch. 3 (M5b), C8: Lemma 6, extrapolation with Baker's parameters (`Matveev/Baker/ExtrapCh3.lean`, `Lemma6Ch3`, `Lemma6Step`, `Lemma6Logs`, `Lemma6Numerics`, `Lemma6`; `Matveev.Baker.AlgData.lemma6`) | ✅ proved (standard axioms only) |
-| Baker Ch. 3 (M5b), C9a: number field of `k`-th roots, degree bound, houses, house Liouville (`Matveev/KummerField.lean`) | ✅ proved |
-| Baker Ch. 3 (M5b), C9b: cleared binomial values at `l/k` without `h log h` (odd part of `h!`) (`Matveev/BinomialDenom.lean`) | ✅ proved |
-| Baker Ch. 3 (M5b), C9c: proxies at the points `l/k` and their error (`Matveev/Baker/ValuesFrac.lean`) | ✅ proved |
-| Baker Ch. 3 (M5b), C9d: smallness of the auxiliary function off the integers, e.g. at `l/k` (`Matveev/Baker/SmallFrac.lean`) | ✅ proved |
-| Baker Ch. 3 (M5b), C9e: **Lemma 7**, the proxies vanish at the points `l/k` (Liouville in the field of `k`-th roots, numerics; `LiouvilleFrac`, `Lemma7`, `Lemma7Numerics`, `Lemma7Main`; `Matveev.Baker.AlgData.lemma7`) | ✅ proved (standard axioms only) |
-| Baker Ch. 3 (M5b), C10a/b: discrete exponential polynomials (replacing the generalized Vandermonde), independence of `Δ(X+a;h)^{b+1}` (Baker's Lemma 2) (`Matveev/ShiftVandermonde.lean`, `Matveev/BinomialIndep.lean`) | ✅ proved |
-| Baker Ch. 3 (M5b), C10c: the integer relation `Σ b_r ℓ_r + bₙ ℓₙ = 0`, `\|b\| ≤ L`, from the vanishing at `l/k` (`Matveev/Baker/Relation.lean`, `exists_int_relation`) | ✅ proved |
-| Baker Ch. 3 (M5b), C11a: sized algebraic numbers (common denominator + house bound): conjugate and height bounds, closure under `+`, `·`, inverses (`Matveev/Sized.lean`) | ✅ proved |
-| Baker Ch. 3 (M5b), C11b: the parameters `m = 4D+5`, `J = a(m−1)`, `Y_c = (L+1)^{N+1}(L+2)` satisfy the numerical conditions of Lemma 7 and of the integer relation for all large `a` (`Matveev/Baker/Params.lean`, `params_ok`) | ✅ proved |
-| Baker Ch. 3 (M5b), C11c: the main step: if `\|Λ'\| ≤ B^{−C₁}` for `Λ' = σβ₀ + Σ σβ_r ℓ_r − ℓₙ` with sized `β`'s, the logarithms satisfy an integer relation with bounded coefficients (`Matveev/Baker/MainStep.lean`, `main_step`) | ✅ proved |
-| Baker Ch. 3 (M5b), C11d: normalization (divide by a nonzero coefficient), Liouville for sized numbers, and elimination of one logarithm via an integer relation (`Matveev/Baker/Elimination.lean`) | ✅ proved |
-| **Baker's Theorem 3.1 (M5b), fixed-field form**: `Λ = σβ₀ + Σ σβᵢ ℓᵢ` is `0` or `\|Λ\| > B^{−C}` for coefficients in a fixed number field `K` with a common denominator `δ ≤ B` and houses `≤ B`; `C` exists for each `K, α, ℓ` (not uniform over coefficients of bounded degree, not explicit) (`Matveev/Baker/Theorem31.lean`, `Matveev.Baker.baker_effective`) | ✅ proved (standard axioms only) |
-
-See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the proof strategy, milestones, and what Mathlib
-already provides, and [`docs/README.md`](docs/README.md) for a map of all the notes.
+| one particular result | [`docs/RESULTS.md`](docs/RESULTS.md) |
+| to check the statement | [`docs/blueprint/statement-review.md`](docs/blueprint/statement-review.md) |
+| what is proved, piece by piece | [`docs/STATUS.md`](docs/STATUS.md) |
+| how the proof goes | [`docs/ROADMAP.md`](docs/ROADMAP.md), [`docs/blueprint/m6c.md`](docs/blueprint/m6c.md) |
+| other people's formalizations | [`docs/related-work.md`](docs/related-work.md) |
+| a map of all the notes | [`docs/README.md`](docs/README.md) |
 
 ## Building
 
@@ -146,8 +155,9 @@ copied from other projects.
   [M] Lemma 13.1 is. Our proof (`docs/blueprint/siegel-131.md`) was written without consulting it.
 * H. Robbins, *A remark on Stirling's formula*, Amer. Math. Monthly **62** (1955): the bound used
   in `Matveev/SmallCircleIneq.lean`.
-* Related work: M. Karatarakis and F. Wiedijk, *A formalization of the Gelfond–Schneider theorem*,
-  arXiv:2603.24823 (2026). We read the paper and the
+* Related formalizations, most of them earlier than ours: [`docs/related-work.md`](docs/related-work.md).
+  Among them, M. Karatarakis and F. Wiedijk, *A formalization of the Gelfond–Schneider theorem*,
+  arXiv:2603.24823 (2026): we read the paper and the
   declaration headers of three of its files (see `docs/ROADMAP.md` §4); no code was taken.
 * Built on [Mathlib](https://github.com/leanprover-community/mathlib4), whose height, number field,
   lattice and complex-analysis libraries do much of the work.
