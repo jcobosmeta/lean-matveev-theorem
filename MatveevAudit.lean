@@ -41,7 +41,7 @@ def standardOnly : List Name :=
     ``Matveev.SmallDegree.pow_eq_one_of_small, ``Matveev.InterpDet.interp_det,
     ``Matveev.FracLattice.eq_zero_of_null, ``Matveev.FracLattice.relIndex_ne_zero,
     ``Matveev.SuccMinima.exists_minima, ``Matveev.SmallKernel.small_kernel,
-    ``Matveev.LogSpace.le_norm_vec_sq,
+    ``Matveev.LogSpace.le_norm_vec_sq, ``Matveev.CohenMacaulay.isWeaklyRegular_of_parameters,
     ``Matveev.exists_int_vec_lt, ``Matveev.norm_det_le_prod, ``Matveev.SiegelBV.siegel_indep,
     ``Matveev.DiscHeight.log_discr_le, ``Matveev.HeightBaseChange.mulHeight₁_algebraMap,
     ``Matveev.exists_ne_zero_int_vec_sum_eq_zero, ``Matveev.LcmHasse.lcm_pow_mul_hasseDeriv,

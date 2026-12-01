@@ -1,6 +1,6 @@
 # The zero estimate (`matveev_prop192`): a route
 
-Written 2026-12-01. **Nothing in this file is formalized.** It is a proof on paper of the statement in
+Written 2026-12-01. **Only the Cohen–Macaulay lemma of Step 4 is formalized** (`Matveev/CohenMacaulay.lean`). The rest is a proof on paper of the statement in
 `Matveev/Cited/MatveevProp192.lean`, with its constants. Each step was checked by hand. It should be read as a plan until
 Lean accepts it. A brute-force check of (2) modulo a large prime (`n = 2`, small parameters, 395 cases, 100 of them with a nonzero `P`) found
 no violation.
@@ -60,7 +60,7 @@ Choose `f_1, …, f_{r'} ∈ F` such that `f_{j+1}` lies in no minimal prime of 
 possible: such primes have height `≤ j < r'`, so they do not contain `F`, they are finite in number, and a vector space over `ℂ` is not a finite union of proper
 subspaces. Then `𝔥_x` is minimal over `(f_1, …, f_{r'})` for every `x ≤ X_{r−1}`.
 
-**Lemma (Cohen–Macaulay).** In `R_{𝔥_x}` the `f_1, …, f_{r'}` form a regular sequence. Two facts:
+✅ **Lemma (Cohen–Macaulay)** (`isWeaklyRegular_of_parameters`). In `R_{𝔥_x}` the `f_1, …, f_{r'}` form a regular sequence. Two facts:
 * `R_{𝔥_x}` has *some* regular sequence of length `r'`, the generators of Step 3 (each quotient is a domain, by the chain of primes).
 * *Exchange.* `M` f.g. over a Noetherian local ring `(A, 𝔪)`, with a regular sequence of length `d`, `y ∈ 𝔪` regular on `M` ⇒ `M/yM` has
   a regular sequence of length `d − 1`. For `d = 2` and `x` regular: if `𝔪z ⊂ yM`, `z ∉ yM`, write `xz = yw`; then `𝔪w ⊂ xM` and
@@ -118,12 +118,12 @@ The hypothesis that the `ϑ_j` are algebraic is not used.
 * Has: Krull's height theorem, the dimension of polynomial rings, the Nullstellensatz, associated and minimal primes (finiteness),
   prime avoidance, regular sequences (with permutation in local rings), independence of characters, torsion-free group algebras as
   domains, "a vector space is not a finite union of subspaces", the volume of balls.
-* Has not (to be proved here): the Cohen–Macaulay lemma of Step 4, anything about (multi)graded Hilbert functions (avoided by (1)), the
+* Has not (to be proved here): the Cohen–Macaulay lemma of Step 4 (✅ done), anything about (multi)graded Hilbert functions (avoided by (1)), the
   Zariski topology and closed subgroups of `G` (only what Steps 1–3 need), Cauchy–Binet.
 
 ## Order of work
 
-1. Step 4, the Cohen–Macaulay lemma: independent of the rest, and the least certain in Lean.
+1. ✅ Step 4, the Cohen–Macaulay lemma (2026-12-01).
 2. Steps 1–2 (primes, heights, closed sets of `G`).
 3. Step 3 (characters, the primes `𝔥`).
 4. Steps 5–6 (dimension counts).

@@ -64,6 +64,7 @@ import Matveev.Cor23
 import Matveev.FracLattice
 import Matveev.IndexBound
 import Matveev.Cited.MatveevProp51
+import Matveev.CohenMacaulay
 import Matveev.SuccMinima
 import Matveev.SmallKernel
 import Matveev.LogSpace
