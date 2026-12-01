@@ -65,6 +65,12 @@ import Matveev.FracLattice
 import Matveev.IndexBound
 import Matveev.Cited.MatveevProp51
 import Matveev.CohenMacaulay
+import Matveev.ZeroPoints
+import Matveev.ZeroStall
+import Matveev.ZeroChar
+import Matveev.ZeroSub
+import Matveev.ZeroReg
+import Matveev.ZeroSeq
 import Matveev.SuccMinima
 import Matveev.SmallKernel
 import Matveev.LogSpace

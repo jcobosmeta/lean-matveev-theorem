@@ -1,6 +1,7 @@
 # The zero estimate (`matveev_prop192`): a route
 
-Written 2026-12-01. **Only the Cohen–Macaulay lemma of Step 4 is formalized** (`Matveev/CohenMacaulay.lean`). The rest is a proof on paper of the statement in
+Written 2026-12-01. **Steps 1–4 are formalized** (`ZeroPoints`, `ZeroStall`, `ZeroChar`, `ZeroSub`, `ZeroReg`, `ZeroSeq`, `CohenMacaulay`; the result is
+`Tower.Stall.exists_regular`). The rest is a proof on paper of the statement in
 `Matveev/Cited/MatveevProp192.lean`, with its constants. Each step was checked by hand. It should be read as a plan until
 Lean accepts it. A brute-force check of (2) modulo a large prime (`n = 2`, small parameters, 395 cases, 100 of them with a nonzero `P`) found
 no violation.
@@ -21,7 +22,7 @@ derives Prop. 19.2 from it. Some steps may differ from all of these. Papers look
   the maximal ideal `𝔪_g` of a point `g ∈ G`, then `I(V(𝔮) ∩ G) = 𝔮` by the Nullstellensatz.
 * `X_j, M_j` are [M]'s `X'_j, M'_j`, and `L` is `L'`.
 
-## Step 1. A component that stalls
+## ✅ Step 1. A component that stalls
 
 `T_j` = the span of `t_x D^μ P` for `x ≤ X_0 + … + X_{j−1}`, `|μ| ≤ M_0 + … + M_{j−1}` (`t_x` the translation by `xγ`), so
 `T_0 = ⟨P⟩`. `T_j ⊂ 𝒫_L`, and `T_j` vanishes at `zγ` for `z ∈ Z_j = {0, …, X_j + … + X_n}`.
@@ -30,7 +31,7 @@ Let `r ≥ 1` be the least index such that some prime `𝔭 ⊇ T_r` with `𝔭 
 `r ≤ n + 1`, because `𝔪_{0γ}` has height `n + 1`. By minimality every prime `⊇ T_{r−1}` that is contained in some `𝔪_{zγ}`,
 `z ∈ Z_{r−1}`, has height `≥ r`. Hence `ht 𝔭 = r`. Let `C = V(𝔭) ∩ G`.
 
-## Step 2. The stabilizer
+## ✅ Step 2. The stabilizer
 
 `S = {g ∈ G : gC = C}` (equivalently `gC ⊂ C`, by heights) and `B = {g ∈ G : gC ⊂ V(T_{r−1})}`.
 
@@ -40,7 +41,10 @@ Let `r ≥ 1` be the least index such that some prime `𝔭 ⊇ T_r` with `𝔭 
   one of `f, g` vanishes on `zC`; these two conditions on `z` are closed). It contains `xγsC = xγC`, and `T_{r−1} ⊂ I(Y) ⊂ I(xγC) ⊂ 𝔪_{(z+x)γ}` with
   `z + x ∈ Z_{r−1}`. So `ht I(Y) ≥ r = ht I(xγC)`, and the two are equal.
 
-## Step 3. The subgroup `H`
+## ✅ Step 3. The subgroup `H`
+
+(In Lean, `H` is the set of the points `(a, exp w)`, `w ⊥ M_S`, with `a = 0` if `ε = 1`. Then `I(H)` is prime by the identity theorem
+for entire functions, and no group algebras are needed. The independence of characters is that of generalized eigenspaces.)
 
 Let `M_S = {l ∈ ℤⁿ : Y^l = 1 on S}`, and `ε = 1` if `Y₀ = 0` on `S`, otherwise `ε = 0`. Let `M` be the saturation of `M_S`, `ν` its rank, and
 `H = {g : Y^l = 1 (l ∈ M), and Y₀ = 0 if ε = 1}`.
@@ -54,7 +58,7 @@ Let `M_S = {l ∈ ℤⁿ : Y^l = 1 on S}`, and `ε = 1` if `Y₀ = 0` on `S`, ot
 * *The primes `𝔮 ⊇ F` with `𝔮 ⊂ 𝔥_x`, `x ≤ X_{r−1}`, are equal to `𝔥_x`.* By Step 2, `xγH ⊂ V(𝔮) ∩ G ⊂ xγS`. On the irreducible set `V(𝔮) ∩ G` each
   `Y^l`, `l ∈ M`, takes finitely many values, so it is constant.
 
-## Step 4. A regular sequence
+## ✅ Step 4. A regular sequence
 
 Choose `f_1, …, f_{r'} ∈ F` such that `f_{j+1}` lies in no minimal prime of `(f_1, …, f_j)` that is contained in some `𝔥_x`. This is
 possible: such primes have height `≤ j < r'`, so they do not contain `F`, they are finite in number, and a vector space over `ℂ` is not a finite union of proper
@@ -124,7 +128,7 @@ The hypothesis that the `ϑ_j` are algebraic is not used.
 ## Order of work
 
 1. ✅ Step 4, the Cohen–Macaulay lemma (2026-12-01).
-2. Steps 1–2 (primes, heights, closed sets of `G`).
-3. Step 3 (characters, the primes `𝔥`).
+2. ✅ Steps 1–2 (primes, heights, closed sets of `G`).
+3. ✅ Step 3 (characters, the primes `𝔥`), and the rest of Step 4.
 4. Steps 5–6 (dimension counts).
 5. Step 7 (arithmetic; short vectors).
