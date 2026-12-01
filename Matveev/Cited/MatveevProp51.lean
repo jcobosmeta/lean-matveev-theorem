@@ -1,11 +1,10 @@
-import Matveev.MatveevConstants
-import Matveev.FracMult
-import Mathlib.LinearAlgebra.LinearIndependent.Defs
+import Matveev.IndexBound
 
 /-!
-# Cited: a lower bound for products of heights of independent logarithms ([M] (5.1))
+# A lower bound for products of heights of independent logarithms ([M] (5.1))
 
-📌 **Cited, not proved.** E. M. Matveev, Izv. Math. 64:6 (2000) ([M]), §5, inequality (5.1)
+✅ **Formerly cited, now proved** (`Matveev/FracLattice.lean` and `Matveev/IndexBound.lean`, 2026-12-01, by
+the method of [5] with other parameters). E. M. Matveev, Izv. Math. 64:6 (2000) ([M]), §5, inequality (5.1)
 (p. 1228). It is [M]'s form of Proposition 5.1 (= [5]: Matveev 1999, Theorem 6.2, a lower
 bound for products of extended heights of independent vectors in the logarithmic space
 `M_κ(K)`). For `n` logarithms `ln α₁, …, ln αₙ` that are linearly independent over `ℤ`, with
@@ -17,7 +16,7 @@ Here `N = [Mₙ : M'ₙ]` is the index of the integer multipowers in the lattice
 multipowers (§10: `(intLattice ι).relIndex (fracMult σ α ℓ)`). Also `ξ₀(0) = 1`, `ξ₀(1) = 1.5`,
 and `ξ₀(ν) = 3.1^ν ν^κ/κ` for `ν ≥ 2` (`xi0`).
 
-The citation `matveev_prop51_index` includes that `N` is finite. In [M] this is implicit: `Mₙ`
+`matveev_prop51_index` includes that `N` is finite. In [M] this is implicit: `Mₙ`
 is a lattice of the same rank as `M'ₙ`. **(5.2)**, `A₁ ⋯ Aₙ ξ₀(n) D ln(e^{4+n} D) > 1`, follows
 since `N ≥ 1` (`matveev_prop51`); [M] obtains it the same way.
 
@@ -32,7 +31,7 @@ open NumberField Height Real
 
 namespace Matveev
 
-/-- 📌 **[M] (5.1)** (cited; see the module docstring): the index
+/-- ✅ **[M] (5.1)** (see the module docstring): the index
 `N = [𝓜ₙ : ℤⁿ]` is finite and `A₁ ⋯ Aₙ ξ₀(n) (D/N) ln(e^{4+n} D) > 1`. -/
 theorem matveev_prop51_index {K : Type*} [Field K] [NumberField K] (σ : K →+* ℂ)
     {ι : Type*} [Fintype ι] (α : ι → K) (ℓ : ι → ℂ)
@@ -41,8 +40,8 @@ theorem matveev_prop51_index {K : Type*} [Field K] [NumberField K] (σ : K →+*
     (intLattice ι).relIndex (fracMult σ α ℓ) ≠ 0 ∧
       1 < (∏ j, A j) * xi0 (Fintype.card ι) (chi σ) *
         ((Module.finrank ℚ K : ℝ) / (intLattice ι).relIndex (fracMult σ α ℓ)) *
-        log (exp (4 + Fintype.card ι) * (Module.finrank ℚ K : ℝ)) := by
-  sorry
+        log (exp (4 + Fintype.card ι) * (Module.finrank ℚ K : ℝ)) :=
+  IndexBound.index σ α ℓ hℓ hind A hA
 
 lemma xi0_nonneg (ν χ : ℕ) : 0 ≤ xi0 ν χ := by
   unfold xi0; split_ifs <;> positivity

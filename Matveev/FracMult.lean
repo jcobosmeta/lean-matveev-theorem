@@ -20,8 +20,8 @@ absolute value is trivial or a positive power of a place, so this is the same co
 avoids Mathlib's place API.
 
 `ℤⁿ ⊆ 𝓜ₙ` (`intLattice_le_fracMult`), and [M]'s `N = [𝓜ₙ : ℤⁿ]` is
-`(intLattice ι).relIndex (fracMult σ α ℓ)`. That it is finite is part of the cited (5.1)
-(`Matveev/Cited/MatveevProp51.lean`).
+`(intLattice ι).relIndex (fracMult σ α ℓ)`. That it is finite is proved in
+`Matveev/FracLattice.lean`.
 -/
 
 open Real Finset

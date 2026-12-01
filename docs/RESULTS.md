@@ -28,7 +28,9 @@ Heights are Mathlib's `Height.logHeight₁`, that is `D·h`, and `Height.mulHeig
 | `MahlerDet.discr_sq_mul_le` | Determinant inequality (Dobrowolski, Cantor–Straus, Matveev): `Δ² p^{2d} ≤ (2d)^{2d} M(x)^{2(2d−1)(p+1)}` for a generator `x` that is integral and not a root of unity, `p > d + 1` prime | `Matveev/MahlerDet.lean` |
 | `SmallDegree.pow_eq_one_of_small` | An algebraic integer of degree 2 with `M ≤ 1.22`, or of degree 3 or 4 with `M ≤ 1.12`, satisfies `x^120 = 1` (kernel computation) | `Matveev/SmallDegree.lean` |
 | `InterpDet.interp_det` | **Interpolation determinant** (Matveev 1999, Lemma 7.2, after Laurent): an upper bound for the number of elements of `K` of small height that are close to each other at one place | `Matveev/InterpDet.lean` |
-| `wLen_ringHom` | The same for weighted Euclidean lengths of vectors | `Matveev/Cited/HeightBaseChange.lean` |
+| `matveev_prop51_index` | **Product of heights of independent logarithms** (Matveev 1999, in the weaker form [M] (5.1)): if `exp ℓ_j = σ α_j` and `ℓ_1, …, ℓ_n` are independent over `ℤ`, then for `A_j ≥ max(D h(α_j), \|ℓ_j\|)`: `∏ A_j · ξ₀(n) (D/N) log(e^{4+n} D) > 1`, where `N < ∞` is the index of `ℤⁿ` in the lattice of fractional multipowers | `Matveev/Cited/MatveevProp51.lean`, `Matveev/IndexBound.lean` |
+| `FracLattice.eq_zero_of_null` | Logarithms that are independent over `ℤ` are independent over `ℝ` together with the logarithms of all the absolute values | `Matveev/FracLattice.lean` |
+| `wLen_ringHom` | The same as `logHeight₁_ringHom` for weighted Euclidean lengths of vectors | `Matveev/Cited/HeightBaseChange.lean` |
 | `logHeight₁_aeval_le` | Height of a polynomial value: `D h(P(x)) ≤ D log L(P) + Σ deg_i(P) D h(x_i)`, `P` over `ℤ` in several variables | `Matveev/PolynomialHeight.lean` |
 | `kummer_sqrt_indep` | **Square roots in distinct classes** of `K^×/K^{×2}` are linearly independent over `K` (characteristic `0`) | `Matveev/Cited/Kummer.lean` |
 | `matveev_lemma131`, `SiegelBV.siegel_indep` | **Siegel lemma of Bombieri–Vaaler type** over a number field, with weights and the discriminant: `‖p‖ ≤ √J \|Δ_K\|^{1/(2D)} (∏ q_j^{−1} ∏ max(q, ‖a_i‖))^{1/(J−I)}`, Euclidean lengths | `Matveev/Cited/MatveevSiegel.lean`, `Matveev/SiegelWeighted.lean` |
@@ -61,7 +63,7 @@ Heights are Mathlib's `Height.logHeight₁`, that is `D·h`, and `Height.mulHeig
 | `matveev_real` | The real case with the sharper constant, `σα_i > 0` | `Matveev/Statement.lean` |
 | `matveev_real_signed` | The same for real `σα_i ≠ 0` of any sign | `Matveev/StatementSigned.lean` |
 
-They depend on the three `sorry`-ed theorems in [`Matveev/Cited/`](../Matveev/Cited/), which are listed
+They depend on the two `sorry`-ed theorems in [`Matveev/Cited/`](../Matveev/Cited/), which are listed
 in [`remaining.md`](blueprint/remaining.md). Say so if you build on them.
 
 ## Using them

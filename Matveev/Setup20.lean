@@ -8,7 +8,7 @@ import Matveev.Cited.MatveevProp51
 
 Blueprint M6c7b4. From the hypotheses of `matveev_irreducible_core`, the data
 `P = (n, χ, D, N, B, Ω)` with `N = [𝓜ₙ : ℤⁿ]` and `Ω = A₁ ⋯ Aₙ` satisfy `MData.Valid`
-(`exists_valid`): (5.1) is the cited `matveev_prop51_index`, and (6.2)–(6.3) come from (6.1)
+(`exists_valid`): (5.1) is `matveev_prop51_index`, and (6.2)–(6.3) come from (6.1)
 and (5.2) for the logarithms `j ≠ j₀` (`eq62_63`).
 -/
 

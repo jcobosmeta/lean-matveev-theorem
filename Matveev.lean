@@ -61,6 +61,8 @@ import Matveev.StatementSigned
 import Matveev.MatveevConstants
 import Matveev.Cor23Numerics
 import Matveev.Cor23
+import Matveev.FracLattice
+import Matveev.IndexBound
 import Matveev.Cited.MatveevProp51
 import Matveev.MahlerDet
 import Matveev.SmallDegree

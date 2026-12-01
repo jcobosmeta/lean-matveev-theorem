@@ -1,7 +1,7 @@
 # Roadmap: formalizing Matveev's theorem
 
-> **Status (2026-11-30).** All milestones are done. `matveev` and `matveev_real` are proved from
-> 3 cited results (`Matveev/Cited/`, audited in `docs/blueprint/cited-audit.md`), and Baker's
+> **Status (2026-12-01).** All milestones are done. `matveev` and `matveev_real` are proved from
+> 2 cited results (`Matveev/Cited/`, audited in `docs/blueprint/cited-audit.md`), and Baker's
 > Theorem 2.1 and a fixed-field form of Theorem 3.1 are proved with no `sorry`. This file is the original plan and keeps its
 > dated progress notes; for the current picture see `README.md`, and for a map of `docs/` see
 > `docs/README.md`. The remaining work is proving the cited results.

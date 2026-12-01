@@ -26,7 +26,7 @@ The proof is by strong induction on `n` (`thm21_step`):
 * **Irreducible forms**: `matveev_irreducible` (`Matveev/ReduceField.lean`), from
   `matveev_irreducible_core` (`Matveev/Core.lean`, [M] §§8–20), over `ℚ(α)` or `ℚ(α, i)` (M6c7).
 
-(5.2) is `matveev_prop51`, from the cited (5.1) (`matveev_prop51_index`, [M] Prop. 5.1 = [5] Thm 6.2).
+(5.2) is `matveev_prop51`, from (5.1) (`matveev_prop51_index`, [M] Prop. 5.1 = [5] Thm 6.2).
 -/
 
 open NumberField Height Real Finset Module

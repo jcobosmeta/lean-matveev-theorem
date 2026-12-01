@@ -21,7 +21,7 @@ namespace MatveevAudit
 
 /-- The results that are cited from the literature: stated, with `sorry` as proof. -/
 def citedResults : List Name :=
-  [``Matveev.matveev_prop192, ``Matveev.matveev_prop51_index, ``Matveev.matveev_small_relations]
+  [``Matveev.matveev_prop192, ``Matveev.matveev_small_relations]
 
 /-- Theorems that must depend on the standard axioms only. -/
 def standardOnly : List Name :=
@@ -32,12 +32,15 @@ def standardOnly : List Name :=
     ``Matveev.interp_bound, ``Matveev.lemma161_small_circle, ``Matveev.kummer_sqrt_indep,
     ``Matveev.matveev_lemma81, ``Matveev.rosser_schoenfeld_psi, ``Matveev.matveev1_lemma51,
     ``Matveev.masser_discr, ``Matveev.matveev_lemma131, ``Matveev.matveev_53,
+    ``Matveev.matveev_prop51_index, ``Matveev.matveev_prop51,
     -- other reusable results (`docs/RESULTS.md`)
     ``Matveev.trivial_lower_bound, ``Matveev.logHeight₁_aeval_le,
     ``Matveev.SectionVolume.volume_mono_ray, ``Matveev.SectionVolume.volume_small_ge,
     ``Matveev.DiscHeight.norm_det_sq_le, ``Matveev.DiscHeight.exists_discr_le,
     ``Matveev.MahlerBound.need_le_logHeight, ``Matveev.MahlerDet.discr_sq_mul_le,
-    ``Matveev.SmallDegree.pow_eq_one_of_small, ``Matveev.InterpDet.interp_det, ``Matveev.exists_int_vec_lt, ``Matveev.norm_det_le_prod, ``Matveev.SiegelBV.siegel_indep,
+    ``Matveev.SmallDegree.pow_eq_one_of_small, ``Matveev.InterpDet.interp_det,
+    ``Matveev.FracLattice.eq_zero_of_null, ``Matveev.FracLattice.relIndex_ne_zero,
+    ``Matveev.exists_int_vec_lt, ``Matveev.norm_det_le_prod, ``Matveev.SiegelBV.siegel_indep,
     ``Matveev.DiscHeight.log_discr_le, ``Matveev.HeightBaseChange.mulHeight₁_algebraMap,
     ``Matveev.exists_ne_zero_int_vec_sum_eq_zero, ``Matveev.LcmHasse.lcm_pow_mul_hasseDeriv,
     ``Matveev.InterpFormula.circle_eq_sum, ``Matveev.norm_le_of_zeros,

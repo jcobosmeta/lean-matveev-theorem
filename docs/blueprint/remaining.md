@@ -1,6 +1,6 @@
 # The results that are still cited: sources and plans
 
-Written 2026-11-30, after reading the sources below. **Nothing in this file is formalized**, except what is
+Written 2026-11-30, after reading the sources below; updated 2026-12-01. **Nothing in this file is formalized**, except what is
 marked ✅. Numerical claims are floating-point checks, not proofs.
 
 ## Sources
@@ -54,26 +54,32 @@ Theorem 2; the method is due to Dobrowolski and Cantor–Straus):
    (`k ≤ 8`, or `16` for `d = 2`) violates the bound, or `t_{k+120} = t_k`. In the second case `x^120 = 1` by
    Vandermonde. (With `k ≤ 6` the check fails, as it should.)
 
-## `matveev_prop51_index`: (5.1)
+## ✅ `matveev_prop51_index`: (5.1)
 
-[5] proves it completely (§§7–9), and the tools are mostly formalized here already.
+**Proved 2026-12-01**: `FracLattice.lean` (step 1) and `IndexBound.lean` (the rest). [5] proves a sharper result
+(§§7–9); we use its ingredients with other parameters. Let `n` be the number of logarithms, `s = κ`,
+`T = 4 + n + ln D`.
 
-1. ✅ *Lemma 7.2* (interpolation determinant, after Laurent): `interp_det` in `Matveev/InterpDet.lean`. Let `x_1, …, x_J` be points of the extended
-   logarithmic space, congruent modulo the lattice, giving distinct numbers of `K`. With bounds `X, Y` for
-   their coordinates outside and at the place(s) `σ`, and `δ = D/κ`:
-   `δ ln J/(J − 1) + 1 + XJ/(J − 1) − ln(2(J − 1)/(JY)) ≥ 0`. The proof: the squared determinant of
-   `α_j^{n−T}`, the product formula, Hadamard, and the maximum principle for a function of one variable that
-   vanishes to order `J(J − 1)/2` at `0`.
-2. *Blichfeldt* (`blichfeldt_count`, proved) gives `J` points in the truncated box, and the volume of the
-   truncated box is bounded below by `SectionVolume` (proved).
-3. *Finiteness of the index* follows from 1 and 2: `J` is bounded, and a subgroup of infinite index has
-   intermediate subgroups of arbitrarily large finite index.
-4. *Numerics.* [5] needs `J ≤ max{6, n − 1, δ ln(4.64δ)}`, checked by computer for `J ≤ 20000`. Our (5.1) is
-   much weaker (`ln(e^{4+n}D)` in place of `ln(4.64δ)`). With `ϑ = 2` for `κ = 2` and `ϑ = 1` for `κ = 1`,
-   `n ≥ 2`, the inequality of 1 fails with a margin for all `n < 60` and all `D < 400` and some large `D`
-   tested. So no such computation should be needed.
-5. *`n = 1`*: for `κ = 2` as in 4. For `κ = 1` the method is not strong enough for `D ≥ 94`, but the claim
-   follows from `matveev_53` applied to a generator of the lattice.
+1. *Lattice.* `z ∈ ℂ` of bounded modulus with `exp z = σγ`, `γ ∈ K` of bounded height, are finite in number
+   (Northcott's theorem, in Mathlib). Applied to the integer vectors nearest to the multiples of a vector, this shows
+   that `ℤ`-independent logarithms are `ℝ`-independent in the extended logarithmic space. Applied to
+   the unit cube, it shows that the index `N` is finite.
+2. *Interpolation determinant* ([5] Lemma 7.2, after Laurent): `interp_det` in `InterpDet.lean`. The proof: the
+   squared determinant of `γ_j^{m − (J − 1)/2}`, the product formula, Hadamard, and the maximum principle for a function of
+   one variable that vanishes to order `J(J − 1)/2` at `0`.
+3. *Points.* `blichfeldt_count` and the section volume `matveev1_lemma51`, for the box `|w_j| ≤ 1/(2A_j)` and
+   `|Σ w_j ℓ_j| ≤ Y = 2 exp(−(1 + n/(2s) + 1/s))`, give at least `N (2Y/n)^s/∏ A_j` points of a translate of `𝓜ₙ`. They
+   belong to distinct numbers of `K`, by 1. With `R = 2/Y` in `interp_det`, their number `J` satisfies
+   `J − 1 ≤ D ln J + n/2 + s`, hence `J < 1.4 D T`.
+4. *Numerics.* `ξ₀(n) (2Y/n)^s` equals `4e^{−2}(3.1 e^{−1/2})^n` for `s = 1` and `8e^{−3}(3.1 e^{−1/2})^n` for `s = 2`. Both
+   are at least `1.4` for `n ≥ 2`. No computer check is needed, because (5.1) is weaker than
+   the theorem of [5].
+5. *Non-real logarithms at a real place.* (5.1) does not assume that the `ℓ_j` are real when `κ = 1`, but the section
+   volume does. The imaginary parts then lie in `πℤ`. Use the real parts in 3, and sort the points by
+   `Im Σ w_j ℓ_j`, which takes at most `⌊n/π⌋ + 1 ≤ n/2` values. There is room for this factor in 4.
+6. *`n = 1`*: apply `matveev_53` to a nonzero `l ∈ 𝓜₁` with `|l|` close to `1/N` or smaller, from Blichfeldt.
+
+The step of 5 was added while formalizing. We have not checked how [5] treats that case.
 
 ## `matveev_small_relations`: (21.5)
 
@@ -93,6 +99,6 @@ multiplicity estimates (Ch. 5; §5.6 on subgroups of the torus). Only its front 
 
 1. ✅ Lemma 7.2 of [5].
 2. ✅ `matveev_53`.
-3. `matveev_prop51_index`, from 1, 2 and what is already proved.
+3. ✅ `matveev_prop51_index`, from 1, 2 and what was already proved.
 4. `matveev_small_relations`.
 5. `matveev_prop192`.
