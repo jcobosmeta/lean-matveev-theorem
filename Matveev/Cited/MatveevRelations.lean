@@ -1,11 +1,10 @@
-import Matveev.MatveevConstants
-import Mathlib.LinearAlgebra.LinearIndependent.Defs
-import Mathlib.LinearAlgebra.Dimension.Finrank
+import Matveev.SmallRelations
 
 /-!
-# Cited: small integer relations among logarithms ([M] (21.5))
+# Small integer relations among logarithms ([M] (21.5))
 
-📌 **Cited, not proved.** E. M. Matveev, Izv. Math. 64:6 (2000), 1217–1269 ([M]), §21, (21.5)
+✅ **Formerly cited, now proved** (`Matveev/SmallRelations.lean`, 2026-12-01, not by [M]'s proof: see
+`docs/blueprint/remaining.md`). E. M. Matveev, Izv. Math. 64:6 (2000), 1217–1269 ([M]), §21, (21.5)
 (p. 1264), which combines
 
 * Lemma 4.3 (= [8]: Matveev 1993, Theorem 2), inequality (4.1): a lattice
@@ -35,7 +34,7 @@ open NumberField Height Real
 
 namespace Matveev
 
-/-- 📌 **Small relations** ([M] (21.5); cited, see the module docstring). If the logarithms span a
+/-- ✅ **Small relations** ([M] (21.5); see the module docstring). If the logarithms span a
 `ℚ`-space of dimension `r < n`, there are `n − r` independent integer relations whose weighted
 sizes `X_i ≥ max_j |m_{i,j}| A_j` have product at most `4 √n (n R)^{r/2} A₁ ⋯ Aₙ`. -/
 theorem matveev_small_relations {K : Type*} [Field K] [NumberField K] (σ : K →+* ℂ)
@@ -47,7 +46,7 @@ theorem matveev_small_relations {K : Type*} [Field K] [NumberField K] (σ : K �
     ∃ (m : Fin (Fintype.card ι - r) → ι → ℤ) (X : Fin (Fintype.card ι - r) → ℝ),
       LinearIndependent ℤ m ∧ (∀ i, ∑ j, (m i j : ℂ) * ℓ j = 0) ∧
       (∀ i, 0 ≤ X i) ∧ (∀ i j, (|m i j| : ℝ) * A j ≤ X i) ∧
-      ∏ i, X i ≤ Crel (Fintype.card ι) r (Module.finrank ℚ K) * ∏ j, A j := by
-  sorry
+      ∏ i, X i ≤ Crel (Fintype.card ι) r (Module.finrank ℚ K) * ∏ j, A j :=
+  SmallRelations.small_relations σ α ℓ hℓ hℓ0 A hA r hr hrn
 
 end Matveev

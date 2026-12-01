@@ -116,9 +116,10 @@ lemma le_totient_mul (N : ℕ) (hN : 0 < N) :
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The bound for roots of unity. -/
-lemma root_of_unity (σ : K →+* ℂ) (x : K) (ℓ : ℂ) (hℓ : Complex.exp ℓ = σ x) (hℓ0 : ℓ ≠ 0) {n : ℕ}
-    (hn : 0 < n) (hx : x ^ n = 1) : need (finrank ℚ K) ≤ ‖ℓ‖ := by
+/-- The bound for roots of unity: `|ℓ| ≥ π/(D (1 + ln D))`. -/
+lemma pi_le_of_root_of_unity (σ : K →+* ℂ) (x : K) (ℓ : ℂ) (hℓ : Complex.exp ℓ = σ x) (hℓ0 : ℓ ≠ 0)
+    {n : ℕ} (hn : 0 < n) (hx : x ^ n = 1) :
+    Real.pi ≤ finrank ℚ K * (1 + Real.log (finrank ℚ K)) * ‖ℓ‖ := by
   set N := orderOf x with hN
   have hN0 : 0 < N := orderOf_pos_iff.mpr (isOfFinOrder_iff_pow_eq_one.mpr ⟨n, hn, hx⟩)
   have hprim : IsPrimitiveRoot x N := IsPrimitiveRoot.orderOf x
@@ -154,13 +155,22 @@ lemma root_of_unity (σ : K →+* ℂ) (x : K) (ℓ : ℂ) (hℓ : Complex.exp �
     refine (le_totient_mul N hN0).trans ?_
     gcongr
   set Q : ℝ := finrank ℚ K * (1 + Real.log (finrank ℚ K)) with hQ
-  have hQ0 : 0 < Q := mul_pos hD0 (by linarith)
-  rw [need, div_le_iff₀ (by nlinarith)]
   have h5 : 2 * Real.pi ≤ 2 * Q * ‖ℓ‖ := by
     refine h3.trans ?_
     rw [hQ]
     have := mul_le_mul_of_nonneg_right h4 (norm_nonneg ℓ)
     linarith
+  linarith
+
+/-- The bound for roots of unity, in the form needed for (5.3). -/
+lemma root_of_unity (σ : K →+* ℂ) (x : K) (ℓ : ℂ) (hℓ : Complex.exp ℓ = σ x) (hℓ0 : ℓ ≠ 0) {n : ℕ}
+    (hn : 0 < n) (hx : x ^ n = 1) : need (finrank ℚ K) ≤ ‖ℓ‖ := by
+  have h5 := pi_le_of_root_of_unity σ x ℓ hℓ hℓ0 hn hx
+  have hD0 : (0 : ℝ) < finrank ℚ K := by exact_mod_cast (finrank_pos (R := ℚ) (M := K))
+  have hl : 0 ≤ Real.log (finrank ℚ K : ℝ) := Real.log_natCast_nonneg _
+  set Q : ℝ := finrank ℚ K * (1 + Real.log (finrank ℚ K)) with hQ
+  have hQ0 : 0 < Q := mul_pos hD0 (by linarith)
+  rw [need, div_le_iff₀ (by nlinarith)]
   have hpi := Real.pi_gt_three
   have h6 : ‖ℓ‖ * (1.5 * (finrank ℚ K : ℝ) * (1 + Real.log (finrank ℚ K))) = 1.5 * (Q * ‖ℓ‖) := by
     rw [hQ]; ring

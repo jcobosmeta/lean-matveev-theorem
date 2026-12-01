@@ -5,7 +5,7 @@ are paraphrased; the Lean file is authoritative. All names are in the namespace 
 `Baker.baker` is `Matveev.Baker.baker`). `[M]` is Matveev's 2000 paper.
 
 The results in the first three sections depend only on Lean's standard axioms (`propext`,
-`Classical.choice`, `Quot.sound`), not on any cited result. The theorems in the last section do.
+`Classical.choice`, `Quot.sound`), not on the cited result. The theorems in the last section do.
 [`MatveevAudit.lean`](../MatveevAudit.lean) checks both on every build.
 
 ## Transcendence
@@ -30,6 +30,8 @@ Heights are Mathlib's `Height.logHeight₁`, that is `D·h`, and `Height.mulHeig
 | `InterpDet.interp_det` | **Interpolation determinant** (Matveev 1999, Lemma 7.2, after Laurent): an upper bound for the number of elements of `K` of small height that are close to each other at one place | `Matveev/InterpDet.lean` |
 | `matveev_prop51_index` | **Product of heights of independent logarithms** (Matveev 1999, in the weaker form [M] (5.1)): if `exp ℓ_j = σ α_j` and `ℓ_1, …, ℓ_n` are independent over `ℤ`, then for `A_j ≥ max(D h(α_j), \|ℓ_j\|)`: `∏ A_j · ξ₀(n) (D/N) log(e^{4+n} D) > 1`, where `N < ∞` is the index of `ℤⁿ` in the lattice of fractional multipowers | `Matveev/Cited/MatveevProp51.lean`, `Matveev/IndexBound.lean` |
 | `FracLattice.eq_zero_of_null` | Logarithms that are independent over `ℤ` are independent over `ℝ` together with the logarithms of all the absolute values | `Matveev/FracLattice.lean` |
+| `matveev_small_relations` | **Small integer relations** ([M] (21.5)): if `n` nonzero logarithms `ℓ_j` (`exp ℓ_j = σ α_j`) span a `ℚ`-space of dimension `r < n`, there are `n − r` independent integer relations with `∏_i max_j \|m_{ij}\| A_j ≤ 4 √n (n D³ log²(eD))^{r/2} ∏ A_j` | `Matveev/Cited/MatveevRelations.lean`, `Matveev/SmallRelations.lean` |
+| `LogSpace.le_norm_vec_sq` | The Euclidean norm of the vector of all the logarithms of `γ`, with `½ Im ℓ` added, is at least `(0.9/(D³(1 + log D)²))^{1/2}` if `ℓ ≠ 0` | `Matveev/LogSpace.lean` |
 | `wLen_ringHom` | The same as `logHeight₁_ringHom` for weighted Euclidean lengths of vectors | `Matveev/Cited/HeightBaseChange.lean` |
 | `logHeight₁_aeval_le` | Height of a polynomial value: `D h(P(x)) ≤ D log L(P) + Σ deg_i(P) D h(x_i)`, `P` over `ℤ` in several variables | `Matveev/PolynomialHeight.lean` |
 | `kummer_sqrt_indep` | **Square roots in distinct classes** of `K^×/K^{×2}` are linearly independent over `K` (characteristic `0`) | `Matveev/Cited/Kummer.lean` |
@@ -46,6 +48,8 @@ Heights are Mathlib's `Height.logHeight₁`, that is `D·h`, and `Height.mulHeig
 | `SectionVolume.volume_mono_ray` | **Anderson's inequality for a box**: for `S` closed, convex, symmetric and `T` linear, `vol{w ∈ box : x − T w ∈ S}` does not decrease when `x` moves towards `0`. No Brunn–Minkowski | `Matveev/SectionVolume.lean` |
 | `SectionVolume.volume_small_ge` | If `‖T‖ ≤ R` on a box, the part where `‖T‖ ≤ r` has at least `(r/R)^m` of the volume, `m` the dimension of the target | `Matveev/SectionVolume.lean` |
 | `blichfeldt_count` | **Blichfeldt's theorem, counting form**, for lattices containing `ℤⁿ` | `Matveev/Cited/Blichfeldt.lean` |
+| `SuccMinima.exists_minima` | **Minkowski's second theorem, packing form**: for a discrete group `Γ` of rank `k` in `ℝⁿ` and `B` open and convex, `tB` contains for large `t` a set of volume `≥ λ_1 ⋯ λ_k t^{n−k} vol B` in which no two points differ by an element of `Γ ∖ 0` | `Matveev/SuccMinima.lean` |
+| `SmallKernel.small_kernel` | Small integer relations among `n` vectors of a Euclidean space, with the product of the sizes of `n − r` independent ones. No Cauchy–Binet, no volumes of sections | `Matveev/SmallKernel.lean` |
 | `exists_int_vec_lt` | **Minkowski's theorem on linear forms**: if `0 < \|det A\| < ∏ c_i`, some `x ∈ ℤⁿ ∖ 0` has `\|(Ax)_i\| < c_i` | `Matveev/LinearForms.lean` |
 | `norm_det_le_prod` | **Hadamard's inequality** over `ℝ` or `ℂ`: `\|det A\| ≤ ∏ ‖row i‖` | `Matveev/KernelCompletion.lean` |
 | `DiscHeight.norm_det_sq_le` | The same for row `i` bounded entrywise by `c_i`: `\|det A\|² ≤ n^n ∏ c_i²` | `Matveev/DiscHeight.lean` |
@@ -55,7 +59,7 @@ Heights are Mathlib's `Height.logHeight₁`, that is `D·h`, and `Height.mulHeig
 | `natCast_le_analyticOrderAt_iff_iteratedDeriv` | Order of vanishing through iterated derivatives | `Matveev/OrderOfVanishing.lean` |
 | `PackedCheck.check_sound` | Kernel-friendly check that `Σ a ⌊n/d⌋ ≥ 0`, and `≥ c` for `1 ≤ n < K`, over a whole period, with big-integer bit operations | `Matveev/PeriodCheck.lean`, `Matveev/PackedCheck.lean` |
 
-## Conditional on the cited results
+## Conditional on the cited result
 
 | Name | Statement | File |
 |---|---|---|
@@ -63,8 +67,8 @@ Heights are Mathlib's `Height.logHeight₁`, that is `D·h`, and `Height.mulHeig
 | `matveev_real` | The real case with the sharper constant, `σα_i > 0` | `Matveev/Statement.lean` |
 | `matveev_real_signed` | The same for real `σα_i ≠ 0` of any sign | `Matveev/StatementSigned.lean` |
 
-They depend on the two `sorry`-ed theorems in [`Matveev/Cited/`](../Matveev/Cited/), which are listed
-in [`remaining.md`](blueprint/remaining.md). Say so if you build on them.
+They depend on one `sorry`-ed theorem in [`Matveev/Cited/`](../Matveev/Cited/), the zero estimate
+`matveev_prop192`, described in [`remaining.md`](blueprint/remaining.md). Say so if you build on them.
 
 ## Using them
 

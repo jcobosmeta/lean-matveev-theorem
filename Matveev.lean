@@ -64,6 +64,10 @@ import Matveev.Cor23
 import Matveev.FracLattice
 import Matveev.IndexBound
 import Matveev.Cited.MatveevProp51
+import Matveev.SuccMinima
+import Matveev.SmallKernel
+import Matveev.LogSpace
+import Matveev.SmallRelations
 import Matveev.MahlerDet
 import Matveev.SmallDegree
 import Matveev.MahlerBound

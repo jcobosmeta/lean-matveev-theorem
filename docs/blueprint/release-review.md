@@ -177,7 +177,7 @@ we do not have. Those rest on the reviewer.
 *Update 2026-11-30:* `kummer_sqrt_indep` and `interp_bound` are proved, and `matveev_lemma81` is
 proved, including the Rosser–Schoenfeld bound it needs. Later the same day `matveev1_lemma51`,
 `masser_discr`, `matveev_lemma131` and `matveev_53` were proved too, and on 2026-12-01
-`matveev_prop51_index`. So 2 cited results remain.
+`matveev_prop51_index` and `matveev_small_relations` (also for `r = 1` and `D = 1`). So 1 cited result remains.
 
 **It agrees on the main points.** `matveev` matches BMS Theorem 9.4. Mathlib's height
 normalization is `D·h`. None of the ten cited results is false or stronger than its source. It

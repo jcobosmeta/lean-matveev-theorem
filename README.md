@@ -15,12 +15,11 @@ equations like perfect powers in the Fibonacci sequence.
 
 * **Matveev's theorem** (`Matveev.matveev`, `Matveev.matveev_real` in
   [`Matveev/Statement.lean`](Matveev/Statement.lean), and `Matveev.matveev_real_signed` for real
-  inputs of either sign in [`Matveev/StatementSigned.lean`](Matveev/StatementSigned.lean)) is proved **conditionally on 2 cited
-  results** from the literature. They are stated as `sorry`-ed theorems in
-  [`Matveev/Cited/`](Matveev/Cited/), each with its source and transcription notes, and listed in
+  inputs of either sign in [`Matveev/StatementSigned.lean`](Matveev/StatementSigned.lean)) is proved **conditionally on 1 cited
+  result** from the literature. It is stated as a `sorry`-ed theorem in
+  [`Matveev/Cited/`](Matveev/Cited/), with its source and transcription notes, and listed in
   [`docs/blueprint/cited-audit.md`](docs/blueprint/cited-audit.md). There is no other `sorry`.
-  `#print axioms Matveev.matveev` shows `sorryAx` for exactly this reason. The two are (plans: [`remaining.md`](docs/blueprint/remaining.md)):
-  * `matveev_small_relations`: small integer relations among dependent logarithms;
+  `#print axioms Matveev.matveev` shows `sorryAx` for exactly this reason. The cited result (see [`remaining.md`](docs/blueprint/remaining.md)):
   * `matveev_prop192`: the zero estimate (from Wüstholz).
 * **Baker's theorem** (`Matveev.Baker.baker`: `1, log α₁, …, log αₙ` are linearly independent over
   the algebraic numbers when the logarithms are over `ℚ`) and a **fixed-field form of Baker's
@@ -29,7 +28,7 @@ equations like perfect powers in the Fibonacci sequence.
   field and fixed `αᵢ`, but it is not uniform over coefficients of bounded degree, and it is not
   computed explicitly.
   `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`.
-* Twelve formerly cited results are now proved: the two height base changes, Blichfeldt's theorem in
+* Thirteen formerly cited results are now proved: the two height base changes, Blichfeldt's theorem in
   counting form, [M] Lemma 16.1 (16.3) (proved in [1], Matveev's part I; our proof is different), the independence
   of square roots in distinct classes (Kummer theory), the interpolation bound from (16.1), by a
   residue theorem for an entire function over a product of linear factors, [M] Lemma 8.1 (8.2),
@@ -38,7 +37,8 @@ equations like perfect powers in the Fibonacci sequence.
   ours, found without seeing it, is essentially the same), the lower bound for one logarithm (5.3)
   (by the method of Dobrowolski and Cantor–Straus, following another paper of Matveev), the lower bound (5.1) for a
   product of heights of independent logarithms (following a paper of Matveev of 1999, by an interpolation
-  determinant in the manner of Laurent), and the Siegel lemma with weights [M] Lemma 13.1 (of Bombieri–Vaaler
+  determinant in the manner of Laurent), the small integer relations among dependent logarithms (21.5) (not by [M]'s
+  proof: a packing form of Minkowski's second theorem, and Chebyshev's inequality), and the Siegel lemma with weights [M] Lemma 13.1 (of Bombieri–Vaaler
   type; our own proof, from Minkowski's theorem on linear forms). The proof of Lemma 8.1 includes a proof of the Rosser–Schoenfeld bound `ψ(n) ≤ 1.03883 n` by kernel
   computation, with weights from teorth/IEANTN, where the bound was already proved.
 * Formalizing turned up a missing case in a reduction step of [M] §3, for real fields with
@@ -53,13 +53,13 @@ equations like perfect powers in the Fibonacci sequence.
 **How this was made.** The Lean code and the notes in `docs/` were written by an AI model
 (Anthropic's Claude) working under the direction of the repository owner, session by session.
 Lean checks every proof. What a human reader should check is the *statements*: the contract in
-`Matveev/Statement.lean` and the 2 cited results in `Matveev/Cited/`.
+`Matveev/Statement.lean` and the cited result `matveev_prop192` in `Matveev/Cited/`.
 
 ## Status
 
 | | |
 |---|---|
-| Main statements (`Matveev/Statement.lean`) | ✅ proved from the 2 cited results (📌 `sorry`, all in `Matveev/Cited/`; listed in `docs/blueprint/cited-audit.md`); the irreducible case of Theorem 2.1 (`matveev_irreducible`, M6c2–M6c7) has no `sorry`; [M]'s Theorems 2.1, 2.2 and Corollary 2.3 are proved in the forms the contract needs (slightly weaker than printed: see `docs/blueprint/release-review.md` §5): Theorem 2.1 by induction in `Matveev/Thm21.lean`, Theorem 2.2 in `Matveev/Thm22.lean` and `Matveev/Thm22Mid.lean`, Corollary 2.3 in `Matveev/Cor23.lean`, the contract in `Matveev/ContractReduction.lean` |
+| Main statements (`Matveev/Statement.lean`) | ✅ proved from 1 cited result (📌 `sorry`, in `Matveev/Cited/MatveevProp192.lean`; discussed in `docs/blueprint/cited-audit.md`); the irreducible case of Theorem 2.1 (`matveev_irreducible`, M6c2–M6c7) has no `sorry`; [M]'s Theorems 2.1, 2.2 and Corollary 2.3 are proved in the forms the contract needs (slightly weaker than printed: see `docs/blueprint/release-review.md` §5): Theorem 2.1 by induction in `Matveev/Thm21.lean`, Theorem 2.2 in `Matveev/Thm22.lean` and `Matveev/Thm22Mid.lean`, Corollary 2.3 in `Matveev/Cor23.lean`, the contract in `Matveev/ContractReduction.lean` |
 | Liouville inequality, trivial lower bound (`Matveev/Liouville.lean`) | ✅ proved |
 | Height of polynomial values, Liouville for them (`Matveev/PolynomialHeight.lean`) | ✅ proved |
 | Size bounds `\|σ x\| ≤ H(x)`, `house x ≤ H(x)` (`Matveev/Size.lean`) | ✅ proved |

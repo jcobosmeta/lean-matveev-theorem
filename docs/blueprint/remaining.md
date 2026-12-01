@@ -1,7 +1,7 @@
-# The results that are still cited: sources and plans
+# The cited results: sources, plans and proofs
 
-Written 2026-11-30, after reading the sources below; updated 2026-12-01. **Nothing in this file is formalized**, except what is
-marked ✅. Numerical claims are floating-point checks, not proofs.
+Written 2026-11-30, after reading the sources below; updated 2026-12-01. **Only what is marked ✅ is
+formalized.** Numerical claims are floating-point checks, not proofs.
 
 ## Sources
 
@@ -81,13 +81,34 @@ Theorem 2; the method is due to Dobrowolski and Cantor–Straus):
 
 The step of 5 was added while formalizing. We have not checked how [5] treats that case.
 
-## `matveev_small_relations`: (21.5)
+## ✅ `matveev_small_relations`: (21.5)
 
-[8] Theorem 2 has a complete proof (pp. 413–415): Minkowski's second theorem for the lattice of relations,
-the Cauchy–Binet formula, and Vaaler's theorem that central sections of a cube of volume 1 have volume at
-least 1. The volume bound (5.5) uses `matveev_53` and a Euclidean ball ([M] §22). Mathlib v4.36 has
-neither Minkowski's second theorem nor Vaaler's. A weaker form of Vaaler's theorem may be enough, because the
-constant `4√n (nR)^{r/2}` leaves some room; this has not been examined.
+**Proved 2026-12-01**: `SuccMinima.lean`, `SmallKernel.lean`, `LogSpace.lean`, `SmallRelations.lean`. [8] Theorem 2
+(pp. 413–415) uses Minkowski's second theorem for the lattice of relations, the Cauchy–Binet formula, and Vaaler's
+theorem that central sections of a cube of volume 1 have volume at least 1. The proof here is different, and uses
+neither of the last two. It was worked out while formalizing. We did not search for earlier appearances of it.
+
+Let `n` be the number of logarithms, `r` their rank, `k = n − r`, `R = D³ ln²(eD)`, and `Γ ⊂ ℤⁿ` the group of the relations.
+
+1. *Norm.* Give `α_j` the vector `u_j` of its logarithms at all places, with `½ Im ℓ_j` added ([M] (5.4) has `Im ℓ_j`). Then
+   `‖u_j‖² ≤ (9/4) A_j²`, and `‖Σ x_j u_j‖² ≥ 0.9/R` for `x ∈ ℤⁿ ∖ Γ`. For a unit `γ = ∏ α_j^{x_j}` this is Cauchy–Schwarz
+   and (5.3). If `γ` is not a unit, a logarithm at a finite place is at least `ln 2`, and
+   the product formula gives a second term. If `γ` is a root of unity, only the last coordinate is not `0`.
+2. *Packing.* Let `B` be the part of the box `|y_j| < 1/(2A_j)` where `‖Σ y_j u_j‖ < ε`. Two points of `tB` that
+   differ by `m ∈ Γ` satisfy `max_j |m_j| A_j < t`. Let `λ_1 ≤ … ≤ λ_k` be the minima of `Γ` for this norm. Start with a
+   small `t` and the set `tB`, no two points of which differ by an element of `Γ ∖ 0`. Enlarge `t`. Between `λ_i` and `λ_{i+1}` the
+   differences in `Γ` lie in the span `V` of the first `i` minimal points. Expand the set transversally to `V`, and translate it
+   parallel to `V`, fibre by fibre, so that it stays in `tB` (`shear_step`). For large `t` this gives a set
+   of volume at least `λ_1 ⋯ λ_k t^r vol B`. (With `k = n` this is Minkowski's second theorem.)
+3. *Volume of `B`.* On the box, `‖Σ y_j u_j‖²` has mean `Σ ‖u_j‖²/(12A_j²) ≤ 3n/16`. By Chebyshev's inequality
+   `vol B ≥ (1 − 3n/(16ε²))/∏ A_j`. This replaces Vaaler's theorem.
+4. *Upper bound.* By Blichfeldt, the set of 2 contains at least as many points, congruent modulo `ℤⁿ`, as its volume. Their
+   images `Σ y_j u_j` are `√(0.9/R)`-separated, in a ball of radius `tε` of a space of dimension at most `r`. Their
+   number is at most `(1 + 2tε/δ)^r`. This replaces the determinant of `Γ`.
+5. *Numerics.* `t → ∞` and `ε² = (3n/16)(r + 2)/r` give `∏ λ_i ≤ ½(r + 2)((5/6)(1 + 2/r) n R)^{r/2} ∏ A_j`, and
+   `½(r + 2)((5/6)(1 + 2/r))^{r/2} ≤ 4√n`, by `(1 + 2/r)^r ≤ e²` and Bernoulli's inequality for `(6/5)^r`.
+
+The factor `½` in 1 is needed for `D = 1` only: with `Im ℓ_j` the numerics would fail for large `r`.
 
 ## `matveev_prop192`: the zero estimate
 
@@ -100,5 +121,5 @@ multiplicity estimates (Ch. 5; §5.6 on subgroups of the torus). Only its front 
 1. ✅ Lemma 7.2 of [5].
 2. ✅ `matveev_53`.
 3. ✅ `matveev_prop51_index`, from 1, 2 and what was already proved.
-4. `matveev_small_relations`.
+4. ✅ `matveev_small_relations`.
 5. `matveev_prop192`.
