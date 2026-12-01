@@ -112,7 +112,7 @@ The factor `½` in 1 is needed for `D = 1` only: with `Im ℓ_j` the numerics wo
 
 ## `matveev_prop192`: the zero estimate
 
-No progress. Baker and Wüstholz, *Logarithmic Forms and Diophantine Geometry* (Cambridge, 2007), have a chapter on
+Not proved. A route, worked out on paper and not formalized, is in [`zero-estimate.md`](zero-estimate.md). Earlier notes: Baker and Wüstholz, *Logarithmic Forms and Diophantine Geometry* (Cambridge, 2007), have a chapter on
 multiplicity estimates (Ch. 5; §5.6 on subgroups of the torus). Only its front matter was seen. [1] avoids a zero estimate, but only under the Kummer condition and with an extra factor
 `ln Ω′`. [19] is needed, or another source for the multiplicity estimate on `𝔾ₐ × 𝔾ₘⁿ`.
 
@@ -122,4 +122,4 @@ multiplicity estimates (Ch. 5; §5.6 on subgroups of the torus). Only its front 
 2. ✅ `matveev_53`.
 3. ✅ `matveev_prop51_index`, from 1, 2 and what was already proved.
 4. ✅ `matveev_small_relations`.
-5. `matveev_prop192`.
+5. `matveev_prop192` (`zero-estimate.md`).
