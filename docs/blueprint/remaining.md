@@ -1,4 +1,4 @@
-# The cited results: sources, plans and proofs
+# The formerly cited results: sources and proofs
 
 Written 2026-11-30, after reading the sources below; updated 2026-12-01. **Only what is marked ✅ is
 formalized.** Numerical claims are floating-point checks, not proofs.
@@ -110,9 +110,9 @@ Let `n` be the number of logarithms, `r` their rank, `k = n − r`, `R = D³ ln�
 
 The factor `½` in 1 is needed for `D = 1` only: with `Im ℓ_j` the numerics would fail for large `r`.
 
-## `matveev_prop192`: the zero estimate
+## ✅ `matveev_prop192`: the zero estimate
 
-Not proved. A route, worked out on paper and only begun in Lean, is in [`zero-estimate.md`](zero-estimate.md). Earlier notes: Baker and Wüstholz, *Logarithmic Forms and Diophantine Geometry* (Cambridge, 2007), have a chapter on
+**Proved 2026-12-01**: see [`zero-estimate.md`](zero-estimate.md). Earlier notes, from before: Baker and Wüstholz, *Logarithmic Forms and Diophantine Geometry* (Cambridge, 2007), have a chapter on
 multiplicity estimates (Ch. 5; §5.6 on subgroups of the torus). Only its front matter was seen. [1] avoids a zero estimate, but only under the Kummer condition and with an extra factor
 `ln Ω′`. [19] is needed, or another source for the multiplicity estimate on `𝔾ₐ × 𝔾ₘⁿ`.
 
@@ -122,4 +122,4 @@ multiplicity estimates (Ch. 5; §5.6 on subgroups of the torus). Only its front 
 2. ✅ `matveev_53`.
 3. ✅ `matveev_prop51_index`, from 1, 2 and what was already proved.
 4. ✅ `matveev_small_relations`.
-5. `matveev_prop192` (`zero-estimate.md`).
+5. ✅ `matveev_prop192` (`zero-estimate.md`).

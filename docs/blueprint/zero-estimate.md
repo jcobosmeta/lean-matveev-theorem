@@ -1,9 +1,9 @@
-# The zero estimate (`matveev_prop192`): a route
+# ✅ The zero estimate (`matveev_prop192`)
 
-Written 2026-12-01. **Steps 1–4 are formalized** (`ZeroPoints`, `ZeroStall`, `ZeroChar`, `ZeroSub`, `ZeroReg`, `ZeroSeq`, `CohenMacaulay`; the result is
-`Tower.Stall.exists_regular`). The rest is a proof on paper of the statement in
-`Matveev/Cited/MatveevProp192.lean`, with its constants. Each step was checked by hand. It should be read as a plan until
-Lean accepts it. A brute-force check of (2) modulo a large prime (`n = 2`, small parameters, 395 cases, 100 of them with a nonzero `P`) found
+Written 2026-12-01. **All of it is formalized** (`Matveev/Zero*.lean` and `CohenMacaulay.lean`), with the statement of
+`Matveev/Cited/MatveevProp192.lean` unchanged. The steps are in: `ZeroStall` (1, 2), `ZeroChar`, `ZeroSub` (3), `ZeroReg`, `ZeroSeq` (4),
+`ZeroCount` (5), `ZeroDer`, `ZeroLower`, `ZeroFunc`, `ZeroMain` (6), `ZeroShort`, `ZeroFinal` (7). What follows is the proof as it was written
+before, with one correction in Step 6, marked there. A brute-force check of (2) modulo a large prime (`n = 2`, small parameters, 395 cases, 100 of them with a nonzero `P`) found
 no violation.
 
 **Credit.** The method is that of Masser–Wüstholz, Philippon and Wüstholz. It was written down from general knowledge
@@ -71,7 +71,7 @@ subspaces. Then `𝔥_x` is minimal over `(f_1, …, f_{r'})` for every `x ≤ X
   `w ∉ xM`, so `M/xM` has depth `0`. In general take `z ∈ 𝔪` regular on `M`, on `M/x₁M` and on `M/yM` (prime avoidance), and induct.
   An element of a system of parameters avoids all associated primes, since `depth M ≤ dim A/𝔞` for `𝔞 ∈ Ass M`.
 
-## Step 5. Counting dimensions
+## ✅ Step 5. Counting dimensions
 
 `J_j = {g ∈ R : g ∈ (f_1, …, f_j) R_{𝔥_x} for all x ≤ X_{r−1}}`, and `h_j(T) = dim 𝒫_T/(𝒫_T ∩ J_j)`. Multiplication by `f_{j+1}` is injective modulo `J_j`, so
 `h_{j+1}(T) + h_j(T − L) ≤ h_j(T)`. Summation gives, for `T ≥ τL`,
@@ -80,7 +80,7 @@ subspaces. Then `𝔥_x` is minimal over `(f_1, …, f_{r'})` for every `x ≤ X
 
 No Hilbert polynomials and no degrees of ideals are needed.
 
-## Step 6. Lower bound for `h_{r'}`
+## ✅ Step 6. Lower bound for `h_{r'}`
 
 `𝔮_x = {g : D^μ g ∈ 𝔥_x for |μ| ≤ M_{r−1}}` is an ideal, and `sg ∈ 𝔮_x`, `s ∉ 𝔥_x` imply `g ∈ 𝔮_x` (Leibniz). `F ⊂ 𝔮_x`, because `D^μ f` vanishes on
 `xγC` for `f ∈ T_{r−1}`. So `J_{r'} ⊂ ⋂ 𝔮_x`.
@@ -88,8 +88,9 @@ No Hilbert polynomials and no degrees of ideals are needed.
 * *Different cosets.* Let `E` of the sets `xγH`, `x ≤ X_{r−1}`, be distinct. The primes are incomparable, so there are `u_x ∈ ⋂_{x' ≠ x} 𝔮_{x'} ∖ 𝔥_x`. Then
   `(g_x) ↦ Σ u_x g_x` gives `dim 𝒫_T/(𝒫_T ∩ ⋂ 𝔮_x) ≥ Σ dim 𝒫_{T−c}/(𝒫_{T−c} ∩ 𝔮_x)` for a constant vector `c`.
 * *Multiplicity.* Let `σ = dim W/(W ∩ Lie H)`. There are `y_1, …, y_σ ∈ 𝔥_x` (`Y^{l⁺} − ϑ^{xl}Y^{l⁻}`, and `Y₀ − x` if `ε = 1`) and
-  `D_1, …, D_σ ∈ W` with `D_i y_j ≡ δ_{ij}·(a monomial)` modulo `𝔥_x`. If `Σ_{|κ| ≤ M} g_κ y^κ ∈ 𝔮_x`, then all `g_κ ∈ 𝔥_x`, by applying `D^κ` to the lowest
-  terms. So `dim 𝒫_T/𝔮_x ≥ binom(M_{r−1} + σ, σ) · dim 𝒫_{T−c}/𝔥_x`.
+  `D_1, …, D_σ ∈ W` with `D_i y_j ≡ δ_{ij}·(a monomial)` modulo `𝔥_x`. Take coefficients `g_κ` in a space of polynomials
+  that meets `𝔥_x` in `0`. If `Σ_{|κ| ≤ M} g_κ y^κ ∈ 𝔮_x`, then all `g_κ = 0`, by applying derivations to the lowest terms. (*Correction:* the first version of this file
+  claimed this for arbitrary `g_κ`, with `g_κ ∈ 𝔥_x` as the conclusion. That is false: take `g_0 = y_1`, `g_{e_1} = −1`.) So `dim 𝒫_T/𝔮_x ≥ binom(M_{r−1} + σ, σ) · dim 𝒫_{T−c}/𝔥_x`.
 * *Functions on `H`.* Let `I = I'` or `{0} ∪ I'` according to `ε = 0, 1`, with `|I'| = ν`, `I' ⊂ {1, …, n}`, and `d(I') = |det(l_{i,j})_{j ∈ I'}| ≠ 0`. If `T_j ≥ K` for `j ∈ I'`, then
   `dim 𝒫_T/𝔥 ≥ d(I') ∏_{j ∉ I} (T_j + 1)`: take exponents with `k_{I'}` in a set of representatives of `ℤ^{I'}` modulo the projection of `M`.
 
@@ -99,7 +100,7 @@ Put this into (1) with `T_j = τL_j + K'` for `j ∈ I` and `T_j = τL_j + Q` fo
 
 This is (19.3), with `X_{r−1} ≥ X_{r'−1}` and `M_{r−1} ≥ M_{r'−1}`.
 
-## Step 7. From (2) to Prop. 19.2
+## ✅ Step 7. From (2) to Prop. 19.2
 
 `σ = r'` if `b ∉ M_ℚ`, and `σ = r' − 1` if `b ∈ M_ℚ`. If no `xγ`, `1 ≤ x ≤ X_{r−1}`, lies in `H`, then `E = X_{r−1} + 1`.
 
@@ -130,5 +131,5 @@ The hypothesis that the `ϑ_j` are algebraic is not used.
 1. ✅ Step 4, the Cohen–Macaulay lemma (2026-12-01).
 2. ✅ Steps 1–2 (primes, heights, closed sets of `G`).
 3. ✅ Step 3 (characters, the primes `𝔥`), and the rest of Step 4.
-4. Steps 5–6 (dimension counts).
-5. Step 7 (arithmetic; short vectors).
+4. ✅ Steps 5–6 (dimension counts).
+5. ✅ Step 7 (arithmetic; short vectors).

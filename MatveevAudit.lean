@@ -8,24 +8,25 @@ import Lean.Util.CollectAxioms
 Checks, on every build, the claims that the README makes about `sorry` and axioms. If one of them
 becomes false, this file fails to compile. It proves nothing.
 
-* `citedResults` are exactly the declarations of the library whose own proof contains `sorry`. When
-  one of them is proved, remove it here and update the README and `docs/`.
+* No declaration of the library contains `sorry` (`citedResults` is empty since 2026-12-01).
 * The library declares no axioms.
-* `standardOnly`: these theorems depend only on `propext`, `Classical.choice` and `Quot.sound`.
-* `conditional`: these theorems depend on the same axioms and on `sorryAx`, through `citedResults`.
+* `standardOnly`: these theorems depend only on `propext`, `Classical.choice` and `Quot.sound`. Matveev's
+  theorem is among them.
 -/
 
 open Lean Elab Command
 
 namespace MatveevAudit
 
-/-- The results that are cited from the literature: stated, with `sorry` as proof. -/
+/-- The results that are cited from the literature: stated, with `sorry` as proof. There are none left. -/
 def citedResults : List Name :=
-  [``Matveev.matveev_prop192]
+  []
 
 /-- Theorems that must depend on the standard axioms only. -/
 def standardOnly : List Name :=
-  [-- Baker's theorem
+  [-- Matveev's theorem
+    ``Matveev.matveev, ``Matveev.matveev_real, ``Matveev.matveev_real_signed,
+    -- Baker's theorem
     ``Matveev.Baker.baker, ``Matveev.Baker.baker_effective,
     -- formerly cited results
     ``Matveev.blichfeldt_count, ``Matveev.logHeight₁_ringHom, ``Matveev.wLen_ringHom,
@@ -33,6 +34,7 @@ def standardOnly : List Name :=
     ``Matveev.matveev_lemma81, ``Matveev.rosser_schoenfeld_psi, ``Matveev.matveev1_lemma51,
     ``Matveev.masser_discr, ``Matveev.matveev_lemma131, ``Matveev.matveev_53,
     ``Matveev.matveev_prop51_index, ``Matveev.matveev_prop51, ``Matveev.matveev_small_relations,
+    ``Matveev.matveev_prop192,
     -- other reusable results (`docs/RESULTS.md`)
     ``Matveev.trivial_lower_bound, ``Matveev.logHeight₁_aeval_le,
     ``Matveev.SectionVolume.volume_mono_ray, ``Matveev.SectionVolume.volume_small_ge,
@@ -43,15 +45,12 @@ def standardOnly : List Name :=
     ``Matveev.SuccMinima.exists_minima, ``Matveev.SmallKernel.small_kernel,
     ``Matveev.LogSpace.le_norm_vec_sq, ``Matveev.CohenMacaulay.isWeaklyRegular_of_parameters,
     ``Matveev.Zero.Tower.exists_stall, ``Matveev.Zero.Tower.Stall.exists_regular,
+    ``Matveev.Zero.main, ``Matveev.ZeroShort.exists_short, ``Matveev.ZeroShort.factorial_mul_det,
     ``Matveev.exists_int_vec_lt, ``Matveev.norm_det_le_prod, ``Matveev.SiegelBV.siegel_indep,
     ``Matveev.DiscHeight.log_discr_le, ``Matveev.HeightBaseChange.mulHeight₁_algebraMap,
     ``Matveev.exists_ne_zero_int_vec_sum_eq_zero, ``Matveev.LcmHasse.lcm_pow_mul_hasseDeriv,
     ``Matveev.InterpFormula.circle_eq_sum, ``Matveev.norm_le_of_zeros,
     ``Matveev.natCast_le_analyticOrderAt_iff_iteratedDeriv, ``Matveev.PackedCheck.check_sound]
-
-/-- Theorems that depend on `citedResults`. -/
-def conditional : List Name :=
-  [``Matveev.matveev, ``Matveev.matveev_real, ``Matveev.matveev_real_signed]
 
 /-- The axioms of Lean and Mathlib. -/
 def standardAxioms : List Name := [``propext, ``Classical.choice, ``Quot.sound]
@@ -89,11 +88,5 @@ run_cmd do
     let ax ← collectAxioms n
     unless ax.all (standardAxioms.contains ·) do
       throwError "{n} depends on {ax}"
-  for n in conditional do
-    let ax ← collectAxioms n
-    unless ax.all ((``sorryAx :: standardAxioms).contains ·) do
-      throwError "{n} depends on {ax}"
-    unless ax.contains ``sorryAx do
-      throwError "{n} no longer depends on sorry: move it to `standardOnly`"
 
 end MatveevAudit

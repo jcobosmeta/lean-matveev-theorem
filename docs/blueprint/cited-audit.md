@@ -1,6 +1,6 @@
 # Audit of the cited results (2026-11-28)
 
-> **Now 1.** Thirteen of the 14 below have since been proved (all but row 10, the zero estimate). The independent
+> **Now 0.** All 14 below have since been proved, the last one (row 10, the zero estimate) on 2026-12-01. The independent
 > review of 2026-11-28 (`release-review.md` §5) also closed the open notes on row 13.
 
 After M6c7, the only `sorry`s in the repository were the 14 cited 📌 theorems in `Matveev/Cited/`.
@@ -23,7 +23,7 @@ carry open verification notes, marked ⚠ below. None of these notes points to a
 | 7 | `masser_discr` (Masser) | [M] Lemma 14.1 = [1] Lemma 6.2 (Masser) | `DiscBound`, `Lemma142` | ✅ **now proved** (`Matveev/DiscHeight.lean`). Transcribed from p. 1246. `D h = logHeight₁` turns `2D(D−1)h` into `2(D−1)a`. Empty `ι`: `K = ℚ`, `0 ≤ 0`. A multiquadratic example `ℚ(√p₁,…,√p_k)` is consistent. The single-generator case is `\|disc\| ≤ D^D M(α)^{2D−2}`. |
 | 8 | `matveev1_lemma51` (Matveev1Lemma51) | [1] Lemma 5.1; [M] §10 | `Multipowers` | ✅ **now proved** (`Matveev/SectionVolume.lean`). `sup_𝒲 \|w·ℓ\| ≤ nL/2 = L/η₀`. Symmetric log-concave section densities (Brunn–Minkowski) give the factor `t^ρ`, `t = η₀/η`, `ρ ≤ χ`; `hreal` gives `ρ = 1` for `χ = 1`. Empty `ι`: `0⁻¹ = 0` makes the left side `0`. |
 | 9 | `matveev_lemma81` (MatveevLemma81) | [M] Lemma 8.1 (8.2) = [13] | `AuxSystem` | ✅ **now proved** (`Matveev/LcmHasse.lean`, `rosser_schoenfeld_psi`). Checked against p. 1233. `m₀ = 0` forces `d = 1`, consistent: `Δ(x, l, H)` is a product of binomials `C(x+H, H)`, which are integers for every `x ∈ ℤ`. |
-| 10 | `matveev_prop192` (MatveevProp192) | [M] Prop. 19.2 | `Transfer20`, `Apply192` | ✅ transcription in `pdf-transcriptions.md` §19. `zeroVal` rewrites (19.2) via (3.1); `descFactorial` is `0` when `k₀ < μ₀`. "For some `S`" equals [M]'s maximum, which is attained. |
+| 10 | `matveev_prop192` (MatveevProp192) | [M] Prop. 19.2 | `Transfer20`, `Apply192` | ✅ **now proved** (`Matveev/Zero*.lean`, `zero-estimate.md`). Transcription in `pdf-transcriptions.md` §19. `zeroVal` rewrites (19.2) via (3.1); `descFactorial` is `0` when `k₀ < μ₀`. "For some `S`" equals [M]'s maximum, which is attained. |
 | 11 | `matveev_prop51_index` (MatveevProp51) | [M] (5.1) = [5] Thm 6.2 | `Setup20`, `Setup7b` | ✅ **now proved** (`Matveev/FracLattice.lean`, `Matveev/IndexBound.lean`). (5.1) checked against p. 1228. The extra claim `[𝓜ₙ : ℤⁿ] < ∞` holds for `fracMult` (real `l`): off the kernel of `l ↦ Σ l_jΛ(α_j)`, the image lies in the `S`-unit lattice; the kernel is a rational subspace, and on it `l ↦ Σ l_jℓ_j ∈ 2πiℝ` is injective on `ℤ^k`, so `k ≤ 1` and the `l` there are rational with bounded denominators. Hence `𝓜ₙ` is discrete. |
 | 12 | `matveev_53` (MatveevProp52) | [M] Prop. 5.2, (5.3) = [11] Cor. 4 | `Setup7b` | ✅ **now proved** (`Matveev/MahlerBound.lean`). `d = 1` was handled by hand (`±1`: `\|ℓ\| ≥ π`; otherwise `h ≥ ln 2`). Roots of unity: `\|ℓ\| ≥ 2π/m` against `φ(m) ≤ D`. `ℓ ≠ 0` excludes `x = 1`, `ℓ = 0`. |
 | 13 | `matveev_small_relations` (MatveevRelations) | [M] (21.5): Lemma 4.3 + (5.7) | `Thm22Mid` | ✅ **now proved** (`Matveev/SmallRelations.lean`). Before that: **[verify] `D = 1`**: [M] uses (5.6) there instead of (5.7). Spot checks (`ℚ`, `n = 2`, `r = 1`, with `2, 4`, with `−1, 1` and `2πi`, and with `2^a, 2^b`) all hold with room (`≤ 8A₁A₂`). Also used for `r = 1`, beyond [M]'s `1 < r < n`; the file docstring has the estimate. |
@@ -68,7 +68,7 @@ Done (2026-11-28): `logHeight₁_ringHom`, `wLen_ringHom` (via ideal norms) and 
 `lemma161_small_circle` ((16.3); [M] gives no proof, and ours was found without [1], which has one: `small-circle.md`).
 Then (2026-11-30) `kummer_sqrt_indep` and `interp_bound`, and `matveev_lemma81`
 (with `rosser_schoenfeld_psi`), `matveev1_lemma51`, `masser_discr`, `matveev_lemma131` and `matveev_53`.
-Then (2026-12-01) `matveev_prop51_index` and `matveev_small_relations`. 1 cited `sorry` remains.
+Then (2026-12-01) `matveev_prop51_index`, `matveev_small_relations` and `matveev_prop192`. No `sorry` remains.
 
 Assessed after that (2026-11-28), with Mathlib v4.36:
 * `interp_bound`: Mathlib has Cauchy's formula for one circle
@@ -83,7 +83,7 @@ Assessed after that (2026-11-28), with Mathlib v4.36:
 * `matveev_lemma81`: the constant `1.03883` is a Rosser–Schoenfeld bound for `ψ(x)`, which needs
   explicit analytic number theory. `matveev1_lemma51`: needs Brunn–Minkowski.
   (Wrong: a box does not need it; proved 2026-11-30.) The Matveev-specific results (5.1), (5.3), (21.5), Lemma 13.1, Lemma 14.1
-and Prop. 19.2 are deep and stay cited. (Lemmas 14.1 and 13.1 and (5.3) were proved 2026-11-30, (5.1) and (21.5) 2026-12-01.)
+and Prop. 19.2 are deep and stay cited. (Lemmas 14.1 and 13.1 and (5.3) were proved 2026-11-30, (5.1), (21.5) and Prop. 19.2 2026-12-01.)
 
 ## Order of attack for the remaining citations (2026-11-28; items 1–6 done)
 
@@ -120,7 +120,7 @@ it would build on.
    Prop. 5.2.
 9. **`matveev_prop51_index`** ([M] (5.1) = Matveev 1999): rated very large. Successive minima of the
    extended logarithmic height. ✅ Done 2026-12-01 (`IndexBound.lean`, `remaining.md`).
-10. **`matveev_prop192`** (the zero estimate): the largest. Wüstholz's multiplicity estimate on
+10. ✅ **`matveev_prop192`** (the zero estimate): done 2026-12-01 (`zero-estimate.md`). It was rated the largest. Wüstholz's multiplicity estimate on
     `𝔾ₐ × 𝔾ₘⁿ` plus [M] §19.
 
 For the remaining items, `remaining.md` supersedes this list. Steps 1–6 are done. From step 7 on, each item is probably a project of its own, and items 7–10

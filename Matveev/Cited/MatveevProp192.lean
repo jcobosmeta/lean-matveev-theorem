@@ -1,14 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.LinearAlgebra.LinearIndependent.Defs
-import Mathlib.RingTheory.Algebraic.Basic
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.Option
+import Matveev.ZeroFinal
 
 /-!
-# Cited: the zero estimate, [M] Proposition 19.2
+# The zero estimate, [M] Proposition 19.2
 
-📌 **Cited, not proved.** [M] §19 (pp. 1256–1258) derives Proposition 19.2 from Wüstholz's
+✅ **Formerly cited, now proved** (`Matveev/Zero*.lean`, 2026-12-01; the proof is described in
+`docs/blueprint/zero-estimate.md`, and the definitions are in `Matveev/ZeroStatement.lean`). [M] §19 (pp. 1256–1258) derives Proposition 19.2 from Wüstholz's
 zero estimate ([19] Thm 1.1 = [M] Prop. 19.1) through geometry of numbers. We cite Prop. 19.2
 directly (decided 2026-11-24, see `docs/archive/wuestholz.md`), since its conclusion is
 purely arithmetic. The transcription is `docs/blueprint/pdf-transcriptions.md` §19.
@@ -43,25 +39,7 @@ open Finset
 
 namespace Matveev
 
-/-- `C(ν) = 2^ν (2n/π)^{ν/2} (ν/2)! ν! binom(n, ν)^{1/2}` ([M] (19.9)), `(ν/2)! = Γ(ν/2 + 1)`. -/
-noncomputable def C192 (n ν : ℕ) : ℝ :=
-  2 ^ ν * (2 * n / Real.pi) ^ ((ν : ℝ) / 2) * Real.Gamma ((ν : ℝ) / 2 + 1) * ν.factorial *
-    Real.sqrt (n.choose ν)
-
-/-- The exponent box `k_i ≤ L'_i`, `i ∈ {0} ∪ ι` (`none` is the index `0`). -/
-noncomputable def expBox {ι : Type*} [Fintype ι] [DecidableEq ι] (L : Option ι → ℕ) :
-    Finset (Option ι → ℕ) :=
-  Fintype.piFinset fun i ↦ range (L i + 1)
-
-/-- The value `∂₀^{μ₀}∏_{j≠j₀}∂_j^{μ_j} P(x, ϑ₁^x, …, ϑₙ^x)` for
-`P = Σ_{k ∈ box} c_k Y₀^{k₀}∏_j Y_j^{k_j}` (see the module docstring). -/
-noncomputable def zeroVal {ι : Type*} [Fintype ι] [DecidableEq ι] (b : ι → ℤ) (j₀ : ι)
-    (ϑ : ι → ℂ) (L : Option ι → ℕ) (c : (Option ι → ℕ) → ℂ) (μ₀ : ℕ) (μ : ι → ℕ) (x : ℕ) : ℂ :=
-  ∑ k ∈ expBox L, c k * ((k none).descFactorial μ₀ : ℂ) * (x : ℂ) ^ (k none - μ₀) *
-    (∏ j ∈ univ.erase j₀, (((b j₀ * k (some j) - b j * k (some j₀) : ℤ)) : ℂ) ^ μ j) *
-    ∏ j, ϑ j ^ (x * k (some j))
-
-/-- 📌 **[M] Proposition 19.2** (the zero estimate; see the module docstring). -/
+/-- ✅ **[M] Proposition 19.2** (the zero estimate; see the module docstring). -/
 theorem matveev_prop192 {ι : Type*} [Fintype ι] [DecidableEq ι] (hn : 2 ≤ Fintype.card ι)
     (b : ι → ℤ) (j₀ : ι) (hb : b j₀ ≠ 0) (ϑ θ : ι → ℂ) (hθ : ∀ j, Complex.exp (θ j) = ϑ j)
     (halg : ∀ j, IsAlgebraic ℚ (ϑ j)) (hθind : LinearIndependent ℤ θ)
@@ -91,7 +69,7 @@ theorem matveev_prop192 {ι : Type*} [Fintype ι] [DecidableEq ι] (hn : 2 ≤ F
             ∏ i, ∑ j, A j * |(Z i j : ℝ)| ≤
           C192 (Fintype.card ι) ν * ∏ j ∈ S, (A j * L (some j)) ∨
         ((Xs ν + 1 : ℕ) : ℝ) * ((Ms ν + ν).choose ν : ℕ) * ∏ i, ∑ j, A j * |(Z i j : ℝ)| ≤
-          C192 (Fintype.card ι) ν * (ν + 1) * L none * ∏ j ∈ S, (A j * L (some j))) := by
-  sorry
+          C192 (Fintype.card ι) ν * (ν + 1) * L none * ∏ j ∈ S, (A j * L (some j))) :=
+  Zero.prop192 hn b j₀ hb ϑ θ hθ hθind L Xp Mp Xs Ms hXs hXsum hMs hMsum h191 c hc h192 h194 h195 h196 A hA
 
 end Matveev

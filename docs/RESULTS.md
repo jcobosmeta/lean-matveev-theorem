@@ -4,9 +4,9 @@ An index for people looking for one statement rather than for the whole project.
 are paraphrased; the Lean file is authoritative. All names are in the namespace `Matveev` (so
 `Baker.baker` is `Matveev.Baker.baker`). `[M]` is Matveev's 2000 paper.
 
-The results in the first three sections depend only on Lean's standard axioms (`propext`,
-`Classical.choice`, `Quot.sound`), not on the cited result. The theorems in the last section do.
-[`MatveevAudit.lean`](../MatveevAudit.lean) checks both on every build.
+All of them depend only on Lean's standard axioms (`propext`,
+`Classical.choice`, `Quot.sound`), and no result is cited any more.
+[`MatveevAudit.lean`](../MatveevAudit.lean) checks this on every build.
 
 ## Transcendence
 
@@ -48,6 +48,9 @@ Heights are Mathlib's `Height.logHeight₁`, that is `D·h`, and `Height.mulHeig
 | `SectionVolume.volume_mono_ray` | **Anderson's inequality for a box**: for `S` closed, convex, symmetric and `T` linear, `vol{w ∈ box : x − T w ∈ S}` does not decrease when `x` moves towards `0`. No Brunn–Minkowski | `Matveev/SectionVolume.lean` |
 | `SectionVolume.volume_small_ge` | If `‖T‖ ≤ R` on a box, the part where `‖T‖ ≤ r` has at least `(r/R)^m` of the volume, `m` the dimension of the target | `Matveev/SectionVolume.lean` |
 | `blichfeldt_count` | **Blichfeldt's theorem, counting form**, for lattices containing `ℤⁿ` | `Matveev/Cited/Blichfeldt.lean` |
+| `matveev_prop192`, `Zero.main` | **Zero estimate** on `𝔾ₐ × 𝔾ₘⁿ` ([M] Prop. 19.2, from Wüstholz 1988): a polynomial of degrees `≤ L_i` that vanishes at the points `(x, ϑ^x)`, `x ≤ X`, to order `M` along a hyperplane of the Lie algebra gives an obstruction subgroup of small degrees (`Zero.main`), and then short integer vectors | `Matveev/Cited/MatveevProp192.lean`, `Matveev/ZeroMain.lean` |
+| `ZeroShort.exists_short` | Short independent vectors in a lattice whose weighted maximal minors are bounded | `Matveev/ZeroShort.lean` |
+| `ZeroShort.factorial_mul_det` | Cauchy–Binet without subsets: `ν! det(BᵀB) = Σ_f det(B_f)²` over all `f : Fin ν → ι` | `Matveev/ZeroShort.lean` |
 | `SuccMinima.exists_minima` | **Minkowski's second theorem, packing form**: for a discrete group `Γ` of rank `k` in `ℝⁿ` and `B` open and convex, `tB` contains for large `t` a set of volume `≥ λ_1 ⋯ λ_k t^{n−k} vol B` in which no two points differ by an element of `Γ ∖ 0` | `Matveev/SuccMinima.lean` |
 | `SmallKernel.small_kernel` | Small integer relations among `n` vectors of a Euclidean space, with the product of the sizes of `n − r` independent ones. No Cauchy–Binet, no volumes of sections | `Matveev/SmallKernel.lean` |
 | `exists_int_vec_lt` | **Minkowski's theorem on linear forms**: if `0 < \|det A\| < ∏ c_i`, some `x ∈ ℤⁿ ∖ 0` has `\|(Ax)_i\| < c_i` | `Matveev/LinearForms.lean` |
@@ -60,7 +63,7 @@ Heights are Mathlib's `Height.logHeight₁`, that is `D·h`, and `Height.mulHeig
 | `natCast_le_analyticOrderAt_iff_iteratedDeriv` | Order of vanishing through iterated derivatives | `Matveev/OrderOfVanishing.lean` |
 | `PackedCheck.check_sound` | Kernel-friendly check that `Σ a ⌊n/d⌋ ≥ 0`, and `≥ c` for `1 ≤ n < K`, over a whole period, with big-integer bit operations | `Matveev/PeriodCheck.lean`, `Matveev/PackedCheck.lean` |
 
-## Conditional on the cited result
+## Matveev's theorem
 
 | Name | Statement | File |
 |---|---|---|
@@ -68,8 +71,7 @@ Heights are Mathlib's `Height.logHeight₁`, that is `D·h`, and `Height.mulHeig
 | `matveev_real` | The real case with the sharper constant, `σα_i > 0` | `Matveev/Statement.lean` |
 | `matveev_real_signed` | The same for real `σα_i ≠ 0` of any sign | `Matveev/StatementSigned.lean` |
 
-They depend on one `sorry`-ed theorem in [`Matveev/Cited/`](../Matveev/Cited/), the zero estimate
-`matveev_prop192`, described in [`remaining.md`](blueprint/remaining.md). Say so if you build on them.
+They use no cited result since 2026-12-01.
 
 ## Using them
 

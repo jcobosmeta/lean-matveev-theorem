@@ -71,6 +71,14 @@ import Matveev.ZeroChar
 import Matveev.ZeroSub
 import Matveev.ZeroReg
 import Matveev.ZeroSeq
+import Matveev.ZeroCount
+import Matveev.ZeroDer
+import Matveev.ZeroLower
+import Matveev.ZeroFunc
+import Matveev.ZeroMain
+import Matveev.ZeroShort
+import Matveev.ZeroStatement
+import Matveev.ZeroFinal
 import Matveev.SuccMinima
 import Matveev.SmallKernel
 import Matveev.LogSpace

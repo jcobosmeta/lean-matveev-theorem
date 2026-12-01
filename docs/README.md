@@ -11,9 +11,9 @@ their own.
 | File | Contents |
 |---|---|
 | [`blueprint/release-review.md`](blueprint/release-review.md) | Pre-release review: third-party content, credit, whether the statements match the sources, the §3 missing case in [M] |
-| [`blueprint/cited-audit.md`](blueprint/cited-audit.md) | The cited results one by one (1 of the original 14 remains): source, why each is believed true, what proving it would take |
-| [`blueprint/remaining.md`](blueprint/remaining.md) | The result still cited (the zero estimate), and how (5.1), (5.3) and (21.5) were proved |
-| [`blueprint/zero-estimate.md`](blueprint/zero-estimate.md) | A route to the last cited result, the zero estimate: a proof on paper, formalized only in part |
+| [`blueprint/cited-audit.md`](blueprint/cited-audit.md) | The results that were cited (all proved now), one by one: source, and why each was believed true |
+| [`blueprint/remaining.md`](blueprint/remaining.md) | How (5.1), (5.3) and (21.5) were proved, and the sources |
+| [`blueprint/zero-estimate.md`](blueprint/zero-estimate.md) | The proof of the last cited result, the zero estimate [M] Prop. 19.2 |
 | [`blueprint/pdf-transcriptions.md`](blueprint/pdf-transcriptions.md) | The formulas of Matveev 2000 (§§1–21), transcribed from the page images, for checking Lean statements against the paper |
 
 ## Proof notes: how individual parts are proved
