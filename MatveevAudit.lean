@@ -26,6 +26,10 @@ def citedResults : List Name :=
 def standardOnly : List Name :=
   [-- Matveev's theorem
     ``Matveev.matveev, ``Matveev.matveev_real, ``Matveev.matveev_real_signed,
+    -- consequences of Matveev's theorem (and of Theorem 2.2, from which it is proved)
+    ``Matveev.matveev_additive, ``Matveev.bakerWustholz, ``Matveev.matveev_rat,
+    ``Matveev.unit_lower_bound, ``Matveev.prime_lower_bound, ``Matveev.two_pow_lower_bound,
+    ``Matveev.matveev_lower_bound_rat_const,
     -- Baker's theorem
     ``Matveev.Baker.baker, ``Matveev.Baker.baker_effective,
     -- formerly cited results

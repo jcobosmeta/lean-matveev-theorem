@@ -59,6 +59,10 @@ import Matveev.Size
 import Matveev.Statement
 import Matveev.StatementSigned
 import Matveev.StatementCheck
+import Matveev.RealReduction
+import Matveev.AdditiveForm
+import Matveev.BakerWustholz
+import Matveev.Consequences
 import Matveev.MatveevConstants
 import Matveev.Cor23Numerics
 import Matveev.Cor23

@@ -48,6 +48,8 @@ A formal proof that needs Matveev's bound can import it from here instead of ass
 * **Baker's theorem**: if logarithms of algebraic numbers are linearly independent over the rationals, they are
   linearly independent, together with 1, over the algebraic numbers (`Matveev.Baker.baker`). Also a lower bound `B^(−C)`
   for a fixed number field, with `C` not computed (`Matveev.Baker.baker_effective`).
+* **Consequences in the forms people use**: the additive form of Matveev's bound, the Baker–Wüstholz theorem, and bounds for rational
+  numbers, for units (the unit equation), and for powers and `S`-integers ([`docs/RESULTS.md`](docs/RESULTS.md), last table).
 * **The tools behind them**, many of them usable on their own: a zero estimate on `𝔾ₐ × 𝔾ₘⁿ`, a Siegel lemma of
   Bombieri–Vaaler type, a lower bound for heights, Minkowski's second theorem in a packing form, interpolation determinants,
   the Rosser–Schoenfeld bound `ψ(n) ≤ 1.03883 n`, and more. [`docs/RESULTS.md`](docs/RESULTS.md) lists them.

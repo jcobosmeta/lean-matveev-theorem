@@ -72,6 +72,12 @@ Heights are Mathlib's `Height.logHeight₁`, that is `D·h`, and `Height.mulHeig
 | `matveev` | **Matveev's theorem**, in the form of Bugeaud–Mignotte–Siksek, Theorem 9.4 | `Matveev/Statement.lean` |
 | `matveev_real` | The real case with the sharper constant, `σα_i > 0` | `Matveev/Statement.lean` |
 | `matveev_real_signed` | The same for real `σα_i ≠ 0` of any sign | `Matveev/StatementSigned.lean` |
+| `matveev_additive` | **Corollary 2.3 of Matveev**, the additive form `Λ = Σ b_j ℓ_j`, any branches of the logarithms, constant `min(χ⁻¹(en/2)^χ 30^{n+3} n^{3.5}, 2^{6n+20})`; stated as in the Tau Ceti roadmap | `Matveev/AdditiveForm.lean` |
+| `bakerWustholz` | **The Baker–Wüstholz theorem** (1993), as stated in [lean-eval](https://github.com/leanprover/lean-eval); deduced from Matveev's Theorem 2.2. Others proved it earlier (not public), see [`related-work.md`](related-work.md) | `Matveev/BakerWustholz.lean` |
+| `matveev_rat`, `matveev_rat'` | Rational numbers: `\|∏ a_i^{b_i} − 1\| ≥ (2/3)(eB)^{−C}`, `C = (e/2) n^{4.5} 30^{n+3} ∏ max(1, log H(a_i))`; the second without `2/3` | `Matveev/Consequences.lean` |
+| `unit_lower_bound` | The lower bound that bounds the solutions of the **unit equation** `αx + βy = 1`: `\|σ(γζ∏u_j^{e_j}) − 1\| ≥ (e max(1, \|e_j\|))^{−C}`; stated as the hypothesis of Tau Ceti's theorem | `Matveev/Consequences.lean` |
+| `prime_lower_bound`, `two_pow_lower_bound` | The lower bounds behind gaps between **`S`-integers** and between **powers** (`a^m − b^n = k`), stated as the hypotheses of Tau Ceti's theorems | `Matveev/Consequences.lean` |
+| `matveev_lower_bound_rat_const` | The additive form with a rational upper estimate for the constant; stated as in the Tau Ceti roadmap | `Matveev/Consequences.lean` |
 
 They use no cited result since 2026-12-01.
 
