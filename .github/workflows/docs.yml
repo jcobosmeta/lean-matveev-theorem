@@ -89,7 +89,7 @@ jobs:
         run: |
           python3 - <<'EOF'
           import re
-          home = open('docs/api-home.html', encoding='utf-8').read()
+          home = re.sub(r'<!--.*?-->', '', open('docs/api-home.html', encoding='utf-8').read(), flags=re.S)
           head = re.search(r'<head-extra>(.*?)</head-extra>', home, re.S).group(1).strip()
           body = re.search(r'<main-content>(.*?)</main-content>', home, re.S).group(1).strip()
           p = 'docbuild/.lake/build/doc/index.html'
