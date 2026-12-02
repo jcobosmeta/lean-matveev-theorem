@@ -1,0 +1,72 @@
+name: API docs
+
+# Builds the API documentation with doc-gen4 and publishes it to GitHub Pages:
+# https://jcobosmeta.github.io/lean-matveev-theorem/
+# Manual only (Actions tab > API docs > Run workflow, on `main`). The first run is slow, because it
+# also documents the Mathlib modules that the project imports; later runs reuse them from the cache.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      # Downloads the Mathlib cache and runs `lake build`.
+      - uses: leanprover/lean-action@v1
+      - name: Restore the documentation of the dependencies
+        uses: actions/cache@v6
+        with:
+          path: |
+            docbuild/.lake/build/doc
+            docbuild/.lake/build/doc-data
+            docbuild/.lake/build/api-docs.db
+            docbuild/.lake/build/doc-manifest.json
+          key: docs-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}-${{ github.sha }}
+          restore-keys: docs-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}-
+      - name: Build the documentation
+        run: |
+          set -euo pipefail
+          # doc-gen4 at the tag matching our toolchain (leanprover/lean4:v4.36.0 -> v4.36.0)
+          REV=$(cut -d: -f2 lean-toolchain)
+          mkdir -p docbuild
+          cat > docbuild/lakefile.toml <<EOF
+          name = "docbuild"
+          reservoir = false
+          version = "0.1.0"
+          packagesDir = "../.lake/packages"
+
+          [[require]]
+          scope = "leanprover"
+          name = "doc-gen4"
+          rev = "$REV"
+
+          [[require]]
+          name = "Matveev"
+          path = "../"
+          EOF
+          cd docbuild
+          MATHLIB_NO_CACHE_ON_UPDATE=1 ~/.elan/bin/lake update Matveev
+          # Rewrite the project's pages on every run (Lake would skip them after a cache restore).
+          rm -f .lake/build/doc-data/*.docs_built
+          ~/.elan/bin/lake build Matveev:docs
+          du -sh .lake/build/doc
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docbuild/.lake/build/doc
+      - id: deployment
+        uses: actions/deploy-pages@v5

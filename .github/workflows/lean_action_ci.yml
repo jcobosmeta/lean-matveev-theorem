@@ -24,16 +24,4 @@ jobs:
       # Downloads the Mathlib cache and runs `lake build`.
       - uses: leanprover/lean-action@v1
 
-  # API docs on GitHub Pages: manual only (slow; needs Pages enabled in the repo settings).
-  docs:
-    if: github.event_name == 'workflow_dispatch'
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    steps:
-      - uses: actions/checkout@v7
-      - uses: leanprover/lean-action@v1
-      - uses: leanprover-community/docgen-action@v1
+# API docs on GitHub Pages: see `docs.yml` (manual only).
