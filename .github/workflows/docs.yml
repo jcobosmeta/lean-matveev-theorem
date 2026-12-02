@@ -85,6 +85,21 @@ jobs:
             docbuild/.lake/build/api-docs.db
             docbuild/.lake/build/doc-manifest.json
           key: docs-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}-${{ github.run_id }}
+      - name: Front page (docs/api-home.html in place of doc-gen4's welcome text)
+        run: |
+          python3 - <<'EOF'
+          import re
+          home = open('docs/api-home.html', encoding='utf-8').read()
+          head = re.search(r'<head-extra>(.*?)</head-extra>', home, re.S).group(1).strip()
+          body = re.search(r'<main-content>(.*?)</main-content>', home, re.S).group(1).strip()
+          p = 'docbuild/.lake/build/doc/index.html'
+          t = open(p, encoding='utf-8').read()
+          built = re.search(r'<p>This was built using Lean 4.*?</p>', t, re.S).group(0)
+          t, n1 = re.subn(r'<title>Index</title>', lambda m: head, t)
+          t, n2 = re.subn(r'<main>.*?</main>', lambda m: '<main><a id="top"></a>' + body + built + '</main>', t, flags=re.S)
+          assert n1 == 1 and n2 == 1, (n1, n2)
+          open(p, 'w', encoding='utf-8').write(t)
+          EOF
       - uses: actions/upload-pages-artifact@v5
         with:
           path: docbuild/.lake/build/doc
