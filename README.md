@@ -78,7 +78,7 @@ The project is pinned to Lean and Mathlib `v4.36.0`. Add this to your `lakefile.
 [[require]]
 name = "Matveev"
 git = "https://github.com/jcobosmeta/lean-matveev-theorem"
-rev = "main"
+rev = "v0.1.0"
 ```
 
 and then, in Lean:
