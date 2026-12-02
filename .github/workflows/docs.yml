@@ -100,6 +100,23 @@ jobs:
           assert n1 == 1 and n2 == 1, (n1, n2)
           open(p, 'w', encoding='utf-8').write(t)
           EOF
+      # sitemap.xml lists the front page and this project's pages (not the Mathlib ones), for
+      # Google Search Console and Bing Webmaster Tools. Files in docs/pages-root/ (the search engines'
+      # site-verification files) are copied to the root of the site.
+      - name: Sitemap and site-verification files
+        run: |
+          python3 - <<'EOF'
+          import pathlib
+          base = 'https://jcobosmeta.github.io/lean-matveev-theorem/'
+          doc = pathlib.Path('docbuild/.lake/build/doc')
+          pages = [''] + sorted(p.relative_to(doc).as_posix() for p in [doc / 'Matveev.html', *doc.glob('Matveev/**/*.html')])
+          urls = ''.join(f'<url><loc>{base}{p}</loc></url>\n' for p in pages)
+          (doc / 'sitemap.xml').write_text(
+              '<?xml version="1.0" encoding="UTF-8"?>\n'
+              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n', encoding='utf-8')
+          print(len(pages), 'pages in sitemap.xml')
+          EOF
+          if [ -d docs/pages-root ]; then cp -v docs/pages-root/* docbuild/.lake/build/doc/; fi
       - uses: actions/upload-pages-artifact@v5
         with:
           path: docbuild/.lake/build/doc
