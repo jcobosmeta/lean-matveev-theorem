@@ -28,15 +28,24 @@ jobs:
       - uses: actions/checkout@v7
       # Downloads the Mathlib cache and runs `lake build`.
       - uses: leanprover/lean-action@v1
+      # Lake runs several doc-gen4 processes at once; without swap, starting `git` (for the source
+      # links) failed with "resource exhausted (error code: 12, not enough memory)".
+      - name: Add swap
+        run: |
+          sudo fallocate -l 16G /mnt/docswap && sudo chmod 600 /mnt/docswap
+          sudo mkswap /mnt/docswap && sudo swapon /mnt/docswap
+          sudo sysctl -w vm.overcommit_memory=1
+          free -g
       - name: Restore the documentation of the dependencies
-        uses: actions/cache@v6
+        id: docs-cache
+        uses: actions/cache/restore@v6
         with:
           path: |
             docbuild/.lake/build/doc
             docbuild/.lake/build/doc-data
             docbuild/.lake/build/api-docs.db
             docbuild/.lake/build/doc-manifest.json
-          key: docs-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}-${{ github.sha }}
+          key: docs-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}-${{ github.run_id }}
           restore-keys: docs-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}-
       - name: Build the documentation
         run: |
@@ -65,6 +74,17 @@ jobs:
           rm -f .lake/build/doc-data/*.docs_built
           ~/.elan/bin/lake build Matveev:docs
           du -sh .lake/build/doc
+      # Saved even when the build fails, so that the next run continues from there.
+      - name: Save the documentation
+        if: always() && steps.docs-cache.outcome == 'success'
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            docbuild/.lake/build/doc
+            docbuild/.lake/build/doc-data
+            docbuild/.lake/build/api-docs.db
+            docbuild/.lake/build/doc-manifest.json
+          key: docs-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}-${{ github.run_id }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: docbuild/.lake/build/doc
