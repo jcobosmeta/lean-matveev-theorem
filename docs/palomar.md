@@ -39,8 +39,11 @@ Where this page disagrees with them, they are right.
   Palomar's machine has 32 GB, and we do not know whether that is enough. If it is not, the submission stops
   without a verdict, and they look at it by hand. The alternative is to split that computation into smaller ones,
   which is new proof work and has not been tried.
-* **Palomar's full check has not been run.** It is a GitHub workflow of theirs, and their instructions say to run it
-  before submitting. A local Comparator run does not replace it.
+* **Palomar's full check did not pass, only because of `con-ron`.** We ran it on 2026-12-22 on commit `50cc157`, on a
+  GitHub machine with about 16 GB ([run](https://github.com/jcobosmeta/lean-matveev-theorem/actions/runs/51097366234)).
+  Their build, provenance audit and Comparator steps passed. Then `con-ron` stopped twice at a resource limit
+  ("capacity"), without a verdict. The whole run took 27 minutes, well below the time limits, so the limit was
+  memory. Their instructions allow submitting after a failure of this kind.
 * **Lean version.** We are on v4.36.0. Palomar accepts it, but it guarantees the web page of the statement only for
   newer versions (v4.37.0 and later on 2026-12-22). For v4.36.0 it is best effort.
 
