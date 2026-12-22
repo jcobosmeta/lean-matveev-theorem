@@ -13,6 +13,7 @@ their own.
 | [`STATUS.md`](STATUS.md) | What is proved, piece by piece (moved from the README) |
 | [`related-work.md`](related-work.md) | Earlier and related formalizations by other people |
 | [`blueprint/statement-review.md`](blueprint/statement-review.md) | **A short guide for checking the main statement against its source**, for number theorists |
+| [`palomar.md`](palomar.md) | What is ready for a submission to the Palomar registry, what is missing, and how to submit |
 | [`blueprint/recheck.md`](blueprint/recheck.md) | The proofs rechecked with other proof checkers |
 | [`blueprint/release-review.md`](blueprint/release-review.md) | Pre-release review: third-party content, credit, whether the statements match the sources, the §3 missing case in [M] |
 | [`blueprint/cited-audit.md`](blueprint/cited-audit.md) | The results that were cited (all proved now), one by one: source, and why each was believed true |
