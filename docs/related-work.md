@@ -60,20 +60,3 @@ Formal proofs, in Lean 4 unless said otherwise, of results that this repository 
 | `blichfeldt_count`, `exists_int_vec_lt` | Blichfeldt's and Minkowski's theorems in Mathlib, in HOL Light, and in Isabelle by Manuel Eberl ([AFP](https://isa-afp.org/entries/Minkowskis_Theorem.html)) | earlier | Mathlib; others through a search |
 | `rosser_schoenfeld_psi` | [teorth/IEANTN](https://github.com/teorth/IEANTN) (Akula and PNT+ contributors). **Used here**: the weights and the strategy. In Isabelle, weaker explicit bounds for `ψ` by Manuel Eberl ([AFP](https://isa-afp.org/entries/Chebyshev_Prime_Bounds.html)) | earlier | see `blueprint/rosser-schoenfeld.md` |
 | `trivial_lower_bound`, `norm_le_of_zeros`, Feldman polynomials, residue formulas | Versions of these are in HOL Light `Baker/`, in riemann-masullo and in diaz-modulus-lean | see above | file lists |
-</content>
-</invoke>
-<invoke name="Bash">
-<parameter name="command">cd /d/Projects/lean-matveev-theorem; python -X utf8 - <<'E'
-def ed(p,*prs):
-    r=open(p,'rb').read(); c=b'\r\n' in r; t=r.decode('utf-8').replace('\r\n','\n')
-    for a,b in prs:
-        assert t.count(a)==1,(p,a[:60],t.count(a)); t=t.replace(a,b)
-    open(p,'wb').write((t.replace('\n','\r\n') if c else t).encode('utf-8'))
-ed('docs/ROADMAP.md',('No formalization of Baker\'s theorem or of any linear-forms-in-logs bound was found.\n(The Lean evaluation-problem list includes Baker–Wüstholz as an open target.)',
-'*Corrected 2026-12-01.* This section used to say that no formalization of Baker\'s theorem or of any bound for linear\nforms in logarithms was found, and that Baker–Wüstholz was an open problem of the Lean evaluation list. Both were wrong:\nseveral existed, and Baker–Wüstholz had accepted solutions there since 2026-09-21. See [`related-work.md`](related-work.md).'))
-ed('docs/RESULTS.md',('[`MatveevAudit.lean`](../MatveevAudit.lean) checks this on every build.\n','[`MatveevAudit.lean`](../MatveevAudit.lean) checks this on every build.\n\nSeveral of these results had earlier formal proofs by other people; see [`related-work.md`](related-work.md).\n'),
-('then `1, ℓ_1, …, ℓ_n` are linearly independent over the algebraic numbers |','then `1, ℓ_1, …, ℓ_n` are linearly independent over the algebraic numbers. Proved earlier in Lean by [Carlo Perassi](https://github.com/carlok/diaz-modulus-lean) and in HOL Light |'),
-('for `β` in a fixed number field; `C` is not computed |','for `β` in a fixed number field; `C` is not computed. The HOL Light theorem `BAKER_FELDMAN` is earlier and stronger |'))
-ed('docs/README.md',('## Reference: checking the statements\n\n| File | Contents |\n|---|---|\n','## Reference: checking the statements\n\n| File | Contents |\n|---|---|\n| [`related-work.md`](related-work.md) | Earlier and related formalizations by other people |\n'))
-E
-git diff --stat
