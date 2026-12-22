@@ -1,8 +1,4 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-#
-# DRAFT, prepared for the Palomar registry (docs/palomar.md). Not submitted.
-# Lines marked "QUESTION FOR THE AUTHOR" are facts that the repository does not document. They must be
-# answered, and the comments removed, before a submission.
 
 version: "v0.4"
 
@@ -38,8 +34,7 @@ sources:
     note: >-
       Source of the two compared statements. They were compared with the arXiv version, not with the printed one.
       The differences are listed under `fidelity`.
-    # QUESTION FOR THE AUTHOR: have you been in contact with any of these three authors? If not, add
-    # `author_endorsement: "not-contacted"` here.
+    author_endorsement: "not-contacted"
   - title: "An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers. II"
     authors: ["E. M. Matveev"]
     id: "doi:10.1070/IM2000v064n06ABEH000314"
@@ -129,9 +124,9 @@ status:
 
 automation:
   methods:
-    # QUESTION FOR THE AUTHOR: which tool ran the model (for example Claude Code)? Add it as `framework:`.
     - method: "agent"
       models: ["Claude Opus 5.5 (most of the work)"]
+      framework: "Claude Code"
       tool_setup: >-
         AI-written, largely autonomously. The model wrote the Lean code and the notes, session by session,
         following Matveev's paper and the other sources. The author guided it.

@@ -20,7 +20,7 @@ Where this page disagrees with them, they are right.
 * **[`comparator.json`](../comparator.json)**, with only the three standard axioms.
   `lake comparator` (the version in Lean v4.36.0, in its `bwrap` sandbox) accepted the pair on 2026-12-22: same
   statements, only those axioms, and Lean's kernel accepts the proof.
-* **[`formalization.yaml`](../formalization.yaml)**, complete except for the questions below. It is valid for the
+* **[`formalization.yaml`](../formalization.yaml)**, complete, with the author's answers of 2026-12-22. It is valid for the
   v0.4 schema.
 * **Palomar's preparation step** (`verify_submission.py prepare`, run here on the pushed commit `b01ce67`) found
   no errors and no warnings. It checks the metadata, the licence, the dependencies and the module headers.
@@ -30,7 +30,6 @@ Where this page disagrees with them, they are right.
 
 ## Not ready
 
-* **The questions below.** The file has them as comments marked "QUESTION FOR THE AUTHOR".
 * **The second proof checker may not finish.** Palomar requires that `con-ron` accept the proof, as well as Lean's
   kernel. On
   2026-12-22 we ran the version that they use (from Lean v4.37.0-rc2), with their options, on a 16 GB machine. It
@@ -45,16 +44,11 @@ Where this page disagrees with them, they are right.
 * **Lean version.** We are on v4.36.0. Palomar accepts it, but it guarantees the web page of the statement only for
   newer versions (v4.37.0 and later on 2026-12-22). For v4.36.0 it is best effort.
 
-## Questions for the author
+## What the author said (2026-12-22)
 
-Answered on 2026-12-22, and now in `formalization.yaml`: there are no other authors; Javier Cobos del Álamo is the
-responsible maintainer; Claude Opus 5.5 did most of the work, largely autonomously, with the author's guidance; no person
-with expertise in the subject has reviewed the statements; Matveev has not been contacted.
-
-Still open:
-
-1. Which tool ran the model (for example Claude Code)?
-2. Have you been in contact with Bugeaud, Mignotte or Siksek?
+There are no other authors, and Javier Cobos del Álamo is the responsible maintainer. Claude Opus 5.5, in Claude Code, did
+most of the work, largely autonomously, with the author's guidance. No person with expertise in the subject has reviewed the
+statements. The authors of the two papers have not been contacted.
 
 ## What is already in the registry
 
@@ -74,13 +68,11 @@ This is not a claim of priority. [`related-work.md`](related-work.md) lists expl
 
 ## How to submit
 
-1. Answer the questions in `formalization.yaml` and remove the comments that ask them. Merge the branch.
+1. Merge the branch.
 2. Note the full SHA of the commit to submit (`git rev-parse HEAD`). Everything below is about that commit.
-3. Run Palomar's workflow on it, from a branch of this repository. The job to copy is in
-   [their instructions](https://submit.palomar-registry.org/llms.txt), under "Mechanical preflight". Use
-   `comparator_config_path: comparator.json`, and put the same commit of `PalomarSubmission` in both places. Go on
-   only if the report says `status: pass`. If it fails only for lack of memory or time, they say that you may submit
-   anyway.
+3. Run Palomar's check on it: [`palomar-preflight.yml`](../.github/workflows/palomar-preflight.yml), from the Actions tab once
+   it is on `main`. It submits nothing. Go on only if the report says `status: pass`. If it fails only for lack of memory
+   or time, they say that you may submit anyway.
 4. Open <https://submit.palomar-registry.org> and sign in with GitHub. Give the repository
    `jcobosmeta/lean-matveev-theorem`, the commit SHA, the path `comparator.json`, and your relationship to the
    project (responsible author or maintainer). From this moment the repository, the commit and the verification logs are public.
