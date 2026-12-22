@@ -1,6 +1,8 @@
-import Mathlib.Algebra.Module.ZLattice.Covolume
-import Mathlib.MeasureTheory.Group.GeometryOfNumbers
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+module
+
+public import Mathlib.Algebra.Module.ZLattice.Covolume
+public import Mathlib.MeasureTheory.Group.GeometryOfNumbers
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 /-!
 # Minkowski's theorem on linear forms
@@ -8,6 +10,8 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 If `A` is a real `n × n` matrix with `det A ≠ 0`, `c_i > 0` and `|det A| < ∏ c_i`, then there is
 `x ∈ ℤⁿ ∖ 0` with `|(A x)_i| < c_i` for all `i` (`exists_int_vec_lt`).
 -/
+
+@[expose] public section
 
 open MeasureTheory Set Module
 

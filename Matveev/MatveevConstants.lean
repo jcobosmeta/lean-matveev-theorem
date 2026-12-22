@@ -1,6 +1,8 @@
-import Mathlib.NumberTheory.Height.NumberField
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Mathlib.NumberTheory.Height.NumberField
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
 # Matveev's constants
@@ -16,6 +18,8 @@ E. M. Matveev, Izv. Math. 64:6 (2000) ([M]), §2, p. 1219, formulas (2.2) and (2
 (the second branch of the `min` in (2.6) is `2^{6n+20}`; we cite only the first, a weaker
 statement).
 -/
+
+@[expose] public section
 
 open Real
 

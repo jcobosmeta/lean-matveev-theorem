@@ -1,7 +1,9 @@
-import Mathlib.FieldTheory.AlgebraicClosure
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.FieldTheory.Normal.Basic
-import Mathlib.Algebra.Polynomial.SpecificDegree
+module
+
+public import Mathlib.FieldTheory.AlgebraicClosure
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.FieldTheory.Normal.Basic
+public import Mathlib.Algebra.Polynomial.SpecificDegree
 
 /-!
 # Linear independence of square roots in distinct classes
@@ -14,6 +16,8 @@ Proves `Matveev.kummer_sqrt_indep` (formerly a cited 📌 `sorry` in `Matveev/Ci
   take `σ` with `σ(β_c/β_{c'}) = −β_c/β_{c'}`, and say `σβ_d = ε_d β_d`, `ε_d = ±1`. Then
   `rel + ε_{c'} σ(rel)` is a relation without `c`, with `2a_{c'}` at `c'`. So `a_{c'} = 0`.
 -/
+
+@[expose] public section
 
 open Finset Polynomial
 

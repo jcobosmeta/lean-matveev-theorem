@@ -1,7 +1,9 @@
-import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.Algebra.Polynomial.Eval.Degree
-import Mathlib.Algebra.Polynomial.BigOperators
-import Mathlib.Data.Nat.Factorial.Basic
+module
+
+public import Mathlib.Algebra.Polynomial.Derivative
+public import Mathlib.Algebra.Polynomial.Eval.Degree
+public import Mathlib.Algebra.Polynomial.BigOperators
+public import Mathlib.Data.Nat.Factorial.Basic
 
 /-!
 # Discrete exponential polynomials: vanishing at `0, …, n−1` forces vanishing
@@ -22,6 +24,8 @@ the order of vanishing at `w` by one, multiplying the cofactor's value by `e w`
 (`euler_iterate_root`), the terms `s ≠ s₀` vanish and the term `s₀` is
 `lead(P_{s₀}) e! w_{s₀}^e ∏_{s ≠ s₀} (w_{s₀} − w_s)^d ≠ 0` (`eval_twist_eq`). ∎
 -/
+
+@[expose] public section
 
 open Polynomial Finset
 

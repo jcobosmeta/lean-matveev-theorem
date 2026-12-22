@@ -1,8 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
 # Product inequalities for [M] Lemma 16.1 (16.3)
@@ -16,6 +18,8 @@ Blueprint `docs/blueprint/small-circle.md`. With `lo a b s = ∏_{m<a}((m+1)² �
 * `G_le`: `2 ((a+b+1)/(2e))^{a+b+1} ≤ lo a b ½`. The step in `b` uses `(1+1/X)^X ≤ e`; the
   diagonal uses Robbins' bound `(x+½) log(1+1/x) ≤ 1 + 1/(12x(x+1))` at half-integers `x`.
 -/
+
+@[expose] public section
 
 open Finset Real
 

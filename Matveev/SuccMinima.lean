@@ -1,7 +1,9 @@
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.LinearAlgebra.Projection
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.Topology.Bases
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.LinearAlgebra.Projection
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.Topology.Bases
 
 /-!
 # Successive minima, by packing
@@ -24,6 +26,8 @@ which we did not have). It keeps a set instead of a measure on a torus. While `t
 complement of `V`, and to translate each fibre parallel to `V` in order to stay inside `tB`
 (`shear_step`). The translation is constant on countably many pieces.
 -/
+
+@[expose] public section
 
 open MeasureTheory Module Set
 open scoped Pointwise

@@ -1,10 +1,12 @@
-import Mathlib.RingTheory.Nullstellensatz
-import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
-import Mathlib.RingTheory.KrullDimension.Polynomial
-import Mathlib.RingTheory.KrullDimension.Field
-import Mathlib.Algebra.MvPolynomial.Equiv
-import Mathlib.Algebra.Group.Pointwise.Set.Basic
-import Mathlib.Analysis.Complex.Polynomial.Basic
+module
+
+public import Mathlib.RingTheory.Nullstellensatz
+public import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
+public import Mathlib.RingTheory.KrullDimension.Polynomial
+public import Mathlib.RingTheory.KrullDimension.Field
+public import Mathlib.Algebra.MvPolynomial.Equiv
+public import Mathlib.Algebra.Group.Pointwise.Set.Basic
+public import Mathlib.Analysis.Complex.Polynomial.Basic
 
 /-!
 # The group `𝔾ₐ × 𝔾ₘⁿ` and its closed sets
@@ -13,6 +15,8 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 in `Y₀` (the index `none`) and `Y_j` (`some j`). `ev g` is the evaluation at a point, `tr g` the translation, `I A` the ideal of a
 set of points, and `V S` the set of common zeros in `G ι`.
 -/
+
+@[expose] public section
 
 open MvPolynomial
 open scoped Pointwise

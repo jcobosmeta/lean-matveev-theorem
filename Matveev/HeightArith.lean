@@ -1,5 +1,7 @@
-import Mathlib.NumberTheory.Height.NumberField
-import Mathlib.Analysis.SpecialFunctions.Log.PosLog
+module
+
+public import Mathlib.NumberTheory.Height.NumberField
+public import Mathlib.Analysis.SpecialFunctions.Log.PosLog
 
 /-!
 # Heights of integers
@@ -9,6 +11,8 @@ For a field `K` with admissible absolute values (in particular a number field, w
 `totalWeight K · log |n|`. Each archimedean place contributes `log⁺ v(n) ≤ log n`, and the
 nonarchimedean places contribute nothing, since `v(n) ≤ 1` there.
 -/
+
+@[expose] public section
 
 open Height Real AdmissibleAbsValues
 

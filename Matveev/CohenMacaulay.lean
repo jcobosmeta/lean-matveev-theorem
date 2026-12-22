@@ -1,9 +1,13 @@
-import Mathlib.RingTheory.Regular.RegularSequence
-import Mathlib.RingTheory.Regular.IsSMulRegular
-import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
-import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
-import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
-import Mathlib.RingTheory.KrullDimension.Zero
+module
+
+public import Mathlib.RingTheory.Regular.RegularSequence
+public import Mathlib.RingTheory.Regular.IsSMulRegular
+public import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
+public import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
+public import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
+public import Mathlib.RingTheory.KrullDimension.Zero
+import Mathlib.RingTheory.Ideal.Quotient.Noetherian
+import Mathlib.RingTheory.Nakayama
 
 /-!
 # Systems of parameters in a Cohen–Macaulay local ring
@@ -19,6 +23,8 @@ finite `A`-module that has *some* regular sequence of length `d` in `𝔪`.
 The last statement is the theorem that in a Cohen–Macaulay local ring systems of parameters are regular
 sequences. It is classical; Mathlib v4.36 does not have Cohen–Macaulay rings.
 -/
+
+@[expose] public section
 
 open RingTheory.Sequence IsLocalRing
 open scoped Pointwise
