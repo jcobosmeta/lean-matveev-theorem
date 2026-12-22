@@ -27,23 +27,18 @@ Where this page disagrees with them, they are right.
   It builds nothing.
 * **The audit** now reads the proofs with `import all`, because a plain `import` no longer brings them. It was tested
   with a private `sorry`, a public `sorry`, a private axiom and an incomplete import list. It caught all four.
+* **The second proof checker.** Palomar requires that `con-ron` accept the proof, as well as Lean's kernel. On
+  2026-12-22 the version that they use (from Lean v4.37.0-rc2), with their options, accepted all 82,108 declarations in
+  49 seconds, with a peak of 2.9 GB. Before that day's change to `Matveev/PeriodCheck.lean` it ran out of memory on
+  `Matveev.RS12.check_weights`, here and in
+  [Palomar's full check](https://github.com/jcobosmeta/lean-matveev-theorem/actions/runs/51097366234) of commit
+  `50cc157`. The reason was one division by a very large number for each weight. These quotients are now computed by
+  doubling, and the soundness theorem is proved for the new form.
 
 ## Not ready
 
-* **The second proof checker may not finish.** Palomar requires that `con-ron` accept the proof, as well as Lean's
-  kernel. On
-  2026-12-22 we ran the version that they use (from Lean v4.37.0-rc2), with their options, on a 16 GB machine. It
-  checked at least 76,902 of 82,109 declarations in 48 seconds, and was later killed for lack of memory, at 13.7 GB. It
-  rejected nothing. `Matveev.RS12.check_weights`, a kernel computation with numbers of about 10 million bits, is
-  probably the reason: alone, it had used 7.5 GB and was not finished when we stopped it after 95 seconds.
-  Palomar's machine has 32 GB, and we do not know whether that is enough. If it is not, the submission stops
-  without a verdict, and they look at it by hand. The alternative is to split that computation into smaller ones,
-  which is new proof work and has not been tried.
-* **Palomar's full check did not pass, only because of `con-ron`.** We ran it on 2026-12-22 on commit `50cc157`, on a
-  GitHub machine with about 16 GB ([run](https://github.com/jcobosmeta/lean-matveev-theorem/actions/runs/51097366234)).
-  Their build, provenance audit and Comparator steps passed. Then `con-ron` stopped twice at a resource limit
-  ("capacity"), without a verdict. The whole run took 27 minutes, well below the time limits, so the limit was
-  memory. Their instructions allow submitting after a failure of this kind.
+* **Palomar's full check has not passed yet.** The run of commit `50cc157` failed, only because of `con-ron` (above). It
+  has to be run again on a commit with the change.
 * **Lean version.** We are on v4.36.0. Palomar accepts it, but it guarantees the web page of the statement only for
   newer versions (v4.37.0 and later on 2026-12-22). For v4.36.0 it is best effort.
 

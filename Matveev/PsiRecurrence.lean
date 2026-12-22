@@ -68,7 +68,8 @@ lemma psi_nat (N : ℕ) : Chebyshev.psi N = ∑ m ∈ Ioc 0 N, Λ m := by
 
 lemma weights_spec : (∀ t ∈ weights neg pos, 0 < t.1 ∧ t.1 ∣ 360360) ∧
     ((weights neg pos).map fun t ↦ t.2 * ((360360 / t.1 : ℕ) : ℤ)).sum = 0 :=
-  ⟨(checkAt_sound check_weights).1, (checkAt_sound check_weights).2.1⟩
+  have h := checkAt_sound (check_eq 29 360360 60 1000000 neg pos ▸ check_weights)
+  ⟨h.1, h.2.1⟩
 
 /-- `ψ(N) − ψ(N/60) ≤ Σ w(d) T(⌊N/d⌋)`. -/
 theorem psi_sub_le (N : ℕ) : 1000000 * (Chebyshev.psi N - Chebyshev.psi (N / 60 : ℕ)) ≤
