@@ -164,6 +164,12 @@ copied from other projects.
 * Built on [Mathlib](https://github.com/leanprover-community/mathlib4), whose height, number field,
   lattice and complex-analysis libraries do much of the work.
 
+## Used by
+
+* F. Tariolle, *Lean Proofs of Two Generalizations of the Brocard–Ramanujan Conjecture*,
+  [arXiv:2612.33466](https://arxiv.org/abs/2612.33466) ([code](https://github.com/Tariolle/kihel-luca)): adapts the
+  factorial-sum identities (`Matveev/PsiRecurrence.lean`) and the packed check (`Matveev/PackedCheck.lean`).
+
 ## Citing
 
 Citation data is in [CITATION.cff](CITATION.cff). The theorem is Matveev's, so cite the paper too.
