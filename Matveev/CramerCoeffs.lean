@@ -1,8 +1,10 @@
-import Matveev.Cramer
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+module
+
+public import Matveev.Cramer
+public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
 /-!
 # Small coefficients of a dependence `m₀ b = Σ m_i Z_i` ([M] Lemma 4.4)
@@ -19,6 +21,8 @@ This is [M]'s Lemma 4.4 (sum-norm form). The proof is Cramer's rule on an invert
 minor whose rows include `j₀`. The determinant bound with column sums
 (`abs_det_mul_prod_le_colsum`) loses no factorial.
 -/
+
+@[expose] public section
 
 open Finset
 

@@ -1,5 +1,7 @@
-import Matveev.ExtrapFun
-import Matveev.JetBound
+module
+
+public import Matveev.ExtrapFun
+public import Matveev.JetBound
 
 /-!
 # The hypotheses of the estimates of §17 (`AuxSetup.Hyp`)
@@ -14,6 +16,8 @@ bounds of §17 use, for the numbers `a_j` ([M]'s `A_j`):
 Then for every `s` (`kInt_le`, `binom_jet`): the coordinates `k = N(2^{−s}l − w_s)` satisfy
 `|k_j| ≤ NL/(2a_j) + ½`, and the binomial part of the jets is `≤ 0.01e^G`.
 -/
+
+@[expose] public section
 
 open Real Finset
 

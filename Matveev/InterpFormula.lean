@@ -1,7 +1,9 @@
-import Matveev.Lemma161
-import Matveev.ExactInterp
-import Matveev.ApproxSchwarz
-import Mathlib.Analysis.Complex.RemovableSingularity
+module
+
+public import Matveev.Lemma161
+public import Matveev.ExactInterp
+public import Matveev.ApproxSchwarz
+public import Mathlib.Analysis.Complex.RemovableSingularity
 
 /-!
 # The interpolation formula (16.1) and its bound
@@ -15,6 +17,8 @@ Proves `Matveev.interp_bound` (formerly a cited 📌 `sorry` in `Matveev/Cited/I
 * `exists_taylor`: `f = Σ_{τ<n} f^{(τ)}(a)/τ! (ζ − a)^τ + (ζ − a)^n g` with `g` entire.
 * `interp_bound'`: apply `circle_eq_sum` to `f/((ζ − z)Q)` and estimate.
 -/
+
+@[expose] public section
 
 open Finset Metric Complex
 

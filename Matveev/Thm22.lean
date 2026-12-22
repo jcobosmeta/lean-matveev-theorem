@@ -1,8 +1,10 @@
-import Matveev.Thm22Mid
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.LinearAlgebra.Dimension.OrzechProperty
-import Mathlib.RingTheory.Localization.Module
-import Mathlib.RingTheory.PrincipalIdealDomain
+module
+
+public import Matveev.Thm22Mid
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+public import Mathlib.RingTheory.Localization.Module
+public import Mathlib.RingTheory.PrincipalIdealDomain
 
 /-!
 # Matveev's Theorem 2.2 (the case where every `A_j ≥ 0.16`), from Theorem 2.1
@@ -21,6 +23,8 @@ If `b_{j₀} = 0`, the term `j₀` is dropped and the theorem for `n − 1` term
 index `j₁` with `b_{j₁} ≠ 0` and `B' = max{1, B A_{j₀}/A_{j₁}}` (`drop_bound`); hence the
 induction on `n` in `matveev_thm22_aux`.
 -/
+
+@[expose] public section
 
 open NumberField Height Real Finset Module
 

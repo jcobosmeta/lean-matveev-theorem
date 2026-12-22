@@ -1,4 +1,6 @@
-import Matveev.SmallRelations
+module
+
+public import Matveev.SmallRelations
 
 /-!
 # Small integer relations among logarithms ([M] (21.5))
@@ -29,6 +31,8 @@ Transcription notes.
   distinguishing the two cases, and for `D = 1` (`R = 1`) the bound `4 √n n^{r/2}` follows from
   (5.6) by the same estimate.
 -/
+
+@[expose] public section
 
 open NumberField Height Real
 

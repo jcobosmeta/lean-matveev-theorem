@@ -1,6 +1,8 @@
-import Matveev.ZeroLower
-import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
-import Mathlib.GroupTheory.Index
+module
+
+public import Matveev.ZeroLower
+public import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
+public import Mathlib.GroupTheory.Index
 
 /-!
 # Many independent functions on a connected subgroup
@@ -9,6 +11,8 @@ import Mathlib.GroupTheory.Index
 `d = |det (l_{i, I k})| ≠ 0`. Then there are `d · ∏_{j ∉ I} (T_j + 1)` monomials in `box T` (times `T_0 + 1` if `Y₀` is not zero on the
 subgroup) that are linearly independent on the subgroup and on its translates, if `T_j ≥ d` for `j ∈ I` (`exists_space`).
 -/
+
+@[expose] public section
 
 open MvPolynomial Finset Module
 open scoped Pointwise

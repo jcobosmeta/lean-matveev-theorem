@@ -1,10 +1,12 @@
-import Mathlib.NumberTheory.NumberField.House
-import Mathlib.NumberTheory.NumberField.Norm
-import Mathlib.NumberTheory.Height.NumberField
-import Mathlib.RingTheory.IntegralClosure.IntegralRestrict
-import Mathlib.RingTheory.Algebraic.Integral
-import Matveev.HeightArith
-import Matveev.KummerField
+module
+
+public import Mathlib.NumberTheory.NumberField.House
+public import Mathlib.NumberTheory.NumberField.Norm
+public import Mathlib.NumberTheory.Height.NumberField
+public import Mathlib.RingTheory.IntegralClosure.IntegralRestrict
+public import Mathlib.RingTheory.Algebraic.Integral
+public import Matveev.HeightArith
+public import Matveev.KummerField
 
 /-!
 # Sized algebraic numbers
@@ -21,6 +23,8 @@ denominator and a bound for the houses: `x ∈ K` is *sized by `(δ, G)`* (`Size
   `y = δ x`, with `|N(y)| ≤ house(y)^D` and `house z ≤ house(y)^{D−1}`);
 * existence: every finite family has a common size (`exists_sized_finset`).
 -/
+
+@[expose] public section
 
 open NumberField Height Real Module
 

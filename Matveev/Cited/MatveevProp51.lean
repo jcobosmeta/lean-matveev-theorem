@@ -1,4 +1,6 @@
-import Matveev.IndexBound
+module
+
+public import Matveev.IndexBound
 
 /-!
 # A lower bound for products of heights of independent logarithms ([M] (5.1))
@@ -26,6 +28,8 @@ Transcription notes.
 * ✅ Verified against the page image, p. 1228 (2026-11-26): (5.1) and (5.2) for `ℤ`-independent
   logarithms.
 -/
+
+@[expose] public section
 
 open NumberField Height Real
 

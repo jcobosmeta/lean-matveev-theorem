@@ -1,4 +1,6 @@
-import Matveev.ConstBounds
+module
+
+public import Matveev.ConstBounds
 
 /-!
 # Monotonicity of the constants of Theorem 2.1 in `χ` and `D`
@@ -6,6 +8,8 @@ import Matveev.ConstBounds
 Blueprint M6c7b3: `C(n, 1) ≤ C(n, 2)` (`Cn_one_le_two`), `χ` of a restriction (`chi_comp_le`),
 `C₀` and `W₀` increasing in `D` (`C0_mono_D`, `W0_mono_D`), `C₀ > 0` (`C0_pos'`).
 -/
+
+@[expose] public section
 
 open Real
 

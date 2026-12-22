@@ -1,5 +1,7 @@
-import Matveev.ZeroFunc
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Matveev.ZeroFunc
+public import Mathlib.Analysis.SpecificLimits.Basic
 
 /-!
 # The obstruction subgroup and its degrees
@@ -12,6 +14,8 @@ on the subgroup?), and `1 ≤ r ≤ r' = codim ν e`, such that
 
 for all choices `J` of `ν` coordinates, for `E ⊆ {0, …, X_{r−1}}` with distinct cosets and for `σ` transversal directions (`main`).
 -/
+
+@[expose] public section
 
 open MvPolynomial Finset Module
 open scoped Pointwise

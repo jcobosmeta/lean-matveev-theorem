@@ -1,5 +1,7 @@
-import Matveev.Baker.ValuesGen
-import Matveev.BinomialLcm
+module
+
+public import Matveev.Baker.ValuesGen
+public import Matveev.BinomialLcm
 
 /-!
 # Baker's polynomial factors `Δ(X + λ₋₁; h)^{λ₀+1}`
@@ -19,6 +21,8 @@ quantities `q', q'', q'''`). Baker's auxiliary function uses the factor
 So `V^{m₀}` clears all denominators of the proxies, which is Baker's multiplication by
 `v(l; 2h)^{m₀}`. Its size is controlled by `log_binomCommonMultiple_le`.
 -/
+
+@[expose] public section
 
 open Polynomial Finset
 

@@ -1,9 +1,11 @@
-import Matveev.Setup7b
-import Matveev.Chain20
-import Matveev.SmallOmega
-import Matveev.Assembly20
-import Matveev.Bound198
-import Matveev.Num203
+module
+
+public import Matveev.Setup7b
+public import Matveev.Chain20
+public import Matveev.SmallOmega
+public import Matveev.Assembly20
+public import Matveev.Bound198
+public import Matveev.Num203
 
 /-!
 # Theorem 2.1 in the irreducible case ([M] §§8–20)
@@ -20,6 +22,8 @@ Under (20.1), Prop. 19.2 applies (`Hyp.prop192_apply`, M6c7e), and (20.3) with
 `g(ν) ≤ ½(4e²)^{n−ν}` (`Hyp.bound_198`, `g203_le`, M6c7f) makes the form reducible,
 contradicting irreducibility (`matveev_irreducible_large`).
 -/
+
+@[expose] public section
 
 open NumberField Height Real Finset
 

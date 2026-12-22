@@ -1,5 +1,7 @@
-import Matveev.SmallOmega
-import Matveev.Cited.MatveevProp192
+module
+
+public import Matveev.SmallOmega
+public import Matveev.Cited.MatveevProp192
 
 /-!
 # From `Φ_S` to the hypothesis (19.2) of Prop. 19.2 ([M] §20)
@@ -13,6 +15,8 @@ in place of binomials. The steps:
 * Lemma 3.1 (`lemma31_vanish_prod`) for the binomials;
 * the exponents `K(l) = k(l) − c` in the box `[0, L'_j]`.
 -/
+
+@[expose] public section
 
 open Polynomial Finset
 

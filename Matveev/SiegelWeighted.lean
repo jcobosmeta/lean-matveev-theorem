@@ -1,5 +1,7 @@
-import Matveev.SiegelBV
-import Matveev.WLenBaseChange
+module
+
+public import Matveev.SiegelBV
+public import Matveev.WLenBaseChange
 
 /-!
 # The Siegel lemma with weights ([M] Lemma 13.1)
@@ -13,6 +15,8 @@ the case of independent integral rows (`exists_solution` in `Matveev/SiegelBV.le
   `max(q, ‖a_i‖)/q ≥ 1`, and dropping them only lowers the exponent `1/(J − I)`. If all rows vanish,
   a coordinate vector works.
 -/
+
+@[expose] public section
 
 open NumberField Module Matrix Finset
 

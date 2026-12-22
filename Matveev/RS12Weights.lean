@@ -9,7 +9,9 @@ Source: https://github.com/teorth/IEANTN, commit 6664139ccebea21ecdb9bd94539fc75
 fork of PrimeNumberTheoremAnd.
 Changes: the list is split by sign, into `(d, |weight|)`. The rest of this file is new.
 -/
-import Matveev.PeriodCheck
+module
+
+public import Matveev.PeriodCheck
 
 /-!
 # The weights for the Rosser–Schoenfeld bound, and their period check
@@ -18,6 +20,8 @@ The weights `w(d)` (times `10⁶`) on divisors of `360360` are due to the author
 `[1 ≤ n < 60]·10⁶ ≤ Σ w(d)⌊n/d⌋` for all `n < 360360`, and the sum is `≥ 0` for all `n`. The source
 checks this with tables; here `PeriodCheck.check` is evaluated by the kernel (`decide +kernel`).
 -/
+
+@[expose] public section
 
 namespace Matveev
 

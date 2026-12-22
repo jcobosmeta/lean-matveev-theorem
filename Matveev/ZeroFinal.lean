@@ -1,6 +1,8 @@
-import Matveev.ZeroMain
-import Matveev.ZeroShort
-import Matveev.ZeroStatement
+module
+
+public import Matveev.ZeroMain
+public import Matveev.ZeroShort
+public import Matveev.ZeroStatement
 
 /-!
 # The zero estimate, [M] Proposition 19.2
@@ -8,6 +10,8 @@ import Matveev.ZeroStatement
 `docs/blueprint/zero-estimate.md`, Step 7: the statement of `matveev_prop192` (`Matveev/Cited/MatveevProp192.lean`) from inequality (2)
 (`main`, `ZeroMain.lean`) and short vectors (`exists_short`, `ZeroShort.lean`). The hypothesis that the `ϑ_j` are algebraic is not used.
 -/
+
+@[expose] public section
 
 open MvPolynomial Finset Module
 open scoped Pointwise

@@ -1,7 +1,9 @@
-import Matveev.ZeroSeq
-import Mathlib.RingTheory.MvPolynomial.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.RingTheory.Ideal.Quotient.Operations
+module
+
+public import Matveev.ZeroSeq
+public import Mathlib.RingTheory.MvPolynomial.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
 
 /-!
 # Degree boxes and the iterated count
@@ -14,6 +16,8 @@ the image of `U` in `R/J`. If `f_0, …, f_{r−1} ∈ box L` form a regular seq
 for a lower bound `c` of the dimension of the image of `box T` modulo the ideal `J` of the polynomials that lie in
 `(f_0, …, f_{r−1})` locally at these primes.
 -/
+
+@[expose] public section
 
 open MvPolynomial Finset Module
 

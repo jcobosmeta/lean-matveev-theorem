@@ -1,5 +1,7 @@
-import Matveev.ExpBounds
-import Matveev.PolyBoundC
+module
+
+public import Matveev.ExpBounds
+public import Matveev.PolyBoundC
 
 /-!
 # The values of `f_s` for `|ζ| ≤ R_{s,ν}` ([M] (15.5), (17.7))
@@ -15,6 +17,8 @@ Blueprint M6c4e, item 4. Under `AuxSetup.Hyp`, for `s ≤ S`, `ν + 1 ≤ n`, `�
 * Cauchy–Schwarz (`sum_le_sqrt_card_mul`): `Σ_u t_u ≤ √J (Σ_u t_u²)^{1/2}`, which turns the sum
   into the weighted length of `p` at `σ`.
 -/
+
+@[expose] public section
 
 open Real Finset
 

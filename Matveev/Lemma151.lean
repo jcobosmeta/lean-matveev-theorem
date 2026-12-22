@@ -1,7 +1,9 @@
-import Matveev.AuxSystem
-import Matveev.Params15
-import Matveev.Lemma83
-import Matveev.Lemma152
+module
+
+public import Matveev.AuxSystem
+public import Matveev.Params15
+public import Matveev.Lemma83
+public import Matveev.Lemma152
 
 /-!
 # [M] Lemma 15.1, for `s = 0`
@@ -15,6 +17,8 @@ Piece 1 (this section): for an integer vector `k` and any vector `δ`,
 `‖kδ‖ ≤ H(δ)‖k‖`. At the archimedean places `v(k_u) = |k_u|`, and at the finite places
 `v(k_u) ≤ 1`, so `‖k‖ ≤ (√(Σ_u (|k_u|w_u)²))^D`, and `√(Σ t_u²) ≤ √J max t_u`.
 -/
+
+@[expose] public section
 
 open Height AdmissibleAbsValues Real Finset NumberField
 

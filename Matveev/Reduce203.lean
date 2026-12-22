@@ -1,7 +1,9 @@
-import Matveev.Apply192
-import Matveev.Thm21Irreducible
-import Mathlib.RingTheory.Localization.Integer
-import Mathlib.RingTheory.Localization.FractionRing
+module
+
+public import Matveev.Apply192
+public import Matveev.Thm21Irreducible
+public import Mathlib.RingTheory.Localization.Integer
+public import Mathlib.RingTheory.Localization.FractionRing
 
 /-!
 # (20.3): the form is reducible
@@ -10,6 +12,8 @@ Blueprint M6c7f. From the output of Prop. 19.2 (`Hyp.prop192_apply`):
 * 7f1: (19.7) implies the (19.8) form (`le_of_197`), and a rational relation `b = Σ qᵢZᵢ`
   together with the bound `∏Aᵢ ≤ ½(4e²)^{n−ν}∏a_j` gives `Reducible b a` (`reducible_of_bound`).
 -/
+
+@[expose] public section
 
 open Real Finset
 

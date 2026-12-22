@@ -1,11 +1,13 @@
-import Matveev.PlaceSum
-import Matveev.FracMult
-import Mathlib.NumberTheory.Height.NumberField
-import Mathlib.NumberTheory.Height.Northcott
-import Mathlib.Algebra.Order.Round
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.LinearAlgebra.LinearIndependent.Defs
-import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+module
+
+public import Matveev.PlaceSum
+public import Matveev.FracMult
+public import Mathlib.NumberTheory.Height.NumberField
+public import Mathlib.NumberTheory.Height.Northcott
+public import Mathlib.Algebra.Order.Round
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.LinearAlgebra.LinearIndependent.Defs
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 
 /-!
 # The lattice of fractional multipowers has finite index over `ℤⁿ`
@@ -20,6 +22,8 @@ logarithms of the numbers of `K` form a lattice, so that
 Both follow from Northcott's theorem (in Mathlib): only finitely many `z ∈ ℂ` of bounded modulus are logarithms
 of `σ γ` with `γ ∈ K` of bounded height (`finite_logs`).
 -/
+
+@[expose] public section
 
 open Finset Height
 

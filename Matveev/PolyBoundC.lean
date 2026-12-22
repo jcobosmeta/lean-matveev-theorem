@@ -1,4 +1,6 @@
-import Matveev.CircleNumerics
+module
+
+public import Matveev.CircleNumerics
 
 /-!
 # The polynomial part at complex points ([M] Lemma 15.1, (15.5), via Lemma 8.2)
@@ -13,6 +15,8 @@ With `c = 2^{S−s}` and `|z| ≤ R_{s,ν}` (`ν + 1 ≤ n`) the hypothesis is `
 `z ∈ 𝒳_{s,ν+1}`, all of absolute value `≤ R_{s,ν}`. The factor `(1 + |c|)^k` pays for the
 `c^i binom(m₀ + i, i)` of the jets.
 -/
+
+@[expose] public section
 
 open Real Finset Polynomial
 

@@ -1,4 +1,6 @@
-import Matveev.Lemma151
+module
+
+public import Matveev.Lemma151
 
 /-!
 # The initial auxiliary function ([M] §15)
@@ -12,6 +14,8 @@ solution of (9.9). Together (`Valid.initial_aux`): there are `p(l₀, l) ∈ K`,
 and `‖p‖_𝒬 ≤ e^{nε₁G}`. The multi-indices are `MsetI ι M = {m : ι → ℕ : Σ m ≤ M}`, counted by
 transport to `Mset (card ι) M` (`card_MsetI_le`).
 -/
+
+@[expose] public section
 
 open Real Finset Height
 

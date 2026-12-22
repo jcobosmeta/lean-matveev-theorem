@@ -1,5 +1,7 @@
-import Matveev.Lemma151
-import Mathlib.Analysis.SpecialFunctions.Stirling
+module
+
+public import Matveev.Lemma151
+public import Mathlib.Analysis.SpecialFunctions.Stirling
 
 /-!
 # The polynomial part on the big circle ([M] Lemma 15.1 at `|z| = R_{s,ν}`)
@@ -14,6 +16,8 @@ sharply, by Stirling (`xiP_stirling`), not by `xiP_le`.
 * `eta_comb`: `(½nη)^κ η ≤ ½n e^{2n+3.06}` for `κ ∈ {1, 2}`;
 * `circle_core`: `e(1 + e^{−3}n²ξη2^{n−1}·8.4(n + 1)/0.85) ≤ e^{4.4n+7}n^{5.5}`.
 -/
+
+@[expose] public section
 
 open Real Finset
 

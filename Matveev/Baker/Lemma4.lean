@@ -1,6 +1,8 @@
-import Matveev.Baker.Extrapolation
-import Matveev.Baker.LiouvilleBox
-import Mathlib.Order.Filter.AtTopBot.Finset
+module
+
+public import Matveev.Baker.Extrapolation
+public import Matveev.Baker.LiouvilleBox
+public import Mathlib.Order.Filter.AtTopBot.Finset
 
 /-!
 # Baker's Lemma 4 (extrapolation) with Baker's parameters
@@ -22,6 +24,8 @@ The induction step (`lemma4_step`) applies `vanishes_step` with `ρ = t^{k+J+1}`
 Liouville bound `log_norm_f_box_ge`. The numerics (`lemma4_numerics`): both bounds are
 `O(t^{3k+J})`, while the Schwarz gain is `R_J · s · log((t−1)/2) ≫ t^{3k+J} log t`.
 -/
+
+@[expose] public section
 
 open Real Filter Height Metric
 

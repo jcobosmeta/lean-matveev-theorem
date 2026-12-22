@@ -1,5 +1,7 @@
-import Matveev.Thm21
-import Matveev.ConstBounds
+module
+
+public import Matveev.Thm21
+public import Matveev.ConstBounds
 
 /-!
 # Theorem 2.2 for independent logarithms, from Theorem 2.1 ([M], §21, case `r = n`)
@@ -13,6 +15,8 @@ Blueprint M6b2b. All `A_j ≥ max{D h(α_j), |ln α_j|, 0.16}` and `ln α_j` lin
   `6.25 C(n−1) ≤ 4e C(n−1) ≤ C(n)` (`four_e_Cn_le`). This replaces [M]'s use of (5.3) by
   `1/A_j ≤ 6.25`.
 -/
+
+@[expose] public section
 
 open NumberField Height Real Finset
 

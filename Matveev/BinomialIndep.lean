@@ -1,4 +1,6 @@
-import Matveev.BinomialPoly
+module
+
+public import Matveev.BinomialPoly
 
 /-!
 # Linear independence of shifted powers of Baker's binomial polynomial
@@ -13,6 +15,8 @@ Blueprint C10b (Baker, *Transcendental Number Theory*, Ch. 3, Lemma 2).
 * `binomFamily_indep`: the polynomials `Δ(X + a; h)^{b+1}` (`a < h`, `b ≤ L`) are linearly
   independent (downward induction on `b`: the degrees `h(b+1)` are `h` apart).
 -/
+
+@[expose] public section
 
 open Polynomial Finset
 

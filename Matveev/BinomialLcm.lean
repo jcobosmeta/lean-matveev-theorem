@@ -1,7 +1,9 @@
-import Matveev.BinomialPoly
-import Mathlib.NumberTheory.Chebyshev
-import Mathlib.Data.Nat.Choose.Factorization
-import Mathlib.Data.Nat.Choose.Bounds
+module
+
+public import Matveev.BinomialPoly
+public import Mathlib.NumberTheory.Chebyshev
+public import Mathlib.Data.Nat.Choose.Factorization
+public import Mathlib.Data.Nat.Choose.Bounds
 
 /-!
 # A common multiple of `x + 1, …, x + k`
@@ -22,6 +24,8 @@ which is as good for Baker's purposes:
 Together with `exists_pow_mul_binomDelta_eq` this gives the integrality statement of Baker's
 Lemma 1 with a denominator of the right size.
 -/
+
+@[expose] public section
 
 open Nat Finset
 

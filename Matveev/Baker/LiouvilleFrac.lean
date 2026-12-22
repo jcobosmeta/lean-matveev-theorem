@@ -1,6 +1,8 @@
-import Matveev.Baker.ValuesFrac
-import Matveev.BinomialDenom
-import Matveev.KummerField
+module
+
+public import Matveev.Baker.ValuesFrac
+public import Matveev.BinomialDenom
+public import Matveev.KummerField
 
 /-!
 # Baker's Chapter 3: Liouville at the points `l/k`
@@ -18,6 +20,8 @@ Liouville inequality in `K'` (C9a) with `[K':ℚ] ≤ D (kD)^{N+1}` gives
 
 `ξ'_ℂ(l) ≠ 0  ⟹  1 ≤ C |ξ'_ℂ(l)| H^{D (kD)^{N+1}}`     (`one_le_liouville_frac`).
 -/
+
+@[expose] public section
 
 open Polynomial Finset NumberField
 

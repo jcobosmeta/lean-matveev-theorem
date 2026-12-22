@@ -1,5 +1,7 @@
-import Matveev.Baker.LiouvilleFrac
-import Matveev.Baker.SmallFrac
+module
+
+public import Matveev.Baker.LiouvilleFrac
+public import Matveev.Baker.SmallFrac
 
 /-!
 # Baker's Chapter 3 Lemma 7: the proxies vanish at `l/k`
@@ -13,6 +15,8 @@ Blueprint C9e, part B. For `k = 2^e` and the points `w = l/k`:
 Hence `ξ'_ℂ(l) = 0` as soon as `C (smallFracBound + fracErrBound) H^{D (kD)^{N+1}} < 1`
 (`ξFrac_eq_zero`).
 -/
+
+@[expose] public section
 
 open Real Finset Height NumberField
 

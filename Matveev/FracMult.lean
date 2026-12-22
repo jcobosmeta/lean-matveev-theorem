@@ -1,7 +1,9 @@
-import Matveev.MatveevConstants
-import Mathlib.GroupTheory.Index
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
+module
+
+public import Matveev.MatveevConstants
+public import Mathlib.GroupTheory.Index
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
 
 /-!
 # The lattice of fractional multipowers ([M] §10)
@@ -23,6 +25,8 @@ avoids Mathlib's place API.
 `(intLattice ι).relIndex (fracMult σ α ℓ)`. That it is finite is proved in
 `Matveev/FracLattice.lean`.
 -/
+
+@[expose] public section
 
 open Real Finset
 

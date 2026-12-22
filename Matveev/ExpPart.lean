@@ -1,5 +1,7 @@
-import Matveev.PlaceSum
-import Matveev.FracMult
+module
+
+public import Matveev.PlaceSum
+public import Matveev.FracMult
 
 /-!
 # The exponential part `ᾱ^{λx}` of the coefficients (9.8), for `s = 0`
@@ -13,6 +15,8 @@ For `s = 0`, `l ∈ 𝓛₀` (so `l − v₀ ∈ 𝓜ₙ`) and `x ∈ ℤ`, the 
 `|l_j| ≤ L/(2A_j)` and `A_j ≥ logHeight₁ α_j`, then `logHeight (ᾱ^{x(l−v₀)})_l ≤ n|x|L`
 (`logHeight_expVec_le`). This is the term `(1/D)2^{−s}Ln|x|` of (15.5), after taking `D`-th roots.
 -/
+
+@[expose] public section
 
 open Height Real Finset
 

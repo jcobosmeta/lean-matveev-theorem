@@ -1,4 +1,6 @@
-import Matveev.PackedCheck
+module
+
+public import Matveev.PackedCheck
 
 /-!
 # The period check, in a form the kernel can evaluate
@@ -13,6 +15,8 @@ concrete check is evaluated with `decide +kernel`. Besides the bitwise test, `ch
 the `d` divide `M`, that the weights are balanced, that the digits do not overflow, and the identity
 (`hX` of `packed_sound`) that defines the packed number.
 -/
+
+@[expose] public section
 
 open Finset
 

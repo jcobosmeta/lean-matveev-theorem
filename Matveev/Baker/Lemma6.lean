@@ -1,4 +1,6 @@
-import Matveev.Baker.Lemma6Numerics
+module
+
+public import Matveev.Baker.Lemma6Numerics
 
 /-!
 # Baker's Chapter 3 Lemma 6 (extrapolation), assembled
@@ -14,6 +16,8 @@ extrapolate, step by step for `J ≤ J_max ≤ a(m−1)`:
 (`lemma6`), under the conditions `HN1` on `m, a` and `log δ' + h t^{J_max} k · Cδ6 ≤ 0` on the
 approximation `|ℓ̃ₙ − ℓₙ| ≤ δ'`.
 -/
+
+@[expose] public section
 
 open Real Finset Height NumberField
 

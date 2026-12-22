@@ -1,4 +1,6 @@
-import Matveev.Baker.AuxFunction
+module
+
+public import Matveev.Baker.AuxFunction
 
 /-!
 # Values of Baker's auxiliary function at integers
@@ -17,6 +19,8 @@ as a transcendental factor that does not depend on the term, times an element of
 
 All the arithmetic of Baker's Lemmas 2 and 3 is about `ξ`.
 -/
+
+@[expose] public section
 
 open Polynomial
 

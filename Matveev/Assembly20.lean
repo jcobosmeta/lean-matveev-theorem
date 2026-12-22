@@ -1,5 +1,7 @@
-import Matveev.Params
-import Matveev.ParamNumerics
+module
+
+public import Matveev.Params
+public import Matveev.ParamNumerics
 
 /-!
 # The assembly of §20: the bound on `|Λ|`
@@ -10,6 +12,8 @@ Blueprint M6c7a. The irreducible case assumes, towards a contradiction, that
 `ln|Λ| ≤ −ρ·2^{n+1}((2n + 1)/κ + 2)DG` with `ρ = 2(n + 2)/((n + 2.1)e^{0.53}) ≥ 1.148`. So the
 bound `ln|Λ| < −1.14·2^{n+1}((2n + 1)/κ + 2)DG` assumed in §§17–18 holds (`Valid.lam_bound`).
 -/
+
+@[expose] public section
 
 open Real
 

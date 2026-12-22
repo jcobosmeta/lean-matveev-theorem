@@ -1,8 +1,10 @@
-import Matveev.ExpPart
-import Matveev.Coeffs9
-import Matveev.GenBinom
-import Matveev.Cited.MatveevLemma81
-import Mathlib.RingTheory.Binomial
+module
+
+public import Matveev.ExpPart
+public import Matveev.Coeffs9
+public import Matveev.GenBinom
+public import Matveev.Cited.MatveevLemma81
+public import Mathlib.RingTheory.Binomial
 
 /-!
 # The coefficients (9.8) of the system (9.9), for `s = 0`
@@ -23,6 +25,8 @@ For `x ∈ ℤ` (`s = 0`), the coefficient of `p(l₀, l)` in the equation `(x, 
 The first two factors are integers (`polyPart_isInt`, `binomPart_isInt`). For the binomial
 part this is `Δ(y, k) = multichoose y k ∈ ℤ` for `y ∈ ℤ` (`mBinom_eval_int`).
 -/
+
+@[expose] public section
 
 open Polynomial Finset Real
 

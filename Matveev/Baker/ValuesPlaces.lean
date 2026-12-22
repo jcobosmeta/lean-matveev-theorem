@@ -1,6 +1,9 @@
-import Matveev.Baker.QFormula
-import Matveev.Baker.Values
-import Matveev.PolynomialHeight
+module
+
+public import Matveev.Baker.QFormula
+public import Matveev.Baker.Values
+public import Matveev.PolynomialHeight
+import Mathlib.Algebra.FiniteSupport.Basic
 
 /-!
 # Place-by-place height bound for the values of the auxiliary function
@@ -24,6 +27,8 @@ The two kinds of places are handled at once by a function `κ : ℕ → ℝ` wit
 `v(Σ_{j ∈ s} y_j) ≤ κ(#s) · max_j v(y_j)`: `κ = id` works for every absolute value and `κ = 1` for
 nonarchimedean ones (`IsSumBound`).
 -/
+
+@[expose] public section
 
 open Height Real Polynomial NumberField AdmissibleAbsValues
 
@@ -100,13 +105,14 @@ theorem mulHeight₁_le_of_abv_le {y : K} (x : ι → K) (e : ι → ℕ) {C : �
           rw [← pow_mul, ← pow_mul, mul_comm]
   · -- nonarchimedean part
     have hfin : ∀ i, (fun v : nonarchAbsVal (K := K) ↦
-        max (v.val (x i)) 1 ^ e i).HasFiniteMulSupport := fun i ↦ by fun_prop
+        max (v.val (x i)) 1 ^ e i).HasFiniteMulSupport := fun i ↦
+      (hasFiniteMulSupport_max_one (x i)).fun_pow _
     calc ∏ᶠ v : nonarchAbsVal (K := K), max (v.val y) 1
         ≤ ∏ᶠ v : nonarchAbsVal (K := K), M v.val := by
           refine finprod_le_finprod₀ (hasFiniteMulSupport_max_one y) (fun _ ↦ by positivity) ?_
             fun v ↦ max_le (hnon v) (hM _)
           simp only [hM_def]
-          fun_prop
+          exact .prod hfin _
       _ = ∏ i, (∏ᶠ v : nonarchAbsVal (K := K), max (v.val (x i)) 1) ^ e i := by
           simp only [hM_def]
           rw [finprod_prod_comm _ _ fun i _ ↦ hfin i]

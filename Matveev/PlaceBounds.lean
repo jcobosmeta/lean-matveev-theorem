@@ -1,5 +1,7 @@
-import Matveev.JetNodes
-import Matveev.PlaceSum
+module
+
+public import Matveev.JetNodes
+public import Matveev.PlaceSum
 
 /-!
 # The coefficients of `Φ_s(z, m̃)` at an integer point ([M] (15.5) for general `s`)
@@ -8,6 +10,8 @@ Blueprint M6c4e, item 6a. For `z ∈ ℤ` with `|z| ≤ R_{s,ν}` and `2^{−s}l
 of `coeffS s z m u`, `d₀Δ^{[m₀]}(2^{S−s}z, l₀, H)·Δ(Nχ̃(λ − w), m̃)`, is an integer `k_u` with
 `|k_u| q_u ≤ c = 0.01e^G · 1.6e^{0.4ε₁G}e^G` (`Hyp.ratPart_le`).
 -/
+
+@[expose] public section
 
 open Real Finset Height AdmissibleAbsValues NumberField
 

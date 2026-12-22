@@ -1,6 +1,8 @@
-import Matveev.Half18b
-import Matveev.LamSmall
-import Matveev.Div18
+module
+
+public import Matveev.Half18b
+public import Matveev.LamSmall
+public import Matveev.Div18
 
 /-!
 # The extrapolation to the half-integers ([M] (18.1), (18.5))
@@ -11,6 +13,8 @@ Blueprint M6c5e–f. Parameter facts for `N = |𝒳_{s,n}|(T_s + 1)` and `B = 2^
 * the `(n, κ)` inequality of the `Δ₂` budget, `2.04(n + 0.525 + 1.195κ) + 0.05 ≤ 1.14(2n + 1 + 2κ)`
   (`budget185`).
 -/
+
+@[expose] public section
 
 open Real Finset
 

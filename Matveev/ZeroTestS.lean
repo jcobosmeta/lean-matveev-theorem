@@ -1,4 +1,6 @@
-import Matveev.SigmaPlace
+module
+
+public import Matveev.SigmaPlace
 
 /-!
 # The zero test for `Φ_s(z, m̃)` ([M] (17.2), assembled)
@@ -15,6 +17,8 @@ Summing (`v_σ` occurs `κ_σ` times among the `D` archimedean places):
 `0 ≤ Σ_v expB + D(ln c + ln √J) + ln ‖p‖ + κ_σ ln Y`. So if the right side is `< 0`, then
 `Φ = 0` (`Hyp.phiS_eq_zero`).
 -/
+
+@[expose] public section
 
 open Real Finset Height AdmissibleAbsValues NumberField
 

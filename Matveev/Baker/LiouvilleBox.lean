@@ -1,6 +1,8 @@
-import Matveev.Baker.SizeBox
-import Matveev.Baker.ValuesHeight
-import Matveev.Baker.ValuesPlaces
+module
+
+public import Matveev.Baker.SizeBox
+public import Matveev.Baker.ValuesHeight
+public import Matveev.Baker.ValuesPlaces
 
 /-!
 # Liouville lower bound for the values of the auxiliary function on Baker's box
@@ -15,6 +17,8 @@ on the box `[0, L]^{N+2}`, total order `m₀ + Σ m ≤ T`, and `X ≥ L + 1, T 
 This combines `log_norm_f_natCast_ge` with the sharp place-wise height bound
 `logHeight₁_ξ_le_places`.
 -/
+
+@[expose] public section
 
 open Height Real NumberField
 

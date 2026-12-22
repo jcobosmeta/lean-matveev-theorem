@@ -1,7 +1,9 @@
-import Matveev.Baker.Lemma7Main
-import Matveev.Baker.Relation
-import Matveev.Baker.Params
-import Matveev.Sized
+module
+
+public import Matveev.Baker.Lemma7Main
+public import Matveev.Baker.Relation
+public import Matveev.Baker.Params
+public import Matveev.Sized
 
 /-!
 # Baker's Chapter 3: the main step
@@ -22,6 +24,8 @@ fix `a` (`exists_a`) and the parameters of `params_ok`; then `h = ⌈aM log 2 + 
 `δ' = exp(−h K*)`, where `K*` bounds the constants of `Hδ` and `Hδ9`. Since `h ≤ c log B`,
 `|Λ'| ≤ B^{−C₁} ≤ δ'` for a suitable `C₁`. Then `lemma7` and `exists_int_relation`.
 -/
+
+@[expose] public section
 
 open Real Finset Height NumberField
 

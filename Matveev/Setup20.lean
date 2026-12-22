@@ -1,7 +1,9 @@
-import Matveev.Eq6263
-import Matveev.Params
-import Matveev.Thm21Irreducible
-import Matveev.Cited.MatveevProp51
+module
+
+public import Matveev.Eq6263
+public import Matveev.Params
+public import Matveev.Thm21Irreducible
+public import Matveev.Cited.MatveevProp51
 
 /-!
 # The parameters of the irreducible case ([M] §§11–12, from §§5–6)
@@ -11,6 +13,8 @@ Blueprint M6c7b4. From the hypotheses of `matveev_irreducible_core`, the data
 (`exists_valid`): (5.1) is `matveev_prop51_index`, and (6.2)–(6.3) come from (6.1)
 and (5.2) for the logarithms `j ≠ j₀` (`eq62_63`).
 -/
+
+@[expose] public section
 
 open NumberField Height Real Finset
 

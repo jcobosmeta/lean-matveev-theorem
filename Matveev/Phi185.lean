@@ -1,5 +1,7 @@
-import Matveev.Eq185
-import Matveev.Induction17
+module
+
+public import Matveev.Eq185
+public import Matveev.Induction17
 
 /-!
 # `Φ_s` vanishes at the half-integers ([M] (18.1))
@@ -15,6 +17,8 @@ The proof is `zero_test_gen` over `K_n`, with the interpolation `fS_add_delta0_l
 with `W = ρ(L/a_{j₀})|Λ|`. Against `Σ_w expBH ≤ nN` and `[K_n:ℚ](ln c + ½ln J + nε₁G) ≤ 0.525N`,
 each case closes: the first with margin `≈ N/2`, the second by `budget185`.
 -/
+
+@[expose] public section
 
 open Real Finset Height AdmissibleAbsValues
 

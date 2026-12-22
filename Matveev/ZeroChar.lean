@@ -1,7 +1,9 @@
-import Matveev.ZeroPoints
-import Mathlib.LinearAlgebra.Eigenspace.Pi
-import Mathlib.Algebra.Polynomial.Taylor
-import Mathlib.Algebra.Polynomial.Roots
+module
+
+public import Matveev.ZeroPoints
+public import Mathlib.LinearAlgebra.Eigenspace.Pi
+public import Mathlib.Algebra.Polynomial.Taylor
+public import Mathlib.Algebra.Polynomial.Roots
 
 /-!
 # Functions on a subgroup of `𝔾ₐ × 𝔾ₘⁿ`
@@ -12,6 +14,8 @@ with polynomials in the additive coordinate as coefficients. So whether `f ∈ R
 
 The independence is that of the simultaneous generalized eigenspaces of the translations (in Mathlib).
 -/
+
+@[expose] public section
 
 open MvPolynomial Finset
 

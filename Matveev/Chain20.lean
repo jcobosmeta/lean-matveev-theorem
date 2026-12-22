@@ -1,5 +1,7 @@
-import Matveev.Induction17
-import Matveev.Step18
+module
+
+public import Matveev.Induction17
+public import Matveev.Step18
 
 /-!
 # The chain of §§17–18: (17.1) at `(s, n)` for every `s ≤ S`
@@ -9,6 +11,8 @@ Blueprint M6c7c. From (17.1) at `(0, 0)`, `vanish_all` (§17, `(s, ν) → (s, �
 (`Hyp.van_chain`). Both steps need (12.1),
 `ln|Λ| < −1.14·2^{n+1}((2n + 1)/κ + 2)DG` (§17 without the factor `1.14`).
 -/
+
+@[expose] public section
 
 open Real
 

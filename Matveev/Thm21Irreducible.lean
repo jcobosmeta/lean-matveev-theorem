@@ -1,6 +1,8 @@
-import Matveev.MatveevConstants
-import Matveev.DiscBound
-import Mathlib.LinearAlgebra.LinearIndependent.Defs
+module
+
+public import Matveev.MatveevConstants
+public import Matveev.DiscBound
+public import Mathlib.LinearAlgebra.LinearIndependent.Defs
 
 /-!
 # Reducible linear forms ([M] §7)
@@ -23,6 +25,8 @@ what the reductions of `Matveev/Thm21.lean` provide:
   (6.3), which fail with the factor `2n` in place of `n/0.99`);
 * irreducibility.
 -/
+
+@[expose] public section
 
 open NumberField Height Real
 

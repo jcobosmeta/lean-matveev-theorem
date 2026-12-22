@@ -1,5 +1,7 @@
-import Matveev.AdditiveForm
-import Mathlib.NumberTheory.NumberField.Units.Basic
+module
+
+public import Matveev.AdditiveForm
+public import Mathlib.NumberTheory.NumberField.Units.Basic
 
 /-!
 # Matveev's theorem in forms that other projects ask for
@@ -17,6 +19,8 @@ The statements of the last four, and the form of the first, come from [Tau Ceti]
 [Tau Ceti roadmap](https://github.com/TauCetiProject/TauCetiRoadmap) (`DiophantineApproximationAndTranscendence` §3.6,
 `EffectiveDiophantineMethods` §2.3), both Apache-2.0.
 -/
+
+@[expose] public section
 
 open NumberField Height Real Finset
 

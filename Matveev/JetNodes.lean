@@ -1,4 +1,6 @@
-import Matveev.CircleBound
+module
+
+public import Matveev.CircleBound
 
 /-!
 # The jets of `Ψ_s` at the nodes ([M] (17.4)–(17.6), the term `Δ₂`)
@@ -14,6 +16,8 @@ Blueprint M6c4e, item 5. If `Φ_s(x, m̃') = 0` for all `‖m̃'‖ ≤ M` (`M �
 So (`norm_jet_psi_le`):
 `|(1/τ!)Ψ_s^{(τ)}(x)| ≤ (τ + 1)(Σ_u |σp_u|q_u⁻¹) c e^{2|x|2^{−s}L/η} W e^{W}`.
 -/
+
+@[expose] public section
 
 open Real Finset
 

@@ -1,7 +1,9 @@
-import Matveev.ZeroCount
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
-import Mathlib.RingTheory.MvPolynomial.EulerIdentity
+module
+
+public import Matveev.ZeroCount
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Mathlib.RingTheory.MvPolynomial.EulerIdentity
 
 /-!
 # Invariant derivations and multiplicities
@@ -13,6 +15,8 @@ of the directions with `b·v = 0`. `sym b p M` is the ideal of the `g` such that
 `coeff_mem`: if `y_i ∈ p` and `D_i y_j ∈ p` for `i ≠ j`, `D_i y_i ∉ p`, then a form of degree `m ≤ M` in the `y_i` lies in `sym b p m` only if
 its coefficients lie in `p`.
 -/
+
+@[expose] public section
 
 open MvPolynomial Finset
 

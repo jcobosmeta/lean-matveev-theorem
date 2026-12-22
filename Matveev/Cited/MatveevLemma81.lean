@@ -1,6 +1,8 @@
-import Matveev.LcmHasse
-import Matveev.Cited.RosserSchoenfeld
-import Mathlib.Analysis.SpecialFunctions.Exp
+module
+
+public import Matveev.LcmHasse
+public import Matveev.Cited.RosserSchoenfeld
+public import Mathlib.Analysis.SpecialFunctions.Exp
 
 /-!
 # Denominators of generalized binomial polynomials ([M] Lemma 8.1)
@@ -24,6 +26,8 @@ Transcription notes.
 * ✅ Statement checked against the page image, p. 1233 (2026-11-26).
 * The sharper Feldman-type bound (8.1) is not used.
 -/
+
+@[expose] public section
 
 open Polynomial Real
 

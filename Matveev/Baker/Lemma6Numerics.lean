@@ -1,4 +1,6 @@
-import Matveev.Baker.Lemma6Logs
+module
+
+public import Matveev.Baker.Lemma6Logs
 
 /-!
 # Baker's Chapter 3 Lemma 6: the numerics for Baker's parameters
@@ -14,6 +16,8 @@ is `(D+1) s log V_{R₁} ≤ 2(D+1)((a+1) log 2 + 8) U` (`log_V3_step_le`); ever
 on `m, a` is `HN1 : 2(D+1)((a+1) log 2 + 8) + Q6 < m a log 2`, and the condition on the
 approximation is `log δ' + h t^K k · Cδ6 ≤ 0` (`lemma6_numerics`).
 -/
+
+@[expose] public section
 
 open Real Finset
 

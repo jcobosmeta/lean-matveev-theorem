@@ -1,6 +1,8 @@
-import Matveev.Cor23
-import Matveev.RealReduction
-import Matveev.StatementCheck
+module
+
+public import Matveev.Cor23
+public import Matveev.RealReduction
+public import Matveev.StatementCheck
 
 /-!
 # Matveev's Corollary 2.3 in full
@@ -17,6 +19,8 @@ branch, and real logarithms if `σ(K) ⊆ ℝ`.
 * `cor23_of_const`: the proof of `matveev_cor23`, with the constant as a parameter.
 * `reduce` (`Matveev/RealReduction.lean`) removes the conditions on the logarithms.
 -/
+
+@[expose] public section
 
 open NumberField Height Real Finset
 

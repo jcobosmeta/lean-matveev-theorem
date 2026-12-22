@@ -1,6 +1,8 @@
-import Matveev.Transfer20
-import Matveev.Num191
-import Mathlib.Data.Nat.Choose.Bounds
+module
+
+public import Matveev.Transfer20
+public import Matveev.Num191
+public import Mathlib.Data.Nat.Choose.Bounds
 
 /-!
 # (19.1) for the data of §20
@@ -13,6 +15,8 @@ Blueprint M6c7e2. The parameters of Prop. 19.2 in §20: `X' = 2t₀ = 2^{n+1}X_S
 * `2^{−S}Nξ ≤ 2e³/(n²D ln(eD))`, `T_S ≤ 2^{−S}ξu`.
 Then (19.1) follows from the numerical cores of `Num191.lean` (`Hyp.h191`).
 -/
+
+@[expose] public section
 
 open Real Finset
 

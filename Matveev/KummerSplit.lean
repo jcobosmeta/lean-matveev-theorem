@@ -1,5 +1,7 @@
-import Matveev.Kummer18
-import Matveev.ExpPart
+module
+
+public import Matveev.Kummer18
+public import Matveev.ExpPart
 
 /-!
 # The Kummer splitting ([M] (18.3)–(18.4))
@@ -11,6 +13,8 @@ distinct classes are linearly independent over `K` (`kummer_sqrt_indep`, with
 `half_mem_of_ratio`), so every class sum vanishes. The class of `0` gives
 `Σ_{u : t_u/2 ∈ 𝓜ₙ} a_u ᾱ^{t_u/2} = 0` (`kummer_split`).
 -/
+
+@[expose] public section
 
 open Real Finset
 

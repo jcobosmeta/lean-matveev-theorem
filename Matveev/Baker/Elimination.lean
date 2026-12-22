@@ -1,5 +1,7 @@
-import Mathlib.Algebra.BigOperators.Fin
-import Matveev.Sized
+module
+
+public import Mathlib.Algebra.BigOperators.Fin
+public import Matveev.Sized
 
 /-!
 # Baker's Chapter 3: normalization and elimination
@@ -18,6 +20,8 @@ coefficients sized by `(δ, B)` (`Sized`, `D = [K : ℚ]`):
   logarithms `ℓ_{s(k)}`, with coefficients `c_j β_{s(k)} − c_{s(k)} β_j` sized by
   `(δ, 2 max(1, L₀) B)`.
 -/
+
+@[expose] public section
 
 open Finset Module NumberField
 

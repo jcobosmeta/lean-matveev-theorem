@@ -1,8 +1,10 @@
-import Matveev.Baker.Extraction
-import Mathlib.Algebra.Polynomial.Taylor
-import Mathlib.Algebra.Polynomial.HasseDeriv
-import Mathlib.Data.Nat.Choose.Cast
-import Mathlib.Data.Nat.Factorial.BigOperators
+module
+
+public import Matveev.Baker.Extraction
+public import Mathlib.Algebra.Polynomial.Taylor
+public import Mathlib.Algebra.Polynomial.HasseDeriv
+public import Mathlib.Data.Nat.Choose.Cast
+public import Mathlib.Data.Nat.Factorial.BigOperators
 
 /-!
 # Baker's binomial polynomials
@@ -25,6 +27,8 @@ with `∏ (X + |z| + i)`.
 
 The bound for `lcm(x+1, …, x+k)` (the rest of Baker's Lemma 1) is the next step.
 -/
+
+@[expose] public section
 
 open Polynomial Finset
 

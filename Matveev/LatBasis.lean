@@ -1,6 +1,8 @@
-import Matveev.Coeffs9
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+module
+
+public import Matveev.Coeffs9
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 
 /-!
 # A `ℤ`-basis of the lattice `𝓜ₙ`
@@ -10,6 +12,8 @@ vectors `N⁻¹eᵢ`. A submodule of a free `ℤ`-module of rank `n` is free of 
 (`Submodule.basisOfPidOfLESpan`). So `Λ` has a `ℤ`-basis `e₁, …, e_{n'}`, `n' ≤ n`
 (`exists_lat_basis`).
 -/
+
+@[expose] public section
 
 open Finset
 

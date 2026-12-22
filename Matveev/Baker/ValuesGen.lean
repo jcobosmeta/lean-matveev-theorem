@@ -1,5 +1,7 @@
-import Matveev.Baker.AuxGen
-import Matveev.Baker.Values
+module
+
+public import Matveev.Baker.AuxGen
+public import Matveev.Baker.Values
 
 /-!
 # Values of the general auxiliary function at integers: algebraic proxies and their error
@@ -19,6 +21,8 @@ frequency of the term `i` (with `lam i = ((λ_r)_r, λₙ)`) is
 polynomial `Q_{c_i, F_i, m₀}` in place of `Q_{c_i, j₀, m₀}`. When the relation is exact the error
 vanishes. `norm_fG_natCast_sub_le` bounds the error with `|e^z − 1| ≤ |z| e^{|z|}`.
 -/
+
+@[expose] public section
 
 open Polynomial
 

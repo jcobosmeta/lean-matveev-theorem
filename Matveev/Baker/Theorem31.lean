@@ -1,5 +1,7 @@
-import Matveev.Baker.MainStep
-import Matveev.Baker.Elimination
+module
+
+public import Matveev.Baker.MainStep
+public import Matveev.Baker.Elimination
 
 /-!
 # Baker's Theorem 3.1 (effective lower bound for linear forms in logarithms)
@@ -23,6 +25,8 @@ the number `n` of logarithms, for all families at once:
   hypothesis for that subfamily concludes, the constant factors being absorbed by `B^m`.
 The constants are maxima over the `n + 1` choices of `j` and `i₁` (`Finset.sup`).
 -/
+
+@[expose] public section
 
 open Real Finset Module NumberField
 

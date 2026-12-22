@@ -1,8 +1,10 @@
-import Matveev.InitialAux
-import Matveev.Lemma31
-import Matveev.JetCalc
-import Mathlib.Algebra.Order.Antidiag.Pi
-import Mathlib.Data.Nat.Choose.Multinomial
+module
+
+public import Matveev.InitialAux
+public import Matveev.Lemma31
+public import Matveev.JetCalc
+public import Mathlib.Algebra.Order.Antidiag.Pi
+public import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # The auxiliary functions for general `s` ([M] §§9, 17)
@@ -21,6 +23,8 @@ is `p(l₀, l)` ([M] §9: "this enables us to avoid renumbering the `p(l')`"). W
 * `beta λ = Σ_j λ_jℓ_j − λ_{j₀}Λ/b_{j₀}`: the exponent after the substitution (9.4), with
   `Λ = Σ_j b_jℓ_j`. Note `b_{j₀}·beta λ = Σ_{j≠j₀} χ̃_j(λ)ℓ_j`.
 -/
+
+@[expose] public section
 
 open Real Finset Height
 

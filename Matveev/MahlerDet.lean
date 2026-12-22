@@ -1,9 +1,11 @@
-import Matveev.DiscHeight
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.FieldTheory.KummerPolynomial
-import Mathlib.FieldTheory.PrimitiveElement
-import Mathlib.LinearAlgebra.Vandermonde
-import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
+module
+
+public import Matveev.DiscHeight
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.FieldTheory.KummerPolynomial
+public import Mathlib.FieldTheory.PrimitiveElement
+public import Mathlib.LinearAlgebra.Vandermonde
+public import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
 
 /-!
 # A determinant inequality for the Mahler measure
@@ -24,6 +26,8 @@ unnecessary, and that the determinant is evaluated in the basis `1, X, …, X^{d
 * `aeval_pow_ne_zero`: `f(x^p) ≠ 0` if `x` is not a root of unity.
 * `adjoin_pow_eq_top`: `ℚ(x^p) = E` if `p > d + 1`.
 -/
+
+@[expose] public section
 
 open NumberField Module Matrix Finset Polynomial
 

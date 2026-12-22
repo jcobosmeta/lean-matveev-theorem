@@ -1,7 +1,9 @@
-import Matveev.GenBinom
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.MvPolynomial.Degrees
+module
+
+public import Matveev.GenBinom
+public import Mathlib.Algebra.Polynomial.Degree.Lemmas
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.MvPolynomial.Degrees
 
 /-!
 # [M] Lemma 3.1: binomial and power bases
@@ -16,6 +18,8 @@ then `Σ_l c_l ∏_j y_{l,j}^{τ_j} = 0` for all `‖τ‖ ≤ M`. This is how [
 equations (9.9) (binomial differential parts) and (9.5) (powers `χ̃(l)^{m̃}`, which come from
 differentiating).
 -/
+
+@[expose] public section
 
 open Polynomial Finset
 

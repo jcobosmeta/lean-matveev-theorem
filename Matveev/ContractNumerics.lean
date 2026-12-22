@@ -1,6 +1,8 @@
-import Matveev.MatveevConstants
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+
+public import Matveev.MatveevConstants
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
 # Numerics of the reduction of the contract to Matveev's Corollary 2.3
@@ -15,6 +17,8 @@ Blueprint M6a, step 6. With `C₁(m, χ) = (1/χ)(e m/2)^χ 30^{m+3} m^{3.5}`:
   `C₁(m, 1) · 6.25^d + log 2 · 6.25^n ≤ 1.4 · 30^{n+3} n^{4.5}`;
 * the trivial case `|Λ| ≥ 1/3` (`big_complex`, `big_real`).
 -/
+
+@[expose] public section
 
 open Real
 

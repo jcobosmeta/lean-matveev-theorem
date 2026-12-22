@@ -1,8 +1,10 @@
-import Matveev.Lemma161
-import Matveev.SmallCircle
-import Matveev.InterpFormula
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Mathlib.Analysis.SpecialFunctions.Exp
+module
+
+public import Matveev.Lemma161
+public import Matveev.SmallCircle
+public import Matveev.InterpFormula
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import Mathlib.Analysis.SpecialFunctions.Exp
 
 /-!
 # The interpolation formula (16.1) and [M] Lemma 16.1 (16.3) (both proved)
@@ -39,6 +41,8 @@ Transcription notes.
 * (16.1) is an external, classical result. The proof uses a residue theorem for `F/W`, `F` entire
   and `W` a product of linear factors (`InterpFormula.circle_eq_sum`).
 -/
+
+@[expose] public section
 
 open Finset
 

@@ -1,4 +1,6 @@
-import Matveev.ConstBounds
+module
+
+public import Matveev.ConstBounds
 
 /-!
 # Numerics of the reductions of Theorem 2.1 ([M] §§6–7)
@@ -11,6 +13,8 @@ Blueprint M6c1.
 * `T21_ge`: the target `C(n) C₀ W₀ D² Ω` is at least `100(D + 1) ln 2`, given (5.2).
 * `n_one_numeric` (Lemma 6.3) and `lemma71_numeric` (the constants of Lemma 7.1).
 -/
+
+@[expose] public section
 
 open Real Finset
 

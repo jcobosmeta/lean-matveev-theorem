@@ -1,6 +1,8 @@
-import Matveev.Cited.Blichfeldt
-import Matveev.Cited.Matveev1Lemma51
-import Mathlib.Topology.MetricSpace.Bounded
+module
+
+public import Matveev.Cited.Blichfeldt
+public import Matveev.Cited.Matveev1Lemma51
+public import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # The sets of multipowers `L_s` ([M] §10)
@@ -15,6 +17,8 @@ Blueprint M6c2b. Let `Λ ⊇ ℤⁿ` be a lattice of index `N` (for [M], `Λ = f
 * **`L_s`** (`Ls`, (10.5)): `L_s = 2^{−s}L₀ ∩ (Λ + v_s)`, `v_s = 2^{−s}v₀`. Then `v_s ∈ L_s` and
   `2L_{s+1} ⊆ L_s` ((9.2), `two_smul_mem_Ls`).
 -/
+
+@[expose] public section
 
 open MeasureTheory Finset
 

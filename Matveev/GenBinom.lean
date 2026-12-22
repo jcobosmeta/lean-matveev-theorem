@@ -1,6 +1,8 @@
-import Matveev.BinomialPoly
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import Matveev.BinomialPoly
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-!
 # Generalized binomial polynomials ([M] §8)
@@ -23,6 +25,8 @@ of degree `l`. ([M] allows `h = H` as well; both representations give the same p
   Then `Σ_k |coeff_k| t^k ≤ ∏ (t + |cz + i|)` (`sum_norm_coeff_prod_mul_pow_le`), and
   `(H/e)^H/H! ≤ 1/e` (`pow_self_le_exp_mul_factorial`).
 -/
+
+@[expose] public section
 
 open Polynomial Finset Real
 

@@ -1,7 +1,9 @@
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import Matveev.SectionVolume
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Matveev.SectionVolume
 
 /-!
 # The volume of the truncated box `𝒲₀` ([M] §10, from [1] Lemma 5.1)
@@ -25,6 +27,8 @@ Transcription notes.
 * `𝒲₀` is `solidW0` below. `sup{|w · ln α| : w ∈ 𝒲} ≤ L/η₀` holds by `|ln α_j| ≤ A_j`.
 * ✅ Statement checked against the page images of [M] p. 1239 (2026-11-26) and [1] p. 738 (2026-11-30).
 -/
+
+@[expose] public section
 
 open MeasureTheory
 

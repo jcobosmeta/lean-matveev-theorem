@@ -1,7 +1,9 @@
-import Matveev.RootField2
-import Matveev.LatBasis
-import Matveev.Kummer18
-import Matveev.ExpPart
+module
+
+public import Matveev.RootField2
+public import Matveev.LatBasis
+public import Matveev.Kummer18
+public import Matveev.ExpPart
 
 /-!
 # The field `K_n` of the half exponents ([M] §18)
@@ -12,6 +14,8 @@ Blueprint M6c5d3. Let `e₁, …, e_{n'}` be a `ℤ`-basis of `𝓜ₙ` (`exists
 `h_t² = σ(ᾱ^t)` (`exists_half`). So at every place `w` of `L`,
 `ln w(h_t) = ½ Σ_i t_i ln w(α_i)` (`log_half`).
 -/
+
+@[expose] public section
 
 open Real Finset IntermediateField Module
 

@@ -1,9 +1,11 @@
-import Matveev.PlaceSum
-import Matveev.DiscHeight
-import Matveev.InterpFormula
-import Mathlib.LinearAlgebra.Vandermonde
-import Mathlib.Analysis.Complex.AbsMax
-import Mathlib.Algebra.Order.Group.Int.Sum
+module
+
+public import Matveev.PlaceSum
+public import Matveev.DiscHeight
+public import Matveev.InterpFormula
+public import Mathlib.LinearAlgebra.Vandermonde
+public import Mathlib.Analysis.Complex.AbsMax
+public import Mathlib.Algebra.Order.Group.Int.Sum
 
 /-!
 # The interpolation determinant ([5] Lemma 7.2)
@@ -27,6 +29,8 @@ the product formula bounds it from below. From above:
   at least `J(J − 1)/2` at `0` (`sum_perm_eq_zero`), and the maximum principle on `|ζ| = R` gives the
   factor `R^{−J(J−1)}` (`special_bound`).
 -/
+
+@[expose] public section
 
 open Finset Matrix Height AdmissibleAbsValues
 

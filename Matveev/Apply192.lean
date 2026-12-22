@@ -1,4 +1,6 @@
-import Matveev.Hyp194
+module
+
+public import Matveev.Hyp194
 
 /-!
 # Applying Prop. 19.2 in §20
@@ -7,6 +9,8 @@ Blueprint M6c7e4. The remaining hypotheses of `matveev_prop192` for the data of 
 the constant sequences `X'_ν = ⌊X'/(n+1)⌋`, `M'_ν = ⌊M'/(n+1)⌋` and their sums, (19.2) in the
 form of `matveev_prop192` (`Hyp.h192`), and the independence of `θ_j = ℓ_j/N`.
 -/
+
+@[expose] public section
 
 open Real Finset
 

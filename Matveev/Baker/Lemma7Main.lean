@@ -1,5 +1,7 @@
-import Matveev.Baker.Lemma7Numerics
-import Matveev.Baker.Lemma6
+module
+
+public import Matveev.Baker.Lemma7Numerics
+public import Matveev.Baker.Lemma6
 
 /-!
 # Baker's Chapter 3 Lemma 7, assembled
@@ -13,6 +15,8 @@ fractional points vanish:
 (`lemma7`), under Lemma 6's hypotheses at `J_max`, `HN9` (parameters only) and `Hδ9` (the
 approximation `|ℓ̃ₙ − ℓₙ| ≤ δ'`).
 -/
+
+@[expose] public section
 
 open Real Finset Height NumberField
 

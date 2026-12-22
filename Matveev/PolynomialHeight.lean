@@ -1,6 +1,9 @@
-import Mathlib.NumberTheory.Height.NumberField
-import Mathlib.Algebra.MvPolynomial.Degrees
-import Matveev.Liouville
+module
+
+public import Mathlib.NumberTheory.Height.NumberField
+public import Mathlib.Algebra.MvPolynomial.Degrees
+public import Matveev.Liouville
+import Mathlib.Algebra.FiniteSupport.Basic
 
 /-!
 # Heights of values of integer polynomials
@@ -21,6 +24,8 @@ weak for Baker's method.
 The proof is place-by-place: at an archimedean place `v`,
 `v(P(x)) ≤ L(P) ∏ᵢ max(v xᵢ, 1)^Lᵢ`, and at a nonarchimedean one the factor `L(P)` disappears.
 -/
+
+@[expose] public section
 
 open Height Real MvPolynomial Finset AdmissibleAbsValues NumberField
 
@@ -96,7 +101,7 @@ lemma hasFiniteMulSupport_max_one (z : K) :
     (fun v : nonarchAbsVal (K := K) ↦ max (v.val z) 1).HasFiniteMulSupport := by
   rcases eq_or_ne z 0 with rfl | hz
   · simp [Function.HasFiniteMulSupport]
-  fun_prop (disch := assumption)
+  exact .max (by fun_prop (disch := assumption)) (by fun_prop)
 
 /-- **Height of a polynomial value** (multiplicative form):
 `H(P(x)) ≤ max(L(P), 1)^D · ∏ᵢ H(xᵢ)^(deg_{Xᵢ} P)`. -/
@@ -134,13 +139,14 @@ theorem mulHeight₁_aeval_le (P : MvPolynomial ι ℤ) (x : ι → K) :
           rw [← pow_mul, ← pow_mul, mul_comm]
   · -- nonarchimedean part
     have hfin : ∀ i, (fun v : nonarchAbsVal (K := K) ↦
-        max (v.val (x i)) 1 ^ P.degreeOf i).HasFiniteMulSupport := fun i ↦ by fun_prop
+        max (v.val (x i)) 1 ^ P.degreeOf i).HasFiniteMulSupport := fun i ↦
+      (hasFiniteMulSupport_max_one (x i)).fun_pow _
     calc ∏ᶠ v : nonarchAbsVal (K := K), max (v.val y) 1
         ≤ ∏ᶠ v : nonarchAbsVal (K := K), M v.val := by
           refine finprod_le_finprod₀ (hasFiniteMulSupport_max_one y) (fun _ ↦ by positivity) ?_
             fun v ↦ ?_
           · simp only [hM_def]
-            fun_prop
+            exact .prod hfin _
           · exact max_le (abv_aeval_le_of_isNonarchimedean (isNonarchimedean _ v.prop) P x)
               (hM _)
       _ = ∏ i, (∏ᶠ v : nonarchAbsVal (K := K), max (v.val (x i)) 1) ^ P.degreeOf i := by

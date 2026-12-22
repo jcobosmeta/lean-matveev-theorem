@@ -1,11 +1,13 @@
-import Matveev.Thm22MidNumerics
-import Matveev.Cramer
-import Matveev.Cited.MatveevRelations
-import Matveev.LiouvilleForm
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.RingTheory.Localization.Module
+module
+
+public import Matveev.Thm22MidNumerics
+public import Matveev.Cramer
+public import Matveev.Cited.MatveevRelations
+public import Matveev.LiouvilleForm
+public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.RingTheory.Localization.Module
 
 /-!
 # Theorem 2.2 in the mixed case `1 < r < n` ([M] §21)
@@ -25,6 +27,8 @@ Blueprint M6b2d. Let `r = dim_ℚ span(ln α_j)`, `1 < r < n`, all `A_j ≥ 0.16
    `ln |Δ| ≤ W₀(B')` (`mid_finish`).
 5. The constants: `mid_numeric`.
 -/
+
+@[expose] public section
 
 open NumberField Height Real Finset Module
 

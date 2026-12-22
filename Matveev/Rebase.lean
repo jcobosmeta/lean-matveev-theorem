@@ -1,5 +1,7 @@
-import Matveev.AuxSystem
-import Matveev.Split18
+module
+
+public import Matveev.AuxSystem
+public import Matveev.Split18
 
 /-!
 # Changing the base point `v₀` within its coset
@@ -14,6 +16,8 @@ Blueprint M6c7b8 (the open point of 7d). [M] chooses `v₀` *after* solving (9.9
   (`coeff_rebase`).
 So the equations (9.9) for `s = 0` hold for `v₀'` iff they hold for `v₀` (`coeff_rebase_sum`).
 -/
+
+@[expose] public section
 
 open Finset
 

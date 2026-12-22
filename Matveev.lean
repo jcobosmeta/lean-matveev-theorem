@@ -1,213 +1,218 @@
-import Matveev.ApproxSchwarz
-import Matveev.ApproxSchwarzNat
-import Matveev.ApproxSchwarzSharp
-import Matveev.Baker.AuxFunction
-import Matveev.Baker.AuxGen
-import Matveev.Baker.ExtrapCh3
-import Matveev.Baker.Extraction
-import Matveev.Baker.Extrapolation
-import Matveev.Baker.IntegralTerms
-import Matveev.Baker.Lemma2
-import Matveev.Baker.Lemma4
-import Matveev.Baker.Lemma5
-import Matveev.Baker.Lemma6Ch3
-import Matveev.Baker.Lemma6Step
-import Matveev.Baker.Lemma6Logs
-import Matveev.Baker.Lemma6Numerics
-import Matveev.Baker.Lemma6
-import Matveev.KummerField
-import Matveev.BinomialDenom
-import Matveev.Baker.ValuesFrac
-import Matveev.Baker.SmallFrac
-import Matveev.Baker.LiouvilleFrac
-import Matveev.Baker.Lemma7
-import Matveev.Baker.Lemma7Numerics
-import Matveev.Baker.Lemma7Main
-import Matveev.ShiftVandermonde
-import Matveev.BinomialIndep
-import Matveev.Sized
-import Matveev.Baker.Relation
-import Matveev.Baker.Params
-import Matveev.Baker.MainStep
-import Matveev.Baker.Elimination
-import Matveev.Baker.Theorem31
-import Matveev.Baker.Lemma8
-import Matveev.Baker.LiouvilleBox
-import Matveev.Baker.QFormula
-import Matveev.Baker.SiegelCh3
-import Matveev.Baker.SizeBox
-import Matveev.Baker.SizeBox3
-import Matveev.Baker.Theorem21
-import Matveev.Baker.UpperBound
-import Matveev.Baker.Values
-import Matveev.Baker.ValuesBaker
-import Matveev.Baker.ValuesBakerPlaces
-import Matveev.Baker.ValuesGen
-import Matveev.Baker.ValuesHeight
-import Matveev.Baker.ValuesPlaces
-import Matveev.BinomialLcm
-import Matveev.BinomialPoly
-import Matveev.ExpPoly
-import Matveev.HeightArith
-import Matveev.IndependentLogs
-import Matveev.Liouville
-import Matveev.OrderOfVanishing
-import Matveev.PolynomialHeight
-import Matveev.Schwarz
-import Matveev.Siegel
-import Matveev.Size
-import Matveev.Statement
-import Matveev.StatementSigned
-import Matveev.StatementCheck
-import Matveev.RealReduction
-import Matveev.AdditiveForm
-import Matveev.BakerWustholz
-import Matveev.Consequences
-import Matveev.MatveevConstants
-import Matveev.Cor23Numerics
-import Matveev.Cor23
-import Matveev.FracLattice
-import Matveev.IndexBound
-import Matveev.Cited.MatveevProp51
-import Matveev.CohenMacaulay
-import Matveev.ZeroPoints
-import Matveev.ZeroStall
-import Matveev.ZeroChar
-import Matveev.ZeroSub
-import Matveev.ZeroReg
-import Matveev.ZeroSeq
-import Matveev.ZeroCount
-import Matveev.ZeroDer
-import Matveev.ZeroLower
-import Matveev.ZeroFunc
-import Matveev.ZeroMain
-import Matveev.ZeroShort
-import Matveev.ZeroStatement
-import Matveev.ZeroFinal
-import Matveev.SuccMinima
-import Matveev.SmallKernel
-import Matveev.LogSpace
-import Matveev.SmallRelations
-import Matveev.MahlerDet
-import Matveev.SmallDegree
-import Matveev.MahlerBound
-import Matveev.Cited.MatveevProp52
-import Matveev.Thm21Irreducible
-import Matveev.CramerCoeffs
-import Matveev.Thm21Numerics
-import Matveev.Thm21
-import Matveev.GenBinom
-import Matveev.Lemma83
-import Matveev.Cited.MatveevLemma81
-import Matveev.FracMult
-import Matveev.Cited.Blichfeldt
-import Matveev.SectionVolume
-import Matveev.Cited.Matveev1Lemma51
-import Matveev.Multipowers
-import Matveev.ParamNumerics
-import Matveev.Params
-import Matveev.WeightedLength
-import Matveev.LinearForms
-import Matveev.KernelCompletion
-import Matveev.SiegelPlaces
-import Matveev.SiegelBV
-import Matveev.SiegelWeighted
-import Matveev.Cited.MatveevSiegel
-import Matveev.Cited.RosserSchoenfeld
-import Matveev.DiscHeight
-import Matveev.InterpDet
-import Matveev.Cited.Masser
-import Matveev.DiscBound
-import Matveev.MixedField
-import Matveev.Lemma142
-import Matveev.Params15
-import Matveev.Lemma152
-import Matveev.Coeffs9
-import Matveev.PlaceSum
-import Matveev.ExpPart
-import Matveev.AuxSystem
-import Matveev.Lemma151
-import Matveev.InitialAux
-import Matveev.Lemma161
-import Matveev.ExactInterp
-import Matveev.Cited.Interpolation
-import Matveev.Lemma31
-import Matveev.AuxFunctions
-import Matveev.SubstError
-import Matveev.Extrap
-import Matveev.ExtrapFun
-import Matveev.CircleNumerics
-import Matveev.JetBound
-import Matveev.PolyBoundC
-import Matveev.AuxHyp
-import Matveev.ExpBounds
-import Matveev.CircleBound
-import Matveev.JetNodes
-import Matveev.PlaceBounds
-import Matveev.SigmaPlace
-import Matveev.ZeroTestS
-import Matveev.AssembleY
-import Matveev.Eq177
-import Matveev.Nodes
-import Matveev.LamSmall
-import Matveev.Induction17
-import Matveev.Div18
-import Matveev.ZeroTestGen
-import Matveev.Cited.Kummer
-import Matveev.InterpFormula
-import Matveev.Kummer18
-import Matveev.LcmHasse
-import Matveev.PackedCheck
-import Matveev.PeriodCheck
-import Matveev.RS12Weights
-import Matveev.PsiFinite
-import Matveev.PsiRecurrence
-import Matveev.PsiTable
-import Matveev.LatBasis
-import Matveev.RootField2
-import Matveev.HalfField
-import Matveev.Half18
-import Matveev.Cited.HeightBaseChange
-import Matveev.Half18b
-import Matveev.Eq185
-import Matveev.Phi185
-import Matveev.JetCalc
-import Matveev.Thm22Indep
-import Matveev.LiouvilleForm
-import Matveev.ConstBounds
-import Matveev.Cramer
-import Matveev.Cited.MatveevRelations
-import Matveev.Thm22MidNumerics
-import Matveev.Thm22Mid
-import Matveev.Thm22
-import Matveev.ContractNumerics
-import Matveev.ContractReduction
-import Matveev.KummerProof
-import Matveev.KummerSplit
-import Matveev.Split18
-import Matveev.Step18
-import Matveev.Cited.MatveevProp192
-import Matveev.Assembly20
-import Matveev.W0Numerics
-import Matveev.Eq6263
-import Matveev.ReduceField
-import Matveev.Setup20
-import Matveev.Rebase
-import Matveev.Setup7b
-import Matveev.Chain20
-import Matveev.SmallOmega
-import Matveev.Transfer20
-import Matveev.Num191
-import Matveev.Hyp191
-import Matveev.Hyp194
-import Matveev.Apply192
-import Matveev.Reduce203
-import Matveev.Bound198
-import Matveev.Num203
-import Matveev.Core
-import Matveev.ConstMono
-import Matveev.BlichfeldtProof
-import Matveev.SmallCircleIneq
-import Matveev.SmallCircle
-import Matveev.HeightBaseChange
-import Matveev.WLenBaseChange
+module
+
+public import Matveev.ApproxSchwarz
+public import Matveev.ApproxSchwarzNat
+public import Matveev.ApproxSchwarzSharp
+public import Matveev.Baker.AuxFunction
+public import Matveev.Baker.AuxGen
+public import Matveev.Baker.ExtrapCh3
+public import Matveev.Baker.Extraction
+public import Matveev.Baker.Extrapolation
+public import Matveev.Baker.IntegralTerms
+public import Matveev.Baker.Lemma2
+public import Matveev.Baker.Lemma4
+public import Matveev.Baker.Lemma5
+public import Matveev.Baker.Lemma6Ch3
+public import Matveev.Baker.Lemma6Step
+public import Matveev.Baker.Lemma6Logs
+public import Matveev.Baker.Lemma6Numerics
+public import Matveev.Baker.Lemma6
+public import Matveev.KummerField
+public import Matveev.BinomialDenom
+public import Matveev.Baker.ValuesFrac
+public import Matveev.Baker.SmallFrac
+public import Matveev.Baker.LiouvilleFrac
+public import Matveev.Baker.Lemma7
+public import Matveev.Baker.Lemma7Numerics
+public import Matveev.Baker.Lemma7Main
+public import Matveev.ShiftVandermonde
+public import Matveev.BinomialIndep
+public import Matveev.Sized
+public import Matveev.Baker.Relation
+public import Matveev.Baker.Params
+public import Matveev.Baker.MainStep
+public import Matveev.Baker.Elimination
+public import Matveev.Baker.Theorem31
+public import Matveev.Baker.Lemma8
+public import Matveev.Baker.LiouvilleBox
+public import Matveev.Baker.QFormula
+public import Matveev.Baker.SiegelCh3
+public import Matveev.Baker.SizeBox
+public import Matveev.Baker.SizeBox3
+public import Matveev.Baker.Theorem21
+public import Matveev.Baker.UpperBound
+public import Matveev.Baker.Values
+public import Matveev.Baker.ValuesBaker
+public import Matveev.Baker.ValuesBakerPlaces
+public import Matveev.Baker.ValuesGen
+public import Matveev.Baker.ValuesHeight
+public import Matveev.Baker.ValuesPlaces
+public import Matveev.BinomialLcm
+public import Matveev.BinomialPoly
+public import Matveev.ExpPoly
+public import Matveev.HeightArith
+public import Matveev.IndependentLogs
+public import Matveev.Liouville
+public import Matveev.OrderOfVanishing
+public import Matveev.PolynomialHeight
+public import Matveev.Schwarz
+public import Matveev.Siegel
+public import Matveev.Size
+public import Matveev.Statement
+public import Matveev.StatementSigned
+public import Matveev.StatementCheck
+public import Matveev.RealReduction
+public import Matveev.AdditiveForm
+public import Matveev.BakerWustholz
+public import Matveev.Consequences
+public import Matveev.MatveevConstants
+public import Matveev.Cor23Numerics
+public import Matveev.Cor23
+public import Matveev.FracLattice
+public import Matveev.IndexBound
+public import Matveev.Cited.MatveevProp51
+public import Matveev.CohenMacaulay
+public import Matveev.ZeroPoints
+public import Matveev.ZeroStall
+public import Matveev.ZeroChar
+public import Matveev.ZeroSub
+public import Matveev.ZeroReg
+public import Matveev.ZeroSeq
+public import Matveev.ZeroCount
+public import Matveev.ZeroDer
+public import Matveev.ZeroLower
+public import Matveev.ZeroFunc
+public import Matveev.ZeroMain
+public import Matveev.ZeroShort
+public import Matveev.ZeroStatement
+public import Matveev.ZeroFinal
+public import Matveev.SuccMinima
+public import Matveev.SmallKernel
+public import Matveev.LogSpace
+public import Matveev.SmallRelations
+public import Matveev.MahlerDet
+public import Matveev.SmallDegree
+public import Matveev.MahlerBound
+public import Matveev.Cited.MatveevProp52
+public import Matveev.Thm21Irreducible
+public import Matveev.CramerCoeffs
+public import Matveev.Thm21Numerics
+public import Matveev.Thm21
+public import Matveev.GenBinom
+public import Matveev.Lemma83
+public import Matveev.Cited.MatveevLemma81
+public import Matveev.FracMult
+public import Matveev.Cited.Blichfeldt
+public import Matveev.SectionVolume
+public import Matveev.Cited.Matveev1Lemma51
+public import Matveev.Multipowers
+public import Matveev.ParamNumerics
+public import Matveev.Params
+public import Matveev.WeightedLength
+public import Matveev.LinearForms
+public import Matveev.KernelCompletion
+public import Matveev.SiegelPlaces
+public import Matveev.SiegelBV
+public import Matveev.SiegelWeighted
+public import Matveev.Cited.MatveevSiegel
+public import Matveev.Cited.RosserSchoenfeld
+public import Matveev.DiscHeight
+public import Matveev.InterpDet
+public import Matveev.Cited.Masser
+public import Matveev.DiscBound
+public import Matveev.MixedField
+public import Matveev.Lemma142
+public import Matveev.Params15
+public import Matveev.Lemma152
+public import Matveev.Coeffs9
+public import Matveev.PlaceSum
+public import Matveev.ExpPart
+public import Matveev.AuxSystem
+public import Matveev.Lemma151
+public import Matveev.InitialAux
+public import Matveev.Lemma161
+public import Matveev.ExactInterp
+public import Matveev.Cited.Interpolation
+public import Matveev.Lemma31
+public import Matveev.AuxFunctions
+public import Matveev.SubstError
+public import Matveev.Extrap
+public import Matveev.ExtrapFun
+public import Matveev.CircleNumerics
+public import Matveev.JetBound
+public import Matveev.PolyBoundC
+public import Matveev.AuxHyp
+public import Matveev.ExpBounds
+public import Matveev.CircleBound
+public import Matveev.JetNodes
+public import Matveev.PlaceBounds
+public import Matveev.SigmaPlace
+public import Matveev.ZeroTestS
+public import Matveev.AssembleY
+public import Matveev.Eq177
+public import Matveev.Nodes
+public import Matveev.LamSmall
+public import Matveev.Induction17
+public import Matveev.Div18
+public import Matveev.ZeroTestGen
+public import Matveev.Cited.Kummer
+public import Matveev.InterpFormula
+public import Matveev.Kummer18
+public import Matveev.LcmHasse
+public import Matveev.PackedCheck
+public import Matveev.PeriodCheck
+public import Matveev.RS12Weights
+public import Matveev.PsiFinite
+public import Matveev.PsiRecurrence
+public import Matveev.PsiTable
+public import Matveev.LatBasis
+public import Matveev.RootField2
+public import Matveev.HalfField
+public import Matveev.Half18
+public import Matveev.Cited.HeightBaseChange
+public import Matveev.Half18b
+public import Matveev.Eq185
+public import Matveev.Phi185
+public import Matveev.JetCalc
+public import Matveev.Thm22Indep
+public import Matveev.LiouvilleForm
+public import Matveev.ConstBounds
+public import Matveev.Cramer
+public import Matveev.Cited.MatveevRelations
+public import Matveev.Thm22MidNumerics
+public import Matveev.Thm22Mid
+public import Matveev.Thm22
+public import Matveev.ContractNumerics
+public import Matveev.ContractReduction
+public import Matveev.KummerProof
+public import Matveev.KummerSplit
+public import Matveev.Split18
+public import Matveev.Step18
+public import Matveev.Cited.MatveevProp192
+public import Matveev.Assembly20
+public import Matveev.W0Numerics
+public import Matveev.Eq6263
+public import Matveev.ReduceField
+public import Matveev.Setup20
+public import Matveev.Rebase
+public import Matveev.Setup7b
+public import Matveev.Chain20
+public import Matveev.SmallOmega
+public import Matveev.Transfer20
+public import Matveev.Num191
+public import Matveev.Hyp191
+public import Matveev.Hyp194
+public import Matveev.Apply192
+public import Matveev.Reduce203
+public import Matveev.Bound198
+public import Matveev.Num203
+public import Matveev.Core
+public import Matveev.ConstMono
+public import Matveev.BlichfeldtProof
+public import Matveev.SmallCircleIneq
+public import Matveev.SmallCircle
+public import Matveev.HeightBaseChange
+public import Matveev.WLenBaseChange
+
+@[expose] public section
+

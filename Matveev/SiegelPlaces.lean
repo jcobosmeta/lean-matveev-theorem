@@ -1,5 +1,7 @@
-import Matveev.KernelCompletion
-import Matveev.DiscHeight
+module
+
+public import Matveev.KernelCompletion
+public import Matveev.DiscHeight
 
 /-!
 # Ingredients at the infinite places for the Siegel lemma
@@ -9,6 +11,8 @@ import Matveev.DiscHeight
 * `exists_efam`: an orthonormal basis of the kernel of a matrix over `K` at every embedding, chosen
   compatibly with complex conjugation.
 -/
+
+@[expose] public section
 
 open NumberField Module Matrix Finset
 open scoped ComplexConjugate

@@ -1,7 +1,9 @@
-import Matveev.Num191
-import Matveev.Cited.MatveevProp192
-import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
-import Mathlib.Data.Nat.Choose.Bounds
+module
+
+public import Matveev.Num191
+public import Matveev.Cited.MatveevProp192
+public import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
+public import Mathlib.Data.Nat.Choose.Bounds
 
 /-!
 # (20.3), the numerical part
@@ -9,6 +11,8 @@ import Mathlib.Data.Nat.Choose.Bounds
 Blueprint M6c7f3. `C(ν)² ≤ (8n/3)^ν(ν!)³2ⁿ` (`C192_sq_le`, by the log-convexity
 `Γ(ν/2 + 1)² ≤ ν!`), and then `g(n, ν) ≤ ½(4e²)^{n−ν}` (`g203_le`).
 -/
+
+@[expose] public section
 
 open Real
 

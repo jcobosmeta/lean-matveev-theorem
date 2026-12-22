@@ -1,4 +1,6 @@
-import Matveev.Lemma151
+module
+
+public import Matveev.Lemma151
 
 /-!
 # The binomial part of the jets ([M] §17, after (17.6))
@@ -13,6 +15,8 @@ room in `γ₀` still suffices since `B ≥ 31`.
 * `Valid.binom_jet_bound`: `d₀(m₀) (x^t/t!) |Δ(y, m̃)| ≤ 0.01e^G` for `m₀ + ‖m̃‖ + t ≤ M₀`,
   `0 ≤ x ≤ (n − 1)L(1 + B)` and `Σ|y_j|` as in `binom_bound`.
 -/
+
+@[expose] public section
 
 open Real Finset
 

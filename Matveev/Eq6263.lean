@@ -1,4 +1,6 @@
-import Matveev.W0Numerics
+module
+
+public import Matveev.W0Numerics
 
 /-!
 # (6.2) and (6.3) from (6.1) and (5.2) ([M] §6)
@@ -13,6 +15,8 @@ Blueprint M6c7b2. Let `0.99·C(n)C₀W₀D²Ω ≤ nBA₀` ((6.1), `A₀ = A_{j�
   `w ≥ T` because `t − ln t` is increasing on `[1, ∞)`. This is (6.3); (6.2) follows since
   `W₀ ≥ 2ℓ`.
 -/
+
+@[expose] public section
 
 open Real
 

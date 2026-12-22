@@ -1,6 +1,8 @@
-import Matveev.Chain20
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.Algebra.Polynomial.HasseDeriv
+module
+
+public import Matveev.Chain20
+public import Mathlib.Algebra.Polynomial.FieldDivision
+public import Mathlib.Algebra.Polynomial.HasseDeriv
 
 /-!
 # The small-`ω` case ([M] §20, (20.1))
@@ -15,6 +17,8 @@ contradiction.
 This file: the polynomial facts (`natDegree_genBinom`, `sum_genBinom_ne_zero`,
 `card_mul_le_of_hasse`).
 -/
+
+@[expose] public section
 
 open Polynomial Finset
 

@@ -1,6 +1,8 @@
-import Matveev.FracMult
-import Mathlib.Algebra.Module.ZLattice.Covolume
-import Mathlib.MeasureTheory.Integral.Average
+module
+
+public import Matveev.FracMult
+public import Mathlib.Algebra.Module.ZLattice.Covolume
+public import Mathlib.MeasureTheory.Integral.Average
 
 /-!
 # Proof of Blichfeldt's theorem, counting form
@@ -14,6 +16,8 @@ Proves `Matveev.blichfeldt_count` (formerly a cited 📌 `sorry` in `Matveev/Cit
   `ℤ`-lattice. Its fundamental domain has volume `covolume Λ = covolume ℤⁿ / N = 1/N`
   (`ZLattice.covolume_div_covolume_eq_relIndex`).
 -/
+
+@[expose] public section
 
 open MeasureTheory Module Submodule ZSpan
 

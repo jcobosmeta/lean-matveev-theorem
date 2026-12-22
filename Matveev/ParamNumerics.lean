@@ -1,5 +1,7 @@
-import Matveev.Thm21Numerics
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import Matveev.Thm21Numerics
+public import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
 # The numerical parameters of [M] §12
@@ -26,6 +28,8 @@ For `n ≥ 2` and `κ ∈ {1, 2}` we prove:
 The proofs go through the `κ`-free part `xiCore n = (8/n!)(n + 2.1)(2(n + 1))^{n+1}eⁿ` of `ξ`,
 which grows by at least `2e²` at each step (`xiCore_succ`).
 -/
+
+@[expose] public section
 
 open Real Finset
 

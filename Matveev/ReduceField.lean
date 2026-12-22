@@ -1,8 +1,10 @@
-import Matveev.Core
-import Matveev.ConstMono
-import Matveev.Thm21Numerics
-import Matveev.MixedField
-import Matveev.Cited.HeightBaseChange
+module
+
+public import Matveev.Core
+public import Matveev.ConstMono
+public import Matveev.Thm21Numerics
+public import Matveev.MixedField
+public import Matveev.Cited.HeightBaseChange
 
 /-!
 # Reduction to `K = ℚ(α)` ([M] §12: "WLOG `K = ℚ(α₁, …, αₙ)`")
@@ -22,6 +24,8 @@ So the target constant over `E` is at most the one over `K`, and the hypothesis 
 holds for `F = ℚ(α, i)` since `h(i) = 0`. This avoids the gap in [M] §3, where `ln|α_j|` may be
 `ℤ`-dependent although the `ln α_j` are not (`m6c.md`, Risks §3).
 -/
+
+@[expose] public section
 
 open NumberField Height Real
 

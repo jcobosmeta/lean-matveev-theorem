@@ -1,4 +1,6 @@
-import Matveev.LamSmall
+module
+
+public import Matveev.LamSmall
 
 /-!
 # The induction of §17: `(s, ν) → (s, ν + 1)` ([M] (17.1))
@@ -13,6 +15,8 @@ Blueprint M6c4f, items 3–4. For fixed `s ≤ S`, (17.1) at `ν` is: `Φ_s(x, m
 * `Hyp.vanish_zero_base`: the base case `s = 0`, from the equations of `initial_aux`
   (`phiS_zero`).
 -/
+
+@[expose] public section
 
 open Real Finset
 

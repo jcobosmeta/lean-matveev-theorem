@@ -1,4 +1,6 @@
-import Matveev.ZeroPoints
+module
+
+public import Matveev.ZeroPoints
 
 /-!
 # The stalling component and its stabilizer
@@ -11,6 +13,8 @@ import Matveev.ZeroPoints
 * `subset_of_irreducible`: a closed irreducible set `Z` of elements `g` such that `T_{r−1}` vanishes on `gC`, which meets
   `γ^x S`, is contained in it. Here `S` is the stabilizer of `C` (`stab`).
 -/
+
+@[expose] public section
 
 open MvPolynomial
 open scoped Pointwise

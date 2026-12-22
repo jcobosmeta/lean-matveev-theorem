@@ -1,10 +1,12 @@
-import Matveev.Setup20
-import Matveev.Multipowers
-import Matveev.InitialAux
-import Matveev.Induction17
-import Matveev.ZeroTestS
-import Matveev.Cited.MatveevProp52
-import Matveev.Rebase
+module
+
+public import Matveev.Setup20
+public import Matveev.Multipowers
+public import Matveev.InitialAux
+public import Matveev.Induction17
+public import Matveev.ZeroTestS
+public import Matveev.Cited.MatveevProp52
+public import Matveev.Rebase
 
 /-!
 # The setup of the irreducible case ([M] §§10–15)
@@ -21,6 +23,8 @@ data `S : AuxSetup K ι` of §§9–20 and the inputs of the chain of §§17–1
   some `l₀`; the equations do not change (`coeff_rebase_sum`);
 * `κ_σ = χ`: the multiplicity of the place of `σ` is `1` iff `σ` is real (`kapSigma_eq_chi`).
 -/
+
+@[expose] public section
 
 open NumberField Height Real Finset
 

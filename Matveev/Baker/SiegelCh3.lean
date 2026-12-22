@@ -1,6 +1,8 @@
-import Matveev.Baker.ValuesBakerPlaces
-import Matveev.Baker.IntegralTerms
-import Matveev.Baker.Lemma2
+module
+
+public import Matveev.Baker.ValuesBakerPlaces
+public import Matveev.Baker.IntegralTerms
+public import Matveev.Baker.Lemma2
 
 /-!
 # Baker's Chapter 3 auxiliary function via Siegel's lemma
@@ -17,6 +19,8 @@ gives integrality and the house bound
 `(m₀+1) QB G^{m₀} · (2(L+1)G)^{Σ m} · G^{(N+1) l L}`, made uniform over the rows (`houseBound3`).
 Siegel's lemma (`exists_ne_zero_int_vec_sum_eq_zero`) then applies as in Chapter 2's Lemma 2.
 -/
+
+@[expose] public section
 
 open NumberField Real Polynomial Finset
 

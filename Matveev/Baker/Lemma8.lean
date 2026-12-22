@@ -1,6 +1,8 @@
-import Matveev.Baker.Lemma5
-import Matveev.Baker.Extraction
-import Matveev.IndependentLogs
+module
+
+public import Matveev.Baker.Lemma5
+public import Matveev.Baker.Extraction
+public import Matveev.IndependentLogs
 
 /-!
 # Baker's final step (Ch. 2, §5): the contradiction
@@ -22,6 +24,8 @@ extraction (`Baker/Extraction.lean`) gives
 with `deg W ≤ 2(L+1)^{N+3}` and `A = (N+1) L B`. Taking logarithms, `t^{k²}` would be at most
 `C t^{(2k−2)(N+4)}`, which is false for large `t` since `(2k−2)(N+4) < k²` (`lemma8_numerics`).
 -/
+
+@[expose] public section
 
 open Real Filter Height NumberField Polynomial
 

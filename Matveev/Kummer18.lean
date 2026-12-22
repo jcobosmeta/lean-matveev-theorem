@@ -1,5 +1,7 @@
-import Matveev.Div18
-import Matveev.Cited.Kummer
+module
+
+public import Matveev.Div18
+public import Matveev.Cited.Kummer
 
 /-!
 # Half exponents and distinct classes ([M] Lemma 18.1)
@@ -11,6 +13,8 @@ are half those of `ᾱ^{λ−λ'}` (`half_mem_of_ratio`). So square roots of exp
 classes of `𝓜ₙ/2𝓜ₙ` have ratios outside `σ(K)`, and (Kummer theory, `kummer_sqrt_indep`)
 they are linearly independent over `K`. This is [M] Lemma 18.1, used in (18.3)–(18.4).
 -/
+
+@[expose] public section
 
 open Real Finset
 

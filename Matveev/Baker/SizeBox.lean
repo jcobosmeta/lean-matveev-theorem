@@ -1,5 +1,7 @@
-import Matveev.Baker.UpperBound
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import Matveev.Baker.UpperBound
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-!
 # Size of the auxiliary function on Baker's box, exponential form
@@ -14,6 +16,8 @@ coefficients by `P`, the total order by `T`, and `X` majorizes `L + 1`, `T + 1` 
 (`norm_f_box_le_exp`). Only the last term grows like `L R`; everything else is
 `O((T + L) log X)`.
 -/
+
+@[expose] public section
 
 open Real
 

@@ -1,4 +1,6 @@
-import Matveev.Induction17
+module
+
+public import Matveev.Induction17
 
 /-!
 # Division of the argument ([M] §18): parameters
@@ -8,6 +10,8 @@ Blueprint M6c5. In (18.1) we extrapolate from the nodes `𝒳_{s,n}` to the half
 polynomial bound of Lemma 15.1 can fail narrowly). Since `|𝒳_{s,n}|/2 ≤ |𝒳_{s,n−1}|`, we get
 `R' ≤ R_{s,n−1}`, so `R'` satisfies the radius condition (`Valid.polyOK_half`).
 -/
+
+@[expose] public section
 
 open Real Finset
 

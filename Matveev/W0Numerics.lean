@@ -1,4 +1,6 @@
-import Matveev.Thm21Numerics
+module
+
+public import Matveev.Thm21Numerics
 
 /-!
 # The numerics of (6.2)–(6.3) ([M] §6)
@@ -12,6 +14,8 @@ Blueprint M6c7b1. From (6.1) and (5.2) for `n − 1` logarithms one gets `e^w/w 
 (`w0_step`): the ratio of the right side is `≥` that of the left side for `n ≥ 9`. The step
 reduces to a polynomial inequality in `m = n − 9` with positive coefficients (`rat_step`).
 -/
+
+@[expose] public section
 
 open Real
 

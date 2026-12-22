@@ -1,7 +1,9 @@
-import Matveev.GenBinom
-import Mathlib.NumberTheory.Chebyshev
-import Mathlib.Algebra.Polynomial.HasseDeriv
-import Mathlib.Algebra.Polynomial.Taylor
+module
+
+public import Matveev.GenBinom
+public import Mathlib.NumberTheory.Chebyshev
+public import Mathlib.Algebra.Polynomial.HasseDeriv
+public import Mathlib.Algebra.Polynomial.Taylor
 
 /-!
 # Denominators of the Hasse derivatives of `Δ(z, l, H)`
@@ -15,6 +17,8 @@ that `Δ(X + x, k) ∈ S_L` for `k ≤ H`.
 * `x = 0`: `Δ(X, k + 1) = (X/(k + 1)) ∏_{i<k} (1 + X/(i + 1))`, and each factor is in `S_L`.
 * `x → x ± 1`: `Δ(X + 1, k + 1) − Δ(X, k + 1) = Δ(X + 1, k)`, by induction on `k`.
 -/
+
+@[expose] public section
 
 open Polynomial Finset
 
