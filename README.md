@@ -127,6 +127,10 @@ other proof checkers; see [`recheck.md`](docs/blueprint/recheck.md). To look for
 grep -rnE "^ *sorry" Matveev/
 ```
 
+`MatveevChallenge.lean`, outside the library, has two on purpose. It states the main theorems without proofs, for
+[Comparator](https://github.com/leanprover/comparator) to compare with `MatveevSolution.lean`; see
+[`docs/palomar.md`](docs/palomar.md).
+
 ## Sources and credits
 
 The mathematics is from the literature below. The Lean proofs follow these sources, except where
