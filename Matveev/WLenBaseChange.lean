@@ -1,6 +1,8 @@
-import Matveev.WeightedLength
-import Matveev.HeightBaseChange
-import Mathlib.RingTheory.Algebraic.Denominator
+module
+
+public import Matveev.WeightedLength
+public import Matveev.HeightBaseChange
+public import Mathlib.RingTheory.Algebraic.Denominator
 
 /-!
 # Base change of the weighted length
@@ -12,6 +14,8 @@ Blueprint `docs/blueprint/height-base-change.md`, steps W1–W2.
   `N_L = N_K^{[L:K]}`.
 * `wLen_ringHom'`: `‖f ∘ p‖_w^{[K:ℚ]} = ‖p‖_w^{[L:ℚ]}`, by scaling `p` to an integral vector.
 -/
+
+@[expose] public section
 
 open Height AdmissibleAbsValues Real Finset Function NumberField
 

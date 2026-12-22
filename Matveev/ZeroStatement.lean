@@ -1,9 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.LinearAlgebra.LinearIndependent.Defs
-import Mathlib.RingTheory.Algebraic.Basic
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.Option
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.LinearAlgebra.LinearIndependent.Defs
+public import Mathlib.RingTheory.Algebraic.Basic
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.Option
 
 /-!
 # Definitions for the zero estimate
@@ -11,6 +13,8 @@ import Mathlib.Data.Fintype.Option
 The constant `C(ν)`, the exponent box and the values `zeroVal` in the statement of [M] Proposition 19.2
 (`Matveev/Cited/MatveevProp192.lean`).
 -/
+
+@[expose] public section
 
 open Finset
 

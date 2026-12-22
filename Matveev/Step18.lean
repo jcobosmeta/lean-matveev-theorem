@@ -1,4 +1,6 @@
-import Matveev.Split18
+module
+
+public import Matveev.Split18
 
 /-!
 # The step `(s, n) → (s + 1, 0)` ([M] §18, end)
@@ -11,6 +13,8 @@ in `y_{u,j}`. The other factors depend on `m̃` only through `m₀`. So Lemma 3.
 `Φ_{s+1}(x, ·)` (`phiS_succ_of_mix`). With (18.1) (`Hyp.phiHalf_eq_zero`) and the splitting
 (`phiMix_eq_zero`): (17.1) at `(s, n)` implies (17.1) at `(s + 1, 0)` (`Hyp.van_succ_zero`).
 -/
+
+@[expose] public section
 
 open Real Finset
 

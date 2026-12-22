@@ -1,4 +1,6 @@
-import Mathlib.NumberTheory.NumberField.House
+module
+
+public import Mathlib.NumberTheory.NumberField.House
 
 /-!
 # Siegel's lemma with rational integer unknowns over a number field
@@ -19,6 +21,8 @@ becomes `D` equations over `ℤ`, whose coefficients are bounded by
 `NumberField.house.basis_repr_norm_le_const_mul_house`, and then applies
 `Int.Matrix.exists_ne_zero_int_vec_norm_le`.
 -/
+
+@[expose] public section
 
 open NumberField Module Matrix Finset
 

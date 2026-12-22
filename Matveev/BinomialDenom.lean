@@ -1,6 +1,8 @@
-import Matveev.BinomialPoly
-import Mathlib.Data.Nat.Choose.Factorization
-import Mathlib.Data.Int.GCD
+module
+
+public import Matveev.BinomialPoly
+public import Mathlib.Data.Nat.Choose.Factorization
+public import Mathlib.Data.Int.GCD
 
 /-!
 # Denominators of Baker's binomial polynomial at the points `l/k`
@@ -19,6 +21,8 @@ Dividing by `h!` would cost `h log h`, which is not linear in `h ≍ log B`. But
 with `2^{v₂(h!)} ≤ 2^h` (`twoFact_le`) and
 `binomNum ≤ k^h 2^h 2^{⌈l/k + a⌉ + h + 1}` (`binomNum_le`).
 -/
+
+@[expose] public section
 
 open Finset Polynomial
 

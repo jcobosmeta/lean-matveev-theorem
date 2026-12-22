@@ -1,10 +1,12 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Algebra.Polynomial.HasseDeriv
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Calculus.Deriv.Polynomial
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Algebra.Polynomial.Eval.SMul
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Algebra.Polynomial.HasseDeriv
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Algebra.Polynomial.Eval.SMul
 
 /-!
 # Jets of `q(cz)e^{βz}` ([M] (17.6))
@@ -17,6 +19,8 @@ Blueprint M6c4c, item 3. For a polynomial `q`, `c, β ∈ ℂ` and `τ ∈ ℕ`:
 (17.6): the jets of the auxiliary function at `x` are, term by term, Hasse derivatives of the
 polynomial part times powers of the exponent.
 -/
+
+@[expose] public section
 
 open Polynomial Finset Complex
 

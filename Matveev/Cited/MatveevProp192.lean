@@ -1,4 +1,6 @@
-import Matveev.ZeroFinal
+module
+
+public import Matveev.ZeroFinal
 
 /-!
 # The zero estimate, [M] Proposition 19.2
@@ -34,6 +36,8 @@ of `∏_j (A_jL'_j)^{m_j}` is written as "for some `S ⊆ ι` with `|S| = ν`" (
 
 We also assume `n ≥ 2` (true in [M]; the conclusion `1 ≤ ν < n` presupposes it).
 -/
+
+@[expose] public section
 
 open Finset
 

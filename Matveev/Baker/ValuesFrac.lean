@@ -1,4 +1,6 @@
-import Matveev.Baker.ExtrapCh3
+module
+
+public import Matveev.Baker.ExtrapCh3
 
 /-!
 # Baker's Chapter 3: the proxies at the points `l/k`
@@ -21,6 +23,8 @@ built from the images (`map_ξFrac`). Note that at order `0` the `β`'s do not a
   `(l/k) L δ' ≤ 1`, the error is at most
   `#box · P · 2^{(⌈l/k⌉ + L₋₁ + h + 1)(L+1)} e^{(l/k)(N+1) L B_ℓ} · 2 (l/k) L δ'`.
 -/
+
+@[expose] public section
 
 open Polynomial Finset
 

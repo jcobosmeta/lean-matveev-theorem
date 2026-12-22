@@ -1,6 +1,8 @@
-import Mathlib.NumberTheory.Height.NumberField
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Matveev.MahlerBound
+module
+
+public import Mathlib.NumberTheory.Height.NumberField
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Matveev.MahlerBound
 
 /-!
 # A lower bound for a single logarithm ([M] (5.3))
@@ -23,6 +25,8 @@ Transcription notes.
 * The formulas are as transcribed from the page image in `docs/blueprint/pdf-transcriptions.md`
   (§5).
 -/
+
+@[expose] public section
 
 open NumberField Height Real
 

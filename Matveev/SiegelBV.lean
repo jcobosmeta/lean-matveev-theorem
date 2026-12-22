@@ -1,6 +1,8 @@
-import Matveev.LinearForms
-import Matveev.SiegelPlaces
-import Matveev.WeightedLength
+module
+
+public import Matveev.LinearForms
+public import Matveev.SiegelPlaces
+public import Matveev.WeightedLength
 
 /-!
 # A Siegel lemma of Bombieri–Vaaler type: independent rows
@@ -15,6 +17,8 @@ they vanish when they are less than `1`), and the real coordinates, at each plac
 of `p` along an orthonormal basis of the kernel. The matrix of the forms is a product of three block
 diagonal matrices.
 -/
+
+@[expose] public section
 
 open NumberField Module Matrix Finset
 open scoped ComplexConjugate

@@ -51,6 +51,10 @@ Akula, a port of `RS_prime.theorem_12` from hakonlonmo's PNT+ fork). The verific
      list) and `Matveev/RS12Weights.lean` (`E_nonneg`, `le_E`). The file with the weights takes 11 s and
      1.5 GB. Five false controls are rejected through the real theorem: `n < 61`, an unbalanced list,
      two balanced wrong lists, and a list with a non-divisor.
+   * **Changed 2026-12-22:** the geometric sums are computed by doubling (`geoAux`), not by division, because the
+     external checker `con-ron` ran out of memory on the divisions. It now takes 4.4 s and 2.3 GB there. Controls repeated:
+     `n < 61`, an unbalanced list, two balanced wrong lists and a non-divisor are rejected; a brute-force
+     computation over the whole period agrees.
 
 Nothing is left.
 

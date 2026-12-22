@@ -1,4 +1,6 @@
-import Mathlib.Analysis.Complex.JensenFormula
+module
+
+public import Mathlib.Analysis.Complex.JensenFormula
 
 /-!
 # Schwarz lemma with multiplicities
@@ -14,6 +16,8 @@ We derive this from Mathlib's Jensen inequality `AnalyticOnNhd.sum_divisor_le`, 
 the number of zeros. The recentered form `norm_le_of_zeros'` bounds `|f w|` at any point `w`
 near the zeros.
 -/
+
+@[expose] public section
 
 open Metric Real MeromorphicOn
 

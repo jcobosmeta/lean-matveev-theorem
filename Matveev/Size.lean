@@ -1,5 +1,7 @@
-import Mathlib.NumberTheory.NumberField.House
-import Matveev.Liouville
+module
+
+public import Mathlib.NumberTheory.NumberField.House
+public import Matveev.Liouville
 
 /-!
 # Size of algebraic numbers versus height
@@ -9,6 +11,8 @@ Upper bounds for the absolute values of the conjugates of `x ∈ K` (in particul
 `NumberField.exists_ne_zero_int_vec_house_le`) in terms of the multiplicative height
 `H(x) = exp (D h(x))`.
 -/
+
+@[expose] public section
 
 open NumberField Height Real
 

@@ -1,5 +1,7 @@
-import Matveev.StatementSigned
-import Matveev.HeightBaseChange
+module
+
+public import Matveev.StatementSigned
+public import Matveev.HeightBaseChange
 
 /-!
 # Checks for readers of `Matveev/Statement.lean`
@@ -15,6 +17,8 @@ the contract says what the literature says (`docs/blueprint/statement-review.md`
   `B = max |bⱼ|`, deduced from the contract (`bms`, `bms_real`);
 * an example with numbers: `2 ^ a * 3 ^ b - 1` (`two_three`).
 -/
+
+@[expose] public section
 
 open NumberField Height Real Finset
 

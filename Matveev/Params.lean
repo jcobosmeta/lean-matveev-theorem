@@ -1,7 +1,9 @@
-import Matveev.ParamNumerics
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Data.Int.Interval
-import Mathlib.Algebra.Order.Floor.Semifield
+module
+
+public import Matveev.ParamNumerics
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.Data.Int.Interval
+public import Mathlib.Algebra.Order.Floor.Semifield
 
 /-!
 # The parameters of [M] §§11–12
@@ -34,6 +36,8 @@ The hypotheses (`MData.Valid`) are `n ≥ 2`, `κ ∈ {1, 2}`, `D, N, B ≥ 1`, 
 We take `T_s = [C₀ξω/c₁] / 2^s` (natural division); `T_eq` shows that it is [M]'s
 `[2^{−s}C₀ξω/c₁]`.
 -/
+
+@[expose] public section
 
 open Real Finset
 

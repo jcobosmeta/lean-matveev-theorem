@@ -1,4 +1,6 @@
-import Matveev.Baker.Lemma6Step
+module
+
+public import Matveev.Baker.Lemma6Step
 
 /-!
 # Baker's Chapter 3: smallness of the auxiliary function off the integers
@@ -15,6 +17,8 @@ and the approximate Schwarz lemma (`norm_le_of_approx_zeros_nat`) bounds `f` **a
   `ε = epsB` (points `≤ R₀`, orders `≤ T`):
   `|f(w)| ≤ M (4/t^m)^{R₀ s} + 2 (N+1)^s ε s R₀ (R₀ (8 e t^{m+1})^{R₀})^s`.
 -/
+
+@[expose] public section
 
 open Real Metric Finset Height
 

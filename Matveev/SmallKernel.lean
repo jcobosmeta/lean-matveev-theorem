@@ -1,10 +1,12 @@
-import Matveev.SuccMinima
-import Matveev.Cited.Blichfeldt
-import Mathlib.MeasureTheory.Integral.Pi
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.Analysis.InnerProductSpace.Basic
+module
+
+public import Matveev.SuccMinima
+public import Matveev.Cited.Blichfeldt
+public import Mathlib.MeasureTheory.Integral.Pi
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # Small integer relations among vectors of a Euclidean space
@@ -24,6 +26,8 @@ Cauchy–Binet formula and Vaaler's theorem on sections of the cube. Here these 
   `Σ ‖u_j‖²/(12A_j²)` on the box;
 * Blichfeldt's theorem, and a comparison of volumes of balls for the number of points (`card_le`).
 -/
+
+@[expose] public section
 
 open MeasureTheory Module Set
 open scoped Pointwise

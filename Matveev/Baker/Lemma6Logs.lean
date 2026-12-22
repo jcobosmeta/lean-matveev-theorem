@@ -1,4 +1,6 @@
-import Matveev.Baker.Lemma6Step
+module
+
+public import Matveev.Baker.Lemma6Step
 
 /-!
 # Baker's Chapter 3 Lemma 6: logarithmic bounds for the step quantities
@@ -8,6 +10,8 @@ Blueprint C8c, stage 3b. Generic upper bounds for the logarithms of `stBound`, `
 `log T`, `log (L+1)`, `log (L₋₁+1)` and `log B_c`. These are the inputs of the numerics for
 Baker's parameters (`Lemma6Numerics.lean`).
 -/
+
+@[expose] public section
 
 open Real Finset
 

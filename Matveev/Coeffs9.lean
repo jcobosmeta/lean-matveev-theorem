@@ -1,13 +1,15 @@
-import Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
-import Mathlib.Data.Nat.Choose.Bounds
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Algebra.Order.Round
-import Matveev.FracMult
+module
+
+public import Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
+public import Mathlib.Data.Nat.Choose.Bounds
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Ring
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.Algebra.Order.Round
+public import Matveev.FracMult
 
 /-!
 # The objects of [M] §9, for `s = 0`
@@ -22,6 +24,8 @@ Blueprint M6c3c2 (see `docs/blueprint/m6c.md` for the plan and the design decisi
 * `shift w₀` (9.7): `w₀ = v₀ − [Nv₀]/N` satisfies `|w₀,j| ≤ 1/(2N)` (`abs_shift_le`), and
   `N(l − w₀) ∈ ℤⁿ` whenever `l − v₀ ∈ 𝓜ₙ` (`nsmul_sub_shift_mem`).
 -/
+
+@[expose] public section
 
 open Finset
 

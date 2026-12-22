@@ -1,10 +1,13 @@
-import Matveev.SmallDegree
-import Matveev.HeightBaseChange
-import Mathlib.NumberTheory.Bertrand
-import Mathlib.Analysis.SpecialFunctions.Stirling
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
+module
+
+public import Matveev.SmallDegree
+public import Matveev.HeightBaseChange
+public import Mathlib.NumberTheory.Bertrand
+public import Mathlib.Analysis.SpecialFunctions.Stirling
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
+import Mathlib.Tactic.NormNum.Prime
 
 /-!
 # A lower bound for one logarithm ([M] (5.3))
@@ -24,6 +27,8 @@ The proof does not use the weight `|ℓ|` except for the roots of unity: for the
 for `D h(x)` alone. [M] takes (5.3) from E. M. Matveev, *On algebraic numbers of small logarithmic
 height* (1996), which was not available.
 -/
+
+@[expose] public section
 
 open NumberField Module Finset Height
 

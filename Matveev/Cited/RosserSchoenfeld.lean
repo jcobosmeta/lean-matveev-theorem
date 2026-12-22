@@ -1,5 +1,7 @@
-import Matveev.PsiRecurrence
-import Matveev.PsiTable
+module
+
+public import Matveev.PsiRecurrence
+public import Matveev.PsiTable
 
 /-!
 # The Rosser–Schoenfeld bound for `ψ`
@@ -18,6 +20,8 @@ teorth/IEANTN (`RosserSchoenfeld1962.v1`) by Akula. The strategy and the weights
 
 It is the analytic half of [M] Lemma 8.1 (8.2); the algebraic half is `Matveev/LcmHasse.lean`.
 -/
+
+@[expose] public section
 
 namespace Matveev
 

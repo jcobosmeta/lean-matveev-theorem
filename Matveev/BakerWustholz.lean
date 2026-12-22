@@ -1,4 +1,6 @@
-import Matveev.AdditiveForm
+module
+
+public import Matveev.AdditiveForm
 
 /-!
 # The Baker–Wüstholz theorem, from Matveev's
@@ -22,6 +24,8 @@ The proof is not that of Baker and Wüstholz. It deduces the bound from Matveev'
 (Corollary 2.3 itself would not do for `n = 2`: its constant has `log(ed) log(eB)`, which is larger than
 `log(4d) log B` for large `d`.)
 -/
+
+@[expose] public section
 
 open NumberField Height Real Finset
 

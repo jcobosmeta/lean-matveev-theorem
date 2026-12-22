@@ -1,4 +1,6 @@
-import Matveev.Statement
+module
+
+public import Matveev.Statement
 
 /-!
 # Matveev's theorem, real case with signed inputs
@@ -13,6 +15,8 @@ any nonzero real `σ αᵢ`, as in BMS Theorem 9.4 ("if L is real"):
 Suggested by the independent statement review (`docs/blueprint/release-review.md` §5). The same
 argument appears in `matveev_of_cor23_real_sigma` (`Matveev/ContractReduction.lean`).
 -/
+
+@[expose] public section
 
 open NumberField Height Real Finset
 

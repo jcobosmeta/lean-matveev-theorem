@@ -1,5 +1,7 @@
-import Matveev.KummerField
-import Mathlib.FieldTheory.Tower
+module
+
+public import Matveev.KummerField
+public import Mathlib.FieldTheory.Tower
 
 /-!
 # The field of square roots: `[K' : ℚ] ≤ 2^r [K : ℚ]`
@@ -10,6 +12,8 @@ Blueprint M6c5d2. For `ω_i ∈ ℂ` with `ω_i² = σ(α_i)`, the field
 previous field, so it at most doubles the degree (`finrank_sup_adjoin_le_two`). The general
 bound `finrank_rootField_le` (`≤ D(kD)^r`) is too weak for (18.5).
 -/
+
+@[expose] public section
 
 open IntermediateField Module Polynomial
 open scoped IntermediateField

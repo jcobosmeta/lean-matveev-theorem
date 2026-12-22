@@ -1,11 +1,13 @@
-import Matveev.SuccMinima
-import Matveev.Cited.Blichfeldt
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.Analysis.Matrix.Order
-import Mathlib.Data.Fintype.CardEmbedding
-import Mathlib.Algebra.Order.Chebyshev
+module
+
+public import Matveev.SuccMinima
+public import Matveev.Cited.Blichfeldt
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Analysis.Matrix.Order
+public import Mathlib.Data.Fintype.CardEmbedding
+public import Mathlib.Algebra.Order.Chebyshev
 
 /-!
 # Short vectors in a lattice with bounded minors
@@ -18,6 +20,8 @@ import Mathlib.Algebra.Order.Chebyshev
 The proof uses Minkowski's second theorem (`SuccMinima.exists_minima`), the volume of the ball, and the identity
 `ν! det(BᵀB) = Σ_f det(B_f)²` over all `f : Fin ν → ι` (`factorial_mul_det`).
 -/
+
+@[expose] public section
 
 open MeasureTheory Module Set
 open scoped Pointwise

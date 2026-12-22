@@ -1,6 +1,8 @@
-import Matveev.Baker.SiegelCh3
-import Matveev.Baker.SizeBox3
-import Matveev.ApproxSchwarzNat
+module
+
+public import Matveev.Baker.SiegelCh3
+public import Matveev.Baker.SizeBox3
+public import Matveev.ApproxSchwarzNat
 
 /-!
 # Extrapolation of small values (Baker, Ch. 3, Lemma 6), explicit step
@@ -23,6 +25,8 @@ only on `|ℓ̃ₙ − ℓₙ|`, not on the step. **One step** (`proxVanish_step
    `|∏ ℓ^m| |σ ξ| > (M + E)(2ρ/(R−ρ))^{R₀ s} + E + ε`, contradicting
    `|∏ ℓ^m| |σ ξ| ≤ |f_m(l)| + ε`. So the new proxies vanish too: `ProxVanish R₁ T'`.
 -/
+
+@[expose] public section
 
 open Metric Finset
 

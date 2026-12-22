@@ -1,4 +1,6 @@
-import Matveev.Baker.QFormula
+module
+
+public import Matveev.Baker.QFormula
 
 /-!
 # Size of Baker's auxiliary function
@@ -10,6 +12,8 @@ Blueprint B3a (Baker, Ch. 2, Lemma 3, first assertion), explicit form. On the di
 where `Q̄_j(R) = Σ_{μ ≤ m₀} C(m₀, μ) j₀^{(μ)} |c_j|^{m₀−μ} R^{j₀−μ}` majorizes `|Q_{c_j, j₀, m₀}|`
 on that disc (`norm_eval_Q_le`). This supplies the bound `M` in `vanishes_step`.
 -/
+
+@[expose] public section
 
 open Polynomial
 

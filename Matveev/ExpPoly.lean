@@ -1,5 +1,7 @@
-import Mathlib.Analysis.Complex.Liouville
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+module
+
+public import Mathlib.Analysis.Complex.Liouville
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-!
 # Exponential polynomials
@@ -9,6 +11,8 @@ Functions `z ↦ Σᵢ aᵢ z^{kᵢ} exp(wᵢ z)`, the shape of every auxiliary 
 `|F(z)| ≤ Σ |aᵢ| |z|^{kᵢ} exp(|wᵢ| |z|)`. We also give the Cauchy estimate for derivatives of
 entire functions in the form used by Baker's Lemma 5.
 -/
+
+@[expose] public section
 
 open Metric
 

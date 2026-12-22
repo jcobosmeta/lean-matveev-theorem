@@ -1,5 +1,7 @@
-import Matveev.SiegelWeighted
-import Mathlib.NumberTheory.NumberField.Discriminant.Defs
+module
+
+public import Matveev.SiegelWeighted
+public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
 
 /-!
 # Siegel's lemma with weights ([M] Lemma 13.1 = [8] Theorem 3)
@@ -31,6 +33,8 @@ Transcription notes.
   with the better `γ = |Δ(K)|^{1/(2D)} max{1, ½√J}`. The statement above follows [M]'s own wording of Lemma 13.1 (transcribed from the page images,
   `docs/blueprint/pdf-transcriptions.md`).
 -/
+
+@[expose] public section
 
 open NumberField Real
 

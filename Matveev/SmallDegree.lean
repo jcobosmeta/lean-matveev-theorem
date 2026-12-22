@@ -1,5 +1,7 @@
-import Matveev.MahlerDet
-import Mathlib.LinearAlgebra.Lagrange
+module
+
+public import Matveev.MahlerDet
+public import Mathlib.LinearAlgebra.Lagrange
 
 /-!
 # Algebraic integers of degree at most 4 and small Mahler measure
@@ -13,6 +15,8 @@ Pad the conjugates of `x` with `1`s to four numbers `z_i`. Their elementary symm
 one of the first power sums violates the bound or `t_{k+120} = t_k` for `k = 1, …, 4`. In the second case
 `Σ σ(x)^k (σ(x)^120 − 1) = 0` for `k = 1, …, 4`, and the Vandermonde determinant gives `x^120 = 1`.
 -/
+
+@[expose] public section
 
 open NumberField Module Matrix Finset Polynomial
 

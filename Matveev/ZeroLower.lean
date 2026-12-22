@@ -1,6 +1,8 @@
-import Matveev.ZeroDer
-import Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
-import Mathlib.LinearAlgebra.Dimension.Constructions
+module
+
+public import Matveev.ZeroDer
+public import Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
+public import Mathlib.LinearAlgebra.Dimension.Constructions
 
 /-!
 # The lower bound for the dimension
@@ -13,6 +15,8 @@ space of polynomials that meets every `p_x` in `0`, then
 
 where `c` does not depend on `T` and `U` (`hd_lower`).
 -/
+
+@[expose] public section
 
 open MvPolynomial Finset Module
 

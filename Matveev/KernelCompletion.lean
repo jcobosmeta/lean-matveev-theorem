@@ -1,7 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.Analysis.MeanInequalities
-import Mathlib.LinearAlgebra.Matrix.Rank
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Analysis.MeanInequalities
+public import Mathlib.LinearAlgebra.Matrix.Rank
 
 /-!
 # Completing a matrix by an orthonormal basis of its kernel
@@ -11,6 +13,8 @@ import Mathlib.LinearAlgebra.Matrix.Rank
   vectors `E m`, of Euclidean norm `1`, such that `‖p‖² = Σ_m |Σ_j E_{mj} p_j|²` whenever `A p = 0`,
   and the square matrix with rows `A` and `E` is invertible.
 -/
+
+@[expose] public section
 
 open Matrix Finset
 

@@ -1,9 +1,11 @@
-import Matveev.GenBinom
-import Mathlib.Analysis.SpecialFunctions.Stirling
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Data.Nat.Choose.Multinomial
-import Mathlib.Algebra.Order.Antidiag.Pi
+module
+
+public import Matveev.GenBinom
+public import Mathlib.Analysis.SpecialFunctions.Stirling
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.Algebra.Order.Antidiag.Pi
 
 /-!
 # [M] Lemma 8.3
@@ -23,6 +25,8 @@ The first part is the multinomial theorem: `|Δ(y, k)| ≤ (|y| + k)^k/k!`, and 
 `μ^{2M+1} e^{−2μ} ≤ (M + ½)^{2M+1} e^{−(2M+1)}`, Stirling for `M ≥ 3`, and direct numerics for
 `M = 0, 1, 2`.
 -/
+
+@[expose] public section
 
 open Polynomial Finset Real
 

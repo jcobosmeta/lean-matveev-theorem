@@ -1,6 +1,9 @@
-import Mathlib.NumberTheory.Chebyshev
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Tactic.NormNum.NatFactorial
+module
+
+public import Mathlib.NumberTheory.Chebyshev
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Tactic.NormNum.NatFactorial
+import Mathlib.Data.Nat.Prime.Factorial
 
 /-!
 # Checking `ψ(n) ≤ 1.03883 n` on a finite range, without tables of primes
@@ -13,6 +16,8 @@ Generic soundness; the numbers are in `Matveev/PsiTable.lean`.
   them, so `θ(a + 2^j) ≤ θ(a) + log blk`. The state is an integer `U` with `64 θ(a) ≤ U log 2`. Finally
   `ψ(e) ≤ θ(e) + ψ(√e) + ψ(∛e) + ψ(e^{1/5})` (Costa-Pereira, in Mathlib), and `ψ` is monotone.
 -/
+
+@[expose] public section
 
 open Finset Real
 open Chebyshev (psi theta)

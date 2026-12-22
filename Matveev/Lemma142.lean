@@ -1,5 +1,7 @@
-import Matveev.Params
-import Matveev.DiscBound
+module
+
+public import Matveev.Params
+public import Matveev.DiscBound
 
 /-!
 # [M] Lemma 14.2: the discriminant is small
@@ -16,6 +18,8 @@ does not literally hold when `D` is very large compared to `n`. The total does: 
 polynomial inequality `½ℓ(4 + n + ℓ) + (n + 3 + ℓ)/3.1 ≤ 0.15(4.4n + 7 + 2ℓ)(2.25n + 13 + 2ℓ)`
 in `ℓ = ln D`, where the `ℓ²` coefficients are `0.5 ≤ 0.6`.
 -/
+
+@[expose] public section
 
 open Real NumberField Height
 

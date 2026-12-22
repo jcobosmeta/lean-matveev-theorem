@@ -1,10 +1,12 @@
-import Matveev.FracLattice
-import Matveev.InterpDet
-import Matveev.MahlerBound
-import Matveev.MatveevConstants
-import Matveev.Multipowers
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+module
+
+public import Matveev.FracLattice
+public import Matveev.InterpDet
+public import Matveev.MahlerBound
+public import Matveev.MatveevConstants
+public import Matveev.Multipowers
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 
 /-!
 # The lower bound (5.1) of [M] for products of heights of independent logarithms
@@ -28,6 +30,8 @@ Two points:
 * `n = 1`. The method is too weak for large `D` when `κ = 1`; instead (5.3) is applied to a small
   nonzero fractional power (`index_one`).
 -/
+
+@[expose] public section
 
 open Finset Height MeasureTheory
 

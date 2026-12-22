@@ -1,9 +1,11 @@
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.Analysis.MeanInequalities
-import Mathlib.NumberTheory.Height.NumberField
-import Mathlib.NumberTheory.NumberField.Discriminant.Basic
-import Mathlib.RingTheory.Ideal.Norm.AbsNorm
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
+module
+
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Analysis.MeanInequalities
+public import Mathlib.NumberTheory.Height.NumberField
+public import Mathlib.NumberTheory.NumberField.Discriminant.Basic
+public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 
 /-!
 # The discriminant of a number field and the heights of its generators
@@ -31,6 +33,8 @@ from memory; we did not consult it).
 * Hadamard's inequality (`norm_det_sq_le`) bounds `|det σ(ω)|²` by
   `D^D ∏_σ ∏_j max(1, |σ α_j|)^{2e_j}`. Altogether `|Δ_K| ≤ D^D ∏_j H(α_j)^{2e_j}`.
 -/
+
+@[expose] public section
 
 open NumberField Module Matrix Finset
 

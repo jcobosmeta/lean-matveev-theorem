@@ -1,4 +1,6 @@
-import Matveev.Baker.AuxFunction
+module
+
+public import Matveev.Baker.AuxFunction
 
 /-!
 # Baker's auxiliary function with general polynomial factors
@@ -21,6 +23,8 @@ where `Q_{c, F, 0} = F`, `Q_{c, F, m+1} = Q_{c,F,m}' + c Q_{c,F,m}` (`QP`), so t
   `|f_m^{(k)}(z)| ≤ (N+1)^k ε` for `k + |m| ≤ T`; Baker's (7)).
 * `QP_eq_sum`: `Q_{c,F,m} = Σ_{μ ≤ m} C(m, μ) c^{m−μ} F^{(μ)}`.
 -/
+
+@[expose] public section
 
 open Polynomial
 

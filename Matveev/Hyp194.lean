@@ -1,6 +1,8 @@
-import Matveev.Hyp191
-import Matveev.Assembly20
-import Matveev.Induction17
+module
+
+public import Matveev.Hyp191
+public import Matveev.Assembly20
+public import Matveev.Induction17
 
 /-!
 # (19.4)–(19.6) for the data of §20
@@ -11,6 +13,8 @@ Blueprint M6c7e3. With `X' = 2t₀`, `M' = M_{S,n}`, `M'_ν = ⌊M'/(n+1)⌋` an
 * (19.5) `L'_j < M'₀ + 1`, from `L'_j ≤ 3e³u/n² ≤ 6n³u ≤ M'/(n+1)` (`Hyp.h195`);
 * (19.6) `M'_n + n < n(n + 1)L₀`, from `M' ≤ C₀ξω < 2W₀ξω` (`h196`).
 -/
+
+@[expose] public section
 
 open Real Finset
 

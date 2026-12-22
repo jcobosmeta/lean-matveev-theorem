@@ -1,12 +1,14 @@
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Algebra.Order.BigOperators.Group.List
-import Mathlib.Data.Nat.Bitwise
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.Ring.GeomSum
-import Mathlib.Algebra.Order.Ring.Abs
+module
+
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Algebra.Order.BigOperators.Group.List
+public import Mathlib.Data.Nat.Bitwise
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.Ring.GeomSum
+public import Mathlib.Algebra.Order.Ring.Abs
 
 /-!
 # A bitwise check that a floor sum is nonnegative over a whole period
@@ -21,6 +23,8 @@ values `E(n) + 2^w − b(n)`, `n < M`, into the digits of one number `X` in base
 
 `packed_sound`: the check is sound. Balance is needed: without it, a wrong list can pass the test.
 -/
+
+@[expose] public section
 
 open Finset
 

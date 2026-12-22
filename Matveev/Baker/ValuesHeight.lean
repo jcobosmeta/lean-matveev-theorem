@@ -1,7 +1,9 @@
-import Matveev.Baker.QFormula
-import Matveev.Baker.Values
-import Matveev.HeightArith
-import Matveev.Liouville
+module
+
+public import Matveev.Baker.QFormula
+public import Matveev.Baker.Values
+public import Matveev.HeightArith
+public import Matveev.Liouville
 
 /-!
 # Heights of the values of Baker's auxiliary function
@@ -22,6 +24,8 @@ These bounds add the heights of all the terms of `ξ`, which is too weak for Bak
 (it loses a factor `#S`). The sharp bound, proved place by place, is
 `Matveev.Baker.AlgData.logHeight₁_ξ_le_places` in `Matveev/Baker/ValuesPlaces.lean`.
 -/
+
+@[expose] public section
 
 open Height Real Polynomial NumberField
 

@@ -1,9 +1,11 @@
-import Matveev.PlaceSum
-import Matveev.InterpDet
-import Matveev.MahlerBound
-import Matveev.SmallKernel
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import Matveev.PlaceSum
+public import Matveev.InterpDet
+public import Matveev.MahlerBound
+public import Matveev.SmallKernel
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
 # A Euclidean norm on the logarithmic space ([M] §5, (5.4))
@@ -21,6 +23,8 @@ Let `γ ∈ K*` and `exp ℓ = σ γ`. The vector of `γ` has the coordinates `�
 * otherwise `|ln|γ|_v| ≥ ln 2` for a finite place `v`. If there are two of them, `‖·‖² ≥ 2 ln² 2`, and if there is
   only one, the product formula gives `‖·‖² ≥ (1 + 1/D) ln² 2`.
 -/
+
+@[expose] public section
 
 open Finset Height AdmissibleAbsValues
 

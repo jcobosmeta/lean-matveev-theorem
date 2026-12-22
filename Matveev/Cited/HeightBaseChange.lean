@@ -1,6 +1,8 @@
-import Matveev.WeightedLength
-import Matveev.HeightBaseChange
-import Matveev.WLenBaseChange
+module
+
+public import Matveev.WeightedLength
+public import Matveev.HeightBaseChange
+public import Matveev.WLenBaseChange
 
 /-!
 # Heights under a finite extension of number fields (formerly cited, now proved)
@@ -21,6 +23,8 @@ Classical (e.g. Bombieri–Gubler, *Heights in Diophantine Geometry*, Prop. 1.5.
 Mathlib v4.36 defines heights over a fixed field only (`Height.logHeight₁`) and has
 `absLogHeight₁` without the comparison.
 -/
+
+@[expose] public section
 
 open Height
 

@@ -1,4 +1,6 @@
-import Matveev.Cited.Interpolation
+module
+
+public import Matveev.Cited.Interpolation
 
 /-!
 # The extrapolation bound ([M] §§16–17)
@@ -10,6 +12,8 @@ symmetric arithmetic progression `𝒳` of `X` points with difference `δ ≤ 2`
 
 `|f(z)| ≤ R/(R − z₀) (z₀/R)^{X(T+1)} B + X(T+1) E (2ez₀/(δX))^{X(T+1)}`  (`extrap_bound`).
 -/
+
+@[expose] public section
 
 open Finset
 

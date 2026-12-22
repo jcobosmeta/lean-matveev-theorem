@@ -1,4 +1,6 @@
-import Matveev.ZeroTestS
+module
+
+public import Matveev.ZeroTestS
 
 /-!
 # A generic zero test over a number field ([M] (17.2), (18.1))
@@ -10,6 +12,8 @@ of an embedding `σ'`: `|σ'γ| ≤ e^{E(v_{σ'})} S_{σ'} c Y`, with `S_{σ'} =
 (`zero_test_gen`). This is the argument of `ZeroTestS` with abstract inputs. It is used over
 `K_n = K(ϑ^{1/2})` in §18.
 -/
+
+@[expose] public section
 
 open Real Finset Height AdmissibleAbsValues NumberField
 

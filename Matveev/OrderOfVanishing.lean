@@ -1,5 +1,7 @@
-import Mathlib.Analysis.Analytic.Order
-import Mathlib.Analysis.Complex.CauchyIntegral
+module
+
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.Complex.CauchyIntegral
 
 /-!
 # Order of vanishing via iterated derivatives
@@ -12,6 +14,8 @@ These are thin wrappers around Mathlib's
 `natCast_le_analyticOrderAt_iff_iteratedDeriv_eq_zero` (in `Mathlib.Analysis.Analytic.Order`),
 specialised to `f : ℂ → ℂ`, together with corollaries for entire functions.
 -/
+
+@[expose] public section
 
 namespace Matveev
 

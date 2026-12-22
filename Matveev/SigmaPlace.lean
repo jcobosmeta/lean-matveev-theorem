@@ -1,4 +1,6 @@
-import Matveev.PlaceBounds
+module
+
+public import Matveev.PlaceBounds
 
 /-!
 # The place of `σ` ([M] (17.3)–(17.5))
@@ -12,6 +14,8 @@ error at `z`. Since `|e^{−z v_s·ℓ}| = e^{−z Σ_j v_{s,j} ln|σα_j|} ≤ 
 and `|Δ₀(z)| ≤ |e^{z v_s·ℓ}| (Σ_u |σp_u|q_u⁻¹) c errX(z)` for `|z| ≤ R_{s,ν}` (`norm_delta0_le`).
 The factor `e^{−z v_s·ℓ}` is the one that cancels against the `v_s` terms at the other places.
 -/
+
+@[expose] public section
 
 open Real Finset Height AdmissibleAbsValues NumberField
 

@@ -1,4 +1,6 @@
-import Matveev.Baker.ExtrapCh3
+module
+
+public import Matveev.Baker.ExtrapCh3
 
 /-!
 # Baker's Chapter 3 Lemma 6: the step in terms of three numerical conditions
@@ -13,6 +15,8 @@ Blueprint C8c, stages 1–2. `proxVanish_step` (`ExtrapCh3.lean`) needs
 
 Stage 3 (the numerics for Baker's parameters) verifies the three conditions.
 -/
+
+@[expose] public section
 
 open Real Metric Finset Height
 

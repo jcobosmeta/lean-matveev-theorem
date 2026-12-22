@@ -1,6 +1,8 @@
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Algebra.Order.Archimedean.Basic
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Algebra.Order.Archimedean.Basic
 
 /-!
 # [M] Lemma 16.1 (16.2): the ratio `Q(z)/Q(ζ)` for an arithmetic progression
@@ -19,6 +21,8 @@ has three steps:
 * `P(t)/t^X` is nondecreasing for `t ≥ ½δX`. Its square is `∏_k (1 − c_k²/t²)` (`apP_div_mono`).
 * `|P(ζ)| ≥ P(|ζ|)`, since `|ζ² − c²| ≥ |ζ|² − c²` (`apP_le_norm`).
 -/
+
+@[expose] public section
 
 open Finset
 

@@ -1,4 +1,6 @@
-import Matveev.KummerProof
+module
+
+public import Matveev.KummerProof
 
 /-!
 # Linear independence of square roots (Kummer theory)
@@ -16,6 +18,8 @@ linearly independent over `K`: `Σ_{c∈S} f(a_c)β_c = 0` forces `a_c = 0`.
 Lang, *Algebra*, Ch. VI §8; for `p = 2` it is [15] Lemma 3 applied inductively. Mathlib v4.36's
 `FieldTheory/KummerExtension.lean` treats a single radical.)
 -/
+
+@[expose] public section
 
 namespace Matveev
 

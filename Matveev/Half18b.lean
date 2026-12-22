@@ -1,6 +1,8 @@
-import Matveev.Half18
-import Matveev.Cited.HeightBaseChange
-import Matveev.SigmaPlace
+module
+
+public import Matveev.Half18
+public import Matveev.Cited.HeightBaseChange
+public import Matveev.SigmaPlace
 
 /-!
 # Bounds for `Φ'_s(x/2, m̃)` in `K_n` ([M] §18)
@@ -13,6 +15,8 @@ Blueprint M6c5d4b. For `x = 2y + 1`, `s < S`, `|x/2| ≤ ρ` with `PolyOK s ρ`:
 * over all places of `K_n`: `Σ_w expBH ≤ ([K_n:ℚ]/D)·n|x/2|2^{−s}L` (`Hyp.placeSum_expBH_le`),
   by the product formula in `K_n` and base change of heights.
 -/
+
+@[expose] public section
 
 open Real Finset Height AdmissibleAbsValues
 

@@ -1,8 +1,10 @@
-import Matveev.ZeroStall
-import Matveev.ZeroSub
-import Matveev.ZeroReg
-import Mathlib.GroupTheory.CosetCover
-import Mathlib.LinearAlgebra.FreeModule.PID
+module
+
+public import Matveev.ZeroStall
+public import Matveev.ZeroSub
+public import Matveev.ZeroReg
+public import Mathlib.GroupTheory.CosetCover
+public import Mathlib.LinearAlgebra.FreeModule.PID
 
 /-!
 # The regular sequence for the subgroup of the stabilizer
@@ -15,6 +17,8 @@ import Mathlib.LinearAlgebra.FreeModule.PID
 * `Tower.Stall.exists_regular`: for the subgroup `H` of the stabilizer there are `r' = ht I(H)` polynomials of the form
   `Σ f(·c)`, `f ∈ T_{r−1}`, `c ∈ C`, that form a regular sequence at all the primes `I(γ^x H)`, `x ≤ X_{r−1}`.
 -/
+
+@[expose] public section
 
 open MvPolynomial
 open scoped Pointwise

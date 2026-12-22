@@ -1,6 +1,8 @@
-import Matveev.Thm21Numerics
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Data.Nat.Factorial.Basic
+module
+
+public import Matveev.Thm21Numerics
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Data.Nat.Factorial.Basic
 
 /-!
 # The numerics of (19.1) ([M] §20)
@@ -11,6 +13,8 @@ Blueprint M6c7e2. The pure inequalities in `n` (and `ν`) to which (19.1) reduce
   `(n+1)!n!(n+1)(n+4)(2e³)ⁿξ₀(n) < 2^{n+2}C6ⁿn^{5n}` for `C ≥ 4.4n + 7`;
 * `num191_eq1` (`ν = n`, `T_S ≥ 1`): `(n+1)!n!(2e³)^{n+1} < 2^{n+2}6ⁿn^{5n+2}`.
 -/
+
+@[expose] public section
 
 open Real
 

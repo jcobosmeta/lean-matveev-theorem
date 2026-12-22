@@ -1,6 +1,8 @@
-import Mathlib.Analysis.Complex.AbsMax
-import Mathlib.Analysis.Analytic.Order
-import Mathlib.Analysis.Complex.CauchyIntegral
+module
+
+public import Mathlib.Analysis.Complex.AbsMax
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.Complex.CauchyIntegral
 
 /-!
 # Interpolation with exact zeros ([M] §16, the case `J₂ = 0`)
@@ -16,6 +18,8 @@ With `M = max_{|ζ|=R} |G(ζ)/Q(ζ)|` this is `|G(z)| ≤ max_{|ζ|=R} |Q(z)/Q(�
 interpolation (16.1) when `J₂ = 0`, without the factor `R/(R − |z|)`. Together with Lemma 16.1
 (`norm_apP_le`) it loses nothing per zero, which (17.7) needs.
 -/
+
+@[expose] public section
 
 open Complex Metric Set Filter Topology
 

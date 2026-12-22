@@ -1,6 +1,8 @@
-import Matveev.Baker.AuxFunction
-import Matveev.OrderOfVanishing
-import Matveev.Schwarz
+module
+
+public import Matveev.Baker.AuxFunction
+public import Matveev.OrderOfVanishing
+public import Matveev.Schwarz
 
 /-!
 # Extrapolation (Baker, Ch. 2, Lemma 4), explicit form
@@ -21,6 +23,8 @@ Both are exact statements with explicit hypotheses. Checking that Baker's parame
 `R_J = ⌊h^{1 + J/(8n)}⌋`, `S_J = ⌊h²/2^J⌋` satisfy the hypotheses for large `h` is a separate,
 purely numerical, step.
 -/
+
+@[expose] public section
 
 open Metric
 

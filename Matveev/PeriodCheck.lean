@@ -1,4 +1,6 @@
-import Matveev.PackedCheck
+module
+
+public import Matveev.PackedCheck
 
 /-!
 # The period check, in a form the kernel can evaluate
@@ -14,16 +16,31 @@ the `d` divide `M`, that the weights are balanced, that the digits do not overfl
 (`hX` of `packed_sound`) that defines the packed number.
 -/
 
+@[expose] public section
+
 open Finset
 
 namespace Matveev
 
 namespace PackedCheck
 
-/-- `(B^M − 1)/(B^d − 1)`, `B = 2^{w+1}`. -/
+/-- `k x`. The recursor makes the kernel evaluate `x` first, so that `k` can use the value several
+times. -/
+def force {α : Type} (x : ℕ) (k : ℕ → α) : α :=
+  Nat.rec (motive := fun _ ↦ α) (k 0) (fun n _ ↦ k (Nat.succ n)) x
+
+/-- `Σ_{j<q} 2^{sj}` if `q ≤ f`, by doubling:
+`G(q) = G(q/2) (1 + 2^{s(q/2)}) + (q % 2) 2^{s(q-1)}`. -/
+def geoAux (s f : ℕ) : ℕ → ℕ :=
+  Nat.rec (motive := fun _ ↦ ℕ → ℕ) (fun _ ↦ 0) (fun _ ih q ↦ cond (Nat.beq q 0) 0
+    (force (ih (Nat.div q 2)) fun g ↦
+      Nat.add (Nat.add g (Nat.shiftLeft g (Nat.mul s (Nat.div q 2))))
+        (Nat.mul (Nat.mod q 2) (Nat.pow 2 (Nat.mul s (Nat.sub q 1)))))) f
+
+/-- `Σ_{j<M/d} B^{dj}`, `B = 2^{w+1}`. For `d ∣ M` it is `(B^M − 1)/(B^d − 1)`, but the external
+checker `con-ron` runs out of memory on divisions by such large numbers. -/
 def geo (w M d : ℕ) : ℕ :=
-  Nat.div (Nat.sub (Nat.pow 2 (Nat.mul (Nat.succ w) M)) 1)
-    (Nat.sub (Nat.pow 2 (Nat.mul (Nat.succ w) d)) 1)
+  geoAux (Nat.mul (Nat.succ w) d) (Nat.div M d) (Nat.div M d)
 
 /-- `Σ v · geo d`. -/
 def geoSum (w M : ℕ) (l : List (ℕ × ℕ)) : ℕ :=
@@ -70,24 +87,51 @@ def checkAt (w M K c : ℕ) (neg pos : List (ℕ × ℕ)) (X : ℕ) : Bool :=
 
 /-- The whole check. -/
 def check (w M K c : ℕ) (neg pos : List (ℕ × ℕ)) : Bool :=
-  checkAt w M K c neg pos (packed w M K c neg pos)
+  force (packed w M K c neg pos) (checkAt w M K c neg pos)
 
 /-- The weights: `−v` for `neg`, `v` for `pos`. -/
 def weights (neg pos : List (ℕ × ℕ)) : List (ℕ × ℤ) :=
   neg.map (fun t ↦ (t.1, -(t.2 : ℤ))) ++ pos.map fun t ↦ (t.1, (t.2 : ℤ))
 
-lemma geo_eq (w : ℕ) {M d : ℕ} (hd : 0 < d) (h : d ∣ M) :
+lemma force_eq {α : Type} (x : ℕ) (k : ℕ → α) : force x k = k x := by
+  cases x <;> rfl
+
+lemma geoAux_eq (s f : ℕ) : ∀ q ≤ f, geoAux s f q = ∑ j ∈ range q, 2 ^ (s * j) := by
+  induction f with
+  | zero => intro q hq; obtain rfl := Nat.le_zero.mp hq; rfl
+  | succ f ih =>
+    intro q hq
+    have e : geoAux s (f + 1) q = cond (Nat.beq q 0) 0 (force (geoAux s f (q / 2)) fun g ↦
+        g + g <<< (s * (q / 2)) + q % 2 * 2 ^ (s * (q - 1))) := rfl
+    rcases Nat.eq_zero_or_pos q with rfl | hq0
+    · rfl
+    have hb : Nat.beq q 0 = false := by
+      cases q with
+      | zero => omega
+      | succ n => rfl
+    rw [e, hb, Bool.cond_false, force_eq, ih _ (by omega), Nat.shiftLeft_eq]
+    have hdouble : ∑ j ∈ range (q / 2), 2 ^ (s * j) +
+        (∑ j ∈ range (q / 2), 2 ^ (s * j)) * 2 ^ (s * (q / 2)) =
+          ∑ j ∈ range (q / 2 + q / 2), 2 ^ (s * j) := by
+      rw [sum_range_add, sum_mul]
+      congr 1
+      refine sum_congr rfl fun j _ ↦ ?_
+      rw [← pow_add]
+      congr 1
+      ring
+    rw [hdouble]
+    rcases Nat.mod_two_eq_zero_or_one q with h | h
+    · rw [h, zero_mul, add_zero, show q / 2 + q / 2 = q by omega]
+    · obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le' hq0
+      rw [h, one_mul, show (m + 1) / 2 + (m + 1) / 2 = m by omega, Nat.add_sub_cancel,
+        sum_range_succ]
+
+lemma geo_eq (w M d : ℕ) :
     geo w M d = ∑ j ∈ range (M / d), (2 ^ (w + 1)) ^ (d * j) := by
-  obtain ⟨q, rfl⟩ := h
-  have h2 : 2 ≤ (2 ^ (w + 1)) ^ d := by
-    rw [← pow_mul]
-    exact le_self_pow₀ (by norm_num) (Nat.mul_pos (Nat.succ_pos w) hd).ne'
-  have e := Nat.geomSum_eq h2 q
-  rw [Nat.mul_div_cancel_left q hd]
-  simp only [pow_mul]
-  rw [e]
-  change (2 ^ ((w + 1) * (d * q)) - 1) / (2 ^ ((w + 1) * d) - 1) = _
-  rw [pow_mul, pow_mul, pow_mul]
+  change geoAux ((w + 1) * d) (M / d) (M / d) = _
+  rw [geoAux_eq _ _ _ le_rfl]
+  refine sum_congr rfl fun j _ ↦ ?_
+  rw [← pow_mul, mul_assoc]
 
 lemma divs_iff {M : ℕ} {l : List (ℕ × ℕ)} (h : divs M l = true) :
     ∀ t ∈ l, 0 < t.1 ∧ t.1 ∣ M := by
@@ -110,7 +154,7 @@ lemma geoSum_eq (w : ℕ) {M : ℕ} {l : List (ℕ × ℕ)} (hl : ∀ t ∈ l, 0
     have h1 := ih fun s hs ↦ hl s (List.mem_cons_of_mem _ hs)
     obtain ⟨hd, hdvd⟩ := hl t List.mem_cons_self
     have e : geoSum w M (t :: l) = t.2 * geo w M t.1 + geoSum w M l := rfl
-    rw [e, Nat.cast_add, Nat.cast_mul, h1, geo_eq w hd hdvd]
+    rw [e, Nat.cast_add, Nat.cast_mul, h1, geo_eq]
     simp
 
 lemma quotSum_eq (M : ℕ) (l : List (ℕ × ℕ)) :
@@ -150,6 +194,9 @@ lemma sum_weights (neg pos : List (ℕ × ℕ)) (g : ℕ → ℤ) :
   rw [e]
   simp only [Function.comp_def]
   ring
+
+lemma check_eq (w M K c : ℕ) (neg pos : List (ℕ × ℕ)) :
+    check w M K c neg pos = checkAt w M K c neg pos (packed w M K c neg pos) := force_eq _ _
 
 lemma checkAt_sound {w M K c : ℕ} {neg pos : List (ℕ × ℕ)} {X : ℕ}
     (h : checkAt w M K c neg pos X = true) :
@@ -191,7 +238,7 @@ lemma checkAt_sound {w M K c : ℕ} {neg pos : List (ℕ × ℕ)} {X : ℕ}
   -- the packed constants
   have hB : 2 ≤ 2 ^ (w + 1) := le_self_pow₀ (by norm_num) (Nat.succ_ne_zero w)
   have hgeo : ∀ N, geo w N 1 = ∑ j ∈ range N, (2 ^ (w + 1)) ^ j := fun N ↦ by
-    have := geo_eq w one_pos (one_dvd N)
+    have := geo_eq w N 1
     simpa using this
   have hhi : hi w M = pack (2 ^ (w + 1)) M fun _ ↦ 2 ^ w := by
     change 2 ^ w * geo w M 1 = _
@@ -237,7 +284,7 @@ lemma checkAt_sound {w M K c : ℕ} {neg pos : List (ℕ × ℕ)} {X : ℕ}
 theorem check_sound {w M K c : ℕ} {neg pos : List (ℕ × ℕ)} (h : check w M K c neg pos = true)
     {n : ℕ} (hn : n < M) :
     ((if 1 ≤ n ∧ n < K then c else 0 : ℕ) : ℤ) ≤ E (weights neg pos) n :=
-  (checkAt_sound h).2.2.2 n hn
+  (checkAt_sound (check_eq w M K c neg pos ▸ h)).2.2.2 n hn
 
 lemma E_mod {l : List (ℕ × ℤ)} {M : ℕ} (hl : ∀ t ∈ l, 0 < t.1 ∧ t.1 ∣ M)
     (hbal : (l.map fun t ↦ t.2 * ((M / t.1 : ℕ) : ℤ)).sum = 0) (n : ℕ) :
@@ -267,7 +314,7 @@ lemma E_mod {l : List (ℕ × ℤ)} {M : ℕ} (hl : ∀ t ∈ l, 0 < t.1 ∧ t.1
 /-- **Soundness of the period check** for every `n`. -/
 theorem check_nonneg {w M K c : ℕ} {neg pos : List (ℕ × ℕ)} (h : check w M K c neg pos = true)
     (n : ℕ) : 0 ≤ E (weights neg pos) n := by
-  obtain ⟨hl, hbal, hM, hE⟩ := checkAt_sound h
+  obtain ⟨hl, hbal, hM, hE⟩ := checkAt_sound (check_eq w M K c neg pos ▸ h)
   rw [E_mod hl hbal]
   exact (Int.natCast_nonneg _).trans (hE _ (Nat.mod_lt n hM))
 

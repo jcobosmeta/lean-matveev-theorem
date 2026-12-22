@@ -1,4 +1,6 @@
-import Matveev.ApproxSchwarz
+module
+
+public import Matveev.ApproxSchwarz
 
 /-!
 # The Schwarz lemma with approximate zeros, sharp form
@@ -16,6 +18,8 @@ Baker's parameters costs a `log log B` in the final exponent. Here we keep the d
 For consecutive integer points the product `∏_{b≠a} |a − b|` is a product of factorials, which
 cancels the growth (`ApproxSchwarzNat.lean`).
 -/
+
+@[expose] public section
 
 open Metric Polynomial Finset
 

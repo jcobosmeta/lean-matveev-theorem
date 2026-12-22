@@ -1,4 +1,6 @@
-import Matveev.AssembleY
+module
+
+public import Matveev.AssembleY
 
 /-!
 # The extrapolation step ([M] (17.7))
@@ -13,6 +15,8 @@ the numerics of (17.7). With `N = |𝒳_{s,ν}|(T_s + 1)`:
 * so `κ ln Y ≤ 4.2 − N(n + 0.53)`. Against `n|z|2^{−s}L ≤ nN` and
   `D(ln c + ½ln J) + Dnε₁G ≤ 2.1DG ≤ 0.525N`, the total is `≤ 4.2 − 0.005N < 0`.
 -/
+
+@[expose] public section
 
 open Real Finset
 

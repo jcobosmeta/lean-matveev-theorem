@@ -1,5 +1,7 @@
-import Matveev.HalfField
-import Matveev.ZeroTestGen
+module
+
+public import Matveev.HalfField
+public import Matveev.ZeroTestGen
 
 /-!
 # `Φ_s` at the half-integers ([M] (18.1))
@@ -11,6 +13,8 @@ and `ι_L : K → L`. For `x = 2y + 1` and `s < S`, the value of `F_s` at `z = x
 * `δ_u = ι_L(ᾱ^{yλ_u}) h_{λ_u}`, `h_λ² = σ(ᾱ^λ)` (`deltaH`), so `δ_u = e^{(x/2)λ_u·ℓ}` in `ℂ`.
 Then `Φ'_s(x/2, m̃) = strue s m̃ (x/2)` in `ℂ` (`coe_phiHalf`).
 -/
+
+@[expose] public section
 
 open Real Finset
 

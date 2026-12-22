@@ -1,6 +1,8 @@
-import Matveev.MatveevConstants
-import Matveev.Thm22
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
+module
+
+public import Matveev.MatveevConstants
+public import Matveev.Thm22
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
 
 /-!
 # Dropping zero logarithms, and real fields
@@ -12,6 +14,8 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Log
 * If `σ(K) ⊆ ℝ`, then `Im ℓ_j ∈ πℤ`. Either `Re Λ = 0`, and then `|Λ| ≥ π`; or `|Λ| ≥ |Re Λ|`, and `Re Λ` is
   the linear form in `Re ℓ_j = log |σ α_j|`, the logarithms of `±α_j`.
 -/
+
+@[expose] public section
 
 open NumberField Height Real Finset
 

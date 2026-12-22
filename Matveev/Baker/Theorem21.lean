@@ -1,6 +1,8 @@
-import Matveev.Baker.Lemma8
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+module
+
+public import Matveev.Baker.Lemma8
+public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 
 /-!
 # Baker's theorem (Theorem 2.1 of *Transcendental Number Theory*)
@@ -18,6 +20,8 @@ Blueprint B0 and the target of milestone M5a.
   nonzero `β_{i₁}` to `−1`, move `i₁` to the last position (`Fin.succAbove`), and work in the
   number field `ℚ(α, β)` with `σ` its inclusion into `ℂ`.
 -/
+
+@[expose] public section
 
 open Real Height NumberField
 

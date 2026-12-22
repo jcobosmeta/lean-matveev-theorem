@@ -1,4 +1,6 @@
-import Matveev.Nodes
+module
+
+public import Matveev.Nodes
 
 /-!
 # `LamSmall` from the assumption (12.2)
@@ -10,6 +12,8 @@ for `s ≤ S`, `ν + 1 ≤ n` (`Hyp.lamSmall_of_log`). With `B = 2^{n+1}DG` and
 `≤ 1.02B(q + 2.08) + O(L + D + C₀ + ln N)`, `q = (n + 0.53)/κ`, against
 `((2n+1)/κ + 2)B`: the margin is `≥ 1.08B`.
 -/
+
+@[expose] public section
 
 open Real Finset
 

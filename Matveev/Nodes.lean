@@ -1,4 +1,6 @@
-import Matveev.Eq177
+module
+
+public import Matveev.Eq177
 
 /-!
 # The point sets `𝒳_{s,ν}` as arithmetic progressions ([M] (11.4))
@@ -12,6 +14,8 @@ the points `apPt X δ k = (k − (X − 1)/2)δ` (`k < X`) are exactly those of 
 `nodes_mem`: each node is an element of `𝒳_{s,ν}`. `abs_le_card`: `|z| ≤ |𝒳_{s,ν}|` for
 `z ∈ 𝒳_{s,ν+1}` ([M]: `z₀ ≤ |𝒳_{s,ν}|`).
 -/
+
+@[expose] public section
 
 open Real Finset
 

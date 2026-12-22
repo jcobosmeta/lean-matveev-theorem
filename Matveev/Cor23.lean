@@ -1,7 +1,9 @@
-import Matveev.Thm22
-import Matveev.Cor23Numerics
-import Matveev.Liouville
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import Matveev.Thm22
+public import Matveev.Cor23Numerics
+public import Matveev.Liouville
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
 # Matveev's Corollary 2.3 from Theorem 2.2 ([M], §21)
@@ -16,6 +18,8 @@ Blueprint M6b1. `matveev_cor23` (the additive form with dependent logarithms, al
   is at most `B`), `W₀ ≤ 2 ln(eB)` (`W0_le`), `C₀(n, D) ≤ C₀(n, 1) ln(eD)` (`C0_le`) and (21.7)
   (`two_Cn_le_C1`).
 -/
+
+@[expose] public section
 
 open NumberField Height Real Finset
 

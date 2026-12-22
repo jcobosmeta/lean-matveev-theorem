@@ -1,7 +1,9 @@
-import Matveev.Baker.ValuesBaker
-import Matveev.Baker.ValuesPlaces
-import Matveev.Baker.SizeBox
-import Matveev.Liouville
+module
+
+public import Matveev.Baker.ValuesBaker
+public import Matveev.Baker.ValuesPlaces
+public import Matveev.Baker.SizeBox
+public import Matveev.Liouville
 
 /-!
 # Heights of Baker's Chapter 3 proxies, place by place
@@ -21,6 +23,8 @@ in place of Chapter 2's `qBound` (`abv_ξ3_le`). Hence (`logHeight₁_ξ3_le_pla
 
 and Liouville gives `log |σ ξ| ≥ −h(ξ') − m₀ log V` when `ξ ≠ 0` (`log_norm_ξ3_ge`).
 -/
+
+@[expose] public section
 
 open Height Real Polynomial NumberField Finset AdmissibleAbsValues
 

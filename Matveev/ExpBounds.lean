@@ -1,4 +1,6 @@
-import Matveev.AuxHyp
+module
+
+public import Matveev.AuxHyp
 
 /-!
 # Bounds on the exponents ([M] (10.2), (10.3), §§15, 17)
@@ -11,6 +13,8 @@ Blueprint M6c4e, item 4. Under `AuxSetup.Hyp`, for `λ = 2^{−s}(l − v₀)`:
   `f_s = e^{ζ v_s·ℓ}Ψ_s`, which give the factor `e^{η^{−1}2^{−s}L|ζ|}` on the circle;
 * `|v_s·ℓ| ≤ 2^{−s}L/η` and `|λ·ℓ| ≤ 2·2^{−s}L/η`.
 -/
+
+@[expose] public section
 
 open Real Finset
 

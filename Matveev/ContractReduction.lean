@@ -1,8 +1,10 @@
-import Matveev.ContractNumerics
-import Matveev.Cor23
-import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import Matveev.ContractNumerics
+public import Matveev.Cor23
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
 # The contract from Matveev's Corollary 2.3
@@ -16,6 +18,8 @@ Blueprint M6a ([BMS], proof of Theorem 9.4). For `Λ = α₁^{b₁} ⋯ αₙ^{b
   `ln(−1) = πi` (`A₀ = π`) and the `Log α_j`; each dropped term costs `1/0.16 = 6.25`;
 * `num_complex` / `num_real` compare the constants.
 -/
+
+@[expose] public section
 
 open NumberField Height Real Finset
 

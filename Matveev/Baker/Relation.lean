@@ -1,7 +1,9 @@
-import Matveev.Baker.ValuesFrac
-import Matveev.ShiftVandermonde
-import Matveev.BinomialIndep
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
+module
+
+public import Matveev.Baker.ValuesFrac
+public import Matveev.ShiftVandermonde
+public import Matveev.BinomialIndep
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
 
 /-!
 # Baker's Chapter 3, §4: from vanishing at `l/k` to an integer relation
@@ -17,6 +19,8 @@ frequencies coincide (`frac_coincidence`). For `ω = e^{ℓ/k}` a coincidence `w
 `Σ (μ − μ')_r ℓ_r + (μ − μ')ₙ ℓₙ = 2πi j k`, and `j = 0` as soon as `(N+1) L B_ℓ < 2πk`
 (`int_relation_of_eq`).
 -/
+
+@[expose] public section
 
 open Polynomial Finset
 

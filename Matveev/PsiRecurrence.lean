@@ -1,8 +1,11 @@
-import Matveev.RS12Weights
-import Mathlib.NumberTheory.Chebyshev
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import Mathlib.Analysis.SpecialFunctions.Log.Sum
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import Matveev.RS12Weights
+public import Mathlib.NumberTheory.Chebyshev
+public import Mathlib.NumberTheory.ArithmeticFunction.Misc
+public import Mathlib.Analysis.SpecialFunctions.Log.Sum
+public import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Algebra.Order.Floor.Semifield
 
 /-!
 # `ψ(n) ≤ 1.03883 n` for all `n`, from the range `n ≤ 500000`
@@ -18,6 +21,8 @@ Let `T(N) = log N! = Σ_{m ≤ N} Λ(m)⌊N/m⌋`.
   `A N + (Σ|w|)(log N + 1)`, `A = −Σ w(d) log d/d ≤ 1.0156` (`slope_le`).
 * `psi_le_of_finite`: strong induction.
 -/
+
+@[expose] public section
 
 open Finset Real
 open ArithmeticFunction hiding log
@@ -63,7 +68,8 @@ lemma psi_nat (N : ℕ) : Chebyshev.psi N = ∑ m ∈ Ioc 0 N, Λ m := by
 
 lemma weights_spec : (∀ t ∈ weights neg pos, 0 < t.1 ∧ t.1 ∣ 360360) ∧
     ((weights neg pos).map fun t ↦ t.2 * ((360360 / t.1 : ℕ) : ℤ)).sum = 0 :=
-  ⟨(checkAt_sound check_weights).1, (checkAt_sound check_weights).2.1⟩
+  have h := checkAt_sound (check_eq 29 360360 60 1000000 neg pos ▸ check_weights)
+  ⟨h.1, h.2.1⟩
 
 /-- `ψ(N) − ψ(N/60) ≤ Σ w(d) T(⌊N/d⌋)`. -/
 theorem psi_sub_le (N : ℕ) : 1000000 * (Chebyshev.psi N - Chebyshev.psi (N / 60 : ℕ)) ≤

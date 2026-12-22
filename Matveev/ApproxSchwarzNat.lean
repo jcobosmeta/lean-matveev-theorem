@@ -1,4 +1,6 @@
-import Matveev.ApproxSchwarzSharp
+module
+
+public import Matveev.ApproxSchwarzSharp
 
 /-!
 # The Schwarz lemma with approximate zeros at the points `1, …, R₀`
@@ -15,6 +17,8 @@ so the sharp bound `g_r = ∏_{r' ≠ r} (2/|r − r'|)^s` is at most `(4^{R₀�
 The factorial cancels the growth of `(8R)^{s R₀}` up to `(8eR/R₀)^{s R₀}`, which is what Baker's
 effective argument needs.
 -/
+
+@[expose] public section
 
 open Metric Polynomial Finset
 

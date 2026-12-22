@@ -1,7 +1,9 @@
-import Matveev.Baker.QFormula
-import Matveev.Baker.SizeBox
-import Matveev.Baker.Values
-import Mathlib.NumberTheory.NumberField.House
+module
+
+public import Matveev.Baker.QFormula
+public import Matveev.Baker.SizeBox
+public import Matveev.Baker.Values
+public import Mathlib.NumberTheory.NumberField.House
 
 /-!
 # Integral rescaling of the terms of the auxiliary function
@@ -18,6 +20,8 @@ and `δ` itself are at most `G ≥ 1`, then
 
 `house(δ^{…} τ_j) ≤ (m₀ + 1) (2(L+1)G)^{m₀} (l+1)^L · (2(L+1)G)^{Σ m} · G^{(N+1) l L}`.
 -/
+
+@[expose] public section
 
 open NumberField Polynomial
 

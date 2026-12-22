@@ -1,7 +1,9 @@
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 /-!
 # The part of a box where a linear map is small
@@ -23,6 +25,8 @@ uses Brunn–Minkowski; a box only needs the one-dimensional case, one coordinat
 * Take `S` to be the ball of radius `δ`, integrate `G_S` over the balls of radii `r − δ` and
   `R + δ`, and compare the two integrals by scaling. Then let `δ → 0`.
 -/
+
+@[expose] public section
 
 open MeasureTheory Set Filter Topology
 

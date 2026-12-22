@@ -1,4 +1,6 @@
-import Matveev.Thm22Indep
+module
+
+public import Matveev.Thm22Indep
 
 /-!
 # Numerics of Theorem 2.2 in the mixed case `1 < r < n`
@@ -17,6 +19,8 @@ This replaces [M]'s Lemma 21.1 and (21.2). The inputs are:
 
 The scalar core is `mid_core`.
 -/
+
+@[expose] public section
 
 open Real Finset
 

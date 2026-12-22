@@ -1,7 +1,9 @@
-import Matveev.MatveevConstants
-import Mathlib.RingTheory.AdjoinRoot
-import Mathlib.Algebra.Polynomial.SpecificDegree
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
+module
+
+public import Matveev.MatveevConstants
+public import Mathlib.RingTheory.AdjoinRoot
+public import Mathlib.Algebra.Polynomial.SpecificDegree
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
 
 /-!
 # The field `E(i)` for a real number field `E`
@@ -15,6 +17,8 @@ This is used for the *mixed* case of the reduction to `ℚ(α)` (`Matveev/Reduce
 `σ(K) ⊄ ℝ` but `σ(ℚ(α)) ⊆ ℝ`. Theorem 2.1 for `χ = 1` needs real logarithms, so in that case
 we work over `F` (with `χ = 2`) instead of `ℚ(α)`.
 -/
+
+@[expose] public section
 
 open Polynomial NumberField Height
 

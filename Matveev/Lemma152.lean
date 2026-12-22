@@ -1,5 +1,7 @@
-import Matveev.Params15
-import Matveev.Cited.MatveevSiegel
+module
+
+public import Matveev.Params15
+public import Matveev.Cited.MatveevSiegel
 
 /-!
 # [M] Lemma 15.2: the initial auxiliary function
@@ -20,6 +22,8 @@ since `q = e^{C₀L₀/2}` (15.2). The proof is [M]'s:
 * `I ≤ 4c₁DW₀(1 + 1.5ε₂)((1 + nε₁)C₀ξω)ⁿ/n!` and `J ≥ W₀ξω X`, `L₀ ≥ (1 − ε₁)W₀ξω`;
 * after cancelling, the ratio is the one of `pi_ratio_le`, which is `≤ 1` by (12.1b).
 -/
+
+@[expose] public section
 
 open Real Finset
 

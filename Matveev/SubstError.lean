@@ -1,4 +1,6 @@
-import Matveev.AuxFunctions
+module
+
+public import Matveev.AuxFunctions
 
 /-!
 # The error of the substitution (9.4) ([M] (17.4))
@@ -10,6 +12,8 @@ Blueprint M6c4e, item 1. Replacing `e^{xλ·ℓ}` by `e^{xβ(λ)}`, with
 
 and `|e^{w} − 1| ≤ 1.1|w|` for `|w| ≤ 0.09`.
 -/
+
+@[expose] public section
 
 open Finset
 

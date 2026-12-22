@@ -1,7 +1,9 @@
-import Matveev.MatveevConstants
-import Mathlib.Analysis.SpecialFunctions.Stirling
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+
+public import Matveev.MatveevConstants
+public import Mathlib.Analysis.SpecialFunctions.Stirling
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
 # Numerics of Corollary 2.3 from Theorem 2.2 ([M], (21.7))
@@ -14,6 +16,8 @@ import Mathlib.Analysis.Real.Pi.Bounds
   `B ≥ 1.5 D ln(eD)`).
 * `C1_ge`: `C₁(n, χ) ≥ 24300 · 30^n`, for the Liouville cases.
 -/
+
+@[expose] public section
 
 open Real
 

@@ -1,6 +1,8 @@
-import Matveev.Baker.IntegralTerms
-import Matveev.Baker.Lemma4
-import Matveev.Siegel
+module
+
+public import Matveev.Baker.IntegralTerms
+public import Matveev.Baker.Lemma4
+public import Matveev.Siegel
 
 /-!
 # Baker's Lemma 2: construction of the auxiliary function
@@ -19,6 +21,8 @@ twice as many unknowns as `[K:ℚ] · #rows`.
   `|p(j)| ≤ exp(t^{3k})` for large `t`, provided `k ≥ 2N + 5` (Baker: `k = 8n = 8(N+1)`). The
   output is exactly the hypothesis of `lemma4`.
 -/
+
+@[expose] public section
 
 open NumberField Real Filter
 

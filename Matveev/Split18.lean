@@ -1,5 +1,7 @@
-import Matveev.Phi185
-import Matveev.KummerSplit
+module
+
+public import Matveev.Phi185
+public import Matveev.KummerSplit
 
 /-!
 # The splitting of §18 and the step `(s, n) → (s + 1, 0)` ([M] (18.3)–(18.4))
@@ -10,6 +12,8 @@ Blueprint M6c5g2–g3. Let `x = 2y + 1` and `λ_u = 2^{−s}(l − v₀)`, `λ'_
   class-`0` part of `Φ'_s(x/2, m̃)` in the Kummer splitting, so it vanishes once
   `Φ'_s(x/2, m̃) = 0` (`phiMix_eq_zero`).
 -/
+
+@[expose] public section
 
 open Real Finset
 

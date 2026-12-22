@@ -1,5 +1,7 @@
-import Mathlib.NumberTheory.Height.NumberField
-import Mathlib.Analysis.SpecialFunctions.Log.PosLog
+module
+
+public import Mathlib.NumberTheory.Height.NumberField
+public import Mathlib.Analysis.SpecialFunctions.Log.PosLog
 
 /-!
 # Liouville's inequality and the trivial lower bound
@@ -11,6 +13,8 @@ Applied to `Λ = α₁^b₁ ⋯ αₙ^bₙ − 1` this gives the *trivial* lower
 `log |Λ| ≥ − D log 2 − Σ |bᵢ| D h(αᵢ)`, which is linear in `B = max |bᵢ|`.
 Matveev's theorem improves the dependence on `B` to `log B`.
 -/
+
+@[expose] public section
 
 open NumberField Height Real
 

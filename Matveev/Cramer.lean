@@ -1,8 +1,10 @@
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-import Mathlib.LinearAlgebra.LinearIndependent.Defs
-import Mathlib.Data.Fintype.Perm
-import Mathlib.Analysis.Complex.Basic
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+public import Mathlib.LinearAlgebra.LinearIndependent.Defs
+public import Mathlib.Data.Fintype.Perm
+public import Mathlib.Analysis.Complex.Basic
 
 /-!
 # Eliminating dependent logarithms by Cramer's rule ([M] §21, `1 < r < n`)
@@ -19,6 +21,8 @@ of the relations on the columns `Sᶜ` (Cramer's rule). With weights `A_j > 0`,
 This is [M]'s (21.6) and the bound on `|b'|_A` with the Leibniz bound `k!` in place of Hadamard's
 `k^{k/2}` (`abs_det_mul_prod_le`).
 -/
+
+@[expose] public section
 
 open Finset
 

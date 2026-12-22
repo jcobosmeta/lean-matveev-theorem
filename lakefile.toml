@@ -23,3 +23,12 @@ name = "Matveev"
 # Checks the README's claims about `sorry` and axioms; see `MatveevAudit.lean`.
 [[lean_lib]]
 name = "MatveevAudit"
+
+# The statement and its proof as a Challenge/Solution pair for Comparator (`comparator.json`,
+# `docs/palomar.md`). Not default targets: the Challenge contains `sorry` on purpose, in place of the
+# proofs that the Solution supplies. No library file imports them.
+[[lean_lib]]
+name = "MatveevChallenge"
+
+[[lean_lib]]
+name = "MatveevSolution"

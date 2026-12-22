@@ -1,8 +1,10 @@
-import Matveev.Schwarz
-import Matveev.OrderOfVanishing
-import Mathlib.Analysis.Complex.Liouville
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Analysis.Calculus.Deriv.Polynomial
+module
+
+public import Matveev.Schwarz
+public import Matveev.OrderOfVanishing
+public import Mathlib.Analysis.Complex.Liouville
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
 
 /-!
 # The Schwarz lemma with approximate zeros
@@ -27,6 +29,8 @@ points lie in `|z| ≤ ρ` and `3ρ < R`, then for `|w| ≤ ρ`,
 
 `|f(w)| ≤ (M + E) (2ρ/(R − ρ))^{s |Z|} + E`.
 -/
+
+@[expose] public section
 
 open Metric Polynomial Finset
 

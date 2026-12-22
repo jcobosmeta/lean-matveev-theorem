@@ -1,5 +1,7 @@
-import Matveev.ZeroTestS
-import Matveev.Extrap
+module
+
+public import Matveev.ZeroTestS
+public import Matveev.Extrap
 
 /-!
 # The bound `|f_s(z)| + |Δ₀(z)| ≤ S_σ c Y` ([M] (17.5), (17.7))
@@ -15,6 +17,8 @@ let `|z|, ½δX ≤ z₀ < R = R_{s,ν}`. With `S_σ = Σ_u |σp_u|q_u⁻¹`, `d
 * `Y₃ = e^{z₀d} errX(z₀)` (the substitution error at `z`).
 The error terms are taken at `|x| ≤ z₀`, not at `R` (see `m6c.md`, 7c).
 -/
+
+@[expose] public section
 
 open Real Finset
 

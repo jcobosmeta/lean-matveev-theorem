@@ -1,4 +1,6 @@
-import Matveev.Reduce203
+module
+
+public import Matveev.Reduce203
 
 /-!
 # (20.3), the algebraic part
@@ -9,6 +11,8 @@ Blueprint M6c7f2. From the (19.8) form `(X+1)C(M+ν,ν)∏Aᵢ ≤ C(ν)(ν+1)L�
 `a_jL'_j ≤ 2e³u/n²`, `L₀ ≤ W₀ξω`, `X + 1 ≥ 2^{n+2}DG/((n+1)(T_S+1))`, `C(M+ν,ν) ≥ (6n³u)^ν/ν!`,
 `T_S + 1 ≤ 5e³u/n²` and `ω ≤ DΩ`, `c₁ ≥ 2(n+1)`.
 -/
+
+@[expose] public section
 
 open Real Finset
 

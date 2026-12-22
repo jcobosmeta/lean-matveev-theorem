@@ -1,4 +1,6 @@
-import Matveev.Baker.AuxFunction
+module
+
+public import Matveev.Baker.AuxFunction
 
 /-!
 # Explicit formula for the polynomials `Q_{c,k,m}`
@@ -13,6 +15,8 @@ We prove this (`Q_eq_sum`) by induction on `m`, and deduce the evaluated form `e
 Note that when `μ > k` the descending factorial `k.descFactorial μ` vanishes, so the truncated
 subtraction in the exponent `k - μ` is harmless.
 -/
+
+@[expose] public section
 
 open Polynomial
 

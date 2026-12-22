@@ -1,4 +1,6 @@
-import Matveev.Baker.ValuesBakerPlaces
+module
+
+public import Matveev.Baker.ValuesBakerPlaces
 
 /-!
 # Size of Baker's Chapter 3 auxiliary function on discs
@@ -17,6 +19,8 @@ Chapter 3 function with factors `Δ(z + λ₋₁; h)^{λ₀+1}` on the box `[0, 
 Also `map_bakerF`: the factors over `K` map to the factors over `ℂ`, so the values of
 `ValuesGen.lean` (stated with `(F i).map σ`) are values of this function.
 -/
+
+@[expose] public section
 
 open Real Polynomial Finset
 

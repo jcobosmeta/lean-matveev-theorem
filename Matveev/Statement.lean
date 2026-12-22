@@ -1,7 +1,9 @@
-import Mathlib.NumberTheory.Height.NumberField
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Matveev.ContractReduction
+module
+
+public import Mathlib.NumberTheory.Height.NumberField
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Matveev.ContractReduction
 
 /-!
 # Matveev's theorem — the statements
@@ -40,6 +42,8 @@ BMS deduce both forms from Matveev's Corollary 2.3 (the additive form), which wa
 against the English text of Matveev's paper (Izv. Math. 64:6 (2000)) on 2026-11-24; see
 `docs/ROADMAP.md`.
 -/
+
+@[expose] public section
 
 open NumberField Height Real
 

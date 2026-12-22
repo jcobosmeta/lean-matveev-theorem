@@ -1,5 +1,7 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Matveev.Liouville
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Matveev.Liouville
 
 /-!
 # A lower bound for integer combinations of independent logarithms
@@ -14,6 +16,8 @@ Proof: if `|Ω| ≥ 1` this is clear. Otherwise `Ω ≠ 0` by independence, and 
 `|Ω| < 1 < 2π`, so `w = exp Ω − 1 = σ(∏ αᵢ^tᵢ) − 1 ≠ 0`. Liouville (the trivial lower bound)
 gives `|w| ≥ exp(−(D log 2 + Σ |tᵢ| D h(αᵢ)))`, and `|exp Ω − 1| ≤ 2|Ω|` for `|Ω| ≤ 1`.
 -/
+
+@[expose] public section
 
 open NumberField Height Real
 

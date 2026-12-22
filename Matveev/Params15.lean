@@ -1,5 +1,7 @@
-import Matveev.Params
-import Matveev.Lemma142
+module
+
+public import Matveev.Params
+public import Matveev.Lemma142
 
 /-!
 # The numerics of [M] §15
@@ -28,6 +30,8 @@ Departures from [M].
   Lemmas 15.1 and 15.2 use `J` only through `√J` in exponents with coefficients
   `(c/2) + 0.4 ≤ n` and `(c/2) + 0.3 ≤ n`, so `c = 2n − 1` suffices, with a wide margin.
 -/
+
+@[expose] public section
 
 open Real
 

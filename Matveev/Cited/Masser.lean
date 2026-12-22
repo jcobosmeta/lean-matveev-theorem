@@ -1,7 +1,9 @@
-import Mathlib.NumberTheory.Height.NumberField
-import Mathlib.NumberTheory.NumberField.Discriminant.Defs
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
-import Matveev.DiscHeight
+module
+
+public import Mathlib.NumberTheory.Height.NumberField
+public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
+public import Matveev.DiscHeight
 
 /-!
 # The discriminant of `ℚ(α₁, …, αₙ)` ([M] Lemma 14.1)
@@ -21,6 +23,8 @@ Transcription notes.
 * ✅ Statement as transcribed from the page image, p. 1246 (2026-11-26), and checked against [1] (6.6),
   p. 741 (2026-11-30).
 -/
+
+@[expose] public section
 
 open NumberField Real Height
 

@@ -1,4 +1,6 @@
-import Matveev.BlichfeldtProof
+module
+
+public import Matveev.BlichfeldtProof
 
 /-!
 # Blichfeldt's theorem, counting form ([M] §10)
@@ -12,6 +14,8 @@ Here `Λ ⊇ ℤⁿ` has finite index `N = [Λ : ℤⁿ]`, so `d = 1/N` and the 
 states it with a strict `>`; the `≥` form suffices for §10, where it gives
 `|L₀| ≥ (½nη)^{−κ}(N/Ω) Lⁿ`.
 -/
+
+@[expose] public section
 
 open MeasureTheory
 

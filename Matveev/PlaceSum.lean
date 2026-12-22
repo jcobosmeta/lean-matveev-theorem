@@ -1,5 +1,7 @@
-import Matveev.WeightedLength
-import Mathlib.Analysis.SpecialFunctions.Log.PosLog
+module
+
+public import Matveev.WeightedLength
+public import Mathlib.Analysis.SpecialFunctions.Log.PosLog
 
 /-!
 # Sums over all places, and the height of the exponential part ([M] (15.6))
@@ -20,6 +22,8 @@ terms with `c_j` add up to `0` by the product formula. For the exponential part
 `γ_l = ᾱ^{x(l − v₀)}`, `l ∈ 𝓛₀ ⊆ 𝒲₀`, one takes `c = x v₀` and `R_j = |x|L/(2A_j)`, which gives
 `logHeight ≤ n|x|L` since `logHeight₁ α_j ≤ A_j`.
 -/
+
+@[expose] public section
 
 open Height AdmissibleAbsValues Real Finset Function
 

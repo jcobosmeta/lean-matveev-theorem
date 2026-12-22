@@ -1,4 +1,6 @@
-import Matveev.PsiFinite
+module
+
+public import Matveev.PsiFinite
 
 /-!
 # `ψ(n) ≤ 1.03883 n` for `n ≤ 524288`: the numbers
@@ -7,6 +9,8 @@ Generated. Each `c_i` is one kernel check (`decide +kernel`) of a chunk of at mo
 `Matveev/PsiFinite.lean`. The entries `(j, u)` are: a block of length `2^j`, and the bit length of the
 64th power of the product of its integers coprime to `A` (so that power is at most `2^u`).
 -/
+
+@[expose] public section
 
 namespace Matveev
 

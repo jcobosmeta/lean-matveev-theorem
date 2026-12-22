@@ -1,7 +1,9 @@
-import Matveev.Baker.AuxFunction
-import Matveev.Baker.QFormula
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Algebra.Polynomial.FieldDivision
+module
+
+public import Matveev.Baker.AuxFunction
+public import Matveev.Baker.QFormula
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Algebra.Polynomial.FieldDivision
 
 /-!
 # Extracting a coefficient of an exponential polynomial from its derivatives at `0`
@@ -24,6 +26,8 @@ Every term except `i₀` sits at a root of `W` of multiplicity larger than its p
 while `|W_n| ≤ ∏ (1 + |root|)` (`norm_coeff_prod_X_sub_C_le`). Baker's final step (§5) compares
 the two sides.
 -/
+
+@[expose] public section
 
 open Polynomial
 

@@ -1,4 +1,6 @@
-import Matveev.Cor23Numerics
+module
+
+public import Matveev.Cor23Numerics
 
 /-!
 # Bounds for Matveev's constants
@@ -11,6 +13,8 @@ Shared by Theorem 2.1 (M6c) and Theorem 2.2 (M6b2):
   `W₀ ≥ 1`);
 * small numerical facts (`ln 6.25 ≤ 1.85`, `ln x ≤ x/8 + 1.08`, `(k + 1)! ≤ n^k`).
 -/
+
+@[expose] public section
 
 open Real Finset
 

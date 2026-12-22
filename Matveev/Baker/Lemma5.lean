@@ -1,5 +1,7 @@
-import Matveev.Baker.Lemma2
-import Matveev.ExpPoly
+module
+
+public import Matveev.Baker.Lemma2
+public import Matveev.ExpPoly
 
 /-!
 # Baker's Lemma 5: the derivatives of `φ = f_0` at `0` are tiny
@@ -15,6 +17,8 @@ for `0 ≤ j ≤ t^{k²} = h^{8n}`,
 (`lemma5`). The gain `X S log((t−1)/2) ≥ t^{3k+k²} log((t−1)/2)/2^{k²+1}` beats the size bound,
 `log j!` and `t^{k²}`, which are all `O(t^{3k+k²−1})` (`lemma5_numerics`).
 -/
+
+@[expose] public section
 
 open Real Filter Metric NumberField
 

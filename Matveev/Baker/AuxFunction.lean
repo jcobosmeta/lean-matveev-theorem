@@ -1,6 +1,8 @@
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Calculus.Deriv.Polynomial
-import Mathlib.Analysis.Complex.CauchyIntegral
+module
+
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
+public import Mathlib.Analysis.Complex.CauchyIntegral
 
 /-!
 # Baker's auxiliary function, on the diagonal
@@ -26,6 +28,8 @@ The only calculus fact needed is the **diagonal chain rule** (`hasDerivAt_f`):
 Indexing: Baker's `α₁, …, αₙ₋₁` correspond to `r : Fin N` (so `N = n − 1`); an index
 `j : Idx N` is `(j₀, (j_r)_r, jₙ)`.
 -/
+
+@[expose] public section
 
 open Polynomial
 

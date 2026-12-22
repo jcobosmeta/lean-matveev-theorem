@@ -1,6 +1,9 @@
-import Mathlib.NumberTheory.Height.NumberField
-import Mathlib.NumberTheory.Height.MvPolynomial
-import Mathlib.Analysis.Real.Sqrt
+module
+
+public import Mathlib.NumberTheory.Height.NumberField
+public import Mathlib.NumberTheory.Height.MvPolynomial
+public import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Algebra.FiniteSupport.Basic
 
 /-!
 # Weighted lengths of vectors over a number field ([M] §13)
@@ -20,6 +23,8 @@ power** of [M]'s length, a product over the places. Then:
 * **Lemma 13.2** `‖δε‖_w ≤ H(δ) ‖ε‖_w` (`wLen_mul_le`), where `H = mulHeight` is the
   multiplicative height of the vector `δ`, `H(δ) = exp(D h({δ_j}))` in [M]'s notation.
 -/
+
+@[expose] public section
 
 open Height AdmissibleAbsValues Real Finset Function
 

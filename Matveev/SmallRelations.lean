@@ -1,9 +1,11 @@
-import Matveev.LogSpace
-import Matveev.FracLattice
-import Matveev.MatveevConstants
-import Mathlib.Algebra.Module.ZLattice.Basic
-import Mathlib.LinearAlgebra.Dimension.Localization
-import Mathlib.LinearAlgebra.FreeModule.PID
+module
+
+public import Matveev.LogSpace
+public import Matveev.FracLattice
+public import Matveev.MatveevConstants
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.LinearAlgebra.Dimension.Localization
+public import Mathlib.LinearAlgebra.FreeModule.PID
 
 /-!
 # Small integer relations among logarithms ([M] (21.5))
@@ -16,6 +18,8 @@ Combines `SmallKernel.small_kernel` with the norm of `LogSpace`. The vectors are
 
 and `½(r + 2) ((5/6)(1 + 2/r))^{r/2} ≤ 4 √n` for `n > r ≥ 1` (`numeric`).
 -/
+
+@[expose] public section
 
 open Finset Height Module
 

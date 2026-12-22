@@ -1,6 +1,8 @@
-import Mathlib.NumberTheory.NumberField.InfinitePlace.Ramification
-import Mathlib.NumberTheory.Height.NumberField
-import Mathlib.RingTheory.Ideal.Norm.RelNorm
+module
+
+public import Mathlib.NumberTheory.NumberField.InfinitePlace.Ramification
+public import Mathlib.NumberTheory.Height.NumberField
+public import Mathlib.RingTheory.Ideal.Norm.RelNorm
 
 /-!
 # Base change of heights: the infinite places
@@ -10,6 +12,8 @@ fields, the infinite places `w` of `L` over a place `v` of `K` have `Σ mult w =
 (`sum_mult_fiber`), so products over the infinite places of `L` of functions of `w|_K` are the
 `[L:K]`-th powers of the products over `K` (`prod_infinitePlace_comap`).
 -/
+
+@[expose] public section
 
 open Finset
 

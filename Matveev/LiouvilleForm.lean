@@ -1,6 +1,8 @@
-import Matveev.Cor23Numerics
-import Matveev.Liouville
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import Matveev.Cor23Numerics
+public import Matveev.Liouville
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
 # Liouville's inequality for linear forms in logarithms, and product bounds
@@ -9,6 +11,8 @@ Shared by the deductions of Theorem 2.2 and Corollary 2.3 (blueprint M6b):
 `liouville_form` (`ln |Λ| ≥ −(D + 1) ln 2 − Σ |b_j| A_j`), and bounds for `Ω = ∏ A_j` when all
 `A_j ≥ 0.16` (`A_mul_le_prod`, `sum_le_prod`).
 -/
+
+@[expose] public section
 
 open NumberField Height Real Finset
 

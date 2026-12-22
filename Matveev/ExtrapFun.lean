@@ -1,4 +1,6 @@
-import Matveev.SubstError
+module
+
+public import Matveev.SubstError
 
 /-!
 # The interpolated function `f_s(ζ) = e^{ζ v_s·ℓ}Ψ_s(ζ)` ([M] (17.3))
@@ -13,6 +15,8 @@ the circle bound at `e^{2^{−s}η^{−1}L|ζ|}`.
   are `≤ |e^{βx}| e^{|β|} E`;
 * `AuxSetup.fS` and `AuxSetup.differentiable_fS`.
 -/
+
+@[expose] public section
 
 open Finset
 

@@ -1,4 +1,6 @@
-import Matveev.Baker.Lemma6Ch3
+module
+
+public import Matveev.Baker.Lemma6Ch3
 
 /-!
 # Baker's Chapter 3 Lemma 6: one step with explicit bounds
@@ -18,6 +20,8 @@ With the points `1, …, R₀`, `R₁ = R₀ t`, `ρ = R₁` and the Schwarz rad
 * (N3) `s log(N+1) + log ε + log s + (s+1) log R₀ + R₀ s (log 8 + 1 + (m+1) log t) + V + log 4 < 0`
   (the interpolation error, using `R₀! ≥ R₀^{R₀} e^{−R₀}`; it also gives `ε < e^{−V}/4`).
 -/
+
+@[expose] public section
 
 open Real Metric Finset Height
 

@@ -1,4 +1,6 @@
-import Matveev.Baker.Lemma7Numerics
+module
+
+public import Matveev.Baker.Lemma7Numerics
 
 /-!
 # Baker's Chapter 3: the choice of parameters
@@ -13,6 +15,8 @@ The key estimate is for `HN9`: every term on the left is at most `C9 · W^{2N+4}
 (`L + 2 ≤ W`, `Y_c ≤ W^{N+2}`, `a ≤ W`), while the right side is at least
 `2^{aJ} T = 2^{aM + (a−1)J} ≥ 2^a W^{2N+4}` once `a ≥ M(2N+3) + 2`.
 -/
+
+@[expose] public section
 
 open Real Finset
 

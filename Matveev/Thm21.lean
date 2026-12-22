@@ -1,8 +1,10 @@
-import Matveev.Thm21Numerics
-import Matveev.ReduceField
-import Matveev.Cited.MatveevProp51
-import Matveev.CramerCoeffs
-import Matveev.LiouvilleForm
+module
+
+public import Matveev.Thm21Numerics
+public import Matveev.ReduceField
+public import Matveev.Cited.MatveevProp51
+public import Matveev.CramerCoeffs
+public import Matveev.LiouvilleForm
 
 /-!
 # Matveev's Theorem 2.1, by induction on `n` ([M] §§6–7)
@@ -28,6 +30,8 @@ The proof is by strong induction on `n` (`thm21_step`):
 
 (5.2) is `matveev_prop51`, from (5.1) (`matveev_prop51_index`, [M] Prop. 5.1 = [5] Thm 6.2).
 -/
+
+@[expose] public section
 
 open NumberField Height Real Finset Module
 

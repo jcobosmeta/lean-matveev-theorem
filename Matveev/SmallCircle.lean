@@ -1,5 +1,7 @@
-import Matveev.Lemma161
-import Matveev.SmallCircleIneq
+module
+
+public import Matveev.Lemma161
+public import Matveev.SmallCircleIneq
 
 /-!
 # [M] Lemma 16.1 (16.3): the ratio `P(z)/P(ξ)` on the small circles
@@ -17,6 +19,8 @@ for the progression `c_k = (k − (X−1)/2)δ`, real `z ∉ {c_k}`, `d = min_k 
 * Then `d < δ` uses `F_le` and `d ≥ δ` uses `G_le` (`Matveev/SmallCircleIneq.lean`); the one
   exception `X = 2`, `k ∈ {0,1}` of `F_le` is checked by hand.
 -/
+
+@[expose] public section
 
 open Finset Real
 

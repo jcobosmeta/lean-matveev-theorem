@@ -1,5 +1,7 @@
-import Matveev.Baker.Lemma7
-import Matveev.Baker.Lemma6Numerics
+module
+
+public import Matveev.Baker.Lemma7
+public import Matveev.Baker.Lemma6Numerics
 
 /-!
 # Baker's Chapter 3 Lemma 7: numerics
@@ -11,6 +13,8 @@ Blueprint C9e, part C. Bounds of the form `X ≤ exp(h · c)` for the quantities
 * the Schwarz term `≤ exp(h (…) − U (m a − 6) log 2 + …)` with `U = R₀ T = h 2^{aJ} T`;
 * the two `δ'`-terms `≤ δ' exp(h CE)`, `δ' exp(h CF)`.
 -/
+
+@[expose] public section
 
 open Real Finset
 
