@@ -47,16 +47,14 @@ Where this page disagrees with them, they are right.
 
 ## Questions for the author
 
-1. Authors: `CITATION.cff` also lists "The lean-matveev-theorem contributors". Palomar wants the names of
-   people. Is there anybody besides Javier Cobos del Álamo to name?
-2. Are you the responsible maintainer? And will you declare to Palomar that you are a responsible author or
-   maintainer? They record that answer permanently.
-3. Which Claude versions wrote the code, and with which tool? The co-author lines in the git history name some
-   versions, but the history before the first public commit is not in the repository. Were other AI models or tools used?
-4. What did you do yourself: the choice of the theorem, the plan, the reading of the sources, checks of statements?
-5. Did you, or any other person, check the two statements against the papers? The file now says that only AI
-   models did (`review.status: agent-reviewed`).
-6. Have you been in contact with Bugeaud, Mignotte, Siksek or Matveev about this?
+Answered on 2026-12-22, and now in `formalization.yaml`: there are no other authors; Javier Cobos del Álamo is the
+responsible maintainer; Claude Opus 5.5 did most of the work, largely autonomously, with the author's guidance; no person
+with expertise in the subject has reviewed the statements; Matveev has not been contacted.
+
+Still open:
+
+1. Which tool ran the model (for example Claude Code)?
+2. Have you been in contact with Bugeaud, Mignotte or Siksek?
 
 ## What is already in the registry
 
@@ -85,7 +83,7 @@ This is not a claim of priority. [`related-work.md`](related-work.md) lists expl
    anyway.
 4. Open <https://submit.palomar-registry.org> and sign in with GitHub. Give the repository
    `jcobosmeta/lean-matveev-theorem`, the commit SHA, the path `comparator.json`, and your relationship to the
-   project (question 2). From this moment the repository, the commit and the verification logs are public.
+   project (responsible author or maintainer). From this moment the repository, the commit and the verification logs are public.
 5. Wait for the verification and the AI review. The review is private: Palomar does not publish it unless you register.
 6. Read the review. Only then decide whether to register. **Registering is the permanent step**: it publishes the review,
    copies the source to Palomar's archive and gives the result an identifier. Until then you can withdraw.
