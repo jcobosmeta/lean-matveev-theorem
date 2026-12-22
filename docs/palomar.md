@@ -34,11 +34,12 @@ Where this page disagrees with them, they are right.
   [Palomar's full check](https://github.com/jcobosmeta/lean-matveev-theorem/actions/runs/51097366234) of commit
   `50cc157`. The reason was one division by a very large number for each weight. These quotients are now computed by
   doubling, and the soundness theorem is proved for the new form.
+* **Palomar's full check passed** on 2026-12-22, on commit `19d4cc7`, in 20 minutes
+  ([run](https://github.com/jcobosmeta/lean-matveev-theorem/actions/runs/51125987425)). It is a prediction: Palomar runs
+  its own check on the submitted commit.
 
 ## Not ready
 
-* **Palomar's full check has not passed yet.** The run of commit `50cc157` failed, only because of `con-ron` (above). It
-  has to be run again on a commit with the change.
 * **Lean version.** We are on v4.36.0. Palomar accepts it, but it guarantees the web page of the statement only for
   newer versions (v4.37.0 and later on 2026-12-22). For v4.36.0 it is best effort.
 
