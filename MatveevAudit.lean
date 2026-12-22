@@ -1,6 +1,8 @@
+module
+
 import Matveev
-import Lean.Elab.Command
-import Lean.Util.CollectAxioms
+meta import Lean.Elab.Command
+meta import Lean.Util.CollectAxioms
 
 /-!
 # Audit
@@ -12,6 +14,10 @@ becomes false, this file fails to compile. It proves nothing.
 * The library declares no axioms.
 * `standardOnly`: these theorems depend only on `propext`, `Classical.choice` and `Quot.sound`. Matveev's
   theorem is among them.
+
+A module that imports `Matveev` sees its theorems without their proofs, and Lean shows them as axioms. So
+the first two checks load the compiled library again, with everything private in it (`fullEnv`).
+`MatveevChallenge.lean`, which has two `sorry`s on purpose, is not part of the library: see there.
 -/
 
 open Lean Elab Command
@@ -19,11 +25,11 @@ open Lean Elab Command
 namespace MatveevAudit
 
 /-- The results that are cited from the literature: stated, with `sorry` as proof. There are none left. -/
-def citedResults : List Name :=
+meta def citedResults : List Name :=
   []
 
 /-- Theorems that must depend on the standard axioms only. -/
-def standardOnly : List Name :=
+meta def standardOnly : List Name :=
   [-- Matveev's theorem
     ``Matveev.matveev, ``Matveev.matveev_real, ``Matveev.matveev_real_signed,
     -- consequences of Matveev's theorem (and of Theorem 2.2, from which it is proved)
@@ -57,18 +63,22 @@ def standardOnly : List Name :=
     ``Matveev.natCast_le_analyticOrderAt_iff_iteratedDeriv, ``Matveev.PackedCheck.check_sound]
 
 /-- The axioms of Lean and Mathlib. -/
-def standardAxioms : List Name := [``propext, ``Classical.choice, ``Quot.sound]
+meta def standardAxioms : List Name := [``propext, ``Classical.choice, ``Quot.sound]
 
 /-- The declarations of the modules `Matveev.*`. -/
-def ownDecls (env : Environment) : Array Name := Id.run do
+meta def ownDecls (env : Environment) : Array Name := Id.run do
   let mut out := #[]
   for (m, d) in env.header.moduleNames.zip env.header.moduleData do
     if m.getRoot == `Matveev then
       out := out ++ d.constNames
   return out
 
+/-- The compiled library with its proofs and private declarations. -/
+meta def fullEnv : IO Environment :=
+  importModules #[{ module := `Matveev }] {} (level := .private)
+
 run_cmd do
-  let env ← getEnv
+  let env ← fullEnv
   let decls := ownDecls env
   if decls.size < 1000 then
     throwError "the audit found only {decls.size} declarations, so it is not looking at the library"
