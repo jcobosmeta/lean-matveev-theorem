@@ -68,12 +68,24 @@ related_formalizations:
       HOL Light: the Baker–Feldman bound, Baker's theorem, Laurent's explicit bounds for two logarithms, and
       many applications. Earlier than this proof. Not used here.
   - id: "https://lean-lang.org/eval/problems/bakerWustholz_linearForms_logs/"
-    relationship: "independent"
+    relationship: "adapts"
     note: >-
       Lean eval problem (statement by Ralf Stephan): the explicit Baker–Wüstholz bound for any number of
       logarithms, a bound of the same kind as Matveev's. Six solutions were accepted between 2026-09-21 and
-      2026-11-25; none of their sources was public on 2026-12-01. Matveev/BakerWustholz.lean proves that
-      statement from Matveev's Theorem 2.2. The statement is theirs, the proof is ours.
+      2026-11-25; none of their sources was public on 2026-12-01, and none was used. Matveev/BakerWustholz.lean
+      takes the statement and its two definitions from leanprover/lean-eval (Apache-2.0) and proves the
+      statement from Matveev's Theorem 2.2. The proof is ours.
+  - id: "https://github.com/TauCetiProject/TauCetiRoadmap"
+    relationship: "adapts"
+    note: >-
+      Roadmap of the Tau Ceti project (Apache-2.0). Source of the statements of matveev_additive
+      (Matveev/AdditiveForm.lean) and matveev_lower_bound_rat_const, of the definition matveevConstantUpper, and of the
+      form of matveev_rat (Matveev/Consequences.lean). The proofs are ours. Not part of the main results.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "adapts"
+    note: >-
+      Tau Ceti (Apache-2.0). prime_lower_bound, two_pow_lower_bound and unit_lower_bound in Matveev/Consequences.lean
+      state hypotheses of three of its theorems. The proofs are ours. Not part of the main results.
   - id: "arXiv:2603.24823"
     relationship: "independent"
     note: >-

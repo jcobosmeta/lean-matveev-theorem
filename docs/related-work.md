@@ -15,14 +15,15 @@ logarithms, had been found. That was wrong: several already existed. It rested o
 
 ## Statements taken from other projects
 
-Three files here prove statements that other projects wrote down, so that the two can be put together. The statements are
-theirs (both projects are under the Apache License 2.0), the proofs are ours:
+Three files here prove statements that other projects wrote down, so that the two can be put together. The statements,
+and three definitions that they use, are theirs (both projects are under the Apache License 2.0), the proofs are ours:
 
 * `Matveev/BakerWustholz.lean`: the statement and the two definitions of the Lean eval problem
   (see below). The proof deduces it from Matveev's Theorem 2.2.
 * `Matveev/AdditiveForm.lean` and `Matveev/Consequences.lean`: targets of the
   [Tau Ceti roadmap](https://github.com/TauCetiProject/TauCetiRoadmap) (`matveev` and `matveev_rat` in
-  `DiophantineApproximationAndTranscendence`, `ED2.matveev_lower_bound` in `EffectiveDiophantineMethods`), and the hypotheses of three
+  `DiophantineApproximationAndTranscendence`, `ED2.matveev_lower_bound` and the definition
+  `ED2.matveevConstantUpper` in `EffectiveDiophantineMethods`), and the hypotheses of three
   theorems of [Tau Ceti](https://github.com/TauCetiProject/TauCeti) (`UnitEquation/ExponentBound.lean`, `ExponentialEquation/Gap.lean`).
 
 On 2026-12-01 the statements were copied verbatim from those repositories and proved from ours, under Lean and Mathlib
