@@ -39,7 +39,7 @@ lemma numeric {r n : ℕ} (hr : 1 ≤ r) (hn : r + 1 ≤ n) :
       have := Real.add_one_le_exp (2 / (r : ℝ))
       linarith
     have h3 : Real.exp (2 / (r : ℝ)) ^ r = Real.exp 1 ^ 2 := by
-      rw [← Real.exp_nat_mul, ← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul]
       congr 1
       field_simp
       norm_num
@@ -263,7 +263,7 @@ theorem small_relations (σ : K →+* ℂ) {ι : Type*} [Fintype ι] (α : ι �
     intro x
     rw [Complex.exp_sum, map_prod]
     refine prod_congr rfl fun j _ ↦ ?_
-    rw [Complex.exp_int_mul, hℓ j, map_zpow₀]
+    rw [Complex.exp_intCast_mul, hℓ j, map_zpow₀]
   have hprodT : ∀ x : ι → ℤ, ∀ v : AdmissibleAbsValues.nonarchAbsVal (K := K), v ∉ T →
       v.val (∏ j, α j ^ x j) = 1 := by
     intro x v hv

@@ -31,7 +31,7 @@ lemma one_add_inv_pow_le_exp (n : ℕ) : (1 + 1 / (n : ℝ)) ^ n ≤ exp 1 := by
   have h := add_one_le_exp (1 / (n : ℝ))
   calc (1 + 1 / (n : ℝ)) ^ n ≤ exp (1 / n) ^ n :=
         pow_le_pow_left₀ (by positivity) (by linarith) n
-    _ = exp 1 := by rw [← exp_nat_mul]; congr 1; field_simp
+    _ = exp 1 := by rw [← exp_natCast_mul]; congr 1; field_simp
 
 /-- **Stirling for `ξ`**: `ξ√(2πn) ≤ 8(n + 2.1)2^{n+1}e^{n+1}(n + 1)(½nη)^κ`. -/
 lemma xiP_stirling (n κ : ℕ) :
@@ -52,7 +52,7 @@ lemma xiP_stirling (n κ : ℕ) :
   -- `√(2πn)(n + 1)^n ≤ n! e^{n+1}`
   have h2 : √(2 * π * n) * ((n : ℝ) + 1) ^ n ≤ n.factorial * exp ((n : ℝ) + 1) := by
     have e1 : exp ((n : ℝ) + 1) = exp 1 * exp 1 ^ n := by
-      rw [← exp_nat_mul, ← exp_add]; ring_nf
+      rw [← exp_natCast_mul, ← exp_add]; ring_nf
     have e2 : ((n : ℝ) / exp 1) ^ n * exp 1 ^ n = (n : ℝ) ^ n := by
       rw [← mul_pow, div_mul_cancel₀ _ (exp_pos 1).ne']
     calc √(2 * π * n) * ((n : ℝ) + 1) ^ n ≤ √(2 * π * n) * (exp 1 * (n : ℝ) ^ n) :=
@@ -88,7 +88,7 @@ lemma eta_comb (n κ : ℕ) (hn : 2 ≤ n) (hκ : κ = 1 ∨ κ = 2) :
     have e : ((n : ℝ) / 2 * exp (1 + ((n : ℝ) + 0.53) / ((2 : ℕ) : ℝ))) ^ 2 *
         exp (1 + ((n : ℝ) + 0.53) / ((2 : ℕ) : ℝ)) =
         (n : ℝ) / 2 * ((n : ℝ) / 2 * exp (1.5 * n + 3.795)) := by
-      rw [mul_pow, ← exp_nat_mul, mul_assoc, ← exp_add]; push_cast; ring_nf
+      rw [mul_pow, ← exp_natCast_mul, mul_assoc, ← exp_add]; push_cast; ring_nf
     rw [e]
     have hn2 : 0 ≤ (n : ℝ) / 2 := by positivity
     refine mul_le_mul_of_nonneg_left ?_ hn2
@@ -141,7 +141,7 @@ theorem circle_core (n κ : ℕ) (hn : 2 ≤ n) (hκ : κ = 1 ∨ κ = 2) :
     have : (4 : ℝ) ^ n ≤ exp 1.4 ^ n := pow_le_pow_left₀ (by norm_num) four_le_exp n
     calc (4 : ℝ) ^ n * exp (3 * n) ≤ exp 1.4 ^ n * exp (3 * n) :=
           mul_le_mul_of_nonneg_right this (exp_pos _).le
-      _ = exp (4.4 * n) := by rw [← exp_nat_mul, ← exp_add]; ring_nf
+      _ = exp (4.4 * n) := by rw [← exp_natCast_mul, ← exp_add]; ring_nf
   -- the polynomial factor
   have hpoly : ((n : ℝ) + 2.1) * ((n : ℝ) + 1) ^ 2 ≤ 4.62 * (n : ℝ) ^ 3 := by
     nlinarith [mul_nonneg (sub_nonneg.mpr hn') (sub_nonneg.mpr hn'),

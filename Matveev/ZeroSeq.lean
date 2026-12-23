@@ -35,19 +35,19 @@ lemma Chain.comap {h : Ideal R} {r : ℕ} {a : ℕ → Ideal R} {y : ℕ → R} 
     Chain (h.comap σ) r (fun k ↦ (a k).comap σ) (fun k ↦ σ.symm (y k)) where
   prime k hk := by
     have := c.prime k hk
-    exact Ideal.comap_isPrime σ (a k)
+    exact Ideal.comap_isPrime (a k) _
   le k hk := Ideal.comap_mono (c.le k hk)
   last := by rw [c.last]
   notMem k hk := by
-    rw [Ideal.mem_comap, RingEquiv.apply_symm_apply]
+    rw [Ideal.mem_comap, RingHom.coe_coe, RingEquiv.apply_symm_apply]
     exact c.notMem k hk
   mem k hk j hj := by
-    rw [Ideal.mem_comap, RingEquiv.apply_symm_apply]
+    rw [Ideal.mem_comap, RingHom.coe_coe, RingEquiv.apply_symm_apply]
     exact c.mem k hk j hj
   gen k hk b hb := by
     obtain ⟨s, hs, hsb⟩ := c.gen k hk (σ b) hb
     refine ⟨σ.symm s, ?_, ?_⟩
-    · rw [Ideal.mem_comap, RingEquiv.apply_symm_apply]
+    · rw [Ideal.mem_comap, RingHom.coe_coe, RingEquiv.apply_symm_apply]
       exact hs
     · have h1 : Ideal.span (y '' {j | j < k}) ≤
           (Ideal.span ((fun k ↦ σ.symm (y k)) '' {j | j < k})).comap σ.symm := by
@@ -55,7 +55,7 @@ lemma Chain.comap {h : Ideal R} {r : ℕ} {a : ℕ → Ideal R} {y : ℕ → R} 
         rintro _ ⟨j, hj, rfl⟩
         exact Ideal.subset_span ⟨j, hj, rfl⟩
       have h2 := h1 hsb
-      rw [Ideal.mem_comap, map_mul, RingEquiv.symm_apply_apply] at h2
+      rw [Ideal.mem_comap, map_mul, RingHom.coe_coe, RingEquiv.symm_apply_apply] at h2
       exact h2
 
 end ChainComap

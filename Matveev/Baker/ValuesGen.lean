@@ -85,11 +85,11 @@ lemma exp_natCast_mul_W_gen (lam' : (Fin N → ℕ) × ℕ) (l : ℕ) :
   rw [W_eq_gen, map_mul, map_prod, map_pow, ← hℓn]
   have hα : ∀ r, σ (A.α r) ^ (l * lam'.1 r) = Complex.exp ((l : ℂ) * (lam'.1 r * ℓ r)) := by
     intro r
-    rw [← hℓ r, ← Complex.exp_nat_mul]
+    rw [← hℓ r, ← Complex.exp_natCast_mul]
     push_cast
     ring_nf
   have hαn : Complex.exp ℓn ^ (l * lam'.2) = Complex.exp ((l : ℂ) * (lam'.2 * ℓn)) := by
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     push_cast
     ring_nf
   simp only [map_pow, hα, hαn, ← Complex.exp_sum, ← Complex.exp_add]

@@ -133,7 +133,7 @@ lemma pi_le_of_root_of_unity (σ : K →+* ℂ) (x : K) (ℓ : ℂ) (hℓ : Comp
     rwa [← Polynomial.cyclotomic_eq_minpoly_rat hprim hN0, Polynomial.natDegree_cyclotomic] at h2
   -- `N ℓ ∈ 2πi ℤ ∖ 0`
   have h1 : Complex.exp (N * ℓ) = 1 := by
-    rw [Complex.exp_nat_mul, hℓ, ← map_pow, pow_orderOf_eq_one, map_one]
+    rw [Complex.exp_natCast_mul, hℓ, ← map_pow, pow_orderOf_eq_one, map_one]
   obtain ⟨k, hk⟩ := Complex.exp_eq_one_iff.mp h1
   have hNR : (0 : ℝ) < N := by exact_mod_cast hN0
   have hk0 : k ≠ 0 := fun h ↦ by
@@ -215,7 +215,7 @@ lemma log_pi_div : -0.94 ≤ Real.log (Real.pi / 8) := by
   have h1 : Real.exp (-0.94) ≤ 0.3926 := by
     rw [Real.exp_neg, inv_le_comm₀ (Real.exp_pos _) (by norm_num)]
     have h2 : (Real.exp 0.94) ^ 50 = Real.exp 1 ^ 47 := by
-      rw [← Real.exp_nat_mul, ← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul, ← Real.exp_natCast_mul]
       norm_num
     have h3 : ((0.3926 : ℝ)⁻¹) ^ 50 ≤ (Real.exp 0.94) ^ 50 := by
       rw [h2]

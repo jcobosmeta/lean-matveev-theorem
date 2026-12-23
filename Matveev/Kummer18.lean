@@ -29,7 +29,7 @@ noncomputable def halfRoot (ℓ : ι → ℂ) (t : ι → ℝ) : ℂ :=
 lemma halfRoot_sq (ℓ : ι → ℂ) (t : ι → ℝ) :
     halfRoot ℓ t ^ 2 = Complex.exp (∑ j, (t j : ℂ) * ℓ j) := by
   unfold halfRoot
-  rw [← Complex.exp_nat_mul]; congr 1; push_cast; ring
+  rw [← Complex.exp_natCast_mul]; congr 1; push_cast; ring
 
 lemma halfRoot_ne_zero (ℓ : ι → ℂ) (t : ι → ℝ) : halfRoot ℓ t ≠ 0 := Complex.exp_ne_zero _
 
@@ -55,7 +55,7 @@ theorem half_mem_of_ratio (σ : K →+* ℂ) (α : ι → K) (ℓ : ι → ℂ) 
     push_cast; ring
   have hsq : γ ^ 2 = β := by
     apply σ.injective
-    rw [map_pow, hσγ, ← hβe, ← Complex.exp_nat_mul]
+    rw [map_pow, hσγ, ← hβe, ← Complex.exp_natCast_mul]
     congr 1
     simp only [Pi.smul_apply, Pi.sub_apply, smul_eq_mul]
     rw [mul_sum]

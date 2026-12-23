@@ -103,7 +103,7 @@ theorem kummer_split (σ : K →+* ℂ) (α : ι → K) (ℓ : ι → ℂ) {U : 
           refine sum_congr rfl fun u _ ↦ ?_
           by_cases hu : (1 / 2 : ℝ) • t u ∈ G
           · have hu' := (hiff u).mp hu
-            rw [dif_pos hu, if_pos hu', mul_assoc]
+            rw [dite_eq_left hu, ite_eq_left hu', mul_assoc]
             congr 1
             apply σ.injective
             rw [map_mul, ← expPart_exp, ← expPart_exp, ← expPart_exp, ← Complex.exp_add]
@@ -114,11 +114,11 @@ theorem kummer_split (σ : K →+* ℂ) (α : ι → K) (ℓ : ι → ℂ) {U : 
             rw [e]
             simp only [Pi.smul_apply, Pi.sub_apply, smul_eq_mul]
             push_cast; ring
-          · rw [dif_neg hu, if_neg (fun h ↦ hu ((hiff u).mpr h))]
+          · rw [dite_eq_right hu, ite_eq_right (fun h ↦ hu ((hiff u).mpr h))]
       _ = Acoef c₀ * expPart σ α ℓ hv := by
           rw [← sum_filter, hAdef, sum_mul]
       _ = 0 := by rw [hA0, zero_mul]
   · push Not at h0
-    exact sum_eq_zero fun u _ ↦ by rw [dif_neg (h0 u)]
+    exact sum_eq_zero fun u _ ↦ by rw [dite_eq_right (h0 u)]
 
 end Matveev

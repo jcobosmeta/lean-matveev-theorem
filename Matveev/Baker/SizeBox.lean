@@ -201,7 +201,7 @@ theorem norm_f_box_le_exp {B P X R : ℝ} (hB : 1 ≤ B) (hβ : ∀ r, ‖D.β r
     _ = E ^ (N + 3 + 2 * T + L) * P * exp (Wb * R) := by ring
     _ = _ := by
         have hpow : E ^ (N + 3 + 2 * T + L) = exp (((N + 3 + 2 * T + L : ℕ) : ℝ) * log E) := by
-          rw [exp_nat_mul, exp_log hE0]
+          rw [exp_natCast_mul, exp_log hE0]
         rw [exp_add, exp_add, exp_log hP, hpow]
         push_cast
         ring_nf

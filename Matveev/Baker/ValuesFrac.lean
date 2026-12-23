@@ -61,11 +61,11 @@ lemma exp_frac_mul_W (lam' : (Fin N → ℕ) × ℕ) (k l : ℕ) :
   have hα : ∀ r, Complex.exp (ℓ r / k) ^ (l * lam'.1 r) =
       Complex.exp ((l : ℂ) / k * (lam'.1 r * ℓ r)) := by
     intro r
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     push_cast
     ring_nf
   have hαn : Complex.exp (ℓn / k) ^ (l * lam'.2) = Complex.exp ((l : ℂ) / k * (lam'.2 * ℓn)) := by
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     push_cast
     ring_nf
   simp only [hα, hαn, ← Complex.exp_sum, ← Complex.exp_add]
@@ -133,7 +133,7 @@ theorem norm_fG_frac_sub_le {La L h k l : ℕ} (p : Idx3 N → ℤ) {P Bℓ δ' 
         · exact sum_congr rfl fun r _ ↦ by ring
         · ring
       rw [ex, Complex.exp_add, Complex.exp_sum]
-      simp only [Complex.exp_nat_mul]
+      simp only [Complex.exp_natCast_mul]
     rw [e]
     refine (Complex.norm_exp_le_exp_norm _).trans (Real.exp_le_exp.mpr ?_)
     rw [norm_mul, hxn]

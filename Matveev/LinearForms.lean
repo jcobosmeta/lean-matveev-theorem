@@ -36,8 +36,10 @@ theorem exists_int_vec_lt [Nonempty n] (A : Matrix n n ℝ) (hA : A.det ≠ 0) (
   have hconv : Convex ℝ s :=
     (convex_pi fun i _ ↦ convex_Ioo (-c i) (c i)).linear_preimage (Matrix.toLin' A)
   have hvol : volume s = ENNReal.ofReal (|A.det|⁻¹ * (2 ^ Fintype.card n * ∏ i, c i)) := by
-    have hdet : LinearMap.det (Matrix.toLin' A) ≠ 0 := by rwa [LinearMap.det_toLin']
-    rw [Measure.addHaar_preimage_linearMap _ hdet, LinearMap.det_toLin', Real.volume_pi_Ioo,
+    have hdet : LinearMap.det (Matrix.toLin' A) ≠ 0 := by
+      rwa [Matrix.toLin'_apply', Matrix.det_mulVecLin]
+    rw [Measure.addHaar_preimage_linearMap _ hdet, Matrix.toLin'_apply', Matrix.det_mulVecLin,
+      Real.volume_pi_Ioo,
       ← ENNReal.ofReal_prod_of_nonneg (fun i _ ↦ by linarith [hc i]),
       ← ENNReal.ofReal_mul (abs_nonneg _), abs_inv]
     congr 2

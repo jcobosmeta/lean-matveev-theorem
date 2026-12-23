@@ -55,7 +55,7 @@ lemma det_shear {V W : Submodule ℝ E} (h : IsCompl V W) (d : ℝ) :
         Submodule.projection_apply_of_mem_right h.symm v.2, zero_add,
         Submodule.projection_apply_left h.symm w]
     simp only [shear, LinearMap.add_apply, LinearMap.id_apply, LinearMap.smul_apply, h1,
-      LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply, LinearMap.prodMap_apply]
+      LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply, LinearMap.prodMap_apply]
     rw [he, Submodule.coe_prodEquivOfIsCompl', Submodule.coe_prodEquivOfIsCompl']
     simp only [Submodule.coe_smul]
     module
@@ -107,7 +107,7 @@ theorem shear_step {B : Set E} (hBo : IsOpen B) (hBc : Convex ℝ B) (Γ : AddSu
     intro x hx
     have h1 : ∃ m, P x + (v m : E) ∈ s • B := by
       have hO : IsOpen {u : V | P x + (u : E) ∈ s • B} :=
-        hsB.preimage (continuous_const.add continuous_subtype_val)
+        hsB.preimage (continuous_const.add continuous_subtypeVal)
       have hne : ({u : V | P x + (u : E) ∈ s • B}).Nonempty :=
         ⟨⟨x - P x, hPx x⟩, by simpa using hx⟩
       obtain ⟨m, hm⟩ := hvd.exists_mem_open hO hne

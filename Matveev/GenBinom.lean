@@ -110,7 +110,7 @@ lemma pow_self_le_exp_mul_factorial (H : ℕ) (hH : 1 ≤ H) :
       calc (((k : ℝ) + 1) / k) ^ k = (1 / (k : ℝ) + 1) ^ k := by
             congr 1; field_simp; ring
         _ ≤ exp (1 / (k : ℝ)) ^ k := pow_le_pow_left₀ (by positivity) this k
-        _ = exp 1 := by rw [← exp_nat_mul]; congr 1; field_simp
+        _ = exp 1 := by rw [← exp_natCast_mul]; congr 1; field_simp
     have h2 : ((k : ℝ) + 1) ^ k = (((k : ℝ) + 1) / k) ^ k * (k : ℝ) ^ k := by
       rw [div_pow]; field_simp
     push_cast
@@ -300,7 +300,7 @@ theorem sum_genBinom_hasse_le (H : ℕ) (hH : 1 ≤ H) (c z : ℂ) (L : ℕ) :
           rw [div_pow, div_div, div_le_iff₀ (by positivity)]
           calc (H : ℝ) ^ H ≤ exp ((H : ℝ) - 1) * H.factorial := this
             _ = (exp 1)⁻¹ * (exp 1 ^ H * H.factorial) := by
-                rw [← exp_nat_mul, mul_one, exp_sub, div_eq_mul_inv]; ring
+                rw [← exp_natCast_mul, mul_one, exp_sub, div_eq_mul_inv]; ring
         have hs : ∑ h ∈ range H, ((H : ℝ) / exp 1) ^ h / h.factorial ≤ exp (H / exp 1) :=
           sum_le_exp_of_nonneg (by positivity) H
         exact mul_le_mul (pow_le_pow_left₀ (by positivity) hb lam) hs

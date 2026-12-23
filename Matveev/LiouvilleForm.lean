@@ -49,7 +49,7 @@ theorem liouville_form (σ : K →+* ℂ) {ι : Type*} [Fintype ι] (α : ι →
   have hexp : Complex.exp Λ = σ (∏ j, α j ^ b j) := by
     rw [hΛdef, Complex.exp_sum, map_prod]
     refine prod_congr rfl fun j _ ↦ ?_
-    rw [Complex.exp_int_mul, hℓ j, map_zpow₀]
+    rw [Complex.exp_intCast_mul, hℓ j, map_zpow₀]
   have hne : Complex.exp Λ ≠ 1 := by
     intro h
     obtain ⟨k, hk⟩ := Complex.exp_eq_one_iff.mp h

@@ -319,7 +319,7 @@ lemma ringKrullDim_le_card {p : Ideal A} (hp : p.IsPrime) (gs : List A)
       (Ideal.Quotient.mk _).comp (Ideal.Quotient.mk p) with hf
     have hfs : Function.Surjective f :=
       Ideal.Quotient.mk_surjective.comp Ideal.Quotient.mk_surjective
-    have hq : (I.comap f).IsPrime := Ideal.comap_isPrime f I
+    have hq : (I.comap f).IsPrime := Ideal.comap_isPrime I f
     have heq := h (I.comap f) hq (fun a ha ↦ by
         rw [Ideal.mem_comap, hf, RingHom.comp_apply, Ideal.Quotient.eq_zero_iff_mem.mpr ha, map_zero]
         exact I.zero_mem) (fun g hg ↦ by

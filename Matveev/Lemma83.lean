@@ -173,7 +173,7 @@ lemma two_pi_mul_sq_le (M : ℕ) {μ : ℝ} (hμ : 0 < μ) :
                 refine pow_le_pow_left₀ (by positivity) ?_ _
                 have := add_one_le_exp (1 / (2 * (M : ℝ))); linarith
             _ = exp ((2 * M + 1) / (2 * M)) := by
-                rw [← exp_nat_mul]; congr 1; push_cast; field_simp
+                rw [← exp_natCast_mul]; congr 1; push_cast; field_simp
         have h3 : exp ((2 * (M : ℝ) + 1) / (2 * M)) ≤ 1.2 * exp 1 := by
           have h4 : (2 * (M : ℝ) + 1) / (2 * M) = 1 + 1 / (2 * M) := by field_simp
           rw [h4, exp_add, mul_comm]
@@ -189,7 +189,7 @@ lemma two_pi_mul_sq_le (M : ℕ) {μ : ℝ} (hμ : 0 < μ) :
         rw [h1, mul_pow, mul_comm ((M : ℝ) ^ (2 * M + 1))]
         exact mul_le_mul_of_nonneg_right (h2.trans h3) (by positivity)
       have hexp : exp (2 * (M : ℝ) + 1) = exp 1 * exp 1 ^ (2 * M) := by
-        rw [← exp_nat_mul, ← exp_add]; push_cast; ring_nf
+        rw [← exp_natCast_mul, ← exp_add]; push_cast; ring_nf
       have hMe : ((M : ℝ) / exp 1) ^ (2 * M) = (M : ℝ) ^ (2 * M) / exp 1 ^ (2 * M) := div_pow _ _ _
       rw [hMe] at hst2
       have hE0 : 0 < exp 1 ^ (2 * M) := by positivity
@@ -222,7 +222,7 @@ theorem pow_div_factorial_le (M : ℕ) {μ : ℝ} (hμ : 0 < μ) :
   have h0 : 0 ≤ μ ^ M / M.factorial * √(2 * π * μ) := by positivity
   have h1 : 0 ≤ 1.1 * exp μ := by positivity
   rw [← pow_le_pow_iff_left₀ h0 h1 (two_ne_zero)]
-  rw [mul_pow, Real.sq_sqrt (by positivity), div_pow, mul_pow, ← exp_nat_mul]
+  rw [mul_pow, Real.sq_sqrt (by positivity), div_pow, mul_pow, ← exp_natCast_mul]
   have hcore := two_pi_mul_sq_le M hμ
   rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
   push_cast

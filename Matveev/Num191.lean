@@ -151,7 +151,7 @@ lemma num191_eq1 {n : ℕ} (hn : 2 ≤ n) :
 lemma xi0_le_sq {n κ : ℕ} (hn : 2 ≤ n) (hκ : κ = 1 ∨ κ = 2) :
     xi0 n κ ≤ 3.1 ^ n * (n : ℝ) ^ 2 / 2 := by
   unfold xi0
-  rw [if_neg (by omega), if_neg (by omega)]
+  rw [ite_eq_right (by omega), ite_eq_right (by omega)]
   have hn2 : (2 : ℝ) ≤ n := by exact_mod_cast hn
   have h31 : (0 : ℝ) < 3.1 ^ n := by positivity
   rcases hκ with rfl | rfl

@@ -106,7 +106,7 @@ lemma coeff_eq_zero_of_mem_sym {κ : Type*} [Fintype κ] [DecidableEq κ] (y : �
         rw [hA, coeff_sum, sum_eq_single m]
         · rw [coeff_monomial, ite_eq_left rfl]
         · intro m' _ hne'
-          rw [coeff_monomial, ite_eq_right hne']
+          rw [coeff_monomial, ite_eq_right hne'.symm]
         · intro hnot
           exact absurd (mem_filter.mpr ⟨mem_expo.mpr (by omega), hmd⟩) hnot
       rw [h2] at h1

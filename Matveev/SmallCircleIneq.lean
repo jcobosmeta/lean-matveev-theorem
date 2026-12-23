@@ -109,7 +109,7 @@ lemma F_diag {a : ℕ} (ha : 1 ≤ a) {s : ℝ} (hs0 : 0 ≤ s) (hs : s ≤ 1 / 
     have he3 : (19.6 : ℝ) ≤ exp 1 ^ 3 := by nlinarith [pow_le_pow_left₀ (by norm_num) he.le 3]
     simp [lo, prod_range_succ]
     norm_num
-    rw [show exp 3 = exp 1 ^ 3 by rw [← exp_nat_mul]; norm_num]
+    rw [show exp 3 = exp 1 ^ 3 by rw [← exp_natCast_mul]; norm_num]
     have h1 : 2 * ((1 + 2 * s) * (2 + 2 * s)) ≤ 12 := by nlinarith
     have h2 : (3 / 4 : ℝ) ≤ 1 - s ^ 2 := by nlinarith
     nlinarith
@@ -132,7 +132,7 @@ theorem F_le {a b : ℕ} (hab : a ≤ b) (h01 : ¬ (a = 0 ∧ b = 1)) {s : ℝ} 
       | base =>
         simp [lo, prod_range_succ]
         norm_num
-        rw [show exp 3 = exp 1 ^ 3 by rw [← exp_nat_mul]; norm_num]
+        rw [show exp 3 = exp 1 ^ 3 by rw [← exp_natCast_mul]; norm_num]
         have h1 : 2 * ((1 + 2 * s) * (2 + 2 * s)) ≤ 12 := by nlinarith
         have h2 : (3 / 4 : ℝ) ≤ (1 - s) * (2 - s) := by nlinarith
         nlinarith
@@ -269,7 +269,7 @@ lemma G_step {a b : ℕ} (_hab : a ≤ b) :
     calc (1 + 1 / X) ^ (a + b + 1) ≤ exp (1 / X) ^ (a + b + 1) := by
           gcongr; linarith [add_one_le_exp (1 / X)]
       _ = exp 1 := by
-          rw [← exp_nat_mul, ← hX, mul_one_div_cancel hX0.ne']
+          rw [← exp_natCast_mul, ← hX, mul_one_div_cancel hX0.ne']
   have hb : (0 : ℝ) ≤ b := b.cast_nonneg
   have hXe : (X + 1) / (2 * exp 1) * (2 * (b : ℝ) + 1) = (a + b + 2) * ((b : ℝ) + 1 - 1 / 2) /
       exp 1 := by rw [hX]; push_cast; field_simp; ring

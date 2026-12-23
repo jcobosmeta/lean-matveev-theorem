@@ -382,7 +382,7 @@ theorem exists_short {ι : Type*} [Fintype ι] {ν : ℕ} (hν : 1 ≤ ν) (A : 
       ext y
       rw [hBd, Set.mem_ofPred_eq, hNQ]
       rfl
-    have hdet : LinearMap.det Q.mulVecLin = Q.det := LinearMap.det_toLin' Q
+    have hdet : LinearMap.det Q.mulVecLin = Q.det := Matrix.det_mulVecLin Q
     rw [h1, Measure.addHaar_preimage_linearMap volume (by rw [hdet]; exact hQdet), hdet, volume_euclid hν,
       ← ENNReal.ofReal_pow (by norm_num), ← ENNReal.ofReal_mul (by positivity),
       ← ENNReal.ofReal_mul (by positivity), abs_inv]

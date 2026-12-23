@@ -442,7 +442,7 @@ theorem prop192 [DecidableEq ι] (hn : 2 ≤ Fintype.card ι)
       simp
     · intro k' _ hne
       rw [coeff_monomial, hexp, ite_eq_right]
-      exact fun h ↦ hne (Finsupp.equivFunOnFinite.symm.injective h)
+      exact fun h ↦ hne (Finsupp.equivFunOnFinite.symm.injective h.symm)
     · exact fun h ↦ absurd hk h
   have hP0 : P ≠ 0 := by
     obtain ⟨k, hk, hck⟩ := hc

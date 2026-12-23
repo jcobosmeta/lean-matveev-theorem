@@ -44,13 +44,13 @@ lemma rat_step (m : ℕ) (κ : ℕ) (hκ : κ = 1 ∨ κ = 2) {n : ℝ} (hn : n 
 /-- `e^{1/4} ≤ (64/63)^{16}`. -/
 lemma exp_quarter_le : exp 0.25 ≤ (64 / 63 : ℝ) ^ 16 := by
   have h := exp_bound_div_one_sub_of_interval (x := 1 / 64) (by norm_num) (by norm_num)
-  have e : exp 0.25 = exp (1 / 64) ^ 16 := by rw [← exp_nat_mul]; norm_num
+  have e : exp 0.25 = exp (1 / 64) ^ 16 := by rw [← exp_natCast_mul]; norm_num
   rw [e]
   calc exp (1 / 64) ^ 16 ≤ (1 / (1 - 1 / 64)) ^ 16 := by gcongr
     _ = (64 / 63 : ℝ) ^ 16 := by norm_num
 
 lemma exp_w0 (n : ℕ) : exp (2.25 * n + 13) = exp 1 ^ (2 * n + 13) * exp 0.25 ^ n := by
-  rw [← exp_nat_mul, ← exp_nat_mul, ← exp_add]
+  rw [← exp_natCast_mul, ← exp_natCast_mul, ← exp_add]
   congr 1; push_cast; ring
 
 /-- `√(n + 1)·2n ≤ √n·(2n + 1)`. -/
@@ -71,7 +71,7 @@ lemma xi0_succ_eq (n κ : ℕ) (hn : 3 ≤ n) :
   have h4 : n ≠ 1 := by omega
   have hc : ((n - 1 : ℕ) : ℝ) = (n : ℝ) - 1 := by rw [Nat.cast_sub (by omega)]; norm_num
   unfold xi0
-  rw [if_neg h3, if_neg h4, if_neg h1, if_neg h2, hc]
+  rw [ite_eq_right h3, ite_eq_right h4, ite_eq_right h1, ite_eq_right h2, hc]
   have : 3.1 ^ n = 3.1 * (3.1 : ℝ) ^ (n - 1) := by
     rw [← pow_succ', show n - 1 + 1 = n by omega]
   rw [this]; ring
@@ -174,7 +174,7 @@ lemma w0_step (n κ : ℕ) (hκ : κ = 1 ∨ κ = 2) (hn : 9 ≤ n) (ih : w0L n 
   have hA : w0L (m + 9 + 1) κ * a ≤ exp 1 ^ 2 * X * LN := by
     have hE : exp (2.25 * (r + 1) + 13) ≤ exp (2.25 * r + 13) * (exp 1 ^ 2 * (64 / 63 : ℝ) ^ 16) := by
       have : exp (2.25 * (r + 1) + 13) = exp (2.25 * r + 13) * (exp 1 ^ 2 * exp 0.25) := by
-        rw [← exp_nat_mul, ← exp_add, ← exp_add]; congr 1; push_cast; ring
+        rw [← exp_natCast_mul, ← exp_add, ← exp_add]; congr 1; push_cast; ring
       rw [this]
       gcongr
       exact exp_quarter_le

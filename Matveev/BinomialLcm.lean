@@ -77,7 +77,7 @@ theorem add_dvd_binomCommonMultiple (x k i : ℕ) (hi1 : 1 ≤ i) (hik : i ≤ k
   rw [binomCommonMultiple, ← Nat.factorization_le_iff_dvd (by omega)
     (mul_ne_zero h0 (Nat.lcmUpto_ne_zero k))]
   intro p
-  rw [Nat.factorization_mul h0 (Nat.lcmUpto_ne_zero k), Finsupp.add_apply]
+  rw [Nat.factorization_mul h0 (Nat.lcmUpto_ne_zero k), add_apply]
   by_cases hp : p.Prime
   · rw [Nat.factorization_lcmUpto k hp]
     exact factorization_add_le x k i hi1 hik hp

@@ -22,7 +22,7 @@ namespace Matveev
 /-- `e^{0.53} ≤ 1.705`. -/
 lemma exp_053_le' : exp 0.53 ≤ 1.705 := by
   have h := exp_bound_div_one_sub_of_interval (x := 0.01325) (by norm_num) (by norm_num)
-  have e : exp 0.53 = exp 0.01325 ^ 40 := by rw [← exp_nat_mul]; norm_num
+  have e : exp 0.53 = exp 0.01325 ^ 40 := by rw [← exp_natCast_mul]; norm_num
   rw [e]
   calc exp 0.01325 ^ 40 ≤ (1 / (1 - 0.01325)) ^ 40 := by gcongr
     _ ≤ 1.705 := by norm_num

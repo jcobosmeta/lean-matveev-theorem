@@ -176,7 +176,7 @@ theorem regular (c : Chain h r a y) (fs : List R) (hlen : fs.length = r) (hfs : 
       rw [← Localization.AtPrime.map_eq_maximalIdeal]
       exact Ideal.mem_map_of_mem _ (hfs f hf)
     · intro q hq _ hfq
-      have h1 : (q.comap φ).IsPrime := Ideal.comap_isPrime φ q
+      have h1 : (q.comap φ).IsPrime := Ideal.comap_isPrime q φ
       have h2 : q.comap φ ≤ h := by
         have h3 : q ≤ maximalIdeal A := le_maximalIdeal hq.ne_top
         have h4 := Ideal.comap_mono (f := φ) h3

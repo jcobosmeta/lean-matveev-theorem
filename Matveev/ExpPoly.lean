@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Calculus.FDeriv.Pow
 public import Mathlib.Analysis.Complex.Liouville
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 

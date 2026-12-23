@@ -166,7 +166,7 @@ theorem int_relation_of_eq {N L k : ℕ} (hk : 0 < k) {ℓ : Fin N → ℂ} {ℓ
       wFrac (fun r ↦ Complex.exp (ℓ r / k)) (Complex.exp (ℓn / k)) ν =
         Complex.exp ((∑ r, (ν.1 r : ℂ) * ℓ r + ν.2 * ℓn) / k) := by
     intro ν
-    simp only [wFrac, ← Complex.exp_nat_mul, ← Complex.exp_sum, ← Complex.exp_add]
+    simp only [wFrac, ← Complex.exp_natCast_mul, ← Complex.exp_sum, ← Complex.exp_add]
     congr 1
     rw [add_div, sum_div]
     congr 1

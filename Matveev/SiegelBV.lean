@@ -382,9 +382,9 @@ theorem exists_solution (e : J ≃ I ⊕ Fin M) (a : I → J → 𝓞 K) (B : J 
         refine sum_congr rfl fun k _ ↦ ?_
         rw [mul_smul_comm]
         rfl
-      rw [this, map_sum, Finsupp.finsetSum_apply]
+      rw [this, map_sum, sum_apply]
       refine sum_congr rfl fun z _ ↦ ?_
-      rw [map_smul, Finsupp.smul_apply, smul_eq_mul]
+      rw [map_smul, smul_apply, smul_eq_mul]
     have hzero : ∀ y, (bI i).repr ⟨∑ j, a i j * p j, hmem'⟩ y = 0 := by
       intro y
       have h := hx (y, e.symm (Sum.inl i))

@@ -348,7 +348,7 @@ lemma minpoly_map_eq (x : 𝓞 K) (hx : IntermediateField.adjoin ℚ {(x : K)} =
       rw [degree_eq_natDegree hFm.ne_zero, hFd]
     have hdG : G.degree = (finrank ℚ K : ℕ) := by
       rw [degree_eq_natDegree hGm.ne_zero, hGd]
-    have h := degree_sub_lt (hdF.trans hdG.symm) hFm.ne_zero
+    have h := degree_sub_lt_left (hdF.trans hdG.symm) hFm.ne_zero
       (by rw [hFm.leadingCoeff, hGm.leadingCoeff])
     rwa [hdF] at h
   · intro y hy

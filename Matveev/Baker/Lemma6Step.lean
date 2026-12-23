@@ -111,7 +111,7 @@ lemma pow_div_factorial_pred_le {R₀ : ℕ} (hR₀ : 1 ≤ R₀) {c : ℝ} (hc 
   have hst := pow_div_factorial_le_exp (R₀ : ℝ) (Nat.cast_nonneg R₀) R₀
   rw [div_le_iff₀ (by rw [hfac]; positivity), hfac] at hst
   rw [div_le_iff₀ hf]
-  have he : exp 1 ^ R₀ = exp (R₀ : ℝ) := by rw [← exp_nat_mul, mul_one]
+  have he : exp 1 ^ R₀ = exp (R₀ : ℝ) := by rw [← exp_natCast_mul, mul_one]
   calc (8 * (R₀ * c)) ^ R₀ = (R₀ : ℝ) ^ R₀ * (8 * c) ^ R₀ := by rw [← mul_pow]; ring
     _ ≤ exp R₀ * (R₀ * (R₀ - 1).factorial) * (8 * c) ^ R₀ := by gcongr
     _ = R₀ * (8 * exp 1 * c) ^ R₀ * (R₀ - 1).factorial := by
