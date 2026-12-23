@@ -103,7 +103,7 @@ theorem lemma71 (σ : K →+* ℂ) {ι : Type*} [Fintype ι] [DecidableEq ι]
     simp only [hℓβdef, hβ]
     rw [Complex.exp_sum, map_prod]
     refine prod_congr rfl fun j _ ↦ ?_
-    rw [Complex.exp_int_mul, hℓ j, map_zpow₀]
+    rw [Complex.exp_intCast_mul, hℓ j, map_zpow₀]
   have hAβ : ∀ i, logHeight₁ (β i) ≤ X i ∧ ‖ℓβ i‖ ≤ X i := by
     intro i
     constructor

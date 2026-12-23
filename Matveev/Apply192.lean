@@ -68,7 +68,7 @@ lemma vth_alg (A : AuxSetup K ι) (j : ι) : IsAlgebraic ℚ (A.vth j) := by
   have hN : ((intLattice ι).relIndex A.lat : ℂ) ≠ 0 := by exact_mod_cast A.hN
   have hpow : A.vth j ^ (intLattice ι).relIndex A.lat = A.σ (A.α j) := by
     unfold vth theta
-    rw [← Complex.exp_nat_mul, mul_div_cancel₀ _ hN, A.hℓ]
+    rw [← Complex.exp_natCast_mul, mul_div_cancel₀ _ hN, A.hℓ]
   refine IsAlgebraic.of_pow (Nat.pos_of_ne_zero A.hN) ?_
   rw [hpow]
   exact (Algebra.IsAlgebraic.isAlgebraic (R := ℚ) (A.α j)).algHom A.σ.toRatAlgHom

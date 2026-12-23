@@ -174,7 +174,7 @@ theorem matveev_of_cor23_nonreal (σ : K →+* ℂ) (hχ : chi σ ≠ 1)
   have hez : Complex.exp z = u := by
     rw [hz, Complex.exp_sum, hu, map_prod]
     refine prod_congr rfl fun i _ ↦ ?_
-    rw [Complex.exp_int_mul, Complex.exp_log (hσα i), map_zpow₀]
+    rw [Complex.exp_intCast_mul, Complex.exp_log (hσα i), map_zpow₀]
   have hu0 : u ≠ 0 := by rw [← hez]; exact Complex.exp_ne_zero _
   -- `Log u` is small
   have hlogu : ‖Complex.log u‖ ≤ 3 / 2 * X := by

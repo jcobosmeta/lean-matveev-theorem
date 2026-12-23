@@ -278,9 +278,9 @@ lemma chi'_ptOf (ϑ θ : ι → ℂ) (hθ : ∀ j, Complex.exp (θ j) = ϑ j) (h
   have h1 : (chi' l (ptOf ϑ h) : ℂ) = Complex.exp (dot l θ) := by
     rw [chi'_apply, Units.coe_prod, dot, Complex.exp_sum]
     refine prod_congr rfl fun j _ ↦ ?_
-    rw [Units.val_zpow_eq_zpow_val, Complex.exp_int_mul, hθ]
+    rw [Units.val_zpow_eq_zpow_val, Complex.exp_intCast_mul, hθ]
     rfl
-  rw [map_pow, Units.val_pow_eq_pow_val, h1, ← Complex.exp_nat_mul]
+  rw [map_pow, Units.val_pow_eq_pow_val, h1, ← Complex.exp_natCast_mul]
 
 lemma dot_ne_zero {θ : ι → ℂ} (hθ : LinearIndependent ℤ θ) {k : ι → ℤ} (h : dot k θ = 0) : k = 0 := by
   funext j

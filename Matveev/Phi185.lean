@@ -261,7 +261,7 @@ theorem Hyp.phiHalf_eq_zero (hA : A.Hyp a) (B : HalfData A.σ A.α A.ℓ) {s : �
       calc (z₀ / ρ) ^ (X * (T + 1)) ≤ η⁻¹ ^ (X * (T + 1)) :=
             pow_le_pow_left₀ (by positivity) hz₀ρ' _
         _ = exp (-(N * (1 + q))) := by
-            rw [inv_pow, ← exp_log hη0, ← exp_nat_mul, ← exp_neg, hlogη, hNc]
+            rw [inv_pow, ← exp_log hη0, ← exp_natCast_mul, ← exp_neg, hlogη, hNc]
     have h3 : exp (ρ * (d + k)) ≤ exp (N / 2) * exp 1 := by
       rw [← exp_add]; apply exp_le_exp.mpr
       rw [mul_add, hRd]; linarith
@@ -294,7 +294,7 @@ theorem Hyp.phiHalf_eq_zero (hA : A.Hyp a) (B : HalfData A.σ A.α A.ℓ) {s : �
   have hY23 : Y₂ + Y₃ ≤ W * exp K₂ * (N * ((T : ℝ) + 1) + 1) := by
     have he : (2 * exp 1 * z₀ / (1 * X)) ^ (X * (T + 1)) = exp N := by
       have : 2 * exp 1 * z₀ / (1 * X) = exp 1 := by rw [hz₀]; field_simp
-      rw [this, ← exp_nat_mul, hNc, mul_one]
+      rw [this, ← exp_natCast_mul, hNc, mul_one]
     have hE0 : 0 ≤ A.errX a s z₀ := by
       have := A.hP.L_nonneg
       unfold errX; rw [abs_of_nonneg hz₀pos.le]; positivity

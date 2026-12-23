@@ -650,7 +650,7 @@ theorem Hyp.h191 (hA : A.Hyp a) (hΩ : A.P.Ω = ∏ j, a j)
   have hX0 : 0 ≤ (A.Xp : ℝ) / ((A.P.n : ℝ) + 1) := by positivity
   rcases Nat.lt_or_ge ν A.P.n with hlt | hge
   · -- `ν < n`
-    rw [if_neg (by omega), Nat.sub_zero, Nat.sub_zero]
+    rw [ite_eq_right (by omega), Nat.sub_zero, Nat.sub_zero]
     have hc := hA.case_lt h201 hlt S hS
     have hch : ((r : ℝ) + 1) ^ (ν + 1) / (ν + 1).factorial ≤
         ((r + ν + 1).choose (ν + 1) : ℝ) := by
@@ -673,7 +673,7 @@ theorem Hyp.h191 (hA : A.Hyp a) (hΩ : A.P.Ω = ∏ j, a j)
     exact_mod_cast key
   · -- `ν = n`: `S` is everything
     obtain rfl : ν = A.P.n := by omega
-    rw [if_pos rfl, Nat.add_sub_cancel, Nat.add_sub_cancel]
+    rw [ite_eq_left rfl, Nat.add_sub_cancel, Nat.add_sub_cancel]
     have hSu : S = univ := by
       apply eq_univ_of_card
       rw [hS, Fintype.card_option, ← hA.hn]

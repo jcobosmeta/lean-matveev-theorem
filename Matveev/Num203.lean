@@ -61,7 +61,7 @@ lemma q203_pow_le (n ν : ℕ) (hn : 2 ≤ n) (hνn : ν < n) (hν : 1 ≤ ν) :
     (8 * exp 6 / (27 * (n : ℝ) ^ 4)) ^ ν ≤ 8 := by
   have he3 := exp_three_lt
   have he6 : exp 6 < 404.01 := by
-    have : exp 6 = exp 3 ^ 2 := by rw [← exp_nat_mul]; norm_num
+    have : exp 6 = exp 3 ^ 2 := by rw [← exp_natCast_mul]; norm_num
     rw [this]; nlinarith [exp_pos 3]
   have he0 := exp_pos 6
   rcases (show n = 2 ∨ n = 3 ∨ 4 ≤ n by omega) with h | h | h
@@ -115,7 +115,7 @@ theorem g203_le (n ν : ℕ) (hn : 2 ≤ n) (hν : 1 ≤ ν) (hνn : ν < n) :
     gcongr
     calc C192 n ν ^ 2 ≤ (8 * n / 3) ^ ν * (ν.factorial : ℝ) ^ 3 * 2 ^ n := hCsq
       _ ≤ _ := by gcongr
-  have e6 : exp 6 = exp 3 ^ 2 := by rw [← exp_nat_mul]; norm_num
+  have e6 : exp 6 = exp 3 ^ 2 := by rw [← exp_natCast_mul]; norm_num
   have eL : ((8 * n / 3) ^ ν * ((n : ℝ) ^ 3) ^ ν * 2 ^ n) * (((n : ℝ) ^ 2) ^ ν * (n : ℝ) ^ 2) *
         (5 * exp 3 * E ^ ν / (2 ^ (n + 3) * (n : ℝ) ^ 2)) ^ 2 =
       25 * exp 6 * q ^ ν / (64 * 2 ^ n * (n : ℝ) ^ 2) := by
@@ -141,7 +141,7 @@ theorem g203_le (n ν : ℕ) (hn : 2 ≤ n) (hν : 1 ≤ ν) (hνn : ν < n) :
   have hn2 : (4 : ℝ) ≤ (n : ℝ) ^ 2 := by
     have : (2 : ℝ) ≤ n := by exact_mod_cast hn
     nlinarith
-  have e6' : exp 6 = exp 1 ^ 6 := by rw [← exp_nat_mul]; norm_num
+  have e6' : exp 6 = exp 1 ^ 6 := by rw [← exp_natCast_mul]; norm_num
   have hd : (1024 : ℝ) ≤ 64 * 2 ^ n * (n : ℝ) ^ 2 := by nlinarith
   calc 25 * exp 6 * q ^ ν / (64 * 2 ^ n * (n : ℝ) ^ 2) ≤ 25 * exp 6 * 8 / 1024 := by
         rw [div_le_div_iff₀ (by positivity) (by norm_num)]
