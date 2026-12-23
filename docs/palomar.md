@@ -8,6 +8,9 @@ The rules are in Palomar's [CONTRIBUTING.md](https://github.com/PalomarRegistry/
 and [specification](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/docs/specification.md), read on 2026-12-22.
 Where this page disagrees with them, they are right.
 
+**The checks dated 2026-12-22 below were made on Lean and Mathlib v4.36.0**, before the update to v4.37.1 (version 0.2.0).
+On the updated version only the builds, the audit and Comparator have been run (see below).
+
 ## Ready
 
 * **Module system.** Palomar requires every `.lean` file to use Lean's module system and to have at most 10,000
@@ -19,7 +22,8 @@ Where this page disagrees with them, they are right.
   refuses a module whose name also exists in a dependency.
 * **[`comparator.json`](../comparator.json)**, with only the three standard axioms.
   `lake comparator` (the version in Lean v4.36.0, in its `bwrap` sandbox) accepted the pair on 2026-12-22: same
-  statements, only those axioms, and Lean's kernel accepts the proof.
+  statements, only those axioms, and Lean's kernel accepts the proof. After the update to v4.37.1, `lake comparator`
+  of that version accepted the pair again, on 2026-12-23.
 * **[`formalization.yaml`](../formalization.yaml)**, complete, with the author's answers of 2026-12-22. It is valid for the
   v0.4 schema.
 * **Palomar's preparation step** (`verify_submission.py prepare`, run here on the pushed commit `b01ce67`) found
@@ -40,8 +44,11 @@ Where this page disagrees with them, they are right.
 
 ## Not ready
 
-* **Lean version.** We are on v4.36.0. Palomar accepts it, but it guarantees the web page of the statement only for
-  newer versions (v4.37.0 and later on 2026-12-22). For v4.36.0 it is best effort.
+* **Palomar's checks on the updated version.** Their preparation step, `con-ron` with their options and their full check
+  have not been repeated since the update to v4.37.1. Step 3 of "How to submit" does it.
+
+The Lean version is no longer an obstacle: Palomar guarantees the web page of the statement for v4.37.0 and later (rule
+read on 2026-12-22), and for v4.36.0 it is only best effort.
 
 ## What the author said (2026-12-22)
 
