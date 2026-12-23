@@ -134,8 +134,8 @@ grep -rnE "^ *sorry" Matveev/
 ## Sources and credits
 
 The mathematics is from the literature below. The Lean proofs follow these sources, except where
-a file says the argument is our own. Apart from one list of numbers (the weights below), no code was
-copied from other projects.
+a file says the argument is our own. From other Lean projects we took one list of numbers, several theorem
+statements and three definitions, all listed under "Taken from other Lean projects" below. The proofs are this project's.
 
 * E. M. Matveev, *An explicit lower bound for a homogeneous rational linear form in the logarithms
   of algebraic numbers. II*, Izv. Math. **64**:6 (2000), 1217–1269 ([M]), and part I, Izv. Math.
@@ -154,9 +154,6 @@ copied from other projects.
 * T. W. Anderson, *The integral of a symmetric unimodal function over a symmetric convex set and
   some probability inequalities*, Proc. Amer. Math. Soc. **6** (1955), 170–176: the inequality of
   which `volume_mono_ray` in `Matveev/SectionVolume.lean` is a case.
-* The weights in `Matveev/RS12Weights.lean` (for the Rosser–Schoenfeld bound) are taken from
-  [teorth/IEANTN](https://github.com/teorth/IEANTN) (Akula and PNT+ contributors, Apache-2.0); the file
-  has the notice. The strategy of that proof is theirs too (`docs/blueprint/rosser-schoenfeld.md`).
 * E. Bombieri, J. Vaaler, *On Siegel's lemma*, Invent. Math. **73** (1983): the type of result that
   [M] Lemma 13.1 is. Our proof (`docs/blueprint/siegel-131.md`) was written without consulting it.
 * H. Robbins, *A remark on Stirling's formula*, Amer. Math. Monthly **62** (1955): the bound used
@@ -167,6 +164,21 @@ copied from other projects.
   declaration headers of three of its files (see `docs/ROADMAP.md` §4); no code was taken.
 * Built on [Mathlib](https://github.com/leanprover-community/mathlib4), whose height, number field,
   lattice and complex-analysis libraries do much of the work.
+
+### Taken from other Lean projects
+
+All three are under the Apache License 2.0. None of this is in the statement of the main theorem.
+
+* **[teorth/IEANTN](https://github.com/teorth/IEANTN)** (Akula and PNT+ contributors): the list of weights in
+  `Matveev/RS12Weights.lean`, for the Rosser–Schoenfeld bound; the file has the notice. The strategy of that proof is
+  theirs too (`docs/blueprint/rosser-schoenfeld.md`).
+* **[Tau Ceti](https://github.com/TauCetiProject/TauCeti) and its
+  [roadmap](https://github.com/TauCetiProject/TauCetiRoadmap)**: the statements of `matveev_additive`
+  (`Matveev/AdditiveForm.lean`) and of `prime_lower_bound`, `two_pow_lower_bound`, `unit_lower_bound` and
+  `matveev_lower_bound_rat_const` (`Matveev/Consequences.lean`), the form of `matveev_rat`, and the definition
+  `matveevConstantUpper` (both also there).
+* **[Lean eval](https://github.com/leanprover/lean-eval)** (problem submitted by Ralf Stephan): the statement of
+  `bakerWustholz` and the definitions `BakerWustholz.C` and `BakerWustholz.modifiedHeight` (`Matveev/BakerWustholz.lean`).
 
 ## Used by
 
