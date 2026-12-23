@@ -198,6 +198,8 @@ All three are under the Apache License 2.0. None of this is in the statement of 
 
 Cited, without importing the code, by:
 
+* [blakestone-x/math](https://github.com/blakestone-x/math/tree/main/Combinatorial-Games/Riis-Lean-Actual-Adaptive-Q2-Conditional-Reduction-1432),
+  notes on Riis's coin race, citing `Matveev.matveev_rat'`.
 * [combinatah/erdos686-prym-arithmetic](https://github.com/combinatah/erdos686-prym-arithmetic), manuscripts on Erdős
   problem 686.
 * [ddanila/lefttosolve](https://github.com/ddanila/lefttosolve/tree/main/problems/a272615), notes on the OEIS sequence
