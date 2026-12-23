@@ -229,7 +229,7 @@ theorem lemma4_step (hℓ : ∀ r, Complex.exp (ℓ r) = σ (A.α r))
       have : x ^ (k + J + 2) - x ^ (k + J + 1) = x ^ (k + J + 1) * (x - 1) := by ring
       rw [this]
       field_simp
-    rw [hq, ← exp_nat_mul, ← exp_add]
+    rw [hq, ← exp_natCast_mul, ← exp_add]
     refine lt_of_lt_of_eq (exp_lt_exp.mpr ?_) (exp_log (norm_pos_iff.mpr hf))
     simp only [hX, he, hDd] at hV hnum hgain ⊢
     linarith

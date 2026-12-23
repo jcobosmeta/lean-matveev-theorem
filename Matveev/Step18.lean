@@ -48,7 +48,7 @@ lemma sigma_mix (s : ℕ) (x : ℤ) (m : ι → ℕ) (u : Fin (A.P.L0 + 1) × {l
   classical
   unfold coeffMix coefMixT
   by_cases h : A.inLs (s + 1) u.2
-  · rw [dif_pos h, dif_pos h]
+  · rw [dite_eq_left h, dite_eq_left h]
     simp only [map_mul, sigma_algebraMap]
     rw [binomPart_eq A s u.2 (A.inLs_of_succ h) m]
     have hp : ∀ j : A.Jdx, ((intLattice ι).relIndex A.lat : ℂ) *
@@ -71,7 +71,7 @@ lemma sigma_phiS_succ (s : ℕ) (x : ℤ) (m : ι → ℕ) (u : Fin (A.P.L0 + 1)
   classical
   unfold coeffS coefMixT
   by_cases h : A.inLs (s + 1) u.2
-  · rw [dif_pos h, dif_pos h]
+  · rw [dite_eq_left h, dite_eq_left h]
     simp only [map_mul, sigma_algebraMap]
     rw [binomPart_eq A (s + 1) u.2 h m]
     have e : A.P.S - (s + 1) = A.P.S - s - 1 := by omega
@@ -144,7 +144,7 @@ theorem Hyp.van_succ_zero (hA : A.Hyp a) {s : ℕ} (hs : s + 1 ≤ A.P.S) (hp : 
   intro x hx m hm
   have hx' : ∃ y : ℤ, x = 2 * y + 1 := by
     have hx2 := hx
-    rw [MData.Xset, if_pos rfl, if_neg (Nat.succ_ne_zero s)] at hx2
+    rw [MData.Xset, ite_eq_left rfl, ite_eq_right (Nat.succ_ne_zero s)] at hx2
     obtain ⟨k, -, hk⟩ := mem_image.mp hx2
     exact ⟨k, hk.symm⟩
   obtain ⟨y, rfl⟩ := hx'

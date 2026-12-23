@@ -235,7 +235,7 @@ lemma Hyp.phiS_S_small (hA : A.Hyp a)
   refine sum_congr rfl fun l₀ _ ↦ ?_
   rw [Finset.sum_eq_single v]
   · unfold coeffS
-    rw [dif_pos hin, binomPart_single, mul_one,
+    rw [dite_eq_left hin, binomPart_single, mul_one,
       expPart_eq_one _ (by rw [hlam, smul_zero]), mul_one]
     unfold polyPart
     simp only [Nat.sub_self, pow_zero, one_mul, map_mul, map_natCast, Pi.single_eq_same]
@@ -243,7 +243,7 @@ lemma Hyp.phiS_S_small (hA : A.Hyp a)
   · intro l _ hl
     have hnot : ¬ A.inLs A.P.S l := fun h ↦ hl (Subtype.ext (hA.eq_v0_of_small hsmall l h))
     unfold coeffS
-    rw [dif_neg hnot, zero_mul]
+    rw [dite_eq_right hnot, zero_mul]
   · intro h; exact absurd (mem_univ _) h
 
 /-- `T_S ≤ M_{S,n}`, from `M_{S+1,n} ≥ 0`. -/

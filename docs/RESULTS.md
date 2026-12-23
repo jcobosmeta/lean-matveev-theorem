@@ -89,8 +89,8 @@ Add the repository to your `lakefile.toml`, and import only the file you need:
 [[require]]
 name = "Matveev"
 git = "https://github.com/jcobosmeta/lean-matveev-theorem"
-rev = "v0.1.0"
+rev = "v0.2.0"
 ```
 
-The project is pinned to Lean and Mathlib `v4.36.0`. To copy a single file instead, keep the
+The project is pinned to Lean and Mathlib `v4.37.1`. To copy a single file instead, keep the
 Apache 2.0 notice (see [`LICENSE`](../LICENSE)); `Matveev/RS12Weights.lean` has an additional one.

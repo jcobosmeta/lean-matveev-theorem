@@ -36,7 +36,7 @@ lemma succ_pow_le (n : ℕ) (hn : 1 ≤ n) :
   have h1 : (1 + 1 / (n : ℝ)) ^ n ≤ exp 1 := by
     have : 1 + 1 / (n : ℝ) ≤ exp (1 / n) := by have := add_one_le_exp (1 / (n : ℝ)); linarith
     calc (1 + 1 / (n : ℝ)) ^ n ≤ (exp (1 / n)) ^ n := pow_le_pow_left₀ (by positivity) this n
-      _ = exp 1 := by rw [← exp_nat_mul]; congr 1; field_simp
+      _ = exp 1 := by rw [← exp_natCast_mul]; congr 1; field_simp
   calc ((n : ℝ) + 1) ^ (n + 1) = ((n : ℝ) + 1) * ((1 + 1 / (n : ℝ)) * n) ^ n := by
         rw [pow_succ, mul_comm]; congr 2; field_simp
     _ = ((n : ℝ) + 1) * (1 + 1 / (n : ℝ)) ^ n * (n : ℝ) ^ n := by rw [mul_pow]; ring

@@ -66,7 +66,7 @@ lemma sum_mult_fiber (v : InfinitePlace K) :
     exact mult_isComplex ⟨w, (isRamified_iff.1 hw.2).1⟩
   rw [h1, h2]
   rcases v.isReal_or_isComplex with hv | hv
-  · rw [mult, if_pos hv] at *; linarith
+  · rw [mult, ite_eq_left hv] at *; linarith
   · have h0 : (s.filter fun w ↦ ¬ w.IsUnramified K).card = 0 := by
       rw [card_eq_zero, filter_eq_empty_iff]
       intro w hw hram
@@ -75,7 +75,7 @@ lemma sum_mult_fiber (v : InfinitePlace K) :
       rw [hw] at this
       exact not_isReal_iff_isComplex.mpr hv this
     rw [h0] at key ⊢
-    rw [mult, if_neg (not_isReal_iff_isComplex.mpr hv)]
+    rw [mult, ite_eq_right (not_isReal_iff_isComplex.mpr hv)]
     linarith
 
 /-- `∏_w g(w|_K)^{mult w} = (∏_v g(v)^{mult v})^{[L:K]}`. -/

@@ -81,10 +81,10 @@ lemma exp_natCast_mul_W (j : Idx N) (l : ℕ) :
     map_prod, map_pow]
   congr 1
   · refine Finset.prod_congr rfl fun r _ ↦ ?_
-    rw [map_pow, ← hℓ r, ← Complex.exp_nat_mul]
+    rw [map_pow, ← hℓ r, ← Complex.exp_natCast_mul]
     push_cast
     ring_nf
-  · rw [← hℓn, ← Complex.exp_nat_mul]
+  · rw [← hℓn, ← Complex.exp_natCast_mul]
     push_cast
     ring_nf
 

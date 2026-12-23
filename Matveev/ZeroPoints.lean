@@ -176,7 +176,7 @@ lemma mem_I_smul {g : G ι} {A : Set (G ι)} {f : R ι} : f ∈ I (g • A) ↔ 
 
 lemma I_smul (g : G ι) (A : Set (G ι)) : I (g • A) = (I A).comap (trEquiv g) := by
   ext f
-  rw [mem_I_smul, Ideal.mem_comap, trEquiv_apply]
+  rw [mem_I_smul, Ideal.mem_comap, RingHom.coe_coe, trEquiv_apply]
 
 lemma height_I_smul (g : G ι) (A : Set (G ι)) : (I (g • A)).height = (I A).height := by
   rw [I_smul]

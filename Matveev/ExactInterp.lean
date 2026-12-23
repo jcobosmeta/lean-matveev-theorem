@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Calculus.FDeriv.Pow
 public import Mathlib.Analysis.Complex.AbsMax
 public import Mathlib.Analysis.Analytic.Order
 public import Mathlib.Analysis.Complex.CauchyIntegral

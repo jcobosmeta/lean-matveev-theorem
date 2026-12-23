@@ -219,7 +219,7 @@ theorem lemma5 {k : ℕ} (hk : 1 ≤ k) {B : ℝ} (hB : 1 ≤ B) (hβ : ∀ r, �
       _ = ((t ^ (k + k ^ 2) * (t ^ (2 * k) / 2 ^ (k ^ 2)) : ℕ) : ℝ) := by
           rw [hx_def]; push_cast; ring
       _ ≤ _ := le_mul_of_one_le_right (by positivity) hLg1
-  rw [hq, ← exp_nat_mul, ← exp_add]
+  rw [hq, ← exp_natCast_mul, ← exp_add]
   calc (j.factorial : ℝ) * exp (U + ↑(t ^ (k + k ^ 2) * (t ^ (2 * k) / 2 ^ (k ^ 2))) * -Lg)
       ≤ exp ((k : ℝ) ^ 2 * x ^ (k ^ 2 + 1)) *
           exp (U + ↑(t ^ (k + k ^ 2) * (t ^ (2 * k) / 2 ^ (k ^ 2))) * -Lg) := by gcongr

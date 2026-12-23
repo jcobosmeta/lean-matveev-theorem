@@ -28,7 +28,7 @@ variable {ι : Type*} [Fintype ι]
 
 lemma solidW0_measurable (ℓ : ι → ℂ) (A : ι → ℝ) (L η : ℝ) : MeasurableSet (solidW0 ℓ A L η) := by
   have h1 : MeasurableSet {w : ι → ℝ | ∀ j, |w j| ≤ L / (2 * A j)} := by
-    simp only [Set.setOf_forall]
+    simp only [Set.ofPred_forall]
     exact MeasurableSet.iInter fun j ↦ measurableSet_le (by fun_prop) measurable_const
   have h2 : MeasurableSet {w : ι → ℝ | ‖∑ j, (w j : ℂ) * ℓ j‖ ≤ L / η} :=
     measurableSet_le (by fun_prop) measurable_const

@@ -17,7 +17,7 @@ Contributions are welcome. The most useful are:
 * Every `.lean` file uses Lean's module system: it starts with `module`, imports with `public import`, and
   puts its declarations in an `@[expose] public section`. Imports that only the proofs need can be plain
   `import`s. At most 10,000 lines per file. [`docs/palomar.md`](palomar.md) says why.
-* Mathlib is pinned to `v4.36.0` (see `lakefile.toml`).
+* Mathlib is pinned to `v4.37.1` (see `lakefile.toml`).
 * AI-assisted contributions are fine. Please say so in the PR, as this repository does.
 
 ## Building

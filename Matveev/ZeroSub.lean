@@ -67,7 +67,7 @@ omit [Fintype ι] in
 lemma chi'_expPt (l : ι → ℤ) (a : ℂ) (w : ι → ℂ) : (chi' l (expPt a w) : ℂ) = Complex.exp (dot l w) := by
   rw [chi'_apply, Units.coe_prod, dot, Complex.exp_sum]
   refine prod_congr rfl fun j _ ↦ ?_
-  rw [Units.val_zpow_eq_zpow_val, Complex.exp_int_mul]
+  rw [Units.val_zpow_eq_zpow_val, Complex.exp_intCast_mul]
   rfl
 
 omit [Fintype ι] in

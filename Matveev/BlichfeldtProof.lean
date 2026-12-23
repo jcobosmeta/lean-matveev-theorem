@@ -126,7 +126,7 @@ theorem blichfeldt_count' (Λ : AddSubgroup (ι → ℝ))
   have : DiscreteTopology L := by
     refine DiscreteTopology.of_continuous_injective
       (f := fun x : L ↦ (⟨N • (x : ι → ℝ), hmem x⟩ : L₁)) ?_ ?_
-    · exact (continuous_subtype_val.const_smul N).subtype_mk _
+    · exact (continuous_subtypeVal.const_smul N).subtype_mk _
     · intro x y h
       have h' := congrArg Subtype.val h
       simp only at h'

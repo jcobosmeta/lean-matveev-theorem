@@ -50,7 +50,7 @@ jobs:
       - name: Build the documentation
         run: |
           set -euo pipefail
-          # doc-gen4 at the tag matching our toolchain (leanprover/lean4:v4.36.0 -> v4.36.0)
+          # doc-gen4 at the tag matching our toolchain (leanprover/lean4:v4.37.1 -> v4.37.1)
           REV=$(cut -d: -f2 lean-toolchain)
           mkdir -p docbuild
           cat > docbuild/lakefile.toml <<EOF

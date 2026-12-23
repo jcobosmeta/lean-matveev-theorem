@@ -80,7 +80,7 @@ theorem intLattice_le_fracMult (σ : K →+* ℂ) {ι : Type*} [Fintype ι] (α 
   refine ⟨∏ j, α j ^ k j, prod_ne_zero_iff.mpr fun j _ ↦ zpow_ne_zero _ (hα0 j), ?_, fun v ↦ ?_⟩
   · rw [Complex.exp_sum, map_prod]
     refine prod_congr rfl fun j _ ↦ ?_
-    rw [hk j, Complex.ofReal_intCast, Complex.exp_int_mul, hℓ j, map_zpow₀]
+    rw [hk j, Complex.ofReal_intCast, Complex.exp_intCast_mul, hℓ j, map_zpow₀]
   · rw [map_prod, Real.log_prod (fun j _ ↦ by
       rw [map_zpow₀]; exact zpow_ne_zero _ ((AbsoluteValue.ne_zero_iff v).mpr (hα0 j)))]
     refine sum_congr rfl fun j _ ↦ ?_

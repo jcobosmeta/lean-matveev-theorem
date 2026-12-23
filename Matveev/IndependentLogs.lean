@@ -32,7 +32,7 @@ lemma map_prod_zpow_eq_exp {n : ℕ} (σ : K →+* ℂ) (α : Fin n → K) (ℓ 
     σ (∏ i, α i ^ t i) = Complex.exp (∑ i, (t i : ℂ) * ℓ i) := by
   rw [map_prod, Complex.exp_sum]
   refine Finset.prod_congr rfl fun i _ ↦ ?_
-  rw [map_zpow₀, ← hℓ i, Complex.exp_int_mul]
+  rw [map_zpow₀, ← hℓ i, Complex.exp_intCast_mul]
 
 /-- An integer combination of `ℚ`-linearly independent numbers with not all coefficients zero
 is nonzero. -/

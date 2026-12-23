@@ -397,7 +397,7 @@ lemma pow_succ_div_le_exp (n : ℕ) : (((n : ℝ) + 2) / ((n : ℝ) + 1)) ^ (n +
     rw [e]; exact this
   calc (((n : ℝ) + 2) / ((n : ℝ) + 1)) ^ (n + 1) ≤ exp (1 / ((n : ℝ) + 1)) ^ (n + 1) :=
         pow_le_pow_left₀ (by positivity) h _
-    _ = exp 1 := by rw [← exp_nat_mul]; congr 1; push_cast; field_simp
+    _ = exp 1 := by rw [← exp_natCast_mul]; congr 1; push_cast; field_simp
 
 /-- `Z(n + 1) ≤ 2e² Z(n)` for `n ≥ 1`. -/
 lemma Zf_succ_le (n : ℕ) (hn : 1 ≤ n) : Zf (n + 1) ≤ 2 * exp 1 ^ 2 * Zf n := by
@@ -464,7 +464,7 @@ lemma exp_11_le : exp 1.1 ≤ 3.1 := by
   linarith [show (2.7182818286 : ℝ) * (1 / (1 - 0.1)) ≤ 3.1 by norm_num]
 
 lemma two_exp_sq_le_exp27 : 2 * exp 1 ^ 2 ≤ exp 2.7 := by
-  have e : exp 2.7 = exp 0.7 * exp 1 ^ 2 := by rw [← exp_nat_mul, ← exp_add]; norm_num
+  have e : exp 2.7 = exp 0.7 * exp 1 ^ 2 := by rw [← exp_natCast_mul, ← exp_add]; norm_num
   rw [e]; have := two_le_exp_07; have := exp_pos 1; gcongr
 
 /-- `1/ε₁ ≤ 8e^{2.6n + 5.23}` for `n ≥ 2`. -/
@@ -485,9 +485,9 @@ lemma inv_eps1_le (n κ : ℕ) (hn : 2 ≤ n) (hκ : κ = 1 ∨ κ = 2) :
   have hpow : (2 * exp 1 ^ 2) ^ (n + 1) ≤ exp (2.7 * ((n : ℝ) + 1)) := by
     calc (2 * exp 1 ^ 2) ^ (n + 1) ≤ exp 2.7 ^ (n + 1) :=
           pow_le_pow_left₀ (by positivity) two_exp_sq_le_exp27 _
-      _ = exp (2.7 * ((n : ℝ) + 1)) := by rw [← exp_nat_mul]; push_cast; ring_nf
+      _ = exp (2.7 * ((n : ℝ) + 1)) := by rw [← exp_natCast_mul]; push_cast; ring_nf
   have h31' : exp (1.1 * n) ≤ 3.1 ^ n := by
-    calc exp (1.1 * n) = exp 1.1 ^ n := by rw [← exp_nat_mul]; ring_nf
+    calc exp (1.1 * n) = exp 1.1 ^ n := by rw [← exp_natCast_mul]; ring_nf
       _ ≤ 3.1 ^ n := pow_le_pow_left₀ (exp_pos _).le exp_11_le n
   calc (eps1 n κ)⁻¹ ≤ xiCore n * exp 2.53 / 3.1 ^ n := hinv
     _ = Zf n * exp n * exp 2.53 / 3.1 ^ n := by rw [xiCore_eq_Zf]
@@ -629,7 +629,7 @@ theorem Valid.J_le (hP : P.Valid) {c : ℝ} (hc0 : 0 ≤ c) (hc : c ≤ P.Xc + 1
   have hqn : (y / (P.e1 * P.c1)) ^ P.n ≤ exp (P.n * (2.6 * P.n + 5.92 + y / 4)) := by
     calc (y / (P.e1 * P.c1)) ^ P.n ≤ exp (0.3 + 2.6 * P.n + 5.23 + log y) ^ P.n :=
           pow_le_pow_left₀ (by positivity) hq _
-      _ = exp (P.n * (0.3 + 2.6 * P.n + 5.23 + log y)) := by rw [← exp_nat_mul]
+      _ = exp (P.n * (0.3 + 2.6 * P.n + 5.23 + log y)) := by rw [← exp_natCast_mul]
       _ ≤ exp (P.n * (2.6 * P.n + 5.92 + y / 4)) := by
           apply exp_le_exp.mpr; nlinarith
   have hZn : Zf P.n ≤ exp (2.08 + 2.7 * ((P.n : ℝ) + 1)) := by
@@ -639,7 +639,7 @@ theorem Valid.J_le (hP : P.Valid) {c : ℝ} (hc0 : 0 ≤ c) (hc : c ≤ P.Xc + 1
           · exact eight_le_exp
           · exact two_exp_sq_le_exp27
       _ = exp (2.08 + 2.7 * ((P.n : ℝ) + 1)) := by
-          rw [← exp_nat_mul, ← exp_add]; push_cast; ring_nf
+          rw [← exp_natCast_mul, ← exp_add]; push_cast; ring_nf
   have hgD : P.gam * P.D ≤ exp (log P.N + log P.D) := by
     rw [exp_add, exp_log (by linarith), exp_log (by linarith)]
     have := hP.gam_le; gcongr

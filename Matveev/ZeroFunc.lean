@@ -124,8 +124,8 @@ lemma tr_mem_restrict (g : G ι) {S : Set (Option ι →₀ ℕ)}
   subst ha'
   obtain ⟨hc1, hc2⟩ := hpow _ c hc
   refine hS m hmS _ (fun j ↦ ?_) ?_
-  · rw [Finsupp.add_apply, hm₁s, hc1, add_zero]
-  · rw [Finsupp.add_apply, hm₁n, zero_add]
+  · rw [add_apply, hm₁s, hc1, add_zero]
+  · rw [add_apply, hm₁n, zero_add]
     exact hc2
 
 section Reps

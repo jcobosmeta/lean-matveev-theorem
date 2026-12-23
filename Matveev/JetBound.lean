@@ -109,7 +109,7 @@ theorem Valid.binom_jet_bound (hP : P.Valid) {J : Type*} [Fintype J] (hH : 1 ≤
   have hd : (d0 P.H hH m₀ P.L0 : ℝ) ≤ P.Wq ^ (P.mu - M') := by
     have h1 := d0_le P.H hH m₀ P.L0
     have h2 : exp (1.03883 * P.H * m₀) ≤ exp (1.04 * P.H) ^ m₀ := by
-      rw [← exp_nat_mul]; apply exp_le_exp.mpr
+      rw [← exp_natCast_mul]; apply exp_le_exp.mpr
       have : (0 : ℝ) ≤ P.H * m₀ := by positivity
       nlinarith
     have h3 : exp (1.04 * P.H) ^ m₀ ≤ P.Wq ^ m₀ :=

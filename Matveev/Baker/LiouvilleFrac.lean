@@ -174,9 +174,9 @@ lemma fracRoots_pow (hℓ : ∀ r, Complex.exp (ℓ r) = σ (A.α r))
   have hk' : (k : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hk
   refine Fin.lastCases ?_ (fun r ↦ ?_) i
   · simp only [fracRoots, fracAlphas, Fin.snoc_last]
-    rw [← Complex.exp_nat_mul, mul_div_cancel₀ _ hk', hℓn]
+    rw [← Complex.exp_natCast_mul, mul_div_cancel₀ _ hk', hℓn]
   · simp only [fracRoots, fracAlphas, Fin.snoc_castSucc]
-    rw [← Complex.exp_nat_mul, mul_div_cancel₀ _ hk', hℓ r]
+    rw [← Complex.exp_natCast_mul, mul_div_cancel₀ _ hk', hℓ r]
 
 /-- **Liouville at `l/k`.** With `k = 2^e`, if the complex proxy `ξ'_ℂ(l)` is nonzero then
 `1 ≤ C |ξ'_ℂ(l)| H^{D (kD)^{N+1}}` with `C = fracScale`, `H = fracHouse`. -/

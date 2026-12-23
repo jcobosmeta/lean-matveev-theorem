@@ -64,7 +64,7 @@ lemma xiP_eq (n κ : ℕ) (hκ : κ ≠ 0) :
     xiP n κ = xiCore n * ((n : ℝ) / 2) ^ κ * exp (κ + 0.53) := by
   have hκ' : (κ : ℝ) ≠ 0 := by exact_mod_cast hκ
   have h : etaP n κ ^ κ = exp n * exp (κ + 0.53) := by
-    rw [etaP, ← exp_nat_mul, ← exp_add]; congr 1; field_simp; ring
+    rw [etaP, ← exp_natCast_mul, ← exp_add]; congr 1; field_simp; ring
   rw [xiP, xiCore, mul_pow ((n : ℝ) / 2) (etaP n κ) κ, h]; ring
 
 lemma xiP_pos (n κ : ℕ) (hn : 1 ≤ n) : 0 < xiP n κ := by
@@ -111,7 +111,7 @@ lemma exp_one_sq_gt : (7.389 : ℝ) < exp 1 ^ 2 := by
   have := exp_one_gt_d9; nlinarith
 
 lemma xiCore_two : 26000 ≤ xiCore 2 := by
-  have h : exp ((2 : ℕ) : ℝ) = exp 1 ^ 2 := by rw [← exp_nat_mul]; norm_num
+  have h : exp ((2 : ℕ) : ℝ) = exp 1 ^ 2 := by rw [← exp_natCast_mul]; norm_num
   rw [xiCore, h]
   have := exp_one_sq_gt
   simp only [Nat.factorial_two, Nat.cast_ofNat]
@@ -122,7 +122,7 @@ lemma two_exp_one_sq_ge : (14.7 : ℝ) ≤ 2 * exp 1 ^ 2 := by
 
 lemma exp_053_le : exp 0.53 ≤ 1.77 := by
   have h := exp_bound_div_one_sub_of_interval (x := 0.1325) (by norm_num) (by norm_num)
-  have e : exp 0.53 = exp 0.1325 ^ 4 := by rw [← exp_nat_mul]; norm_num
+  have e : exp 0.53 = exp 0.1325 ^ 4 := by rw [← exp_natCast_mul]; norm_num
   rw [e]
   calc exp 0.1325 ^ 4 ≤ (1 / (1 - 0.1325)) ^ 4 := by gcongr
     _ ≤ 1.77 := by norm_num
@@ -137,7 +137,7 @@ lemma exp_153_ge : 4.5 ≤ exp 1.53 := by
 lemma exp_2265_ge : 9 ≤ exp 2.265 := by
   have h := add_one_le_exp (0.265 : ℝ)
   have e : exp 2.265 = exp 1 ^ 2 * exp 0.265 := by
-    rw [← exp_nat_mul, ← exp_add]; norm_num
+    rw [← exp_natCast_mul, ← exp_add]; norm_num
   rw [e]
   have := exp_one_sq_gt
   nlinarith
@@ -433,7 +433,7 @@ theorem eq121b (n κ : ℕ) (hn : 2 ≤ n) (hκ : κ = 1 ∨ κ = 2) :
       gcongr <;> linarith
     calc ((1 + e0) * (1 + n * e1)) ^ (n + 1) ≤ exp (e0 + n * e1) ^ (n + 1) := by
           gcongr
-      _ = exp t := by rw [← exp_nat_mul, ht]; push_cast; ring_nf
+      _ = exp t := by rw [← exp_natCast_mul, ht]; push_cast; ring_nf
       _ ≤ 1 + 2 * t := exp_le_one_add_two_mul ht0 (by linarith)
   -- `(1 + 2ε₂)(n + 2 + 2nε₂) ≤ n + 2.0575`
   have hP : (1 + 2 * e2) * ((n : ℝ) + 2 + 2 * n * e2) ≤ (n : ℝ) + 2.0575 := by
@@ -464,8 +464,8 @@ lemma Cn_mul_eq (n κ : ℕ) (hκ : κ ≠ 0) :
   have h4 : (4 * ((n : ℝ) + 1)) ^ (n + 1) = 2 ^ (n + 1) * (2 * ((n : ℝ) + 1)) ^ (n + 1) := by
     rw [← mul_pow]; ring
   have he : exp ((κ : ℝ) + 0.53) = exp 1 ^ κ * exp 0.53 := by
-    rw [exp_add, ← exp_nat_mul, mul_one]
-  have hen : exp (n : ℝ) = exp 1 ^ n := by rw [← exp_nat_mul, mul_one]
+    rw [exp_add, ← exp_natCast_mul, mul_one]
+  have hen : exp (n : ℝ) = exp 1 ^ n := by rw [← exp_natCast_mul, mul_one]
   rw [xiP_eq n κ hκ, Cn, xiCore, h4, he, hen, mul_pow]
   field_simp
   ring

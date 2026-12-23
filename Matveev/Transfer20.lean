@@ -66,7 +66,7 @@ lemma famCoeff_join {T : Type*} (E : T → ι → ℕ) (hE : Function.Injective 
   classical
   have h : ∃ t', E t' = fun j ↦ joinExp E t k₀ (some j) := ⟨t, rfl⟩
   unfold famCoeff
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   have : h.choose = t := hE h.choose_spec
   rw [this]; rfl
 
@@ -129,7 +129,7 @@ lemma famCoeff_ne_zero {T : Type*} (L : Option ι → ℕ) (E : T → ι → ℕ
     ∃ k ∈ expBox L, famCoeff E Q k ≠ 0 := by
   obtain ⟨t, ht⟩ := h
   obtain ⟨k₀, hk₀⟩ : ∃ k₀, (Q t).coeff k₀ ≠ 0 := by
-    by_contra hc; push Not at hc; exact ht (Polynomial.ext hc)
+    by_contra hc; push Not at hc; exact ht (by ext k; simpa using hc k)
   have hk₀L : k₀ ≤ L none := (le_natDegree_of_ne_zero hk₀).trans (hQ t)
   refine ⟨joinExp E t k₀, ?_, by rw [famCoeff_join E hE Q t k₀]; exact hk₀⟩
   simp only [expBox, Fintype.mem_piFinset, mem_range]
@@ -380,7 +380,7 @@ lemma Hyp.zeroVal_eq (hA : A.Hyp a) (μ₀ : ℕ) (μ : ι → ℕ) (x' : ℕ) :
   have hvth : ∏ j, A.vth j ^ (x' * A.ES a l j) =
       Complex.exp ((x' : ℂ) * ∑ j, (A.KS a l j : ℂ) * A.theta j) := by
     unfold vth
-    simp_rw [← Complex.exp_nat_mul]
+    simp_rw [← Complex.exp_natCast_mul]
     rw [← Complex.exp_sum, mul_sum]
     congr 1
     refine sum_congr rfl fun j _ ↦ ?_
@@ -421,14 +421,14 @@ lemma coefT_sum_S (x : ℤ) (m : ι → ℕ) (r : A.Jdx → ℂ[X]) :
   have h0 : ∑ l : {l // ¬ A.inLs A.P.S l}, g l = 0 := by
     refine sum_eq_zero fun l _ ↦ sum_eq_zero fun l₀ _ ↦ ?_
     unfold coefT
-    rw [if_neg l.2, zero_mul]
+    rw [ite_eq_right l.2, zero_mul]
   rw [h0, add_zero]
   refine sum_congr rfl fun l _ ↦ ?_
   simp only [hg]
   rw [eval_hasse_Qp (A := A) (l := l), mul_sum, sum_mul, mul_sum]
   refine sum_congr rfl fun l₀ _ ↦ ?_
   unfold coefT qpol yv
-  rw [if_pos l.2]
+  rw [ite_eq_left l.2]
   simp only [Nat.sub_self, pow_zero, one_mul]
   ring
 
@@ -448,7 +448,7 @@ theorem Hyp.zeroVal_vanish (hA : A.Hyp a) (hS : A.Van A.P.S A.P.n) (x' : ℕ) (h
   have hx : x ∈ A.P.Xset A.P.S A.P.n := by
     have hn0 : A.P.n ≠ 0 := by have := hP.hn; omega
     unfold MData.Xset
-    rw [if_neg hn0, mem_Icc]
+    rw [ite_eq_right hn0, mem_Icc]
     have ht : ((A.t0 : ℕ) : ℤ) = 2 ^ A.P.n * (A.P.X A.P.S : ℤ) := by unfold t0; push_cast; ring
     have hx'' : (x' : ℤ) ≤ 2 * (A.t0 : ℤ) := by exact_mod_cast hx'
     rw [ht] at hx''

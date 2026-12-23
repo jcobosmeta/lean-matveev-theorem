@@ -167,7 +167,7 @@ theorem Hyp.phiS_eq_zero_177 (hA : A.Hyp a) {s ν : ℕ} (hs : s ≤ A.P.S) (hν
       calc (z₀ / R) ^ (X * (T + 1)) ≤ η⁻¹ ^ (X * (T + 1)) :=
             pow_le_pow_left₀ (by positivity) hzR' _
         _ = exp (-(N * (1 + q))) := by
-            rw [inv_pow, ← exp_log hη0, ← exp_nat_mul, ← exp_neg, hlogη, hNc]
+            rw [inv_pow, ← exp_log hη0, ← exp_natCast_mul, ← exp_neg, hlogη, hNc]
     have h3 : exp (R * (d + k)) = exp N * exp W := by
       rw [← exp_add, mul_add, hRd, hW]
     calc Y₁ ≤ 2 * (exp (-(N * (1 + q))) * exp (R * (d + k))) := by
@@ -224,7 +224,7 @@ theorem Hyp.phiS_eq_zero_177 (hA : A.Hyp a) {s ν : ℕ} (hs : s ≤ A.P.S) (hν
     calc (2 * exp 1 * z₀ / (δ * X)) ^ (X * (T + 1)) ≤ (2 * exp 1) ^ (X * (T + 1)) :=
           pow_le_pow_left₀ (by positivity) hr _
       _ = exp (N * log (2 * exp 1)) := by
-          rw [← hNc, ← exp_log (show (0 : ℝ) < 2 * exp 1 by positivity), ← exp_nat_mul,
+          rw [← hNc, ← exp_log (show (0 : ℝ) < 2 * exp 1 by positivity), ← exp_natCast_mul,
             log_exp]
   have hY23 : Y₂ + Y₃ ≤ exp (-(N * q)) := by
     have hE0 : 0 ≤ A.errX a s z₀ := by

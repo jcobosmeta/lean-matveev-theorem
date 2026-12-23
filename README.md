@@ -59,9 +59,9 @@ bound. [`docs/related-work.md`](docs/related-work.md) gives them credit. We clai
 
 ## Can you trust it?
 
-* **The proof** is checked by Lean. On 2026-12-01 it was rechecked with five proof checkers; a sixth
-  ran out of memory before giving a verdict ([`recheck.md`](docs/blueprint/recheck.md)). Every build verifies that there is no `sorry`
-  and no extra axiom ([`MatveevAudit.lean`](MatveevAudit.lean)).
+* **The proof** is checked by Lean. On 2026-12-01 the version of that day, on Lean v4.36.0, was rechecked with five
+  proof checkers; a sixth ran out of memory before giving a verdict ([`recheck.md`](docs/blueprint/recheck.md)).
+  Every build verifies that there is no `sorry` and no extra axiom ([`MatveevAudit.lean`](MatveevAudit.lean)).
 * **The statement** is the part that a person should check: does it say what the literature says? There is a
   [half-hour guide](docs/blueprint/statement-review.md) for number theorists, and it would be very welcome. So far it has been
   compared with the sources only by AI models.
@@ -72,14 +72,16 @@ bound. [`docs/related-work.md`](docs/related-work.md) gives them credit. We clai
 
 ## Using it
 
-The project is pinned to Lean and Mathlib `v4.36.0`. Add this to your `lakefile.toml`:
+The project is pinned to Lean and Mathlib `v4.37.1`. Add this to your `lakefile.toml`:
 
 ```toml
 [[require]]
 name = "Matveev"
 git = "https://github.com/jcobosmeta/lean-matveev-theorem"
-rev = "v0.1.0"
+rev = "v0.2.0"
 ```
+
+(For Lean and Mathlib `v4.36.0`, use `rev = "v0.1.0"`.)
 
 and then, in Lean:
 
@@ -120,8 +122,9 @@ lake build
 ```
 
 The build also runs [`MatveevAudit.lean`](MatveevAudit.lean), which fails if any declaration contains
-`sorry` or if the axioms are not the ones claimed above. The proofs were also rechecked on 2026-12-01 with
-other proof checkers; see [`recheck.md`](docs/blueprint/recheck.md). To look for `sorry`s yourself (there are none):
+`sorry` or if the axioms are not the ones claimed above. The proofs of an earlier version were also rechecked, on
+2026-12-01, with other proof checkers; see [`recheck.md`](docs/blueprint/recheck.md).
+To look for `sorry`s yourself (there are none):
 
 ```sh
 grep -rnE "^ *sorry" Matveev/
@@ -195,6 +198,8 @@ All three are under the Apache License 2.0. None of this is in the statement of 
 
 Cited, without importing the code, by:
 
+* [blakestone-x/math](https://github.com/blakestone-x/math/tree/main/Combinatorial-Games/Riis-Lean-Actual-Adaptive-Q2-Conditional-Reduction-1432),
+  notes on Riis's coin race, citing `Matveev.matveev_rat'`.
 * [combinatah/erdos686-prym-arithmetic](https://github.com/combinatah/erdos686-prym-arithmetic), manuscripts on Erdős
   problem 686.
 * [ddanila/lefttosolve](https://github.com/ddanila/lefttosolve/tree/main/problems/a272615), notes on the OEIS sequence

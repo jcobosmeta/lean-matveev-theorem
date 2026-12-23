@@ -233,7 +233,7 @@ lemma Valid.one_le_gam (hP : P.Valid) : 1 ≤ P.gam := by
   have h3 : (1 + t / 2) ^ 2 ≤ P.N := by
     have h := add_one_le_exp (t / 2)
     have e : exp (t / 2) ^ 2 = P.N := by
-      rw [← exp_nat_mul, htdef]; push_cast
+      rw [← exp_natCast_mul, htdef]; push_cast
       rw [show (2 : ℝ) * (log P.N / 2) = log P.N by ring, exp_log (by linarith [hP.N_ge])]
     rw [← e]; gcongr; linarith
   calc (a + t) * (b + t) ≤ (a * (1 + t / 2)) * (b * (1 + t / 2)) :=
@@ -307,7 +307,7 @@ lemma Valid.half_C0N_lt (hP : P.Valid) : P.C0N / 2 < P.W0N := by
   have hln : log (P.n : ℝ) ≤ P.n / 25 + 3 := by
     have h25 : log (25 : ℝ) < 4 := by
       rw [log_lt_iff_lt_exp (by norm_num)]
-      have : exp 4 = exp 1 ^ 4 := by rw [← exp_nat_mul]; norm_num
+      have : exp 4 = exp 1 ^ 4 := by rw [← exp_natCast_mul]; norm_num
       rw [this]
       have h1 : (2.7 : ℝ) ^ 4 ≤ exp 1 ^ 4 :=
         pow_le_pow_left₀ (by norm_num) (by linarith [exp_one_gt_d9]) 4
@@ -509,7 +509,7 @@ lemma Valid.Sarg_ge (hP : P.Valid) : 1 ≤ P.Sarg := by
   have hD := hP.hD
   have hL := hP.logeD
   have h3 : exp 3 ≤ 20.1 := by
-    have e : exp 3 = exp 1 ^ 3 := by rw [← exp_nat_mul]; norm_num
+    have e : exp 3 = exp 1 ^ 3 := by rw [← exp_natCast_mul]; norm_num
     rw [e]
     have h : exp 1 ^ 3 ≤ (2.7182818286 : ℝ) ^ 3 :=
       pow_le_pow_left₀ (exp_pos 1).le exp_one_lt_d9.le 3

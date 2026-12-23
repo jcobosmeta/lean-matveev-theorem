@@ -11,8 +11,8 @@ authors:
   - name: "The lean-matveev-theorem contributors"
 repository-code: "https://github.com/jcobosmeta/lean-matveev-theorem"
 license: Apache-2.0
-version: "0.1.0"
-date-released: "2026-12-02"
+version: "0.2.0"
+date-released: "2026-12-23"
 keywords:
   - Lean 4
   - Mathlib

@@ -180,7 +180,7 @@ theorem Valid.binom_bound (hP : P.Valid) {J : Type*} [Fintype J] (hH : 1 ≤ P.H
   have hd : (d0 P.H hH m₀ P.L0 : ℝ) ≤ P.Wq ^ (P.mu - M') := by
     have h1 := d0_le P.H hH m₀ P.L0
     have h2 : exp (1.03883 * P.H * m₀) ≤ exp (1.04 * P.H) ^ m₀ := by
-      rw [← exp_nat_mul]; apply exp_le_exp.mpr
+      rw [← exp_natCast_mul]; apply exp_le_exp.mpr
       have : (0 : ℝ) ≤ P.H * m₀ := by positivity
       nlinarith
     have h3 : exp (1.04 * P.H) ^ m₀ ≤ P.Wq ^ m₀ :=
@@ -329,7 +329,7 @@ theorem Valid.poly_point_le (hP : P.Valid) {x : ℝ} (hx : |x| ≤ P.X 0) :
   have h27 : (2 * exp 1 ^ 2) ^ (P.n + 1) ≤ exp (2.7 * ((P.n : ℝ) + 1)) := by
     calc (2 * exp 1 ^ 2) ^ (P.n + 1) ≤ exp 2.7 ^ (P.n + 1) :=
           pow_le_pow_left₀ (by positivity) two_exp_sq_le_exp27 _
-      _ = exp (2.7 * ((P.n : ℝ) + 1)) := by rw [← exp_nat_mul]; push_cast; ring_nf
+      _ = exp (2.7 * ((P.n : ℝ) + 1)) := by rw [← exp_natCast_mul]; push_cast; ring_nf
   have hxi' : P.xi ≤ 2 * (P.n : ℝ) ^ 2 * exp (3.7 * P.n + 5.23) := by
     have e : exp (2.7 * ((P.n : ℝ) + 1)) * exp ((P.n : ℝ) + 2.53) = exp (3.7 * P.n + 5.23) := by
       rw [← exp_add]; ring_nf
@@ -361,7 +361,7 @@ theorem Valid.poly_point_le (hP : P.Valid) {x : ℝ} (hx : |x| ≤ P.X 0) :
     have h9 : (18.01 : ℝ) * exp (3.7 * P.n + 3.23) ≤ exp (4.4 * P.n + 7) := by
       have : (18.01 : ℝ) ≤ exp (0.7 * P.n + 3.77) := by
         have h5 : exp 5 ≤ exp (0.7 * (P.n : ℝ) + 3.77) := exp_le_exp.mpr (by linarith)
-        have e5 : exp 5 = exp 1 ^ 5 := by rw [← exp_nat_mul]; norm_num
+        have e5 : exp 5 = exp 1 ^ 5 := by rw [← exp_natCast_mul]; norm_num
         have h27 : (2.7 : ℝ) ^ 5 ≤ exp 1 ^ 5 :=
           pow_le_pow_left₀ (by norm_num) (by linarith [exp_one_gt_d9]) 5
         rw [e5] at h5
@@ -509,7 +509,7 @@ theorem Valid.poly_bound (hP : P.Valid) (hH : 1 ≤ P.H) (m₀ l₀ : ℕ) (hl�
         _ = P.G := by unfold G; ring
     calc Q ^ l₀ * exp (P.C0N * ((P.L0 : ℝ) - l₀))
         ≤ exp P.C0N ^ l₀ * exp (P.C0N * ((P.L0 : ℝ) - l₀)) := by gcongr
-      _ = exp (P.C0N * P.L0) := by rw [← exp_nat_mul, ← exp_add]; ring_nf
+      _ = exp (P.C0N * P.L0) := by rw [← exp_natCast_mul, ← exp_add]; ring_nf
       _ ≤ exp P.G := exp_le_exp.mpr hC0L0
   have hHe : exp (P.H / exp 1) ≤ exp (0.4 * (P.e1 * P.G)) := exp_le_exp.mpr hP.H_div_e_le
   have he0 := exp_pos (P.C0N * ((P.L0 : ℝ) - l₀))

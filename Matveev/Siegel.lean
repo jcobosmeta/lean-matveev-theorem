@@ -100,10 +100,10 @@ theorem exists_ne_zero_int_vec_sum_eq_zero {α β : Type*} [Fintype α] [Fintype
         ext k
         have := congrFun htB (i, k)
         simp only [mulVec, dotProduct, Pi.zero_apply, B] at this
-        rw [map_sum, Finsupp.finsetSum_apply, map_zero, Finsupp.coe_zero, Pi.zero_apply,
+        rw [map_sum, sum_apply, map_zero, FunLike.coe_zero, Pi.zero_apply,
           ← this]
         refine Finset.sum_congr rfl fun j _ => ?_
-        rw [map_zsmul, Finsupp.smul_apply, smul_eq_mul, mul_comm]
+        rw [map_zsmul, smul_apply, smul_eq_mul, mul_comm]
       have h2 := congrArg (algebraMap (𝓞 K) K) h1
       simp only [map_sum, map_zsmul, map_zero] at h2
       rw [← h2]

@@ -68,7 +68,7 @@ lemma halfRoot_sum (μ : Fin B.r → ℤ) :
   unfold ω halfRoot
   have : ∀ j, Complex.exp ((1 / 2 : ℂ) * ∑ i, (B.e j i : ℂ) * ℓ i) ^ μ j =
       Complex.exp ((μ j : ℂ) * ((1 / 2 : ℂ) * ∑ i, (B.e j i : ℂ) * ℓ i)) := by
-    intro j; rw [← Complex.exp_int_mul]
+    intro j; rw [← Complex.exp_intCast_mul]
   simp_rw [this]
   rw [← Complex.exp_sum]
   congr 1

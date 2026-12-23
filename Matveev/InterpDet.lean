@@ -93,7 +93,7 @@ lemma arch_bound (u : Fin J → ℂ) (x : Fin J → ℝ) (t X : ℝ) (hu : ∀ j
   have hentry : ∀ n j, ‖M n j‖ ≤ Real.exp (|(n : ℝ) - T| * X) := fun n j ↦ by
     rw [hM, of_apply, norm_mul, norm_mul, Complex.norm_real, Complex.norm_real, Real.norm_eq_abs,
       Real.norm_eq_abs, abs_of_pos (Real.exp_pos _), abs_of_pos (Real.exp_pos _), transpose_apply,
-      vandermonde_apply, norm_pow, hu, ← Real.exp_nat_mul, ← Real.exp_add, ← Real.exp_add,
+      vandermonde_apply, norm_pow, hu, ← Real.exp_natCast_mul, ← Real.exp_add, ← Real.exp_add,
       Real.exp_le_exp]
     calc -(T * x j) + ((n : ℝ) * t + (n : ℝ) * (x j - t)) = ((n : ℝ) - T) * x j := by ring
       _ ≤ |((n : ℝ) - T) * x j| := le_abs_self _
@@ -110,8 +110,8 @@ lemma arch_bound (u : Fin J → ℂ) (x : Fin J → ℝ) (t X : ℝ) (hu : ∀ j
   have hnorm : ‖M.det‖ ^ 2 * ∏ j, ‖u j‖ ^ (J - 1) = ‖(vandermonde u).det‖ ^ 2 := by
     rw [hdet, norm_mul, norm_mul, norm_prod, norm_prod]
     simp only [Complex.norm_real, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _), hu,
-      ← Real.exp_nat_mul, ← Real.exp_sum]
-    rw [mul_pow, mul_pow, ← Real.exp_nat_mul, ← Real.exp_nat_mul]
+      ← Real.exp_natCast_mul, ← Real.exp_sum]
+    rw [mul_pow, mul_pow, ← Real.exp_natCast_mul, ← Real.exp_natCast_mul]
     have hzero : ((2 : ℕ) : ℝ) * ∑ j, -(T * x j) + ((2 : ℕ) : ℝ) * ∑ n : Fin J, (n : ℝ) * t +
         ∑ j, ((J - 1 : ℕ) : ℝ) * (x j - t) = 0 := by
       rw [← sum_mul, sum_fin_cast, ← mul_sum, sum_sub_distrib, sum_neg_distrib, ← mul_sum,
@@ -126,7 +126,7 @@ lemma arch_bound (u : Fin J → ℂ) (x : Fin J → ℝ) (t X : ℝ) (hu : ∀ j
       _ = _ := by rw [hzero, Real.exp_zero, one_mul]
   rw [← hnorm]
   refine mul_le_mul_of_nonneg_right (hH.trans ?_) (prod_nonneg fun j _ ↦ by positivity)
-  rw [Fintype.card_fin, ← Real.exp_sum, ← Real.exp_nat_mul, ← sum_mul]
+  rw [Fintype.card_fin, ← Real.exp_sum, ← Real.exp_natCast_mul, ← sum_mul]
   refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) (by positivity)
   have h4 := mul_le_mul_of_nonneg_right (sum_abs_le J) hX
   push_cast
@@ -156,11 +156,11 @@ lemma nonarch_bound {K : Type*} [Field K] (v : AbsoluteValue K ℝ) (hv : IsNona
       rcases Int.units_eq_one_or (Equiv.Perm.sign π) with h | h <;> simp [h, Units.smul_def]
     rw [hs, map_prod, Real.exp_sum]
     refine prod_congr rfl fun i _ ↦ ?_
-    rw [vandermonde_apply, map_pow, hγ, ← Real.exp_nat_mul]
+    rw [vandermonde_apply, map_pow, hγ, ← Real.exp_natCast_mul]
   rw [hterm] at hπ
   have h2 := pow_le_pow_left₀ (v.nonneg _) hπ 2
   refine h2.trans ?_
-  simp only [hγ, ← Real.exp_nat_mul, ← Real.exp_sum, ← Real.exp_add, Real.exp_le_exp]
+  simp only [hγ, ← Real.exp_natCast_mul, ← Real.exp_sum, ← Real.exp_add, Real.exp_le_exp]
   set T : ℝ := ((J : ℝ) - 1) / 2 with hT
   have hperm : ∑ j, x j = ∑ i, x (π i) := (Equiv.sum_comp π x).symm
   have hbound : ∑ i : Fin J, ((i : ℝ) - T) * x (π i) ≤ (J : ℝ) ^ 2 / 4 * X := by
@@ -350,7 +350,7 @@ lemma special_bound (z : Fin J → ℂ) (w : ℂ) {Y R : ℝ} (hz : ∀ j, ‖z 
               refine mul_le_mul_of_nonneg_left ?_ (abs_nonneg _)
               exact mul_le_mul_of_nonneg_right (hz j) hR0.le)
     refine hH.trans ?_
-    rw [Fintype.card_fin, ← Real.exp_sum, ← Real.exp_nat_mul, ← sum_mul, hC]
+    rw [Fintype.card_fin, ← Real.exp_sum, ← Real.exp_natCast_mul, ← sum_mul, hC]
     refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) (by positivity)
     have h4 := mul_le_mul_of_nonneg_right (sum_abs_le J) (mul_nonneg hY hR0.le)
     push_cast
@@ -380,15 +380,15 @@ lemma special_bound (z : Fin J → ℂ) (w : ℂ) {Y R : ℝ} (hz : ∀ j, ‖z 
       ← det_mul_row (fun j ↦ Complex.exp (-(T * z j)))]
     congr 1
     ext n j
-    simp only [hA, of_apply, transpose_apply, vandermonde_apply, ← Complex.exp_nat_mul,
+    simp only [hA, of_apply, transpose_apply, vandermonde_apply, ← Complex.exp_natCast_mul,
       ← Complex.exp_add]
     congr 1
     ring
   have hnorm : ‖(A 1).det‖ ^ 2 * ∏ j, ‖Complex.exp (z j - w)‖ ^ (J - 1) =
       ‖(vandermonde fun j ↦ Complex.exp (z j - w)).det‖ ^ 2 := by
     rw [hdet, norm_mul, norm_mul, norm_prod, norm_prod]
-    simp only [Complex.norm_exp, ← Real.exp_nat_mul, ← Real.exp_sum]
-    rw [mul_pow, mul_pow, ← Real.exp_nat_mul, ← Real.exp_nat_mul]
+    simp only [Complex.norm_exp, ← Real.exp_natCast_mul, ← Real.exp_sum]
+    rw [mul_pow, mul_pow, ← Real.exp_natCast_mul, ← Real.exp_natCast_mul]
     have hre1 : ∀ j, (-(T * z j)).re = -(((J : ℝ) - 1) / 2 * (z j).re) := fun j ↦ by
       have : T = (((((J : ℝ) - 1) / 2 : ℝ)) : ℂ) := by rw [hT]; push_cast; rfl
       rw [this, Complex.neg_re, Complex.re_ofReal_mul]

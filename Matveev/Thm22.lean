@@ -93,11 +93,11 @@ theorem matveev_thm22_of_rank_one (σ : K →+* ℂ)
   have hexpg : Complex.exp g = σ αs := by
     rw [← hgc, Complex.exp_sum, hαs, map_prod]
     refine prod_congr rfl fun j _ ↦ ?_
-    rw [Complex.exp_int_mul, hℓ j, map_zpow₀]
+    rw [Complex.exp_intCast_mul, hℓ j, map_zpow₀]
   have hmm0 : ∀ j, mm j ≠ 0 := fun j h ↦ hℓ0 j (by rw [hmm j, h]; simp)
   have hg0 : g ≠ 0 := fun h ↦ hℓ0 j₀ (by rw [hmm j₀, h, mul_zero])
   have hαj : α j₀ = αs ^ mm j₀ := σ.injective (by
-    rw [← hℓ j₀, map_zpow₀, ← hexpg, ← Complex.exp_int_mul, ← hmm j₀])
+    rw [← hℓ j₀, map_zpow₀, ← hexpg, ← Complex.exp_intCast_mul, ← hmm j₀])
   have hheight : logHeight₁ αs ≤ A j₀ := by
     have h1 := (hA j₀).1
     rw [hαj, logHeight₁_zpow] at h1

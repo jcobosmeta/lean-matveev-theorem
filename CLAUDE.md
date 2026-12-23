@@ -12,7 +12,7 @@ Strategy and milestones: `docs/ROADMAP.md`. Read it before starting work.
 - Import specific Mathlib modules, not `import Mathlib` (full import costs ~10 min per file here).
 - Prefer Mathlib API (`Height.logHeight₁`, `NumberField.InfinitePlace`, `house`, Siegel's lemma)
   over re-inventing it. `Height.logHeight₁ x` on a number field `K` equals `[K:ℚ] · h(x)`.
-- Mathlib is pinned to tag `v4.36.0` (toolchain `leanprover/lean4:v4.36.0`). Bump deliberately.
+- Mathlib is pinned to tag `v4.37.1` (toolchain `leanprover/lean4:v4.37.1`). Bump deliberately.
 - Search Mathlib sources under `.lake/packages/mathlib/Mathlib/` with grep to find lemma names.
 
 ## Commands

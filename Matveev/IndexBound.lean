@@ -41,13 +41,13 @@ section Numerics
 
 lemma exp_half_le : Real.exp (1 / 2) ≤ 1.65 := by
   have h : Real.exp (1 / 2) ^ 2 = Real.exp 1 := by
-    rw [← Real.exp_nat_mul]; norm_num
+    rw [← Real.exp_natCast_mul]; norm_num
   have h1 := Real.exp_one_lt_d9
   nlinarith [Real.exp_pos (1 / 2 : ℝ)]
 
 lemma growth (n : ℕ) : (1.878 : ℝ) ^ n * Real.exp ((n : ℝ) / 2) ≤ 3.1 ^ n := by
   have e : Real.exp ((n : ℝ) / 2) = Real.exp (1 / 2) ^ n := by
-    rw [← Real.exp_nat_mul]; congr 1; ring
+    rw [← Real.exp_natCast_mul]; congr 1; ring
   rw [e, ← mul_pow]
   refine pow_le_pow_left₀ (by positivity) ?_ n
   linarith [exp_half_le]
@@ -87,7 +87,7 @@ lemma numeric_one {n : ℕ} (hn : 2 ≤ n) {M : ℝ} (hM : 2 * M ≤ n) :
   have hn0 : (0 : ℝ) < n := by positivity
   have hY : Y n 1 = 2 * (Real.exp 1 ^ 2)⁻¹ * (Real.exp ((n : ℝ) / 2))⁻¹ := by
     unfold Y
-    rw [← Real.exp_nat_mul, ← Real.exp_neg, ← Real.exp_neg, mul_assoc, ← Real.exp_add]
+    rw [← Real.exp_natCast_mul, ← Real.exp_neg, ← Real.exp_neg, mul_assoc, ← Real.exp_add]
     congr 2
     push_cast
     ring
@@ -119,7 +119,7 @@ lemma numeric_two {n : ℕ} (hn : 2 ≤ n) : 1.4 ≤ xi0 n 2 * (2 * Y n 2 / n) ^
   have hn0 : (0 : ℝ) < n := by positivity
   have hY : Y n 2 ^ 2 = 4 * (Real.exp 1 ^ 3)⁻¹ * (Real.exp ((n : ℝ) / 2))⁻¹ := by
     unfold Y
-    rw [mul_pow, ← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_neg, ← Real.exp_neg, mul_assoc,
+    rw [mul_pow, ← Real.exp_natCast_mul, ← Real.exp_natCast_mul, ← Real.exp_neg, ← Real.exp_neg, mul_assoc,
       ← Real.exp_add]
     norm_num
     ring

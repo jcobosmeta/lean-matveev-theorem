@@ -76,7 +76,7 @@ theorem Valid.poly_bound_C (hP : P.Valid) (hH : 1 ≤ P.H) (c z : ℂ)
         _ = P.G := by unfold G; ring
     calc Q ^ l₀ * exp (P.C0N * ((P.L0 : ℝ) - l₀))
         ≤ exp P.C0N ^ l₀ * exp (P.C0N * ((P.L0 : ℝ) - l₀)) := by gcongr
-      _ = exp (P.C0N * P.L0) := by rw [← exp_nat_mul, ← exp_add]; ring_nf
+      _ = exp (P.C0N * P.L0) := by rw [← exp_natCast_mul, ← exp_add]; ring_nf
       _ ≤ exp P.G := exp_le_exp.mpr hC0L0
   have hHe : exp (P.H / exp 1) ≤ exp (0.4 * (P.e1 * P.G)) := exp_le_exp.mpr hP.H_div_e_le
   have he0 := exp_pos (P.C0N * ((P.L0 : ℝ) - l₀))

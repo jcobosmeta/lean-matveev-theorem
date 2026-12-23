@@ -163,8 +163,8 @@ review:
     The statements have been compared with the sources only by AI models. No person with
     expertise in the subject has reviewed them.
     Details: docs/blueprint/release-review.md. Guide for reviewers: docs/blueprint/statement-review.md. The
-    proofs were rechecked on 2026-12-01 with other proof checkers, before the port to the module system
-    (docs/blueprint/recheck.md).
+    proofs were rechecked on 2026-12-01 with other proof checkers, on Lean v4.36.0 and before the
+    port to the module system (docs/blueprint/recheck.md).
 
 alignment:
   namespace: "MatveevTheorem"

@@ -130,9 +130,9 @@ theorem phiMix_eq_zero (s : ℕ) (y : ℤ) (m : ι → ℕ) (hH : A.phiHalf B s 
     rw [htdef]; simp only; rw [A.half_lam]; rfl
   by_cases h1 : A.inLs (s + 1) u.1.2
   · have h2 := hiff.mpr h1
-    rw [dif_pos h2]
+    rw [dite_eq_left h2]
     unfold coeffMix
-    rw [dif_pos h1]
+    rw [dite_eq_left h1]
     have hk := A.kHalf_eq s (2 * y + 1) m u.1 u.2
     have hkK : (A.kHalf s (2 * y + 1) m u.1 : K) =
         algebraMap ℚ K (A.ratHalf s (2 * y + 1) m u.1 u.2) := by
@@ -145,9 +145,9 @@ theorem phiMix_eq_zero (s : ℕ) (y : ℤ) (m : ι → ℕ) (hH : A.phiHalf B s 
     rw [hadef]; simp only
     rw [hkK, he, ratHalf]
     ring
-  · rw [dif_neg (fun h ↦ h1 (hiff.mp h))]
+  · rw [dite_eq_right (fun h ↦ h1 (hiff.mp h))]
     unfold coeffMix
-    rw [dif_neg h1, zero_mul]
+    rw [dite_eq_right h1, zero_mul]
 
 end AuxSetup
 
