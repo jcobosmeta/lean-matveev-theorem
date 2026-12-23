@@ -185,6 +185,22 @@ All three are under the Apache License 2.0. None of this is in the statement of 
 * F. Tariolle, *Lean Proofs of Two Generalizations of the Brocard–Ramanujan Conjecture*,
   [arXiv:2612.33466](https://arxiv.org/abs/2612.33466) ([code](https://github.com/Tariolle/kihel-luca)): adapts the
   factorial-sum identities (`Matveev/PsiRecurrence.lean`) and the packed check (`Matveev/PackedCheck.lean`).
+* W. Nilsson, *One jump for powers of two and three in additive arithmetic*, draft manuscript with Lean proofs
+  ([code](https://github.com/WillyNilsson/two-powers-one-jump)): imports v0.1.0 and uses `Matveev.matveev_rat'`.
+* Z. Neroli, *The Bays conjecture*, paper with Lean proofs
+  ([code](https://github.com/Nero-17/Some-conjectures/tree/main/The%20Bays%20conjecture/Lean)): includes 24 of the
+  files here, unchanged, for Baker's theorem.
+* yeqkalx, a Lean project on Erdős problem 124 ([code](https://github.com/yeqkalx/jsp-000131-lean)): includes a port of
+  this library to Lean and Mathlib `v4.37.0`, and uses the bound for two logarithms.
+
+Cited, without importing the code, by:
+
+* [combinatah/erdos686-prym-arithmetic](https://github.com/combinatah/erdos686-prym-arithmetic), manuscripts on Erdős
+  problem 686.
+* [ddanila/lefttosolve](https://github.com/ddanila/lefttosolve/tree/main/problems/a272615), notes on the OEIS sequence
+  [A272615](https://oeis.org/A272615), which rely on `Matveev.matveev_rat'`.
+
+We have not checked the proofs in these projects. If you use this one, open an issue or a pull request to be added.
 
 ## Citing
 
