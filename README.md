@@ -210,7 +210,7 @@ Citation data is in [CITATION.cff](CITATION.cff). The theorem is Matveev's, so c
 
 Corrections to the statements and pointers to related formalizations
 are welcome, through [issues](https://github.com/jcobosmeta/lean-matveev-theorem/issues) or pull
-requests. The rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
+requests. The rules are in [CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
 ## License
 
