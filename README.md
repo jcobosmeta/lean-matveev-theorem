@@ -197,6 +197,9 @@ All three are under the Apache License 2.0. None of this is in the statement of 
   files here, unchanged, for Baker's theorem.
 * yeqkalx, a Lean project on Erdős problem 124 ([code](https://github.com/yeqkalx/jsp-000131-lean)): includes a port of
   this library to Lean and Mathlib `v4.37.0`, and uses the bound for two logarithms.
+* lefttosolve2/open-math-agents, a proof for MathOverflow question 151684
+  ([code](https://github.com/lefttosolve2/open-math-agents/blob/HEAD/proofs/mo-151684.lean)): adapts
+  `Matveev.Baker.baker`.
 
 Cited, without importing the code, by:
 
