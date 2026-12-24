@@ -62,6 +62,8 @@ bound. [`docs/related-work.md`](docs/related-work.md) gives them credit. We clai
 * **The proof** is checked by Lean. On 2026-12-01 the version of that day, on Lean v4.36.0, was rechecked with five
   proof checkers; a sixth ran out of memory before giving a verdict ([`recheck.md`](docs/blueprint/recheck.md)).
   Every build verifies that there is no `sorry` and no extra axiom ([`MatveevAudit.lean`](MatveevAudit.lean)).
+* **Registered on Palomar**, a public registry of Lean-verified results: [PALOMAR-2026-12-24-000059](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000059)
+  (commit `a4311ea`, on Lean v4.36.0).
 * **The statement** is the part that a person should check: does it say what the literature says? There is a
   [half-hour guide](docs/blueprint/statement-review.md) for number theorists, and it would be very welcome. So far it has been
   compared with the sources only by AI models.
