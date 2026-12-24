@@ -1,7 +1,14 @@
-# Submitting to the Palomar registry
+# The Palomar registry
 
-[Palomar](https://palomar-registry.org) is a public registry of Lean-verified results. This page says what is ready
-for a submission, what is not, and how to submit. **Nothing has been submitted.** Registration is permanent and
+[Palomar](https://palomar-registry.org) is a public registry of Lean-verified results. **The two main theorems were registered
+on 2026-12-24 as [PALOMAR-2026-12-24-000059](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000059)**, version 1: `matveev` and
+`matveev_real`, at commit `a4311ea` (Lean and Mathlib v4.36.0). Lean's kernel, `con-ron` and `nanoda` accepted the proof there.
+Palomar's review of the statement was made by an AI model, not by a person, and it left no comments.
+
+The update to Lean v4.37.1 (version 0.2.0) is not registered. Since `a4311ea`, the Challenge, the Solution and
+`Matveev/Statement.lean` have not changed; some proofs in the library were repaired for the new version.
+
+The rest of this page is the preparation of 2026-12-22, and how to submit a later version. Registration is permanent and
 public, and it is the author's decision.
 
 The rules are in Palomar's [CONTRIBUTING.md](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
@@ -42,7 +49,7 @@ On the updated version only the builds, the audit and Comparator have been run (
   ([run](https://github.com/jcobosmeta/lean-matveev-theorem/actions/runs/51125987425)). It is a prediction: Palomar runs
   its own check on the submitted commit.
 
-## Not ready
+## Before registering a later version
 
 * **Palomar's checks on the updated version.** Their preparation step, `con-ron` with their options and their full check
   have not been repeated since the update to v4.37.1. Step 3 of "How to submit" does it.
@@ -56,7 +63,7 @@ There are no other authors, and Javier Cobos del Álamo is the responsible maint
 most of the work, largely autonomously, with the author's guidance. No person with expertise in the subject has reviewed the
 statements. The authors of the two papers have not been contacted.
 
-## What is already in the registry
+## What was in the registry before
 
 Searched on 2026-12-22, through `https://data.palomar-registry.org/api/v1/results?q=...`, for Matveev, Baker, linear forms
 in logarithms, logarithmic forms, Wüstholz, Gelfond, Lindemann, transcendence, Diophantine approximation, Thue,
