@@ -200,6 +200,9 @@ All three are under the Apache License 2.0. None of this is in the statement of 
 * lefttosolve2/open-math-agents, a proof for MathOverflow question 151684
   ([code](https://github.com/lefttosolve2/open-math-agents/blob/HEAD/proofs/mo-151684.lean)): adapts
   `Matveev.Baker.baker`.
+* B. Ari, a Lean proof of the conjecture in OEIS [A272615](https://oeis.org/A272615)
+  ([code](https://github.com/barislabs/open-math-agents/tree/3a5d6d4029b9224aa0936db0ecf0697dec0c1ff5/research/oeis-a272615)):
+  imports v0.1.0 and uses `Matveev.matveev_real`.
 
 Cited, without importing the code, by:
 
