@@ -203,6 +203,9 @@ All three are under the Apache License 2.0. None of this is in the statement of 
 * B. Ari, a Lean proof of the conjecture in OEIS [A272615](https://oeis.org/A272615)
   ([code](https://github.com/barislabs/open-math-agents/tree/3a5d6d4029b9224aa0936db0ecf0697dec0c1ff5/research/oeis-a272615)):
   imports v0.1.0 and uses `Matveev.matveev_real`.
+* mmayasaurus, partial Lean results on Erdős problem 287
+  ([code](https://github.com/mmayasaurus/erdos-287-lean/blob/HEAD/experiments/MatveevInteriorUnconditional.lean)):
+  imports v0.2.0 and uses `Matveev.matveev_rat'`.
 
 Cited, without importing the code, by:
 
