@@ -206,6 +206,10 @@ All three are under the Apache License 2.0. None of this is in the statement of 
 * mmayasaurus, partial Lean results on Erdős problem 287
   ([code](https://github.com/mmayasaurus/erdos-287-lean/blob/HEAD/experiments/MatveevInteriorUnconditional.lean)):
   imports v0.2.0 and uses `Matveev.matveev_rat'`.
+* B. Bobčík, *An exact minimum for odd Collatz inputs containing 111 in their low bits*, preprint with Lean proofs,
+  [doi:10.5281/zenodo.25700639](https://doi.org/10.5281/zenodo.25700639)
+  ([code](https://github.com/bbobcik/math/tree/main/collatz/hits)): imports the library and uses
+  `Matveev.StatementCheck.two_three`.
 
 Cited, without importing the code, by:
 
@@ -215,6 +219,8 @@ Cited, without importing the code, by:
   problem 686.
 * [ddanila/lefttosolve](https://github.com/ddanila/lefttosolve/tree/main/problems/a272615), notes on the OEIS sequence
   [A272615](https://oeis.org/A272615), which rely on `Matveev.matveev_rat'`.
+* [lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents/blob/HEAD/proofs/arxiv-1801.04770.R2.H1.R2.H3.R1.H2.lean),
+  a proof on a quintic trace form, citing the library as background.
 
 We have not checked the proofs in these projects. If you use this one, open an issue or a pull request to be added.
 
