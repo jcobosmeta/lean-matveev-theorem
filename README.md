@@ -210,6 +210,13 @@ All three are under the Apache License 2.0. None of this is in the statement of 
   [doi:10.5281/zenodo.25700639](https://doi.org/10.5281/zenodo.25700639)
   ([code](https://github.com/bbobcik/math/tree/main/collatz/hits)): imports the library and uses
   `Matveev.StatementCheck.two_three`.
+* O. A. Zubkov, *987 is the largest Fibonacci number with nonincreasing decimal digits*, paper with a Lean proof,
+  [doi:10.5281/zenodo.25798733](https://doi.org/10.5281/zenodo.25798733)
+  ([code](https://github.com/olegalekseevichzu-web/fibonacci-987)): imports v0.1.0 and uses `Matveev.matveev_real`.
+* T. B. Hughes, *Brownian first passage for Collatz-type maps*, preprint with Lean proofs,
+  [doi:10.5281/zenodo.25798824](https://doi.org/10.5281/zenodo.25798824)
+  ([code](https://github.com/mathdiscoveries/brownian-first-passage-for-collatz-type-maps)): includes a port of most of
+  this library to Lean and Mathlib `v4.35.0`, and uses `Matveev.bakerWustholz`.
 
 Cited, without importing the code, by:
 
