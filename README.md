@@ -217,6 +217,8 @@ All three are under the Apache License 2.0. None of this is in the statement of 
   [doi:10.5281/zenodo.25798824](https://doi.org/10.5281/zenodo.25798824)
   ([code](https://github.com/mathdiscoveries/brownian-first-passage-for-collatz-type-maps)): includes a port of most of
   this library to Lean and Mathlib `v4.35.0`, and uses `Matveev.bakerWustholz`.
+* Morrigan-yd, Lean results around the Collatz conjecture ([code](https://github.com/Morrigan-yd/Collatz)): includes
+  the whole library, unchanged, and uses `Matveev.StatementCheck.two_three`.
 
 Cited, without importing the code, by:
 
